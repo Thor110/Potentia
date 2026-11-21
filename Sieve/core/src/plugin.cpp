@@ -466,6 +466,10 @@ std::shared_ptr<const PluginDef> parse_plugin(const std::string& text, const std
     int line = 0;
     bool first = true, ended = false, has_states = false, has_start = false, has_version = false;
     std::vector<size_t> open_for;
+    // The compile runs a block inside a block by calling itself, so a file nested thousands deep
+    // would run out of stack; no real plugin comes near this bound.
+    constexpr size_t kMaxNesting = 256;
+    auto nesting_message = [] { return std::string("for and if blocks are nested more than 256 deep"); };
     std::vector<std::pair<size_t, size_t>> pairs; // each for, and its done; each if, and its fi
     std::map<size_t, size_t> else_at;             // each if with an else, and its else
     std::set<std::string> seen_header, class_names;
@@ -758,6 +762,7 @@ std::shared_ptr<const PluginDef> parse_plugin(const std::string& text, const std
             want(4);
             if (!is_name(toks[1].text)) fail(line, "a for variable's name is letters, digits and _, starting with a letter");
             if (def->v2 && reserved_v2(toks[1].text)) fail(line, toks[1].text + " is kept for the format (a function or a constant of the line)");
+            if (open_for.size() >= kMaxNesting) fail(line, nesting_message());
             open_for.push_back(def->body.size());
             def->body.push_back({line, toks, {}});
         }
@@ -775,6 +780,7 @@ std::shared_ptr<const PluginDef> parse_plugin(const std::string& text, const std
             // if {EXPR} ... [else ...] fi (v2): blocks share the stack with for, so they nest.
             want(2);
             if (!has_states) fail(line, "states comes before any if");
+            if (open_for.size() >= kMaxNesting) fail(line, nesting_message());
             open_for.push_back(def->body.size());
             def->body.push_back({line, toks, {}});
         }
@@ -1072,6 +1078,15 @@ private:
         if (++steps_ > 50'000'000) fail(line, "the plugin runs too many lines (over 50 million)");
     }
 
+    // One t line writes a cell for every symbol of its class, and one accept range marks every
+    // state in it, so the lines alone do not bound the work. The cells written are counted too,
+    // against twice the largest table, which a real plugin stays far below.
+    void charge(int line, uint64_t cells)
+    {
+        cells_ += cells;
+        if (cells_ > 400'000'000) fail(line, "the plugin writes too many cells (over 400 million)");
+    }
+
     void run_block(size_t from, size_t to)
     {
         for (size_t i = from; i < to; ++i)
@@ -1108,6 +1123,7 @@ private:
                     {
                         const int64_t lo = state(Tok{a, false}, st.line), hi = state(Tok{b, false}, st.line);
                         if (lo > hi) fail(st.line, "a range runs upwards: " + st.toks[j].text);
+                        charge(st.line, uint64_t(hi - lo + 1));
                         for (int64_t s = lo; s <= hi; ++s) accept_[size_t(s)] = 1;
                     }
                     else accept_[size_t(state(st.toks[j], st.line))] = 1;
@@ -1129,6 +1145,7 @@ private:
                     own.assign(s.begin(), s.end());
                     syms = &own;
                 }
+                charge(st.line, syms->size());
                 for (uint32_t c : *syms)
                 {
                     int32_t& cell = next_[size_t(from_s) * B_ + c];
@@ -1161,7 +1178,7 @@ private:
     Env env_;
     uint32_t B_ = 0;
     int64_t N_ = -1, start_ = -1;
-    uint64_t steps_ = 0;
+    uint64_t steps_ = 0, cells_ = 0;
     std::map<std::string, std::vector<uint32_t>> classes_;
     std::vector<int32_t> next_;
     std::vector<uint8_t> accept_;
@@ -1948,6 +1965,20 @@ std::shared_ptr<const Dfa> compile_plugin_shared(const PluginDef& p, const Filte
         if (!m) m = std::make_shared<std::mutex>();
         own = m;
     }
+    // When this call is done, however it ends, its key's mutex leaves the map, so the map does not
+    // grow with every key ever compiled; but only when no other call holds it (copies are taken only
+    // under g_compiled_mx, so the count read there is exact), or a call arriving later would make a
+    // second mutex and compile the same key, to the same temporary file, beside one still waiting.
+    struct Forget
+    {
+        const std::string& key;
+        const std::shared_ptr<std::mutex>& own;
+        ~Forget()
+        {
+            std::lock_guard<std::mutex> lock(g_compiled_mx);
+            if (const auto it = g_compiling.find(key); it != g_compiling.end() && it->second == own && own.use_count() == 2) g_compiling.erase(it);
+        }
+    } forget{key, own};
     std::lock_guard<std::mutex> compiling(*own);
     std::filesystem::path file;
     {
@@ -1990,7 +2021,10 @@ std::shared_ptr<const Dfa> compile_plugin_shared(const PluginDef& p, const Filte
             // Written whole to a temporary name, then renamed, so a reader never sees half a file.
             std::error_code ec;
             std::filesystem::create_directories(file.parent_path(), ec);
-            const std::filesystem::path tmp = file.string() + ".tmp";
+            // Appended to the path itself, which keeps its wide form on Windows, where narrowing
+            // it to the code page would fail for a folder name the code page cannot write.
+            std::filesystem::path tmp = file;
+            tmp += ".tmp";
             {
                 std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
                 out << encode(key, *c);

@@ -391,12 +391,16 @@ bool unpack_7z(const std::vector<uint8_t>& archive, const fs::path& dest, bool f
             if (!f) throw std::runtime_error("cannot write " + u.path);
             // A Unix mode, where the archive recorded one (7-Zip on Linux or macOS does, in the
             // attributes' top half): kept, so a program unpacked there can still be run. Windows
-            // has no such bits; there the attributes are left alone.
+            // has no such bits; there the attributes are left alone. The group's and others' write
+            // bits are never taken from the archive (as tar and unzip leave them to the usual umask
+            // of 022): a file the archive marked 0666 or 0777 is not left open for anyone on the
+            // machine to change. (The umask itself is not read: reading it means setting it, for a
+            // moment, for every thread of the program.)
             const UInt32 i = index[k];
             if (SzBitWithVals_Check(&a.db.Attribs, i) && (a.db.Attribs.Vals[i] & 0x8000u))
             {
                 std::error_code ec;
-                fs::permissions(to, fs::perms((a.db.Attribs.Vals[i] >> 16) & 0777u), fs::perm_options::replace, ec);
+                fs::permissions(to, fs::perms((a.db.Attribs.Vals[i] >> 16) & 0755u), fs::perm_options::replace, ec);
             }
             ++done;
             if (progress) progress(done, size_t(z.files), u.path);

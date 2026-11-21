@@ -64,9 +64,14 @@ std::vector<Span> spans_of(std::span<const uint8_t> file, size_t smallest);
 // The skeleton for the file with these spans taken out.
 std::vector<uint8_t> skeleton_of(std::span<const uint8_t> file, const std::vector<Span>& spans);
 
+// How many bytes written gives for these bytes and this form, without writing them.
+uint64_t written_size(std::span<const uint8_t> bytes, const Form& form);
+
 // The file made again from its skeleton and its members' bytes (as many as the skeleton counts),
-// refused where the skeleton is not as written above.
-std::vector<uint8_t> made_from(std::span<const uint8_t> skeleton, const std::vector<std::span<const uint8_t>>& members);
+// refused where the skeleton is not as written above, or where the file would come to more than
+// `most` bytes (checked before each piece is written, so a hostile skeleton cannot make the
+// installer ask for many times a member's size: review 6, P2).
+std::vector<uint8_t> made_from(std::span<const uint8_t> skeleton, const std::vector<std::span<const uint8_t>>& members, uint64_t most = ~uint64_t(0));
 
 // How many members a skeleton counts (its first varint), refused where it has none.
 uint64_t members_of(std::span<const uint8_t> skeleton);

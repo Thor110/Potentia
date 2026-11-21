@@ -4,6 +4,7 @@
 #include "cli/map.hpp"
 #include "cli/map_sieve.hpp"
 #include "cli/vault.hpp"
+#include "sieve/hex.hpp"
 #include "sieve/json.hpp"
 #include "sieve/text.hpp"
 
@@ -36,10 +37,7 @@ std::string expected_hex(const std::string& expected)
     {
         const std::vector<uint8_t> d = bytes_of_base64(e.substr(7));
         if (d.size() != 32) throw std::runtime_error("the link's hash is not a SHA-256 (" + std::to_string(d.size()) + " bytes)");
-        static constexpr char kHex[] = "0123456789abcdef";
-        std::string h;
-        for (const uint8_t b : d) h += {kHex[b >> 4], kHex[b & 15]};
-        return h;
+        return sieve::hex_of(d);
     }
     if (e.size() != 64 || !std::all_of(e.begin(), e.end(), [](char c) { return std::isxdigit(static_cast<unsigned char>(c)); }))
         throw std::runtime_error("the link states no SHA-256 (64 hex digits, or sha256- and base64), so the file is refused");
@@ -135,17 +133,19 @@ WebOpened web_open(const std::vector<uint8_t>& sieve, const std::string& expecte
     static std::string kept_sha;
     static uint64_t kept_max = 0;
     static std::shared_ptr<const Manifest> kept;
+    static bool kept_tree_ok = false; // (its files were checked against its tree once: not again)
     std::shared_ptr<const Manifest> read;
+    bool tree_ok = false;
     {
         std::lock_guard<std::mutex> lock(kept_mx);
-        if (kept && kept_sha == got && kept_max == max_bytes) read = kept;
+        if (kept && kept_sha == got && kept_max == max_bytes) read = kept, tree_ok = kept_tree_ok;
     }
     if (!read)
     {
         const DecodeLimit limit(max_bytes);
         read = std::make_shared<const Manifest>(manifest_of_installer_raw(sieve));
         std::lock_guard<std::mutex> lock(kept_mx);
-        if (read->contents.size() <= (uint64_t(128) << 20)) kept = read, kept_sha = got, kept_max = max_bytes;
+        if (read->contents.size() <= (uint64_t(128) << 20)) kept = read, kept_sha = got, kept_max = max_bytes, kept_tree_ok = false;
         else kept.reset();
     }
     const Manifest& m = *read;
@@ -171,7 +171,13 @@ WebOpened web_open(const std::vector<uint8_t>& sieve, const std::string& expecte
     if (total > max_bytes)
         throw std::runtime_error("it holds " + std::to_string(total) + " bytes, more than the " + std::to_string(max_bytes) + " the plugin unpacks");
     if (!m.with_contents || m.contents.size() != total) throw std::runtime_error("its contents are not the size its listing gives");
-    if (m.items && tree_sha256(m) != m.tree) throw std::runtime_error("its files are not the ones its listing names: refused");
+    if (m.items && !tree_ok)
+    {
+        // Checked once for the .sieve kept above: its contents cannot change while it is kept.
+        if (tree_sha256(m) != m.tree) throw std::runtime_error("its files are not the ones its listing names: refused");
+        std::lock_guard<std::mutex> lock(kept_mx);
+        if (kept == read) kept_tree_ok = true;
+    }
     // 3. Each file is its stretch of the contents, in the listing's order, named by its SHA-256 and
     // checked against it here (where the listing gives "-", an items listing's, the tree's above).
     std::vector<uint64_t> starts(files.size(), 0); // (each file's start, once: not summed again for each)

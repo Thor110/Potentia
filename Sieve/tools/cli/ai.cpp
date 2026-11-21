@@ -17,6 +17,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <random>
 #include <sstream>
 #include <stdexcept>
@@ -49,7 +50,7 @@ std::string babble(const AiSpace& space, const AiSpace::Digits& d, const Args& a
     llm::Model model(space.config(), space.tensors_of(d), 1);
     const llm::Tokenizer tok(json::parse(AiSpace::tokenizer_json()));
     llm::Sampling s;
-    s.temperature = a.has("temperature") ? float(std::stod(a.get("temperature"))) : 0.8f;
+    s.temperature = a.has("temperature") ? float(parse_number(a.get("temperature"), "--temperature", 0, std::numeric_limits<float>::max(), "0 or more, 0 for the likeliest token")) : 0.8f;
     s.top_p = 1.0f;
     s.seed = a.has("seed") ? a.get_u32("seed", 1) : 1;
     llm::Sampler sampler(s);
@@ -213,7 +214,7 @@ int cmd_ai(const Args& a)
         }
         else
         {
-            const double deg = std::stod(a.get("bearing"));
+            const double deg = parse_number(a.get("bearing"), "--bearing", 0, 359, "a whole number of degrees, 0 to 359");
             if (!(deg >= 0 && deg < 360) || deg != std::floor(deg)) throw std::invalid_argument("--bearing takes a whole number of degrees, 0 to 359");
             index = unit_at_bearing(BigUint(uint64_t(deg)), space.size(), 0);
             std::cout << "bearing      " << uint64_t(deg) << " degrees, " << to_string(mode) << "\n";

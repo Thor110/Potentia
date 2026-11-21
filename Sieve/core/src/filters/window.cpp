@@ -249,12 +249,9 @@ private:
                 if (it == leads.end()) leads.emplace_back(t, 1);
                 else ++it->second;
             }
-            for (const auto& [t, m] : leads)
-            {
-                const BigUint c = in_.completions(t, n_ - j - 1);
-                if (m == 1) k += c;
-                else k += BigUint::mul(c, BigUint(m));
-            }
+            // m counts symbols below x[j] < base, so it fits a uint32_t, and the product is added
+            // in place without building it.
+            for (const auto& [t, m] : leads) k.add_mul_small(in_.completions(t, n_ - j - 1), uint32_t(m));
             s = in_.next(s, x[j]);
         }
         return k;

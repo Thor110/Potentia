@@ -160,7 +160,7 @@ tr -d '\r' < raid-none.txt | q "^error: give what to do: put, get, list, verify,
 # into 4 of data and 2 of parity, made again from any 4 (two taken away), and not from 3.
 rm -rf pieces
 $exe raid pieces save.bin --out pieces | tr -d '\r' | q "^whole     2200000 bytes, SHA-256 [0-9a-f]*: 4 of data and 2 of parity, any 4 enough$"
-test "$(ls pieces | wc -l)" = 6
+test "$(ls pieces | wc -l)" -eq 6
 for f in $(ls pieces | sed -n 1,2p); do rm "pieces/$f"; done
 $exe raid join pieces --out save-joined.bin | tr -d '\r' | q "^joined    4 pieces (4 needed) into save-joined.bin (2200000 bytes"
 cmp save.bin save-joined.bin
@@ -173,7 +173,7 @@ printf 'sieve-raid-tally-v1\n' > tally.txt
 for h in a b c d e f g; do printf 'keeper %s.example:47100 10000000 1000000 0\n' $h >> tally.txt; done
 $exe raid place save.bin --tally tally.txt | tr -d '\r' > place.txt
 test "$(grep -c '^piece ' place.txt)" = 6
-test "$(grep '^piece ' place.txt | awk '{print $4}' | sort -u | wc -l)" = 6
+test "$(grep '^piece ' place.txt | awk '{print $4}' | sort -u | wc -l)" -eq 6
 $exe raid place save.bin --tally tally.txt | tr -d '\r' | cmp - place.txt
 first=$(grep '^piece     0 to ' place.txt | awk '{print $4}')
 $exe raid leave save.bin --tally tally.txt --address "$first" | tr -d '\r' | sed -n 1p | q "^move      piece 0 from $first to "
@@ -310,7 +310,7 @@ q "^layout       safetensors-layout-v1: the start is rebuilt" tens.txt
 q "the start is rebuilt from config.json$" tens.txt
 q "^weights      211072 bytes: 105536 values (BF16 20)$" tens.txt
 $exe tensors --config tests/llama_tiny_config.json --start-out tiny-start.bin > /dev/null
-head -c "$(wc -c < tiny-start.bin)" tiny.safetensors | cmp - tiny-start.bin
+head -c "$(( $(wc -c < tiny-start.bin) ))" tiny.safetensors | cmp - tiny-start.bin
 $exe tensors tiny.safetensors --tsv | tr -d '\r' > tens-cpp.tsv
 python -m reference.sieve_ref tensors tiny.safetensors --tsv | tr -d '\r' | diff tens-cpp.tsv -
 $exe tensors tiny.safetensors --stats | tr -d '\r' | q "^coded by frequency  "
@@ -654,10 +654,10 @@ grep -A2 "^\[audio\]" elsewhere.ini | q "filters = fractal-scored-v1"
 printf '[models]\nmode = compact\nfilters = fractal-modelled-v1\n[models.fractal-modelled-v1]\nkeep = include\n' > modelled-in.ini
 printf '[models]\nmode = compact\nfilters = fractal-modelled-v1\n[models.fractal-modelled-v1]\nkeep = include\nturns = drawn\n' > modelled-drawn.ini
 printf '[models]\nmode = compact\nfilters = distinct-vertices-v1, fractal-modelled-v1\n[models.fractal-modelled-v1]\nkeep = exclude\n' > modelled-out.ini
-build/sieve filters --line models --filters modelled-in.ini | tr -d '\r' | q "^survivors    3216 (exact; compact mode available)$"
-build/sieve filters --line models --filters modelled-drawn.ini | tr -d '\r' | q "^survivors    138 (exact; compact mode available)$"
-build/sieve filters --line models --vertices 16 --faces 32 --filters modelled-in.ini | tr -d '\r' | q "^survivors    7008 (exact; compact mode available)$"
-build/sieve filters --line models --filters modelled-out.ini | tr -d '\r' | q "^survivors    25535742590412128370542152760826504956658650037345953041611936 (exact; compact mode available)$"
+$exe filters --line models --filters modelled-in.ini | tr -d '\r' | q "^survivors    3216 (exact; compact mode available)$"
+$exe filters --line models --filters modelled-drawn.ini | tr -d '\r' | q "^survivors    138 (exact; compact mode available)$"
+$exe filters --line models --vertices 16 --faces 32 --filters modelled-in.ini | tr -d '\r' | q "^survivors    7008 (exact; compact mode available)$"
+$exe filters --line models --filters modelled-out.ini | tr -d '\r' | q "^survivors    25535742590412128370542152760826504956658650037345953041611936 (exact; compact mode available)$"
 $H --no-menu --line models --filters modelled-in.ini --walk "0,0" --screenshot models-fractals.png | sed -n 1p | tr -d '\r' | q "^MODELS line, positional, filters: 1 compact (3216 survivors)"
 # On the rows that belong to no line, F opens the filters of the line you start on: pages
 # by default, and models once the "line" row (the first) is turned to models.

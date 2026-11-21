@@ -392,6 +392,8 @@ const char* kUsage =
     "  --fps-counter       show the FPS counter\n"
     "  --bench N           before the screenshot, time N frames and print the frame rate (the hallway, or\n"
     "                      with --personal-world your dimension)\n"
+    "  --bench-walk        with --bench: the frames walk ahead, room after room, rather than turn; the line\n"
+    "                      ends with the slowest frame either way\n"
     "  --settle N          before the screenshot, draw N frames standing still, so the item pictures arrive\n"
     "  --sample-degrees DIR   every dimension's item at each whole degree 0-359, saved into DIR as its\n"
     "                      file named by its title (pictures one pixel a pixel, as J reads them), and DIR\n"
@@ -2218,16 +2220,23 @@ int run(const Args& a)
             // Frame timing: render N frames (turning slowly, so nothing is cached between them).
             const uint32_t n = a.get_positive("bench", 60);
             hall->render();
+            hall->set_item_allowance(true); // timed as the app runs, items worked out over a few frames
             const Uint64 t0 = SDL_GetTicksNS();
+            const bool walk = a.has("bench-walk"); // walking ahead, room after room, rather than turning
+            Uint64 slowest = 0; // the longest frame: a stall shows here, where the mean hides it
             for (uint32_t i = 0; i < n; ++i)
             {
-                hall->camera().yaw += 0.002f;
+                const Uint64 f0 = SDL_GetTicksNS();
+                if (walk) hall->walk_forward(0.05f); // (3 m a second at 60 frames)
+                else hall->camera().yaw += 0.002f;
                 hall->render();
                 SDL_RenderPresent(renderer); // includes drawing the batched geometry
+                slowest = std::max(slowest, SDL_GetTicksNS() - f0);
             }
             const double ms = double(SDL_GetTicksNS() - t0) / 1e6 / n;
+            hall->set_item_allowance(false); // (the picture after it shows every item in view worked out)
             std::cout << "bench: " << n << " frames, " << ms << " ms per frame (" << 1000.0 / ms << " fps), renderer "
-                      << SDL_GetRendererName(renderer) << "\n";
+                      << SDL_GetRendererName(renderer) << ", slowest " << double(slowest) / 1e6 << " ms\n";
         }
         if (a.has("settle"))
         {
@@ -2954,6 +2963,7 @@ int run(const Args& a)
                 }
                 {
                     sieve::cli::timings::Scope timed("hallway.frame.render");
+                    hall->set_item_allowance(true); // (frames follow one another: items are worked out over a few)
                     hall->render();
                 }
                 music_mode(hall->in_menu() ? MusicMode::Menus : MusicMode::World);

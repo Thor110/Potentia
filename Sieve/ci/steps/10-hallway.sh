@@ -64,7 +64,10 @@ $H --warp "$W" --press "M,M,-" --screenshot keys.png | tail -2 | sed -n 1p | q "
 # it (carrying and wrapping), and ENTER goes there, far from where the walk started.
 # Its random buttons: R draws a place on this line, Shift+R a line too; ENTER goes there.
 $H --no-menu --press "X,R,Return" --screenshot nav-random.png | tr -d '\r' | tail -2 | sed -n 1p | q "^PAGES line, positional"
-$H --no-menu --press "X,Shift+R" --screenshot nav-random-any.png | q "saved nav-random-any.png"
+# (The line is drawn at random, so any line's status passes.)
+$H --no-menu --press "X,Shift+R" --screenshot nav-random-any.png | tr -d '\r' > nav-random-any.txt
+q "saved nav-random-any.png" nav-random-any.txt
+tail -2 nav-random-any.txt | sed -n 1p | q "^[A-Z0-9 -]* line, positional"
 # sieve-install, unattended: the fixture put back from its installer (v4, packed),
 # identical; a second time over it is refused (exit 1), as is a damaged installer. Then
 # the fixture with a program and a list made from another's lines in it, packed, too.

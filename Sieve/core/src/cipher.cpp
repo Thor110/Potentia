@@ -183,14 +183,28 @@ int64_t english_score(const std::vector<uint8_t>& bytes)
 
 std::vector<Guess> break_weak(const std::vector<uint8_t>& cipher, size_t max_key, size_t top)
 {
+    // The English score is a sum over bytes, so a decryption's score is the sum, over each byte
+    // value, of how often it occurs times the weight of what it decrypts to. Each guess is scored
+    // from counts of byte values in this way, whatever the input's length, and only the best few
+    // are decrypted at the end: the scores, and so the guesses and their order, are the same as
+    // decrypting every guess and scoring it.
+    std::array<int64_t, 256> w{};
+    for (int b = 0; b < 256; ++b) w[size_t(b)] = weight(uint8_t(b));
+    using Counts = std::array<uint64_t, 256>;
+    // The score of a column of bytes with counts `h` decrypted with key byte k.
+    auto scored = [&](const Counts& h, Layer::Kind kind, int k) {
+        int64_t s = 0;
+        for (int b = 0; b < 256; ++b)
+            if (h[size_t(b)])
+                s += int64_t(h[size_t(b)]) * w[kind == Layer::Kind::Xor ? size_t(b ^ k) : size_t(uint8_t(b - k))];
+        return s;
+    };
     std::vector<Guess> all;
-    auto add = [&](Layer l) {
+    auto add = [&](Layer l, int64_t score) {
         Guess g;
         const int64_t extra = int64_t(l.key.size()) - 1;
         g.recipe.layers.push_back(std::move(l));
-        // (Scored, and its decryption let go: at least 512 guesses are tried, each the whole file,
-        // and only the best few are shown. Those are decrypted again below, the same.)
-        g.score = english_score(decrypt(g.recipe, cipher));
+        g.score = score;
         g.rank = g.score - kKeyByteCost * extra;
         all.push_back(std::move(g));
     };
@@ -200,23 +214,28 @@ std::vector<Guess> break_weak(const std::vector<uint8_t>& cipher, size_t max_key
             if (k.size() % p == 0 && std::equal(k.begin() + std::ptrdiff_t(p), k.end(), k.begin())) return true;
         return false;
     };
-    for (int k = 0; k < 256; ++k) add(Layer{Layer::Kind::Caesar, {uint8_t(k)}});
-    for (int k = 0; k < 256; ++k) add(Layer{Layer::Kind::Xor, {uint8_t(k)}});
+    Counts whole{};
+    for (const uint8_t c : cipher) ++whole[c];
+    // (A caesar shift decrypts by taking the shift away, as a one-byte Vigenère key does.)
+    for (int k = 0; k < 256; ++k) add(Layer{Layer::Kind::Caesar, {uint8_t(k)}}, scored(whole, Layer::Kind::Vigenere, k));
+    for (int k = 0; k < 256; ++k) add(Layer{Layer::Kind::Xor, {uint8_t(k)}}, scored(whole, Layer::Kind::Xor, k));
     // Repeating keys, column by column: each column's byte is the one whose decryption of that
-    // column scores best (the lowest byte on a tie).
+    // column scores best (the lowest byte on a tie). The key's score is the sum of its columns'.
     for (size_t m = 2; m <= max_key && cipher.size() >= 8 * m; ++m)
+    {
+        std::vector<Counts> cols(m, Counts{});
+        for (size_t i = 0; i < cipher.size(); ++i) ++cols[i % m][cipher[i]];
         for (const Layer::Kind kind : {Layer::Kind::Xor, Layer::Kind::Vigenere})
         {
             Layer l{kind, std::vector<uint8_t>(m, 0)};
+            int64_t total = 0;
             for (size_t col = 0; col < m; ++col)
             {
                 int64_t best = 0;
                 bool any = false;
                 for (int k = 0; k < 256; ++k)
                 {
-                    int64_t s = 0;
-                    for (size_t i = col; i < cipher.size(); i += m)
-                        s += weight(kind == Layer::Kind::Xor ? uint8_t(cipher[i] ^ k) : uint8_t(cipher[i] - k));
+                    const int64_t s = scored(cols[col], kind, k);
                     if (!any || s > best)
                     {
                         best = s;
@@ -224,9 +243,11 @@ std::vector<Guess> break_weak(const std::vector<uint8_t>& cipher, size_t max_key
                         any = true;
                     }
                 }
+                total += best;
             }
-            if (!repeats(l.key)) add(std::move(l));
+            if (!repeats(l.key)) add(std::move(l), total);
         }
+    }
     std::stable_sort(all.begin(), all.end(), [](const Guess& a, const Guess& b) { return a.rank > b.rank; });
     if (all.size() > top) all.resize(top);
     for (Guess& g : all) g.plain = decrypt(g.recipe, cipher);

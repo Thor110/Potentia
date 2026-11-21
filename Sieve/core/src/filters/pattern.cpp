@@ -98,9 +98,20 @@ public:
         }
         if (ramps_)
         {
+            // The ramp from the unit's first two values, made a value at a time and compared as it is made: a unit
+            // that is not a ramp differs by its third value at the latest, so the rest is never made (the Walk
+            // still makes the whole ramp with run()).
             const BigUint a = value(u.subspan(0, w_)), v1 = value(u.subspan(w_, w_));
-            const auto want = run(a, minus(v1, a));
-            if (std::equal(u.begin(), u.end(), want.begin())) return false;
+            const BigUint d = minus(v1, a);
+            BigUint v = a;
+            for (size_t at = 0; at < u.size(); at += w_)
+            {
+                const std::vector<uint32_t> digits = digits_of(v);
+                for (size_t i = 0; i < digits.size() && at + i < u.size(); ++i)
+                    if (u[at + i] != digits[i]) return true;
+                v = plus_mod(v, d);
+            }
+            return false;
         }
         return true;
     }

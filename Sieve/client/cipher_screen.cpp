@@ -155,7 +155,9 @@ bool CipherScreen::save_output(const std::string& path)
         return false;
     }
     std::ofstream f(from_u8(path), std::ios::binary);
-    if (!f || !f.write(reinterpret_cast<const char*>(out_.data()), std::streamsize(out_.size())))
+    f.write(reinterpret_cast<const char*>(out_.data()), std::streamsize(out_.size()));
+    f.close(); // (a short output is still in the stream's buffer until then)
+    if (!f)
     {
         status_ = trf("cipher.save_failed", {path});
         return false;

@@ -10,6 +10,7 @@
 #include <iterator>
 #include "cli/vault.hpp"
 
+#include "sieve/hex.hpp"
 #include "sieve/rope_wave.hpp"
 #include "sieve/mix.hpp"
 #include "sieve/sha256.hpp"
@@ -36,6 +37,7 @@
 #include <span>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
 #include <unordered_set>
 #include <utility>
 #include <vector>
@@ -313,6 +315,32 @@ static uint64_t listed_number(std::string_view t, const char* what)
 {
     if (!decimal(t)) throw std::runtime_error(std::string("manifest: ") + what + " is not a number as Sieve writes one: " + std::string(t.substr(0, 40)));
     return std::stoull(std::string(t));
+}
+
+// For each of `owners` (paths), the indices in 0..n of the paths under it ("<owner>/..."), in that
+// order: each path's folders walked once against the set, so a listing of many archives or texts is
+// not scanned once for each of them (review 6, P5; the oracle walks them the same way).
+template <class PathOf>
+static std::unordered_map<std::string, std::vector<size_t>> under_each(const std::unordered_set<std::string>& owners, size_t n, PathOf path_of)
+{
+    std::unordered_map<std::string, std::vector<size_t>> under;
+    if (owners.empty()) return under;
+    for (size_t k = 0; k < n; ++k)
+    {
+        const std::string& p = path_of(k);
+        for (size_t slash = p.find('/'); slash != std::string::npos; slash = p.find('/', slash + 1))
+            if (const auto it = owners.find(p.substr(0, slash)); it != owners.end()) under[*it].push_back(k);
+    }
+    return under;
+}
+
+// Whether any folder of `p` (a path before one of its slashes) is in `tops`.
+static bool under_any(const std::string& p, const std::unordered_set<std::string>& tops)
+{
+    if (tops.empty()) return false;
+    for (size_t slash = p.find('/'); slash != std::string::npos; slash = p.find('/', slash + 1))
+        if (tops.count(p.substr(0, slash))) return true;
+    return false;
 }
 
 namespace {
@@ -842,6 +870,16 @@ std::vector<uint8_t> unpack_v4(Manifest& m)
                 first = false;
             }
     }
+    // Each archive's and each text's members, by its path, in the listing's order.
+    std::unordered_set<std::string> owners;
+    for (const ManifestEntry* f : files)
+        if (f->remake.rfind("skm ", 0) == 0 || f->remake.rfind("spn ", 0) == 0) owners.insert(f->path);
+    const std::unordered_map<std::string, std::vector<size_t>> members_under = under_each(owners, files.size(), [&](size_t k) -> const std::string& { return files[k]->path; });
+    static const std::vector<size_t> no_members;
+    auto members_of_owner = [&](const std::string& path) -> const std::vector<size_t>& {
+        const auto it = members_under.find(path);
+        return it == members_under.end() ? no_members : it->second;
+    };
     // v31: each archive made again from its skeleton (its own bytes) and its members' bytes after,
     // in the listing's order, which is the archive's; the members stay (not installed).
     for (size_t d = 0; d < files.size(); ++d)
@@ -851,10 +889,9 @@ std::vector<uint8_t> unpack_v4(Manifest& m)
         if (!remaker())
             throw std::runtime_error("these Sieve instructions remake an archive from what it holds (" + e.path +
                                      "): open them with Sieve (sieve install, or the hallway's File Locator), which remakes it");
-        const std::string under = e.path + "/";
         std::vector<uint8_t> whole = bytes[d];
-        for (size_t k = 0; k < files.size(); ++k)
-            if (files[k]->member && files[k]->path.rfind(under, 0) == 0) whole.insert(whole.end(), bytes[k].begin(), bytes[k].end());
+        for (const size_t k : members_of_owner(e.path))
+            if (files[k]->member) whole.insert(whole.end(), bytes[k].begin(), bytes[k].end());
         const std::string skeleton = e.remake.substr(e.remake.rfind(' ') + 1);
         bytes[d] = remaker()("sk " + skeleton + " " + std::to_string(whole.size()), whole);
         if (bytes[d].size() != e.size)
@@ -867,14 +904,13 @@ std::vector<uint8_t> unpack_v4(Manifest& m)
     {
         const ManifestEntry& e = *files[d];
         if (e.remake.rfind("spn ", 0) != 0) continue;
-        const std::string under = e.path + "/";
         std::vector<std::span<const uint8_t>> parts;
-        for (size_t k = 0; k < files.size(); ++k)
-            if (files[k]->member && files[k]->path.rfind(under, 0) == 0) parts.emplace_back(bytes[k]);
+        for (const size_t k : members_of_owner(e.path))
+            if (files[k]->member) parts.emplace_back(bytes[k]);
         try
         {
             if (spans::members_of(bytes[d]) != parts.size()) throw std::runtime_error("spans-v1: the skeleton does not count its members");
-            bytes[d] = spans::made_from(bytes[d], parts);
+            bytes[d] = spans::made_from(bytes[d], parts, e.size);
         }
         catch (const std::runtime_error& x)
         {
@@ -1250,12 +1286,10 @@ std::vector<uint8_t> raw_place(std::string_view hex, uint32_t width, const std::
     return out;
 }
 
+// (items.cpp's place_hex is the same, but sieve-install, which has none of the lines, links this file alone.)
 std::string hex_place(const uint8_t* b, uint32_t width)
 {
-    static const char k[] = "0123456789abcdef";
-    std::string h;
-    for (uint32_t i = 0; i < width; ++i) h += {k[b[i] >> 4], k[b[i] & 15]};
-    return h.empty() ? std::string("0") : h;
+    return width == 0 ? std::string("0") : sieve::hex_of(std::span<const uint8_t>(b, width));
 }
 
 // The line an item's way ("item K ...") names.
@@ -2469,22 +2503,23 @@ Manifest Manifest::parse(std::string_view whole, std::vector<uint8_t>* release)
     // carried as its contents (the entries under its folder; where the archive was the whole of what
     // was read, its contents are the whole listing, and nothing is left to check).
     {
-        std::vector<std::string> owners;
+        std::unordered_set<std::string> owners;
         for (const ManifestEntry& e : m.entries)
-            if (e.remake.rfind("skm ", 0) == 0 || e.remake.rfind("spn ", 0) == 0) owners.push_back(e.path + "/");
-        std::vector<std::string> held;
-        for (const auto& u : m.unpacked) held.push_back(u.folder + "/");
-        auto under = [](const std::string& p, const std::vector<std::string>& tops) {
-            return std::any_of(tops.begin(), tops.end(), [&](const std::string& t) { return p.compare(0, t.size(), t) == 0; });
-        };
-        const bool whole = std::any_of(held.begin(), held.end(), [&](const std::string& h) {
-            return std::none_of(m.entries.begin(), m.entries.end(), [&](const ManifestEntry& e) { return e.path.compare(0, h.size(), h) == 0; });
-        });
+            if (e.remake.rfind("skm ", 0) == 0 || e.remake.rfind("spn ", 0) == 0) owners.insert(e.path);
+        std::unordered_set<std::string> held;
+        for (const auto& u : m.unpacked) held.insert(u.folder);
+        // (A folder of contents with no entry under it: the archive was the whole of what was read.)
+        std::unordered_set<std::string> held_seen;
+        if (!held.empty())
+            for (const ManifestEntry& e : m.entries)
+                for (size_t slash = e.path.find('/'); slash != std::string::npos; slash = e.path.find('/', slash + 1))
+                    if (const auto it = held.find(e.path.substr(0, slash)); it != held.end()) held_seen.insert(*it);
+        const bool whole = held_seen.size() < held.size();
         const std::string* last = nullptr;
         if (!whole)
             for (const ManifestEntry& e : m.entries)
             {
-                if (under(e.path, owners) || under(e.path, held)) continue;
+                if (under_any(e.path, owners) || under_any(e.path, held)) continue;
                 if (last && *last > e.path) throw std::runtime_error("manifest: entries out of order: " + shown(e.path) + " after " + shown(*last));
                 last = &e.path;
             }
@@ -2546,6 +2581,12 @@ Manifest Manifest::parse(std::string_view whole, std::vector<uint8_t>* release)
     // path ("<archive>/<n>"), as many as its recipe says, files and nothing more.
     // v33 draft: a text's spans of binary written as text the same ("spn <members> <skeleton size>").
     if (m.v31)
+    {
+        std::unordered_set<std::string> owners;
+        for (const ManifestEntry& a : m.entries)
+            if (a.remake.rfind("skm ", 0) == 0 || (m.v33 && a.remake.rfind("spn ", 0) == 0)) owners.insert(a.path);
+        const std::unordered_map<std::string, std::vector<size_t>> members_under =
+            under_each(owners, m.entries.size(), [&](size_t k) -> const std::string& { return m.entries[k].path; });
         for (const ManifestEntry& a : m.entries)
         {
             const bool spn = m.v33 && a.remake.rfind("spn ", 0) == 0;
@@ -2553,11 +2594,12 @@ Manifest Manifest::parse(std::string_view whole, std::vector<uint8_t>* release)
             const std::string n = a.remake.substr(4, a.remake.find(' ', 4) - 4);
             if (n.empty() || n.size() > 9 || n.find_first_not_of("0123456789") != std::string::npos)
                 throw std::runtime_error("manifest: " + a.path + "'s members are not counted as Sieve counts them");
-            const std::string under = a.path + "/";
             size_t found = 0;
-            for (ManifestEntry& e : m.entries)
+            static const std::vector<size_t> none;
+            const auto members = members_under.find(a.path);
+            for (const size_t k : members == members_under.end() ? none : members->second)
             {
-                if (e.path.rfind(under, 0) != 0) continue;
+                ManifestEntry& e = m.entries[k];
                 // (A member of a text's spans may be a JPEG carried as its brunsli form: the one
                 // recipe a member has. v34: an archive's or a PDF's member too; and an archive's
                 // member may be sound by a way that gives it back exactly, "flac" or "pmp", 9 November
@@ -2571,6 +2613,7 @@ Manifest Manifest::parse(std::string_view whole, std::vector<uint8_t>* release)
             }
             if (found != listed_number(n, "an archive's count of members")) throw std::runtime_error("manifest: " + a.path + " does not list the members its recipe counts");
         }
+    }
     if (t_listing_only) return m; // (the listing alone: nothing decoded, nothing checked against it)
     if (m.packed) m.contents = unpack_v4(m); // every file's bytes, each by its way
     if (m.compact)

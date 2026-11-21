@@ -2566,9 +2566,12 @@ std::vector<uint8_t> remake_archive(const std::string& recipe, const std::vector
 {
     {
         const std::string name = recipe.substr(0, recipe.find(' '));
-        static const char* const kNumbers[] = {"jbr", "gif", "flac", "skr", "pmp", "pcx", "tiff", "sk", "lz4", "br", "bz2"};
+        // lz4's level may be negative (liblz4's fast levels, as `lz4 --fast=N` writes them), so its first
+        // word may carry a minus as pngr's first two may (review 6, P1).
+        static const char* const kNumbers[] = {"jbr", "gif", "flac", "skr", "pmp", "pcx", "tiff", "sk", "br", "bz2"};
         const bool numbers = std::find_if(std::begin(kNumbers), std::end(kNumbers), [&](const char* n) { return name == n; }) != std::end(kNumbers);
-        if ((numbers && !plain_words(recipe)) || (name == "pngr" && !plain_words(recipe, 2)) || (name == "lzma" && !plain_words(recipe, 0, 'e')))
+        if ((numbers && !plain_words(recipe)) || (name == "pngr" && !plain_words(recipe, 2)) || (name == "lz4" && !plain_words(recipe, 1)) ||
+            (name == "lzma" && !plain_words(recipe, 0, 'e')))
             throw std::runtime_error("a recipe with a number not written as Sieve writes one: " + recipe);
     }
     if (recipe.rfind("jbr ", 0) == 0)
@@ -4542,7 +4545,7 @@ void add_packed_made(Manifest& m, const fs::path& root_in, PackReport* report, c
         // asked for, kept while their bytes stay under 512 MiB (any past that is coded in the loop).
         struct SoundAhead
         {
-            bool done = false;
+            bool done = false, open_tried = false;            // (open_tried: whether `opened` was asked for)
             std::optional<WavOpened> opened;                  // temporary's "flac"
             std::optional<std::vector<uint8_t>> as_flac, recoded; // Sound as FLAC's
             std::string lossless_why;                         // (why a WavPack, APE, TTA or ALAC was not)
@@ -4563,7 +4566,13 @@ void add_packed_made(Manifest& m, const fs::path& root_in, PackReport* report, c
                 if (flac_files && is_flac(f)) a.recoded = flac_recoded(f, sound_effort);
                 if (flac_files && is_sound(f)) a.as_flac = sound_as_flac(f, sound_effort);
                 else if (flac_files && *lossless_sound_name(f)) a.as_flac = lossless_as_flac(f, sound_effort, &a.lossless_why);
-                if (is_sound(f)) a.opened = wav_open(f, sound_effort);
+                // (Where Sound as FLAC's file is smaller, the loop almost always takes it, so temporary's
+                // "flac" is left for the loop to ask for in the rare case it is still wanted: review 6, P3.)
+                if (is_sound(f) && !(flac_files && a.as_flac && a.as_flac->size() < f.size()))
+                {
+                    a.opened = wav_open(f, sound_effort);
+                    a.open_tried = true;
+                }
                 a.done = true;
             });
         }
@@ -5051,7 +5060,7 @@ void add_packed_made(Manifest& m, const fs::path& root_in, PackReport* report, c
             if (sound_exact && is_sound(b))
             {
                 std::optional<WavOpened> w;
-                if (sound_ahead[this_file].done) w = std::move(sound_ahead[this_file].opened);
+                if (sound_ahead[this_file].done && sound_ahead[this_file].open_tried) w = std::move(sound_ahead[this_file].opened);
                 else
                 {
                     const timings::Scope t("pack.flac.open");
@@ -5573,11 +5582,16 @@ void add_packed_made(Manifest& m, const fs::path& root_in, PackReport* report, c
                     std::vector<uint8_t> whole = pdf->sk.inner(skeleton);
                     std::vector<uint8_t> opened;
                     uint64_t jpegs = 0;
+                    // (Each JPEG's brunsli form kept by its SHA-256 for the JPEG step, which takes the PDF's
+                    // members once it is opened, so none is coded twice: review 6, P4.)
+                    std::vector<std::pair<std::string, std::vector<uint8_t>>> forms;
                     for (const auto& in : pdf->members)
                         if (in.bytes.size() >= 2 && in.bytes[0] == 0xFF && in.bytes[1] == 0xD8)
                         {
-                            const auto form = jpeg_to_brunsli(in.bytes);
-                            jpegs += form && form->size() < in.bytes.size() ? form->size() : in.bytes.size();
+                            auto form = jpeg_to_brunsli(in.bytes);
+                            const bool smaller = form && form->size() < in.bytes.size();
+                            jpegs += smaller ? form->size() : in.bytes.size();
+                            if (smaller && in.bytes.size() >= 1024 && is_jpeg(in.bytes)) forms.emplace_back(sha256_hex(in.bytes), std::move(*form));
                         }
                         else opened.insert(opened.end(), in.bytes.begin(), in.bytes.end());
                     const uint64_t apart = estimate(std::vector<uint8_t>(whole.begin(), whole.begin() + std::ptrdiff_t(skeleton))) +
@@ -5590,7 +5604,10 @@ void add_packed_made(Manifest& m, const fs::path& root_in, PackReport* report, c
                                  std::to_string(pdf->deflated) + " bytes of deflate and " + std::to_string(pdf->jpeg_bytes) + " of JPEG (about " + std::to_string(apart) +
                                  " bytes packed, against " + std::to_string(as_one) + ")");
                         if (pdf->members.size() >= 2 ? as_members(whole, skeleton, pdf->members) : single("pdf", std::move(whole), "sk " + std::to_string(skeleton) + " " + std::to_string(whole.size()), e.path, 40))
+                        {
+                            for (auto& [sha, form] : forms) brunsli_kept.emplace(std::move(sha), std::move(form));
                             continue;
+                        }
                     }
                 }
             // A tar, with temporary: made again exactly from its skeleton, its files carried as its

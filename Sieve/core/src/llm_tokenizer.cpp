@@ -127,20 +127,27 @@ Tokenizer::Tokenizer(const json::Value& j)
     for (const char* k : {"continuing_subword_prefix", "end_of_word_suffix"})
         if (const json::Value* v = m.find(k); v && !v->is_null()) bad(std::string(k) + " is not covered");
 
+    // Every id below the largest must have a token, so the ids cannot reach past the number of
+    // vocabulary entries and added tokens together; one that does is refused before the table is
+    // made that large.
+    const json::Value* added_tokens = j.find("added_tokens");
+    const uint64_t most = uint64_t(m.at("vocab").object().size()) + (added_tokens ? uint64_t(added_tokens->array().size()) : 0);
     for (const auto& [text, id] : m.at("vocab").object())
     {
         const uint64_t i = id.u64();
         if (i > 10'000'000) bad("a token id past any vocabulary");
+        if (i >= most) bad("token id " + std::to_string(i) + " is past its vocabulary of " + std::to_string(most) + " tokens");
         if (tokens_.size() <= i) tokens_.resize(size_t(i + 1));
         tokens_[size_t(i)] = text;
         ids_[text] = uint32_t(i);
     }
     added_.assign(tokens_.size(), false);
-    if (const json::Value* a = j.find("added_tokens"))
-        for (const json::Value& t : a->array())
+    if (added_tokens)
+        for (const json::Value& t : added_tokens->array())
         {
             const uint64_t i = t.at("id").u64();
             if (i > 10'000'000) bad("a token id past any vocabulary");
+            if (i >= most) bad("token id " + std::to_string(i) + " is past its vocabulary of " + std::to_string(most) + " tokens");
             const std::string& text = t.at("content").string();
             if (text.empty()) bad("an empty added token");
             if (tokens_.size() <= i)

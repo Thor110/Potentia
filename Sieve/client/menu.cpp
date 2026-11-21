@@ -6089,17 +6089,7 @@ std::vector<std::string> Menu::alpha_rows() const
 // The current setting split on '+', which for a built-in is just its id.
 std::vector<std::string> Menu::alpha_stack() const
 {
-    std::vector<std::string> parts;
-    size_t start = 0;
-    for (size_t i = 0; i <= s_.alphabet.size(); ++i)
-    {
-        const bool end = i == s_.alphabet.size();
-        const bool sep = !end && s_.alphabet[i] == '+' && !(i > 0 && (s_.alphabet[i - 1] == 'u' || s_.alphabet[i - 1] == 'U'));
-        if (!end && !sep) continue;
-        if (i > start) parts.push_back(s_.alphabet.substr(start, i - start));
-        start = i + 1;
-    }
-    return parts;
+    return sieve::alphabet_parts(s_.alphabet);
 }
 
 // A built-in replaces the whole setting; a block is ticked into the stack or out of it. The last

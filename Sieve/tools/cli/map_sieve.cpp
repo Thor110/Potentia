@@ -3,6 +3,7 @@
 #include "cli/args.hpp"
 #include "cli/items.hpp"
 #include "cli/pack.hpp"
+#include "sieve/paths.hpp"
 
 #include <fstream>
 #include <iterator>
@@ -130,7 +131,7 @@ Map read_map_file_cached(const fs::path& file, bool* is_map)
     std::error_code ec;
     const uint64_t size = fs::file_size(file, ec);
     const fs::file_time_type when = fs::last_write_time(file, ec);
-    const std::string key = fs::absolute(file, ec).string();
+    const std::string key = sieve::u8(fs::absolute(file, ec)); // (UTF-8: the narrow string can throw on Windows)
     MapMemo& memo = map_memo();
     {
         std::lock_guard<std::mutex> lock(memo.m);
@@ -155,7 +156,7 @@ void prefetch_maps(const fs::path& folder)
     Prefetches& p = prefetches();
     std::lock_guard<std::mutex> lock(p.m);
     std::error_code ec;
-    if (!p.started.insert(fs::absolute(folder, ec).string()).second) return;
+    if (!p.started.insert(sieve::u8(fs::absolute(folder, ec))).second) return;
     try
     {
         p.threads.emplace_back([folder] {
@@ -188,10 +189,18 @@ void write_map_instructions(const Map& map, const fs::path& out, double search_p
         const fs::path& f;
         ~Forget()
         {
-            std::error_code ec;
-            const std::string key = fs::absolute(f, ec).string();
-            std::lock_guard<std::mutex> lock(map_memo().m);
-            map_memo().kept.erase(key);
+            // (keyed as read_map_file_cached keys it; a destructor must not throw, so a failure
+            // here leaves the copy in memory, which is checked by size and time when next read)
+            try
+            {
+                std::error_code ec;
+                const std::string key = sieve::u8(fs::absolute(f, ec));
+                std::lock_guard<std::mutex> lock(map_memo().m);
+                map_memo().kept.erase(key);
+            }
+            catch (...)
+            {
+            }
         }
     } forget{out};
     // The held files, laid out as a folder named as the map's root, then packed as that folder's

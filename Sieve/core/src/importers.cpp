@@ -11,6 +11,7 @@
 #include <cctype>
 #include <cstring>
 #include <limits>
+#include <map>
 #include <stdexcept>
 #include <string>
 #include <tuple>
@@ -243,6 +244,11 @@ constexpr uint64_t kMaxUnviewedFloats = 3 * uint64_t(kMaxVertices);
 constexpr uint64_t kMaxAnimationWork = uint64_t(1) << 24;
 // The most turns and places the sampled animations may hold in all: frames times joints kept.
 constexpr uint64_t kMaxAnimationSamples = uint64_t(1) << 22;
+// Besides four for each byte of the file's buffers, the most numbers the animations may read from
+// buffer views in all. Each accessor is read once in an animation, however many channels name it,
+// and a file whose accessors do not overlap reads at most one number a byte; the roof stops a few
+// bytes of JSON from naming many accessors over the same bytes and asking for gigabytes.
+constexpr uint64_t kMaxAnimationFloatsBeyondBuffers = uint64_t(1) << 24;
 
 class Gltf
 {
@@ -383,6 +389,15 @@ public:
     }
 
     uint64_t count_of(uint64_t index) { return uint_of(accessor(index), "count", 0); }
+    // Whether an accessor's values are read from a buffer view (rather than being zeros).
+    bool viewed(uint64_t index) { return accessor(index).find("bufferView") != nullptr; }
+    // The bytes of all the file's buffers together.
+    uint64_t buffer_bytes() const
+    {
+        uint64_t n = 0;
+        for (const auto& b : buffers_) n += b.size();
+        return n;
+    }
 
     // One instance of a mesh, placed by `m`, added to the output.
     void add_mesh(uint64_t mesh_index, const Mat& m)
@@ -680,6 +695,8 @@ void read_skeleton(const json::Value& root, Gltf& g, ImportedModel& out)
     for (const size_t n : needed) sub_rest.push_back(rest[n]);
     size_t translations = 0, scales = 0, weights = 0, cubic = 0, frames_cut = 0, over_roof = 0;
     uint64_t work = 0, samples = 0;
+    const uint64_t animation_roof = 4 * g.buffer_bytes() + kMaxAnimationFloatsBeyondBuffers;
+    uint64_t animation_floats = 0;
     for (const auto& a : array_of(root, "animations"))
     {
         if (over_roof)
@@ -691,10 +708,26 @@ void read_skeleton(const json::Value& root, Gltf& g, ImportedModel& out)
         {
             size_t node;
             int path; // 0 translation, 1 rotation, 2 scale
-            std::vector<float> times, values;
+            const std::vector<float>* times; // (in `decoded`, below)
+            const std::vector<float>* values;
             int interp; // 0 linear, 1 step, 2 cubic spline
         };
         std::vector<Channel> chans;
+        // The animation's accessors, each read once whichever channels name it (std::map, so the
+        // channels' pointers into it stay good as it grows).
+        std::map<std::pair<uint64_t, size_t>, std::vector<float>> decoded;
+        auto keys = [&](uint64_t index, size_t comps) -> const std::vector<float>* {
+            const auto key = std::make_pair(index, comps);
+            if (auto it = decoded.find(key); it != decoded.end()) return &it->second;
+            if (g.viewed(index))
+            {
+                const uint64_t n = g.count_of(index);
+                if (n > animation_roof || comps * n > animation_roof - animation_floats)
+                    refuse("its animations read more than " + std::to_string(animation_roof) + " numbers from its buffers in all");
+                animation_floats += comps * n;
+            }
+            return &decoded.emplace(key, g.floats(index, comps)).first->second;
+        };
         const auto& samplers = array_of(a, "samplers");
         double end = 0;
         for (const auto& c : array_of(a, "channels"))
@@ -721,12 +754,12 @@ void read_skeleton(const json::Value& root, Gltf& g, ImportedModel& out)
             const std::string interp = smp.find("interpolation") && smp.at("interpolation").is_string() ? smp.at("interpolation").string() : "LINEAR";
             ch.interp = interp == "STEP" ? 1 : interp == "CUBICSPLINE" ? 2 : 0;
             if (ch.interp == 2) ++cubic;
-            ch.times = g.floats(uint_of(smp, "input", UINT64_MAX), 1);
+            ch.times = keys(uint_of(smp, "input", UINT64_MAX), 1);
             const size_t comps = pi == 1 ? 4 : 3;
-            ch.values = g.floats(uint_of(smp, "output", UINT64_MAX), comps);
+            ch.values = keys(uint_of(smp, "output", UINT64_MAX), comps);
             const size_t per = comps * (ch.interp == 2 ? 3 : 1);
-            if (ch.times.empty() || ch.values.size() != ch.times.size() * per) refuse("an animation sampler's keys and values do not match");
-            end = std::max(end, double(ch.times.back()));
+            if (ch.times->empty() || ch.values->size() != ch.times->size() * per) refuse("an animation sampler's keys and values do not match");
+            end = std::max(end, double(ch.times->back()));
             chans.push_back(std::move(ch));
         }
         ImportedModel::Sampled sm;
@@ -753,17 +786,18 @@ void read_skeleton(const json::Value& root, Gltf& g, ImportedModel& out)
             {
                 if (sub_of[ch.node] < 0) continue; // (a node no kept joint hangs from)
                 const size_t comps = ch.path == 1 ? 4 : 3, stride = comps * (ch.interp == 2 ? 3 : 1), off = ch.interp == 2 ? comps : 0;
-                size_t k = size_t(std::upper_bound(ch.times.begin(), ch.times.end(), float(t)) - ch.times.begin());
+                const std::vector<float>& times = *ch.times;
+                size_t k = size_t(std::upper_bound(times.begin(), times.end(), float(t)) - times.begin());
                 double v[4];
-                auto value = [&](size_t key, size_t c) { return double(ch.values[key * stride + off + c]); };
-                if (k == 0 || k >= ch.times.size() || ch.interp == 1)
+                auto value = [&](size_t key, size_t c) { return double((*ch.values)[key * stride + off + c]); };
+                if (k == 0 || k >= times.size() || ch.interp == 1)
                 {
                     const size_t key = k == 0 ? 0 : k - 1;
-                    for (size_t c = 0; c < comps; ++c) v[c] = value(std::min(key, ch.times.size() - 1), c);
+                    for (size_t c = 0; c < comps; ++c) v[c] = value(std::min(key, times.size() - 1), c);
                 }
                 else
                 {
-                    const double t0 = ch.times[k - 1], t1 = ch.times[k], u = t1 > t0 ? (t - t0) / (t1 - t0) : 0;
+                    const double t0 = times[k - 1], t1 = times[k], u = t1 > t0 ? (t - t0) / (t1 - t0) : 0;
                     if (ch.path == 1)
                     {
                         // Slerp, the shorter way round.

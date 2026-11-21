@@ -2805,7 +2805,11 @@ void PersonalWorld::save()
         if (!is_char(p.kind)) v2 = v2 || p.kind.rfind("fav:", 0) == 0 || p.physics || p.pitch != 0 || p.roll != 0 || std::fabs(p.y - ground(p.x, p.z)) > 1e-4f;
     std::error_code ec;
     std::filesystem::create_directories(file_.parent_path(), ec);
-    std::ofstream out(file_, std::ios::binary);
+    // Written beside the world and moved over it only once whole, so a full disk or a crash during
+    // a save leaves the world as it was last saved rather than cut short.
+    std::filesystem::path part = file_;
+    part += ".part";
+    std::ofstream out(part, std::ios::binary);
     out << (v2 ? "sieve-personal-world-v2" : "sieve-personal-world-v1") << "\nseed " << seed_ << "\n";
     if (day_written_) out << "day " << day_length_ << "\n";
     if (shaped)
@@ -2827,7 +2831,13 @@ void PersonalWorld::save()
             out << "place " << p.kind << " " << sieve::nine_digits(p.x) << " " << sieve::nine_digits(p.y) << " " << sieve::nine_digits(p.z) << " " << sieve::nine_digits(p.yaw) << " " << sieve::nine_digits(p.pitch) << " " << sieve::nine_digits(p.roll) << " "
                 << (p.physics ? "physics" : "fixed") << "\n";
         else out << "place " << p.kind << " " << sieve::nine_digits(p.x) << " " << sieve::nine_digits(p.z) << " " << sieve::nine_digits(p.yaw) << "\n";
-    if (!out) note_ = trf("pworld.unwritable", {file_.string()});
+    out.close();
+    if (out) std::filesystem::rename(part, file_, ec);
+    if (!out || ec)
+    {
+        std::filesystem::remove(part, ec);
+        note_ = trf("pworld.unwritable", {file_.string()});
+    }
 }
 
 void PersonalWorld::load()

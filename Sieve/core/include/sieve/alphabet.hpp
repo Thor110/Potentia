@@ -100,6 +100,11 @@ bool holds_all_bytes(const Alphabet& a);
 // The result is kept for the life of the process, so a Space may hold on to it as the built-in
 // alphabets are held on to.
 const Alphabet& alphabet_of(std::string_view spec);
+// The parts of a stacked spec, in the order given: the spec split on '+', except that the '+' of a
+// "u+XXXX" code point is kept inside its part. That '+' is told apart by the 'u' or 'U' before it
+// starting a part, so a block id that merely ends in 'u' ("telugu") is still split from the next.
+// A built-in id comes back as its single part. Empty parts are dropped.
+std::vector<std::string> alphabet_parts(std::string_view spec);
 // The built-ins, by id. Throws std::invalid_argument if the id is not one of them.
 const Alphabet& alphabet_by_id(std::string_view id);
 

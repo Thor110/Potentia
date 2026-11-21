@@ -31,6 +31,9 @@ inline std::shared_ptr<const std::optional<Dfa>> kept_dfa(const std::string& key
     }
     auto d = std::make_shared<const std::optional<Dfa>>(make());
     std::lock_guard<std::mutex> lock(m);
+    // A slider's every value has a key of its own, so what is kept is let go past 64 of them (a
+    // filter still holding one keeps it alive through its own pointer).
+    if (kept.size() >= 64 && !kept.count(key)) kept.clear();
     return kept.emplace(key, std::move(d)).first->second;
 }
 

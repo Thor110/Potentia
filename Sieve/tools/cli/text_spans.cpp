@@ -389,6 +389,32 @@ std::vector<uint8_t> written(std::span<const uint8_t> bytes, const Form& form)
     return out;
 }
 
+uint64_t written_size(std::span<const uint8_t> bytes, const Form& form)
+{
+    const uint64_t n = bytes.size();
+    const uint8_t kind = form.how & kKind;
+    if (kind == kList)
+    {
+        if (n == 0) return 0;
+        uint64_t digits = 2 * n;
+        if ((form.how & 3) == 2)
+        {
+            digits = 0;
+            for (const uint8_t b : bytes) digits += b >= 100 ? 3 : b >= 10 ? 2 : 1;
+        }
+        const uint64_t breaks = form.width ? (n - 1) / form.width : 0;
+        return n * form.prefix.size() + digits + (n - 1 - breaks) * form.separator.size() + breaks * form.line.size();
+    }
+    uint64_t chars = 2 * n;
+    if (kind != kHex)
+    {
+        const uint64_t left = n % 3;
+        chars = n / 3 * 4 + (left == 0 ? 0 : (form.how & 2) ? 4 : left + 1);
+    }
+    const uint64_t breaks = form.width && chars ? (chars - 1) / form.width : 0;
+    return chars + breaks * ((form.how & 4) ? 2 : 1);
+}
+
 std::vector<Span> spans_of(std::span<const uint8_t> file, size_t smallest)
 {
     // Each kind looked for on its own, from each place where a word could start; then where two
@@ -488,7 +514,7 @@ uint64_t members_of(std::span<const uint8_t> skeleton)
     return n;
 }
 
-std::vector<uint8_t> made_from(std::span<const uint8_t> skeleton, const std::vector<std::span<const uint8_t>>& members)
+std::vector<uint8_t> made_from(std::span<const uint8_t> skeleton, const std::vector<std::span<const uint8_t>>& members, uint64_t most)
 {
     size_t at = 0;
     const uint64_t n = get_varint(skeleton, at);
@@ -522,17 +548,25 @@ std::vector<uint8_t> made_from(std::span<const uint8_t> skeleton, const std::vec
         table.emplace_back(gap, std::move(form));
     }
     const std::span<const uint8_t> text = skeleton.subspan(at);
+    // Each piece weighed against `most` before it is added: a list span writes each byte as up to
+    // 64 + 3 + 64 bytes, so a member that costs little packed could otherwise ask for a great deal.
     std::vector<uint8_t> out;
+    auto room = [&](uint64_t piece) {
+        if (piece > most || out.size() > most - piece) throw std::runtime_error("spans-v1: the skeleton and its members make more than the file");
+    };
     size_t t = 0;
     for (size_t k = 0; k < table.size(); ++k)
     {
         if (table[k].first > text.size() - t) throw std::runtime_error("spans-v1: a span is placed past the skeleton's text");
+        room(table[k].first);
         out.insert(out.end(), text.begin() + std::ptrdiff_t(t), text.begin() + std::ptrdiff_t(t + table[k].first));
         t += size_t(table[k].first);
         if (members[k].empty()) throw std::runtime_error("spans-v1: an empty member");
+        room(written_size(members[k], table[k].second));
         const std::vector<uint8_t> w = written(members[k], table[k].second);
         out.insert(out.end(), w.begin(), w.end());
     }
+    room(text.size() - t);
     out.insert(out.end(), text.begin() + std::ptrdiff_t(t), text.end());
     return out;
 }

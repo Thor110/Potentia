@@ -2,6 +2,7 @@
 #include "case_names.hpp"
 #include "case_fold_table.hpp"
 #include "normalise_table.hpp"
+#include "sieve/paths.hpp"
 
 #include <algorithm>
 #include <cstdint>
@@ -180,13 +181,15 @@ bool folders_ignore_case(const std::filesystem::path& dest)
     for (fs::path p = fs::absolute(dest, ec); !ec && !p.empty() && p.has_relative_path(); p = p.parent_path())
     {
         if (!fs::is_directory(p, ec)) continue;
-        std::string name = p.filename().string();
+        // (as UTF-8 bytes: the narrow string would be in the ANSI code page on Windows, and throws
+        // for a name outside it; swapping ASCII case on UTF-8 bytes leaves other letters alone)
+        std::string name = sieve::u8(p.filename());
         bool letter = false;
         for (char& c : name)
             if (c >= 'a' && c <= 'z') c = char(c - 'a' + 'A'), letter = true;
             else if (c >= 'A' && c <= 'Z') c = char(c - 'A' + 'a'), letter = true;
         if (!letter) continue;
-        const fs::path turned = p.parent_path() / name;
+        const fs::path turned = p.parent_path() / sieve::from_u8(name);
         if (!fs::exists(turned, ec)) return false;
         return fs::equivalent(p, turned, ec) && !ec;
     }

@@ -1166,6 +1166,42 @@ uint64_t order_of_ten(uint64_t d)
     return o;
 }
 
+// x mod (2^k - 1) (plus false) or x mod (2^k + 1) (plus true), in time linear in x's length: as
+// 2^k is 1 (or -1) modulo these, x is the same as the sum of its k-bit pieces (or their sum with
+// alternate signs), and those sums are only a few bits longer than k, so a few subtractions
+// finish it. The same number BigUint::mod gives, which divides and cannot stop midway; this is
+// what Manual Navigation's exact check uses for its four pieces.
+sieve::BigUint mod_pow2_pm1(const sieve::BigUint& x, uint64_t k, bool plus)
+{
+    using sieve::BigUint;
+    BigUint p = BigUint::pow(2, k);
+    if (plus) p.add_small(1);
+    else p -= BigUint(1);
+    if (p.is_zero()) throw std::domain_error("modulo by zero");
+    BigUint even, odd, rest = x;
+    for (bool at_odd = false; !rest.is_zero(); at_odd = !at_odd)
+    {
+        BigUint high = rest;
+        high >>= size_t(k);
+        BigUint top = high;
+        top <<= size_t(k);
+        rest -= top; // (now the lowest k bits alone)
+        (at_odd && plus ? odd : even) += rest;
+        rest = std::move(high);
+    }
+    // Each sum is a few bits longer than k unless x was many times longer than k: then it is
+    // folded again, each time about k bits shorter, and the rest is a few subtractions.
+    auto reduce = [&](BigUint& v) {
+        if (v.bit_length() > size_t(k) + 4) v = mod_pow2_pm1(v, k, plus);
+        while (v >= p) v -= p;
+    };
+    reduce(even);
+    reduce(odd);
+    if (even < odd) even += p;
+    even -= odd;
+    return even;
+}
+
 } // namespace
 
 bool ManualNav::exact_of(const std::vector<uint8_t>& bytes, Exact& out, const std::function<bool(double)>& go)
@@ -1201,12 +1237,17 @@ bool ManualNav::exact_of(const std::vector<uint8_t>& bytes, Exact& out, const st
     double total = 0, done = 0;
     for (const BigUint& p : pieces) total += double(p.bit_length()) * double(p.bit_length());
     BigUint G(1);
-    for (const BigUint& p : pieces)
+    const uint64_t piece_bits[4] = {a, a, 2 * a, 4 * a}; // (2^a - 1, then 2^k + 1 for each k)
+    for (size_t i = 0; i < pieces.size(); ++i)
     {
+        const BigUint& p = pieces[i];
         const double len = double(p.bit_length());
-        if (!go(done / total)) return false; // (between the parts too: a reduction cannot stop midway)
+        if (!go(done / total)) return false; // (between the parts too)
         BigUint g;
-        const bool ok = BigUint::gcd(BigUint::mod(x, p), p, g, [&](size_t left) {
+        // The four pieces are 2^k - 1 and 2^k + 1, reduced to in a pass over x (the whole, when
+        // the split was not used, by division).
+        const BigUint r = pieces.size() == 4 ? mod_pow2_pm1(x, piece_bits[i], i != 0) : BigUint::mod(x, p);
+        const bool ok = BigUint::gcd(r, p, g, [&](size_t left) {
             const double l = double(left);
             return go((done + len * len - l * l) / total);
         });

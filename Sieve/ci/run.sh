@@ -113,6 +113,16 @@ if [ -n "$changed" ]; then
         for n in $got; do reached+=("$n"); done
     done <<< "$files"
     asked=($(printf '%s\n' "${reached[@]}" | sort -u))
+    # Off Linux, the steps marked "only: Linux" are left out, as they are when no step is named
+    # (named one by one, they still run).
+    if [ "$(uname)" != Linux ]; then
+        kept=()
+        for n in "${asked[@]}"; do
+            s=("$here"/ci/steps/"$n"-*.sh)
+            if [ -f "${s[0]}" ] && grep -q '^# only: Linux' "${s[0]}"; then echo "skipped   $(basename "${s[0]}" .sh) (Linux only)"; else kept+=("$n"); fi
+        done
+        asked=("${kept[@]}")
+    fi
     # The checks every change gets: the help, and the settings file against the code.
     py="$(command -v python3 || command -v python)"
     (cd "$here" && "$py" -I tools/check_help.py) || exit 1

@@ -250,10 +250,31 @@ std::filesystem::path plugin_cache_dir()
 #endif
     };
     auto utf8 = [](const std::string& s) { return std::filesystem::path(std::u8string(s.begin(), s.end())); };
-    if (const std::string s = env("SIEVE_CACHE"); !s.empty()) return utf8(s);
 #ifdef _WIN32
-    if (const std::string s = env("LOCALAPPDATA"); !s.empty()) return utf8(s) / "Sieve" / "cache";
+    // On Windows the variables are read as UTF-16. The narrow ones are in the ANSI code page, which
+    // is UTF-8 only from Windows 10 1903, so a profile folder with an accent would not convert.
+    auto wide = [](const wchar_t* name) -> std::wstring {
+#ifdef _MSC_VER
+        wchar_t* v = nullptr;
+        size_t n = 0;
+        std::wstring out;
+        if (_wdupenv_s(&v, &n, name) == 0 && v)
+        {
+            out = v;
+            free(v);
+        }
+        return out;
 #else
+        const wchar_t* v = _wgetenv(name);
+        return v ? v : L"";
+#endif
+    };
+    (void)env;
+    (void)utf8;
+    if (const std::wstring s = wide(L"SIEVE_CACHE"); !s.empty()) return std::filesystem::path(s);
+    if (const std::wstring s = wide(L"LOCALAPPDATA"); !s.empty()) return std::filesystem::path(s) / "Sieve" / "cache";
+#else
+    if (const std::string s = env("SIEVE_CACHE"); !s.empty()) return utf8(s);
     if (const std::string s = env("XDG_CACHE_HOME"); !s.empty()) return utf8(s) / "sieve";
     if (const std::string s = env("HOME"); !s.empty()) return utf8(s) / ".cache" / "sieve";
 #endif

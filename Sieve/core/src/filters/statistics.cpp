@@ -99,7 +99,14 @@ public:
                                : "min_millibits=" + std::to_string(min_v) + " max_millibits=" + std::to_string(max_v);
         if (base != 2 || space >= 0) return; // (with padding, the count of 1s alone does not decide)
         set_table_bytes(binary_rank_bytes(length));
-        if (length <= binary_rank_limit() && table_bytes() <= filter_memory()) ranker_ = std::make_unique<BinaryRanker>(*this, length);
+        // Whether it ranks is worked out when a ranker is first asked for, not here: the longest
+        // length it ranks at is timed, which takes up to seconds, and a stack that only judges never
+        // asks. The time budget and the filter memory are taken now, so the answer is the one the
+        // settings at the filter's making give, as before.
+        binary_ = true;
+        binary_length_ = length;
+        budget_ = unit_time_ms();
+        memory_ = filter_memory();
     }
     bool passes(std::span<const uint32_t> u) const override
     {
@@ -143,12 +150,48 @@ public:
         }
         return passes_counts(c, u.size());
     }
-    const Ranker* ranker() const override { return ranker_.get(); }
+    const Ranker* ranker() const override
+    {
+        if (!binary_) return nullptr;
+        std::call_once(ranker_once_, [&] {
+            if (table_bytes() <= memory_ && binary_length_ <= binary_rank_limit(budget_, memory_))
+                ranker_ = std::make_unique<BinaryRanker>(*this, binary_length_);
+        });
+        return ranker_.get();
+    }
 
     // The test itself depends only on how often each symbol occurs.
     bool passes_counts(const std::vector<uint64_t>& counts, uint64_t L) const
     {
         if (L == 0) return true;
+        // In 64 bits where every number fits, which is every unit of a line: with L at most 2^32,
+        // lg is at most 2^21, so L*lg(L) and the sum of c*lg(c) are at most 2^53 and 1000*HL is
+        // below 2^63. The bounds L*scale*min and L*scale*max may not fit, so they are compared by
+        // division instead (a*b <= c iff a <= c/b, and c <= a*b iff ceil(c/b) <= a, for b > 0).
+        // The integers are those of the BigUint sums below, so the answer is the same.
+        if (L <= (uint64_t(1) << 32) && min_ >= 0 && max_ >= 0)
+        {
+            const uint64_t plus = L * uint64_t(log2_q16(L));
+            uint64_t minus = 0;
+            bool fits = true;
+            for (uint64_t c : counts)
+                if (c)
+                {
+                    if (c > L) { fits = false; break; }
+                    minus += c * uint64_t(log2_q16(c));
+                    if (minus > plus) break; // (HL is then 0, as below, whatever follows)
+                }
+            if (fits)
+            {
+                const uint64_t lhs = (plus >= minus ? plus - minus : 0) * 1000;
+                const uint64_t scale = relative_ ? uint64_t(log2_q16(std::min<uint64_t>(base_, L))) : uint64_t(kLogOne);
+                const uint64_t ls = L * scale; // (at most 2^53)
+                const uint64_t mn = uint64_t(min_), mx = uint64_t(max_);
+                const bool above = mn == 0 || ls <= lhs / mn;
+                const bool below = mx == 0 ? lhs == 0 : lhs / mx + (lhs % mx != 0 ? 1 : 0) <= ls;
+                return above && below;
+            }
+        }
         // HL = L*lg(L) - sum c*lg(c), in BigUint (never negative in exact arithmetic; floors
         // can make it dip below zero by less than L, so it is clamped).
         BigUint plus = mul(BigUint(L), uint64_t(log2_q16(L))), minus;
@@ -180,7 +223,7 @@ private:
     // and 512 symbols, once for the process, and the length whose rank fits the budget follows.
     // Its memory (the walk's L numbers of up to L bits) must fit the filter memory too.
     static double binary_rank_bytes(uint32_t L) { return (double(L) + 2) * (double(L) / 8.0 + 48.0); }
-    static uint32_t binary_rank_limit()
+    static uint32_t binary_rank_limit(double budget, double memory)
     {
         // The time of one rank or unrank at a length, whichever is slower (the quickest of three
         // tries: a scheduler's pause is not the cost), with every count of ones allowed, the slowest.
@@ -214,16 +257,15 @@ private:
         // own time).
         static std::mutex mx;
         static std::map<std::pair<double, double>, uint32_t> kept; // by budget and filter memory
-        const double budget = unit_time_ms();
-        const auto key = std::make_pair(budget, filter_memory());
+        const auto key = std::make_pair(budget, memory);
         {
             std::lock_guard<std::mutex> lock(mx);
             if (const auto it = kept.find(key); it != kept.end()) return it->second;
         }
         // (Never past what the filter memory holds: there memory is the limit, and nothing is timed.)
         double room = 512;
-        while (binary_rank_bytes(uint32_t(room * 2)) <= filter_memory() && room < 1e7) room *= 2;
-        while (binary_rank_bytes(uint32_t(room + 1)) <= filter_memory() && room < 1e7) room += std::max(1.0, room / 64);
+        while (binary_rank_bytes(uint32_t(room * 2)) <= memory && room < 1e7) room *= 2;
+        while (binary_rank_bytes(uint32_t(room + 1)) <= memory && room < 1e7) room += std::max(1.0, room / 64);
         double L = 512.0 * std::pow(budget / cost.first, 1.0 / cost.second);
         if (L >= room) L = room;
         else
@@ -366,7 +408,12 @@ private:
     uint32_t base_ = 2;
     bool relative_ = false;
     int64_t space_ = -1;
-    std::unique_ptr<Ranker> ranker_;
+    // Two symbols: the ranker, made when first asked for (ranker()), under the settings taken at the making.
+    bool binary_ = false;
+    uint32_t binary_length_ = 0;
+    double budget_ = 0, memory_ = 0;
+    mutable std::once_flag ranker_once_;
+    mutable std::unique_ptr<Ranker> ranker_;
 };
 
 // ---------------------------------------------------------------- model-information

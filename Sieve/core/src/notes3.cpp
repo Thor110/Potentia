@@ -181,6 +181,10 @@ Notes3CanonResult canonicalise_notes3(std::string_view text, const Notes3Set& se
     // An event longer than the longest becomes the event and rests (below); one asking for more
     // than this many of them is refused rather than filling memory, and so is a voice.
     constexpr uint64_t kMostSplits = uint64_t(1) << 24;
+    // Every voice is padded to the longest one when the units are packed (below), so the
+    // padded total is bounded too: voices x the longest voice, at most this many digits.
+    constexpr uint64_t kMostDigits = uint64_t(1) << 26;
+    uint64_t longest_so_far = 0;
     for (size_t v = 0; v < parts.size(); ++v)
     {
         const std::string_view part = parts[v];
@@ -269,6 +273,11 @@ Notes3CanonResult canonicalise_notes3(std::string_view text, const Notes3Set& se
             if ((left + set.longest - 1) / set.longest > kMostSplits - voices[v].size())
                 throw std::invalid_argument("voice " + std::to_string(v + 1) + " is more than " + std::to_string(kMostSplits) +
                                             " of the longest length (" + std::to_string(set.longest) + " ticks) long, at the event '" + tok + "'");
+            const uint64_t grown = std::max<uint64_t>(longest_so_far, voices[v].size() + (left + set.longest - 1) / set.longest);
+            if (grown * set.voices > kMostDigits)
+                throw std::invalid_argument("the notation is too long: its " + std::to_string(set.voices) + " voices, each padded to the longest, would be more than " +
+                                            std::to_string(kMostDigits) + " events in all, at the event '" + tok + "'");
+            longest_so_far = grown;
             while (left > 0)
             {
                 const uint32_t t = uint32_t(std::min<uint64_t>(left, set.longest));

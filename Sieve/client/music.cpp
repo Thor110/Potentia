@@ -27,11 +27,14 @@
 #include <cmath>
 #include <cstdio>
 #include <ctime>
+#include <filesystem>
 #include <fstream>
 #include <map>
 #include <random>
 #include <sstream>
+#include <stdexcept>
 #include <string>
+#include <system_error>
 
 namespace hallway {
 
@@ -1388,21 +1391,28 @@ void MusicPlayer::write_favourites(const std::vector<MusicMelody>& favs) const
             fs::remove_all(p, e);
         }
     } cleanup{work};
-    try
+    // Any failure here reaches add_favourite and remove_favourite, which say why and keep the list
+    // as it was. The address is written beside the old file first and moved over it only once it
+    // is whole, so a failed save (a full disk, say) leaves the favourites before it as they were.
+    fs::create_directories(dir);
+    for (const auto& [name, bytes] : files)
     {
-        fs::create_directories(dir);
-        for (const auto& [name, bytes] : files)
-        {
-            std::ofstream f(dir / name, std::ios::binary);
-            f.write(reinterpret_cast<const char*>(bytes.data()), std::streamsize(bytes.size()));
-        }
-        sieve::cli::Manifest m = sieve::cli::walk_folder(dir);
-        sieve::cli::add_packed_newest(m, dir, nullptr, 0.25, false, false);
-        sieve::cli::write_raw_address_file(fav_path_, sieve::cli::raw_of_file(m.file()), false);
+        std::ofstream f(dir / name, std::ios::binary);
+        f.write(reinterpret_cast<const char*>(bytes.data()), std::streamsize(bytes.size()));
+        f.close();
+        if (!f) throw std::runtime_error("cannot write the favourites to " + (dir / name).generic_string());
     }
-    catch (const std::exception&)
+    sieve::cli::Manifest m = sieve::cli::walk_folder(dir);
+    sieve::cli::add_packed_newest(m, dir, nullptr, 0.25, false, false);
+    fs::path part = fav_path_;
+    part += ".part";
+    sieve::cli::write_raw_address_file(part, sieve::cli::raw_of_file(m.file()), false);
+    fs::rename(part, fav_path_, ec);
+    if (ec)
     {
-        // (Not saved this time: the ones before stay as they were.)
+        std::error_code e;
+        fs::remove(part, e);
+        throw std::runtime_error("cannot replace " + fav_path_.generic_string() + ": " + ec.message());
     }
 }
 

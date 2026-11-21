@@ -284,6 +284,12 @@ int main(int argc, char** argv)
         {
             Picture p;
             p.name = u8(at.path.filename());
+            // (its size first, as a .sieve's listing is: a file of gigabytes named as a picture is
+            // refused before it is read, not read whole and then found too large)
+            std::error_code ec;
+            const uintmax_t size = fs::file_size(at.path, ec);
+            if (!ec && size > memory_budget())
+                throw std::runtime_error(p.name + ": " + human_bytes(uint64_t(size)) + ", more than half the memory free (" + human_bytes(memory_budget()) + ")");
             p.file = read_all(at.path);
             out.push_back(std::move(p));
         }
@@ -336,6 +342,7 @@ int main(int argc, char** argv)
                 const std::string png = stb_png(t.rgba, int(t.width), int(t.height), 4, 8, -1);
                 std::ofstream o(from_u8(thumb_out), std::ios::binary);
                 o.write(png.data(), std::streamsize(png.size()));
+                o.close();
                 if (!o) throw std::runtime_error("cannot write " + thumb_out);
                 std::printf("thumbnail: %u by %u pixels, of %s (%u by %u)\n", t.width, t.height, got.front().name.c_str(), got.front().width, got.front().height);
                 return 0;
@@ -558,6 +565,7 @@ int main(int argc, char** argv)
         const std::string png = stb_png(im.rgba, int(im.width), int(im.height), 4, 8, -1);
         std::ofstream o(to, std::ios::binary);
         o.write(png.data(), std::streamsize(png.size()));
+        o.close(); // (a small picture is still in the stream's buffer until then)
         message = o ? "exported " + u8(to) + " (" + human_bytes(png.size()) + (pics[shown].scale == 8 ? ", the eighth shown" : "") +
                           (animated() ? ", frame " + std::to_string(frame + 1) + " of " + std::to_string(pics[shown].more.size() + 1) : std::string()) + ")"
                     : "could not write " + u8(to);
@@ -567,6 +575,7 @@ int main(int argc, char** argv)
         const std::vector<uint8_t>& b = pics[shown].file;
         std::ofstream o(to, std::ios::binary);
         o.write(reinterpret_cast<const char*>(b.data()), std::streamsize(b.size()));
+        o.close(); // (as export_png)
         message = o ? "saved " + u8(to) + " (" + human_bytes(b.size()) + ")" : "could not write " + u8(to);
         message_bad = !o;
     };

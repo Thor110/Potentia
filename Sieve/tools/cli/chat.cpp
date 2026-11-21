@@ -13,6 +13,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -112,10 +113,10 @@ int cmd_chat(const Args& a)
         return 0;
     }
     llm::Sampling sampling;
-    if (a.has("temperature")) sampling.temperature = float(std::stod(a.get("temperature")));
-    if (a.has("top-p")) sampling.top_p = float(std::stod(a.get("top-p")));
+    if (a.has("temperature")) sampling.temperature = float(parse_number(a.get("temperature"), "--temperature", 0, std::numeric_limits<float>::max(), "0 or more, 0 for the likeliest token"));
+    if (a.has("top-p")) sampling.top_p = float(parse_number(a.get("top-p"), "--top-p", 0, 1, "a number from 0 to 1"));
     if (a.has("top-k")) sampling.top_k = a.get_u32("top-k", 0);
-    if (a.has("repeat-penalty")) sampling.repeat_penalty = float(std::stod(a.get("repeat-penalty")));
+    if (a.has("repeat-penalty")) sampling.repeat_penalty = float(parse_number(a.get("repeat-penalty"), "--repeat-penalty", 0, std::numeric_limits<float>::max(), "0 or more, 0 or 1 for none"));
     if (a.has("seed")) sampling.seed = a.get_u32("seed", 1);
     llm::Sampler sampler(sampling);
     const size_t max_tokens = a.has("max-tokens") ? a.get_positive("max-tokens", 512) : 512;

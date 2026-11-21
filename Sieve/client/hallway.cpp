@@ -313,6 +313,7 @@ void Hallway::enable_guided()
 // same angle on the next (cross).
 void Hallway::move_tiles(int64_t d)
 {
+    sieve::cli::timings::Scope timed("hallway.move"); // into the next room: the kept items and pictures shifted
     if (d == 0) return;
     tile_ += d;
     face_shift_ += d; // a crate's place stays the same number while its key moves
@@ -340,6 +341,22 @@ void Hallway::move_tiles(int64_t d)
     else clear_faces(); // too far to be the same shelves: start the field again
     cache_ = std::move(shifted);
     ++room_gen_; // the room you stand in is another one now
+    // The vault's checks still out for the items kept are now for an old room and will be thrown
+    // away, so they are asked again under their new places; otherwise those items would stay
+    // withheld (dim, with no picture) until the cache is next cleared.
+    for (auto& [key, b] : cache_)
+    {
+        if (!b.vault_pending) continue;
+        try
+        {
+            vault_queue(key, vault_check(b));
+        }
+        catch (const std::exception&)
+        {
+            b.withheld = true; // failed closed, as everywhere in the vault
+            b.vault_pending = false;
+        }
+    }
     refresh_labels();
 }
 
@@ -995,6 +1012,43 @@ const Hallway::Book& Hallway::book(int64_t dt, uint32_t slot)
         warn(trf("msg.cannot_show", {e.what()}));
     }
     return cache_.emplace(key, std::move(b)).first->second;
+}
+
+std::optional<float> Hallway::slot_dim(int64_t dt, uint32_t slot)
+{
+    const FilterMode fm = effective_mode();
+    const Book& b = book(dt, slot);
+    float dim = 0;
+    // Mark: items that fail the filters are drawn faint, so survivors stand out. Hide: they are left out.
+    if ((fm == FilterMode::Mark || fm == FilterMode::Hide) && !b.passes)
+    {
+        if (fm == FilterMode::Hide) return std::nullopt;
+        dim = 0.8f;
+    }
+    if (fm == FilterMode::Excluded && b.passes) return std::nullopt; // only what the stack excludes
+    if (b.withheld) // the vault (or its verdict still to come): blank, and never in the excluded view
+    {
+        if (fm == FilterMode::Excluded) return std::nullopt;
+        dim = 0.8f;
+    }
+    return dim;
+}
+
+std::optional<float> Hallway::slot_dim_this_frame(int64_t dt, uint32_t slot)
+{
+    // (Thin: the rooms either side stand bare, never kept, and cost nothing to ask.)
+    if (item_allowance_ && !(thin() && dt != 0) && !cache_.count(dt * int64_t(sieve::books_per_tile()) + slot))
+    {
+        // The allowance runs from the first item this frame works out, so however long the rest
+        // of the frame takes, some are worked out every frame and the shelves always fill.
+        const Uint64 now = SDL_GetTicksNS();
+        if (items_until_ == 0) items_until_ = now + Uint64(face_ms_per_frame() * 1e6);
+        if (now <= items_until_) return slot_dim(dt, slot);
+        const FilterMode fm = effective_mode();
+        if (fm == FilterMode::Hide || fm == FilterMode::Excluded) return std::nullopt;
+        return 0.8f;
+    }
+    return slot_dim(dt, slot);
 }
 
 // The unit's position in its loop under the current ordering. In guided order the zoom is
@@ -2291,6 +2345,9 @@ std::string Hallway::status()
 // ---- drawing
 void Hallway::render()
 {
+    // This frame's allowance for working out the items newly in view (slot_dim_this_frame), the
+    // same share of a frame the items' pictures have, starts with the first of them.
+    items_until_ = 0;
     // Your eye at 1.6 m, made smaller with you as the hallway grows to fit your character.
     cam_.pos.y = 1.6f / hall_scale_;
     int w = 0, h = 0;
@@ -2342,7 +2399,10 @@ void Hallway::render()
     figures_in_batch_ = false; // (set where the models' image takes your characters)
     if (md && (real_hall || real_cases || real_books || real_marker))
     {
-        draw_models(*md, visible, kBack, kAhead, w, h);
+        {
+            sieve::cli::timings::Scope timed("hallway.draw.models");
+            draw_models(*md, visible, kBack, kAhead, w, h);
+        }
         models_drawn = true;
     }
     // The portals are drawn over that image, so they test against its depth (see draw_portal).
@@ -2406,32 +2466,22 @@ void Hallway::render()
         if (on_binary() && !real_hall)
             for (const Segment& s : edge_geometry_[b]) add(s, z0);
         const uint32_t books = real_books ? 0 : books_in_tile(t);
-        const FilterMode fm = effective_mode();
         for (uint32_t k = 0; k < books; ++k)
         {
-            // Mark: books that fail the filters are drawn faint, so survivors stand out.
-            // Hide: they are left out.
-            float dim = 0;
-            if (fm == FilterMode::Mark || fm == FilterMode::Hide)
-                if (!book(t, k).passes)
-                {
-                    if (fm == FilterMode::Hide) continue;
-                    dim = 0.8f;
-                }
-            if (fm == FilterMode::Excluded && book(t, k).passes) continue; // only what the stack excludes
-            if (book(t, k).withheld) // the vault: blank, and never in the excluded view
-            {
-                if (fm == FilterMode::Excluded) continue;
-                dim = 0.8f;
-            }
-            for (const Segment& s : book_geometry_[sizes_vary()][k]) add(s, z0, dim);
+            // Mark and the vault dim an item; Hide and Excluded leave it out.
+            const std::optional<float> dim = slot_dim_this_frame(t, k);
+            if (!dim) continue;
+            for (const Segment& s : book_geometry_[sizes_vary()][k]) add(s, z0, *dim);
         }
     }
     // The binary line: the rain falling off its edge. Only there -- the other six lines are
     // bounded by it, they do not contain it.
     if (on_binary()) draw_binary_edge(visible, kBack, kAhead, real_hall);
     // The pictures on the items' fronts, on every line that has them (item_faces.cpp).
-    draw_item_faces(visible, kBack, kAhead);
+    {
+        sieve::cli::timings::Scope timed("hallway.draw.faces");
+        draw_item_faces(visible, kBack, kAhead);
+    }
     // Your character, beside you (IDEAS 19.148).
     if (character_ || !personal_.empty()) draw_character(th.edge);
     // The item you are looking at, tinted in the line's edge colour. After the pictures, or a
@@ -2513,7 +2563,6 @@ void Hallway::draw_models(const Models& md, const bool* visible, int back, int a
     const Theme& th = theme();
     models_batch_.begin(cam_, th.bg, w, h);
     const bool varied = sizes_vary();
-    const FilterMode fm = effective_mode();
     for (int t = -back; t <= ahead; ++t)
     {
         if (!visible[t + back]) continue;
@@ -2547,34 +2596,26 @@ void Hallway::draw_models(const Models& md, const bool* visible, int back, int a
         const uint32_t books = books_in_tile(t);
         for (uint32_t k = 0; k < books; ++k)
         {
-            float dim = 0;
-            if (fm == FilterMode::Mark || fm == FilterMode::Hide)
-                if (!book(t, k).passes)
-                {
-                    if (fm == FilterMode::Hide) continue;
-                    dim = 0.8f;
-                }
-            if (fm == FilterMode::Excluded && book(t, k).passes) continue; // only what the stack excludes
-            if (book(t, k).withheld) // the vault: blank, and never in the excluded view
-            {
-                if (fm == FilterMode::Excluded) continue;
-                dim = 0.8f;
-            }
             const BookSlot b = BookSlot::of(0, k);
             const float y0 = kRowTop - float(b.row + 1) * kRowHeight + 0.02f;
             const float zc = z0 + float(b.col) * book_pitch() + book_pitch() * 0.5f;
             const bool right = b.side == Side::Right;
             const float sx = right ? 1.0f : -1.0f;
-            // Skip books that cannot be on screen (their slot's box).
+            // Skip books that cannot be on screen (their slot's box). This comes before the item
+            // is worked out, so that a tile coming into view builds only the items you can see
+            // rather than all of them in one frame.
             if (!cam_.box_visible({right ? kCaseFront - 0.4f : -kHalfWidth, y0, zc - book_pitch() * 0.5f},
                                   {right ? kHalfWidth : -kCaseFront + 0.4f, y0 + 0.55f, zc + book_pitch() * 0.5f}))
                 continue;
+            // Mark and the vault dim an item; Hide and Excluded leave it out.
+            const std::optional<float> dim = slot_dim_this_frame(t, k);
+            if (!dim) continue;
             // Everything on a shelf is scaled to its slot, keeping its proportions, so more
             // to a tile means smaller items rather than squashed ones. On top of that, pages,
             // pictures and books take their slot's own height, where records and tapes do not
             // -- a record is one size whatever else changes (world.hpp: media_sizes_vary).
             const float tall = varied ? book_height(b.row, b.col, true) / (kUniformBookHeight * shelf_scale()) : 1.0f;
-            models_batch_.add(book_mesh, {{sx * kCaseFront, y0, zc}, shelf_scale(), tall, right, dim});
+            models_batch_.add(book_mesh, {{sx * kCaseFront, y0, zc}, shelf_scale(), tall, right, *dim});
         }
     }
     // Your characters, in the same image (their spheres and bones depth-tested against everything here).

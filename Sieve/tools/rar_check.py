@@ -18,7 +18,6 @@ A table at the end, and everything in rar-check.log in the work folder (out\\rar
 """
 
 import argparse
-import filecmp
 import os
 import shutil
 import subprocess
@@ -68,13 +67,6 @@ def run(args, cwd, env=None):
     r = subprocess.run(args, cwd=cwd, env=e, stdin=subprocess.DEVNULL, capture_output=True)
     out = (r.stdout + r.stderr).decode("utf-8", "replace").replace("\r", "")
     return r.returncode, out
-
-
-def same_tree(a, b):
-    c = filecmp.dircmp(a, b)
-    if c.left_only or c.right_only or c.diff_files or c.funny_files:
-        return False
-    return all(same_tree(os.path.join(a, d), os.path.join(b, d)) for d in c.common_dirs)
 
 
 # The RARs made here: (name, switches, what is added). "pack" is added with -r; "files" is two files

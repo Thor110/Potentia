@@ -58,6 +58,8 @@
 #include "sieve/filter.hpp"
 #include "sieve/intlog.hpp"
 #include "sieve/guided.hpp"
+// (header-only: the command line's checked number readers)
+#include "../tools/cli/args.hpp"
 #include "sieve/model.hpp"
 #include "sieve/image.hpp"
 #include "sieve/jpeg_dc.hpp"
@@ -6299,8 +6301,10 @@ void test_cross_vectors(const std::string& dir)
     CHECK(n >= 270);
 
     // max-run-v1 as an automaton: every unit of short lines judged as the rule says (no symbol but
-    // SPACE more than max_run times in a row), counted, and ranked in order; and it merges with a
-    // custom filter and not-written (one automaton), so that stack compacts.
+    // SPACE more than max_run times in a row), counted, and ranked in order (every 97th kept unit and
+    // the last rank and unrank to each other: all 14 million at length 5 took some 85 seconds,
+    // review 6); and it merges with a custom filter and not-written (one automaton), so that stack
+    // compacts.
     for (const auto& [id, L, R] : std::vector<std::tuple<std::string, uint32_t, uint32_t>>{{"lower27", 4, 1}, {"lower27", 5, 2}, {"u+0020-u+0022", 9, 2}})
     {
         const Alphabet& a = alphabet_of(id);
@@ -6308,7 +6312,7 @@ void test_cross_vectors(const std::string& dir)
         CHECK(st.ranker() != nullptr);
         if (!st.ranker()) continue;
         const auto sp = a.digit_of(U' ');
-        std::vector<uint32_t> u(L, 0);
+        std::vector<uint32_t> u(L, 0), last;
         uint64_t kept = 0;
         bool agree = true, round = true;
         for (;;)
@@ -6323,13 +6327,15 @@ void test_cross_vectors(const std::string& dir)
             agree = agree && st.passes(u) == rule;
             if (rule)
             {
-                round = round && st.ranker()->rank(u) == BigUint(kept) && st.ranker()->unrank(BigUint(kept)) == u;
+                if (kept % 97 == 0) round = round && st.ranker()->rank(u) == BigUint(kept) && st.ranker()->unrank(BigUint(kept)) == u;
+                last = u;
                 ++kept;
             }
             size_t i = L;
             while (i > 0 && ++u[i - 1] == a.size()) u[--i] = 0;
             if (i == 0) break;
         }
+        if (kept > 0) round = round && st.ranker()->rank(last) == BigUint(kept - 1) && st.ranker()->unrank(BigUint(kept - 1)) == last;
         CHECK(agree);
         CHECK(round);
         CHECK(st.ranker()->count() == BigUint(kept));
@@ -12478,6 +12484,780 @@ void test_favourites()
     fs::remove_all(base, ec);
 }
 
+// ---- Review 6 (21 November 2026): tests for its fixes ----
+
+// Tests for review 6, group core-math. Each block is a function body in the style of
+// tests/test_core.cpp (CHECK, throws). Needs "sieve/alphabet.hpp" and "sieve/model.hpp".
+
+// R6-ARITH-1: a stack with a block id ending in 'u' ("telugu") before another part is split, so
+// every canonical id the program writes reads back to itself.
+void test_alphabet_parts()
+{
+    using V = std::vector<std::string>;
+    CHECK(alphabet_parts("lower27") == V{"lower27"});
+    CHECK((alphabet_parts("telugu+thai") == V{"telugu", "thai"}));
+    CHECK((alphabet_parts("greek+u+0370-u+03ff") == V{"greek", "u+0370-u+03ff"}));
+    CHECK((alphabet_parts("u+0041+U+0042") == V{"u+0041", "U+0042"}));
+    CHECK((alphabet_parts("telugu+u+0041") == V{"telugu", "u+0041"}));
+    CHECK((alphabet_parts("a++b") == V{"a", "b"}));
+    CHECK(alphabet_parts("").empty());
+
+    // The ids that failed before: telugu first, then a block that sorts after it.
+    CHECK(alphabet_of("thai+telugu").id() == "telugu+thai");
+    CHECK(alphabet_of("telugu+thai").id() == "telugu+thai");
+    CHECK(alphabet_of("telugu+thai").size() == alphabet_of("thai+telugu").size());
+    CHECK(alphabet_of("telugu+u+0041").id() == "telugu+u+0041");
+
+    // Every block stacked with telugu, and with a code point, reads back from its own id. (Not
+    // every pair of blocks: each stack made is kept for the life of the process.)
+    bool round_trips = true;
+    for (const std::string& b : block_ids())
+    {
+        for (const std::string& other : {std::string("telugu"), std::string("u+0041")})
+        {
+            if (b == other) continue;
+            const Alphabet& a = alphabet_of(b + "+" + other);
+            try
+            {
+                round_trips = round_trips && alphabet_of(a.id()).id() == a.id();
+            }
+            catch (const std::invalid_argument&)
+            {
+                round_trips = false;
+                std::cerr << "  '" << a.id() << "' does not read back\n";
+            }
+        }
+    }
+    CHECK(round_trips);
+}
+
+// R6-ARITH-2: per-context counts that sum past 2^64 no longer wrap under the 2^32 bound; the file
+// is refused, as one whose counts sum past 2^32 is.
+void test_model_count_bound()
+{
+    const std::string head = "sieve-charmodel-v1\nsymbols lower27\nbase 27\norder 0\nmin_count 1\ntotal 65536\n"
+                             "smoothing witten-bell-v1\npadding none\ntrained_symbols 5\ncorpus x\ncontexts 1\n-\t";
+    auto refused = [&](const std::string& counts) {
+        try
+        {
+            (void)CharModel::parse(head + counts + "\n");
+        }
+        catch (const std::exception& e)
+        {
+            return std::string(e.what()).find("a context count is too large") != std::string::npos;
+        }
+        return false;
+    };
+    CHECK(refused("0:9223372036854775808 1:9223372036854775808 2:5")); // sums to 2^64 + 5: wrapped before
+    CHECK(refused("0:18446744073709551615 1:2"));                       // one count near 2^64
+    CHECK(refused("0:4294967296"));                                    // one count of 2^32
+    CHECK(refused("0:2147483648 1:2147483648"));                       // the sum alone too large
+    CHECK(!throws([&] { (void)CharModel::parse(head + "0:3 1:1 2:1\n"); }));
+}
+
+// R6-ARITH-3 (rank and unrank with add_mul_small, in filter.cpp and filters/window.cpp) changes no
+// integer, and is already covered by check_ranker_exhaustive and the degree-window tests; no new
+// test.
+// R6-ARITH-4 (cache clearing in merge_plugins and shared_table) changes only what is kept, never a
+// result; not checkable from the public interface, so no test.
+
+// Review 6, group core-misc: tests for the fixes in importers.cpp (R6-CORE-1), cipher.cpp
+// (R6-CORE-2) and llm_tokenizer.cpp (R6-CORE-4). Each block is a function body in the style of
+// tests/test_core.cpp (CHECK, throws). Needs: <chrono>, <cstring>, <random>, <string>, <vector>;
+// sieve/importers.hpp, sieve/cipher.hpp, sieve/json.hpp, sieve/llm_tokenizer.hpp.
+
+// ---- R6-CORE-1: the animations' accessors read once each, and held to a roof in all ----
+void test_gltf_animation_floats_roof()
+{
+    // A .glb whose BIN chunk is 2 MiB of zeros, one node with a skin, and an animation of `channels`
+    // channels. With `shared`, every channel names sampler 0 (one key accessor and one value
+    // accessor); otherwise channel i has its own sampler over accessors 2i and 2i + 1, which lie over
+    // the same bytes one byte further on each time.
+    const uint32_t bytes = 2u << 20, keys = 500000;
+    auto glb = [&](size_t channels, bool shared) {
+        std::string acc, smp, chn;
+        const size_t samplers = shared ? 1 : channels;
+        for (size_t i = 0; i < samplers; ++i)
+        {
+            acc += std::string(i ? "," : "") + "{\"bufferView\":0,\"byteOffset\":" + std::to_string(i) + ",\"componentType\":5121,\"normalized\":true,\"count\":" +
+                   std::to_string(keys) + ",\"type\":\"SCALAR\"},{\"bufferView\":0,\"byteOffset\":" + std::to_string(i) +
+                   ",\"componentType\":5121,\"normalized\":true,\"count\":" + std::to_string(keys) + ",\"type\":\"VEC3\"}";
+            smp += std::string(i ? "," : "") + "{\"input\":" + std::to_string(2 * i) + ",\"output\":" + std::to_string(2 * i + 1) + "}";
+        }
+        for (size_t i = 0; i < channels; ++i)
+            chn += std::string(i ? "," : "") + "{\"sampler\":" + std::to_string(shared ? 0 : i) + ",\"target\":{\"node\":0,\"path\":\"translation\"}}";
+        std::string js = "{\"asset\":{\"version\":\"2.0\"},\"buffers\":[{\"byteLength\":" + std::to_string(bytes) +
+                         "}],\"bufferViews\":[{\"buffer\":0,\"byteLength\":" + std::to_string(bytes) + "}],\"accessors\":[" + acc +
+                         "],\"nodes\":[{}],\"skins\":[{\"joints\":[0]}],\"animations\":[{\"samplers\":[" + smp + "],\"channels\":[" + chn + "]}]}";
+        while (js.size() % 4) js += ' ';
+        auto le = [](uint32_t v) { std::string o(4, '\0'); for (int i = 0; i < 4; ++i) o[size_t(i)] = char(v >> (8 * i) & 0xFF); return o; };
+        return "glTF" + le(2) + le(uint32_t(12 + 8 + js.size() + 8 + bytes)) + le(uint32_t(js.size())) + "JSON" + js + le(bytes) +
+               std::string("BIN\0", 4) + std::string(bytes, '\0');
+    };
+    // Forty channels naming one sampler: its accessors are read once (2 million numbers, not 80
+    // million), and the file imports as before, with its one animation of one frame.
+    const ImportedModel m = read_model(glb(40, true));
+    CHECK(m.sampled.size() == 1 && m.sampled[0].frames == 1);
+    // Twenty samplers over the same 2 MiB, each with its own accessors: 40 million numbers, more
+    // than four a byte plus 2^24, so refused (it took 160 MB and would grow with each channel).
+    bool said = false;
+    try { (void)read_model(glb(20, false)); } catch (const std::exception& e) { said = std::string(e.what()).find("numbers from its buffers") != std::string::npos; }
+    CHECK(said);
+    // Two such samplers (4 million numbers) are under the roof and import.
+    CHECK(read_model(glb(2, false)).sampled.size() == 1);
+}
+
+// ---- R6-CORE-2: break_weak scored from counts of byte values gives the same guesses ----
+void test_cipher_break_counts()
+{
+    using namespace sieve::cipher;
+    // The way it was: every guess decrypted and scored whole, every key byte by walking its column.
+    auto reference = [](const std::vector<uint8_t>& cipher, size_t max_key, size_t top) {
+        std::vector<Guess> all;
+        auto add = [&](Layer l) {
+            Guess g;
+            const int64_t extra = int64_t(l.key.size()) - 1;
+            g.recipe.layers.push_back(std::move(l));
+            g.score = english_score(decrypt(g.recipe, cipher));
+            g.rank = g.score - kKeyByteCost * extra;
+            all.push_back(std::move(g));
+        };
+        auto repeats = [](const std::vector<uint8_t>& k) {
+            for (size_t p = 1; p < k.size(); ++p)
+                if (k.size() % p == 0 && std::equal(k.begin() + std::ptrdiff_t(p), k.end(), k.begin())) return true;
+            return false;
+        };
+        for (int k = 0; k < 256; ++k) add(Layer{Layer::Kind::Caesar, {uint8_t(k)}});
+        for (int k = 0; k < 256; ++k) add(Layer{Layer::Kind::Xor, {uint8_t(k)}});
+        for (size_t m = 2; m <= max_key && cipher.size() >= 8 * m; ++m)
+            for (const Layer::Kind kind : {Layer::Kind::Xor, Layer::Kind::Vigenere})
+            {
+                Layer l{kind, std::vector<uint8_t>(m, 0)};
+                for (size_t col = 0; col < m; ++col)
+                {
+                    int64_t best = 0;
+                    bool any = false;
+                    for (int k = 0; k < 256; ++k)
+                    {
+                        std::vector<uint8_t> one;
+                        for (size_t i = col; i < cipher.size(); i += m)
+                            one.push_back(kind == Layer::Kind::Xor ? uint8_t(cipher[i] ^ k) : uint8_t(cipher[i] - k));
+                        const int64_t s = english_score(one);
+                        if (!any || s > best)
+                        {
+                            best = s;
+                            l.key[col] = uint8_t(k);
+                            any = true;
+                        }
+                    }
+                }
+                if (!repeats(l.key)) add(std::move(l));
+            }
+        std::stable_sort(all.begin(), all.end(), [](const Guess& a, const Guess& b) { return a.rank > b.rank; });
+        if (all.size() > top) all.resize(top);
+        for (Guess& g : all) g.plain = decrypt(g.recipe, cipher);
+        return all;
+    };
+    const std::string english = "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of "
+                                "foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light.\n";
+    std::mt19937 rng(6);
+    std::vector<std::vector<uint8_t>> inputs;
+    inputs.push_back({});
+    inputs.push_back({'a'});
+    for (const size_t n : {size_t(7), size_t(16), size_t(33), size_t(200), size_t(1000)})
+    {
+        std::vector<uint8_t> r(n);
+        for (auto& b : r) b = uint8_t(rng());
+        inputs.push_back(r);
+    }
+    const std::vector<uint8_t> plain(english.begin(), english.end());
+    for (const char* recipe : {"caesar 13", "xor 5a", "xor 4b45590a", "vigenere lemon", "vigenere-hex 00ff10", "reverse"})
+        inputs.push_back(encrypt(Recipe::parse(recipe), plain));
+    for (const auto& in : inputs)
+        for (const size_t max_key : {size_t(2), size_t(16)})
+        {
+            const std::vector<Guess> want = reference(in, max_key, 600), got = break_weak(in, max_key, 600);
+            bool same = want.size() == got.size();
+            for (size_t i = 0; same && i < got.size(); ++i)
+                same = got[i].score == want[i].score && got[i].rank == want[i].rank && got[i].plain == want[i].plain &&
+                       got[i].recipe.text() == want[i].recipe.text();
+            CHECK(same);
+        }
+    // 64 KiB (the Encryption window's share) no longer takes seconds.
+    std::vector<uint8_t> big(65536);
+    for (auto& b : big) b = uint8_t(rng());
+    const auto t0 = std::chrono::steady_clock::now();
+    CHECK(break_weak(big, 16, 5).size() == 5);
+    CHECK(std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() < 1.0); // (milliseconds in a release build)
+}
+
+// ---- R6-CORE-4: a token id past the vocabulary is refused before the table is made ----
+void test_tokenizer_id_past_vocabulary()
+{
+    namespace L = sieve::llm;
+    auto tok = [](const std::string& vocab, const std::string& added) {
+        return L::Tokenizer(sieve::json::parse("{\"pre_tokenizer\":{\"type\":\"ByteLevel\"},\"added_tokens\":[" + added +
+                                               "],\"model\":{\"type\":\"BPE\",\"vocab\":{" + vocab + "},\"merges\":[]}}"));
+    };
+    // One vocabulary entry with id 9,999,999 asked for 10 million empty tokens (317 MB) before
+    // it was refused; now it is refused at once, saying why.
+    std::string said;
+    try { (void)tok("\"a\":9999999", ""); } catch (const std::exception& e) { said = e.what(); }
+    CHECK(said.find("past its vocabulary") != std::string::npos);
+    said.clear();
+    try { (void)tok("\"a\":0", "{\"id\":5000000,\"content\":\"<s>\"}"); } catch (const std::exception& e) { said = e.what(); }
+    CHECK(said.find("past its vocabulary") != std::string::npos);
+    // Dense ids still load: an added token after the vocabulary, and one that shares its id.
+    CHECK((tok("\"a\":0,\"b\":1", "{\"id\":2,\"content\":\"<s>\"}").size() == 3));
+    CHECK((tok("\"a\":0,\"b\":1", "{\"id\":1,\"content\":\"<b>\"}").size() == 2));
+    // A hole below the largest id is refused as before.
+    CHECK(throws([&] { (void)tok("\"a\":0,\"b\":2", ""); }));
+}
+
+void test_review6_filters()
+{
+    const TestResources none(nullptr, nullptr);
+    const std::string h2 = "sieve-filter-v2\nid x\nversion 1\nauthor t\norigin human\nlines text\nsymbols lower27\n";
+    // ---- R6-F1 (into test_plugins, after the h2 parse failures; uses h2, plugin_parse_fails, none)
+    {
+        // Blocks nest up to 256 deep; one more is refused at parse time, before the compile could
+        // run out of stack.
+        auto nested = [&](int depth) {
+            std::string s = h2 + "states 1\nstart 0\naccept 0\n";
+            for (int i = 0; i < depth; ++i) s += "for v" + std::to_string(i) + " 1 1\n";
+            s += "t 0 \"a\" 0\n";
+            for (int i = 0; i < depth; ++i) s += "done\n";
+            return s + "end\n";
+        };
+        const Dfa d = compile_plugin(*parse_plugin(nested(256), "deep"), text_line(2), {}, none);
+        CHECK((d.accepts(std::vector<uint32_t>{1, 1})));
+        CHECK(plugin_parse_fails(nested(257), "nested more than 256 deep"));
+        CHECK(plugin_parse_fails(nested(20000), "nested more than 256 deep"));
+        // An if counts towards the same bound.
+        std::string ifs = h2 + "states 1\nstart 0\n";
+        for (int i = 0; i < 257; ++i) ifs += "if {1}\n";
+        for (int i = 0; i < 257; ++i) ifs += "fi\n";
+        CHECK(plugin_parse_fails(ifs + "end\n", "nested more than 256 deep"));
+    }
+
+    // ---- R6-F2 (into test_plugins; uses h2, plugin_parse_fails)
+    {
+        // The work is charged by the cells written, not only by the lines run: 500 accept lines of a
+        // million states each are far under 50 million lines but over 400 million cells.
+        CHECK(plugin_parse_fails(h2 + "states 1000000\nstart 0\nfor i 1 500\naccept 0..999999\ndone\nend\n", "writes too many cells"));
+        // Every shipped plugin compiles as before (test_plugins already compiles them).
+    }
+
+    // ---- R6-F5 (into test_compact; uses none)
+    {
+        // symbol-entropy on two colours builds its ranker when first asked for, under the settings it
+        // was made with: a 10 x 10 black-and-white picture still ranks, and a filter made before the
+        // time budget is changed answers as the budget then was.
+        const FilterLine img{"image", "image/mono/10x10", 2, 100, nullptr, 10, 10, 1};
+        const auto f = find_filter("symbol-entropy-v1")->make(img, {}, none);
+        std::vector<uint32_t> half(100, 0);
+        for (size_t i = 0; i < 50; ++i) half[i] = 1;
+        CHECK(f->passes(half));
+        CHECK(f->can_rank());
+        CHECK(f->ranker() == f->ranker()); // (made once)
+        CHECK(f->ranker()->rank(f->ranker()->unrank(BigUint(12345))) == BigUint(12345));
+        const FilterStack st(img, {{find_filter("symbol-entropy-v2"), {}}}, none);
+        CHECK(st.ranker() != nullptr);
+    }
+
+    // ---- R6-F8 (into the symbol-entropy block of test_filters, or anywhere with res/none)
+    {
+        // The 64-bit sums give exactly what the BigUint ones do: checked against the formula worked out
+        // in BigUint here, on random units of many lengths and bounds, at both versions.
+        auto mul = [](BigUint a, uint64_t b) {
+            BigUint lo = a, hi = a;
+            lo.mul_small(uint32_t(b & 0xFFFFFFFFu));
+            hi.mul_small(uint32_t(b >> 32));
+            hi <<= 32;
+            lo += hi;
+            return lo;
+        };
+        auto expect = [&](const std::vector<uint32_t>& u, int64_t lo_v, int64_t hi_v, bool relative) {
+            const uint64_t L = u.size();
+            std::vector<uint64_t> table(27, 0);
+            for (uint32_t s : u) ++table[s];
+            BigUint plus = mul(BigUint(L), uint64_t(log2_q16(L))), minus;
+            for (uint64_t c : table)
+                if (c) minus += mul(BigUint(c), uint64_t(log2_q16(c)));
+            BigUint hl;
+            if (plus >= minus)
+            {
+                hl = plus;
+                hl -= minus;
+            }
+            hl.mul_small(1000);
+            const uint64_t scale = relative ? uint64_t(log2_q16(std::min<uint64_t>(27, L))) : uint64_t(kLogOne);
+            return mul(mul(BigUint(L), scale), uint64_t(lo_v)) <= hl && hl <= mul(mul(BigUint(L), scale), uint64_t(hi_v));
+        };
+        std::mt19937_64 rng(6008);
+        for (int trial = 0; trial < 400; ++trial)
+        {
+            const uint32_t L = 1 + uint32_t(rng() % 300);
+            const uint32_t alpha = 1 + uint32_t(rng() % 26); // (letters only: no SPACE, so v2 judges the whole unit)
+            std::vector<uint32_t> u(L);
+            for (auto& s : u) s = 1 + uint32_t(rng() % alpha);
+            const int64_t lo1 = int64_t(rng() % 5000), hi1 = lo1 + int64_t(rng() % 5000);
+            const int64_t lo2 = int64_t(rng() % 1001), hi2 = lo2 + int64_t(rng() % (1001 - lo2));
+            const FilterStack v1(text_line(L), {{find_filter("symbol-entropy-v1"), {{"min_millibits", std::to_string(lo1)}, {"max_millibits", std::to_string(hi1)}}}}, none);
+            const FilterStack v2(text_line(L), {{find_filter("symbol-entropy-v2"), {{"min_permille", std::to_string(lo2)}, {"max_permille", std::to_string(hi2)}}}}, none);
+            CHECK(v1.passes(u) == expect(u, lo1, hi1, false));
+            CHECK(v2.passes(u) == expect(u, lo2, hi2, true));
+        }
+        // Zero bounds: max 0 keeps only units of one symbol.
+        const FilterStack zero(text_line(6), {{find_filter("symbol-entropy-v1"), {{"min_millibits", "0"}, {"max_millibits", "0"}}}}, none);
+        CHECK(zero.passes(digits27("aaaaaa")));
+        CHECK(!zero.passes(digits27("aaaaab")));
+    }
+
+    // ---- R6-F4 (into test_filters or test_compact; uses none)
+    {
+        // The kept automata give the same filter however often it is made: the same count, and the
+        // same verdicts as the automaton built afresh would (the counts are pinned elsewhere).
+        const FilterLine l8 = text_line(8);
+        for (const char* longest : {"2", "3", "12"})
+        {
+            const auto a = find_filter("two-symbol-run-v1")->make(l8, {{"longest", longest}}, none);
+            const auto b = find_filter("two-symbol-run-v1")->make(l8, {{"longest", longest}}, none);
+            CHECK(a->can_rank() && b->can_rank());
+            CHECK(a->ranker()->count() == b->ranker()->count());
+            CHECK(a->passes(digits27("abcabcab")) == b->passes(digits27("abcabcab")));
+        }
+        // Two settings are two automata, not one kept under the other's key.
+        const auto two = find_filter("two-symbol-run-v1")->make(l8, {{"longest", "2"}}, none);
+        const auto three = find_filter("two-symbol-run-v1")->make(l8, {{"longest", "3"}}, none);
+        CHECK(two->ranker()->count() < three->ranker()->count());
+        CHECK(!two->passes(digits27("abaxyzqw")));
+        CHECK(three->passes(digits27("abaxyzqw")));
+        const FilterLine img{"image", "image/ega16/4x4", 16, 16, nullptr, 4, 4, 1};
+        const auto p2 = find_filter("palette-size-v1")->make(img, {{"colours", "2"}}, none);
+        const auto p3 = find_filter("palette-size-v1")->make(img, {{"colours", "3"}}, none);
+        CHECK(p2->ranker()->count() < p3->ranker()->count());
+        const auto b1 = find_filter("border-v1")->make(img, {}, none);
+        const auto b2 = find_filter("border-v1")->make(img, {}, none);
+        CHECK(b1->ranker()->count() == b2->ranker()->count());
+    }
+
+    // ---- R6-F6 (into the sound filter tests; uses none)
+    {
+        // sound-interval's kept table of cosines and sines gives every verdict the transform worked out
+        // sample by sample gives (the reference below is the code before review 6, word for word), and
+        // sound-periodic's early stops give the verdict of the whole count.
+        auto interval_reference = [](const PcmFormat& f, int64_t cents, std::span<const uint32_t> unit) {
+            size_t n = 1;
+            while (n * 2 <= unit.size() && n * 2 <= 2048) n *= 2;
+            if (n < 256) return false;
+            std::vector<double> x(n);
+            for (size_t i = 0; i < n; ++i)
+                x[i] = double(pcm_sample(f, unit[i])) * (0.5 - 0.5 * std::cos(2 * 3.14159265358979323846 * double(i) / double(n - 1)));
+            const double hz = double(f.rate) / double(n);
+            const size_t lo = std::max<size_t>(1, size_t(50 / hz)), hi = std::min<size_t>(n / 2 - 1, size_t(2000 / hz) + 1);
+            if (lo + 2 > hi) return false;
+            std::vector<double> mag(hi + 2, 0.0);
+            for (size_t k = lo - 1; k <= hi + 1 && k < n / 2; ++k)
+            {
+                double re = 0, im = 0;
+                const double w = 2 * 3.14159265358979323846 * double(k) / double(n);
+                for (size_t i = 0; i < n; ++i)
+                {
+                    re += x[i] * std::cos(w * double(i));
+                    im -= x[i] * std::sin(w * double(i));
+                }
+                mag[k] = std::sqrt(re * re + im * im);
+            }
+            size_t a = 0, b = 0;
+            for (size_t k = lo; k <= hi; ++k)
+                if (mag[k] > mag[k - 1] && mag[k] >= mag[k + 1])
+                {
+                    if (a == 0 || mag[k] > mag[a]) b = a, a = k;
+                    else if (b == 0 || mag[k] > mag[b]) b = k;
+                }
+            if (a == 0 || b == 0 || mag[a] <= 0 || mag[b] < 0.25 * mag[a]) return false;
+            const double ratio = double(std::max(a, b)) / double(std::min(a, b));
+            static const double kConsonant[] = {6.0 / 5, 5.0 / 4, 4.0 / 3, 3.0 / 2, 8.0 / 5, 5.0 / 3};
+            for (const double c : kConsonant)
+                if (std::fabs(1200.0 * std::log2(ratio / c)) <= double(cents)) return true;
+            return false;
+        };
+        auto periodic_reference = [](const PcmFormat& f, int64_t tolerance, int64_t share, std::span<const uint32_t> unit) {
+            const size_t lo = std::max<size_t>(2, f.rate / 1000), hi = std::max<size_t>(lo, f.rate / 50);
+            std::vector<int32_t> s(unit.size());
+            for (size_t i = 0; i < unit.size(); ++i) s[i] = pcm_sample(f, unit[i]);
+            bool loud = false;
+            for (const int32_t v : s) loud = loud || std::abs(int64_t(v)) > tolerance;
+            if (!loud) return false;
+            for (size_t p = lo; p <= hi && p * 2 <= s.size(); ++p)
+            {
+                size_t close = 0;
+                for (size_t i = p; i < s.size(); ++i) close += std::abs(int64_t(s[i]) - s[i - p]) <= tolerance;
+                if (int64_t(close) * 100 >= share * int64_t(s.size() - p)) return true;
+            }
+            return false;
+        };
+        std::mt19937_64 rng(6006);
+        size_t passed_interval = 0, passed_periodic = 0;
+        for (const char* id : {"pcm/8000/8/C1", "pcm/22050/16/C1"})
+        {
+            const PcmFormat f = pcm_format_of(id);
+            const double full = double(f.base() / 2) - 1;
+            for (uint32_t L : {300u, 2100u})
+            {
+                const FilterLine l{"audio", id, f.base(), L, nullptr, 0, 0, 0};
+                for (int t = 0; t < 8; ++t)
+                {
+                    const int64_t cents = 1 + int64_t(rng() % 100), tol = 1 + int64_t(rng() % 20), share = 1 + int64_t(rng() % 100);
+                    const auto iv = find_filter("sound-interval-v1")->make(l, {{"cents", std::to_string(cents)}}, none);
+                    const auto pe = find_filter("sound-periodic-v1")->make(l, {{"tolerance", std::to_string(tol)}, {"share", std::to_string(share)}}, none);
+                    // The tolerance in sample steps, as sound.cpp's step_limit works it out from the percentage.
+                    const int64_t limit = int64_t((uint64_t(1) << f.bits) * uint64_t(tol) / 100);
+                    for (int k = 0; k < 4; ++k)
+                    {
+                        // Two tones (a fifth half the time), with some noise.
+                        const double f1 = 80 + double(rng() % 900), f2 = f1 * (k % 2 ? 1.5 : 1.0 + double(rng() % 100) / 100.0);
+                        const double amp = full * double(rng() % 100) / 200.0, noise = amp * double(rng() % 4) / 8.0;
+                        std::normal_distribution<double> nd(0, 1);
+                        std::vector<uint32_t> u(L);
+                        for (uint32_t i = 0; i < L; ++i)
+                        {
+                            const double v = amp * (std::sin(2 * 3.14159265358979323846 * f1 * i / f.rate) + std::sin(2 * 3.14159265358979323846 * f2 * i / f.rate)) +
+                                             noise * nd(rng);
+                            u[i] = pcm_digit(f, int32_t(std::lround(std::clamp(v, -full, full))));
+                        }
+                        const bool a = iv->passes(u);
+                        CHECK(a == interval_reference(f, cents, u));
+                        passed_interval += a;
+                        const bool b = pe->passes(u);
+                        CHECK(b == periodic_reference(f, limit, share, u));
+                        passed_periodic += b;
+                    }
+                }
+            }
+        }
+        CHECK(passed_interval > 0);
+        CHECK(passed_periodic > 0);
+        // sound-periodic against the whole count on pitched sound near each share's edge: at 8 bits a
+        // tolerance of 10% is 25 sample steps (step_limit).
+        {
+            const PcmFormat f = pcm_format_of("pcm/8000/8/C1");
+            const FilterLine l{"audio", "pcm/8000/8/C1", 256, 1600, nullptr, 0, 0, 0};
+            for (const int64_t share : {5, 50, 80, 95, 100})
+            {
+                const auto pe = find_filter("sound-periodic-v1")->make(l, {{"tolerance", "10"}, {"share", std::to_string(share)}}, none);
+                for (int k = 0; k < 20; ++k)
+                {
+                    std::vector<uint32_t> u(1600);
+                    const size_t period = 8 + rng() % 150;
+                    const double jitter = double(rng() % 40);
+                    for (size_t i = 0; i < u.size(); ++i)
+                        u[i] = pcm_digit(f, int32_t(std::clamp(60.0 * std::sin(6.283185307179586 * double(i % period) / double(period)) +
+                                                                   jitter * (double(rng() % 1000) / 500.0 - 1.0),
+                                                               -127.0, 127.0)));
+                    CHECK(pe->passes(u) == periodic_reference(f, 25, share, u));
+                }
+            }
+        }
+    }
+
+    // ---- R6-F7 (into the not-a-pattern tests; uses none)
+    {
+        // The ramp is compared value by value as it is made: the same verdicts as building it whole.
+        const FilterLine l6 = text_line(6);
+        const auto f = find_filter("not-a-pattern-v1")->make(l6, {}, none);
+        CHECK(!f->passes(std::vector<uint32_t>{1, 2, 3, 4, 5, 6}));   // a ramp of step 1
+        CHECK(!f->passes(std::vector<uint32_t>{1, 3, 5, 7, 9, 11}));  // of step 2
+        CHECK(!f->passes(std::vector<uint32_t>{25, 26, 0, 1, 2, 3})); // wrapping round 27
+        CHECK(f->passes(std::vector<uint32_t>{1, 2, 3, 4, 5, 7}));    // differs at the last value only
+        CHECK(f->passes(std::vector<uint32_t>{1, 2, 4, 4, 5, 6}));    // differs at the third
+        // Two-digit values, big- and little-endian, on a binary picture: exhaustively, every unit's
+        // verdict agrees with the filter's own ranker (it ranks exactly the units that pass).
+        for (const char* order : {"big", "little"})
+        {
+            const FilterLine img{"image", "image/mono/12x1", 2, 12, nullptr, 12, 1, 1};
+            const auto g = find_filter("not-a-pattern-v1")->make(img, {{"width", "2"}, {"order", order}}, none);
+            CHECK(g->can_rank());
+            uint64_t passed = 0;
+            for (uint32_t bits = 0; bits < 4096; ++bits)
+            {
+                std::vector<uint32_t> u(12);
+                for (uint32_t i = 0; i < 12; ++i) u[i] = (bits >> i) & 1;
+                passed += g->passes(u);
+            }
+            CHECK(g->ranker()->count() == BigUint(passed));
+        }
+    }
+
+}
+
+// Review 6, group "spaces": tests for R6-S1 .. R6-S4. Function bodies in the style of tests/test_core.cpp
+// (CHECK, std::cout at the end); they need sieve/notes3.hpp, sieve/fractal_space.hpp and
+// sieve/modelsieve.hpp, and <chrono>, <stdexcept>, <string>, <vector>.
+
+// R6-S1: notation whose voices, each padded to the longest, would come to more than 2^26 digits is
+// refused, though every voice is under the per-voice cap; four voices at that cap are still taken.
+void test_notes3_padded_total()
+{
+    const Notes3Set wide = make_notes3_set(36, 96, 4, 1, 8, 15, 120, {0});
+    auto refused = [](const std::string& text, const Notes3Set& set, uint32_t length) {
+        try
+        {
+            (void)canonicalise_notes3(text, set, length);
+        }
+        catch (const std::invalid_argument&)
+        {
+            return true;
+        }
+        return false;
+    };
+    // 10 bytes of notation once asked for about 1 GB (15 voices of 2^24 digits each).
+    CHECK(refused("R:16777216", wide, 16));
+    // 15 x 4,473,924 = 67,108,860 digits: just under the budget, so taken as before.
+    CHECK(!refused("R:4473924", wide, 16));
+    CHECK(refused("R:4473925", wide, 16));
+    // The budget only counts the padded total: four voices of 2^24 each are 2^26 exactly.
+    const Notes3Set four = make_notes3_set(36, 96, 4, 1, 8, 4, 120, {0});
+    {
+        const Notes3CanonResult r = canonicalise_notes3("R:16777216 // R:16777216 // R:16777216 // R:16777216", four, 16);
+        CHECK(r.units.size() == (size_t(1) << 20));
+    }
+    // Ordinary notation gives the same units as ever.
+    {
+        const Notes3CanonResult r = canonicalise_notes3("C4 E4 G4 // C3:8", wide, 4);
+        CHECK(r.units.size() == 3 && r.padding == 160);
+    }
+    std::cout << "notes3 padded total checked\n";
+}
+
+// R6-S2 and R6-S3: the fractal space's counts (its `ways` tables, now built by a sliding window) and
+// the rulesets at fixed addresses (body_at's shortcut past symbols with no rule) are the same as
+// before; index_of (body_index's shortcut) still returns every address it is given.
+void test_fractal_space_fast_paths()
+{
+    {
+        const FractalSpace fs(64);
+        CHECK(fs.count() == BigUint::from_hex("44b27fc10846b90b697d0c34a9e30708f878cd"));
+        CHECK(fs.count_v1() == BigUint::from_hex("396a7c8bae744463b118e38cca2d97fc6080"));
+        CHECK(fs.count_v2() == BigUint::from_hex("284996a1d1ca292aba0e464115cfa20088"));
+    }
+    const FractalSpace fs(120);
+    CHECK(fs.count_v1() == BigUint::from_hex("370f52a90e7704361d7dad8865bbbfb0537877389ef55c62f5fcf13b56d8a1f4b14009ce0a56a17dcd9ebb3ab8d8637f32138e86939c0a3aa59340"));
+    CHECK(fs.count_v2() == BigUint::from_hex("2c5d96eecd4712241fe56942c4fe8676000c59d87fe3ed4b8a8e3a19e4374990c8cc8013ffa7b6e08d3f2731ee6c743650c0e27cf1bc797791d0"));
+    CHECK(fs.count() == BigUint::from_hex("d175b0a84c4f7ca11e8fa6119ae06d22d187587bf554dd29ecb6a953ea946d9f7defd0b14dad78f7edcee4b0a3a3e60ff91fe540d5265a6b6500934dcd9ff"));
+    const std::pair<const char*, const char*> pinned[] = {
+        {"b2104609618eb95ea901d835560968fd1ccd2a4934371475347faa1db6d296d9d7046886db11e6d280c2e9293562f05e1e77f415e1fa8a79b92e1",
+         "sieve-fractal-v1\nlsystem 3\naxiom PPY|OPJnTdwHcq\nrule U |UXlgX+T|ukJs|DsRHBMeguoFhK]QzgoD[jm|LFqCZVupQoPKHB]TERm[HUeyk-N\n"},
+        {"2353bb1298a32d4245b76043c3fdc4d32f74c7579c110a07f63d1ce96d0865a1884c44948ff4a79a2309a89a959a87d9080938348ce167c00135a6",
+         "sieve-fractal-v1\nlsystem 7\naxiom RYVmcpzw]GA+YuMMKm-AIratbblEtXQsghHFYdpe[ZNHWFlB]dkIyQ\nrule O lvrsigCfZEwwvQczFnKKFQvr\n"},
+        {"3723c341c068a95304ff86403bcc0e5cab38b289156d2ba2945caf2ca73ffc06dd0bebb098af3c61026b23932c154d9b7c502d4a15ce16519365dd",
+         "sieve-fractal-v2\nlsystem 5.3\naxiom hSvCHfurVHv-[NC-Wl+fbJeQOQbit-rErYl\nrule Q ZrlXuCatMbCK]ReJfx-ohfsnYXYyZvMkGahRXDvQq\n"},
+    };
+    for (const auto& [hex, text] : pinned)
+    {
+        const BigUint k = BigUint::from_hex(hex);
+        CHECK(fs.at(k) == text);
+        const auto back = fs.index_of(text);
+        CHECK(back && *back == k);
+    }
+    // Random addresses over v1, v2 and the rest come back from index_of.
+    uint64_t x = 12345;
+    for (int n = 0; n < 200; ++n)
+    {
+        BigUint k;
+        for (int w = 0; w < 16; ++w)
+        {
+            x = x * 6364136223846793005ull + 1442695040888963407ull;
+            k <<= 32;
+            k.add_small(uint32_t(x >> 32));
+        }
+        k = BigUint::mod(k, n % 3 == 0 ? fs.count_v1() : n % 3 == 1 ? fs.count_v2() : fs.count());
+        if (n % 3 == 1) k += fs.count_v1();
+        const auto back = fs.index_of(fs.at(k));
+        CHECK(back && *back == k);
+    }
+    std::cout << "fractal space fast paths checked\n";
+}
+
+// R6-S4: NumberFiles::unrank (a few steps by the survivors missing, then a gallop and halving) gives
+// what the plain bisection over the whole line gives, at random k and on each side of a block of
+// signed files (every file opening with the PNG signature), at L = 8, 12 and 20 bytes.
+void test_number_files_unrank()
+{
+    auto place = [](const std::vector<uint8_t>& b) {
+        BigUint p = BigUint::pow(256u, b.size());
+        p -= BigUint(1);
+        p.divmod_small(255);
+        p += BigUint::from_bytes(b);
+        return p;
+    };
+    for (uint32_t L : {8u, 12u, 20u})
+    {
+        BigUint size = BigUint::pow(256u, L + 1);
+        size -= BigUint(1);
+        size.divmod_small(255);
+        const NumberFiles nf(size);
+        auto bisect = [&](const BigUint& k) {
+            BigUint lo = k, hi = size;
+            hi -= BigUint(1);
+            while (lo < hi)
+            {
+                BigUint mid = lo;
+                mid += hi;
+                mid >>= 1;
+                BigUint t = mid;
+                t.add_small(1);
+                if (nf.kept_below(t) > k) hi = mid;
+                else
+                {
+                    lo = mid;
+                    lo.add_small(1);
+                }
+            }
+            return lo;
+        };
+        std::vector<BigUint> ks;
+        uint64_t x = 99 + L;
+        for (int i = 0; i < 60; ++i)
+        {
+            BigUint k;
+            for (int w = 0; w < 8; ++w)
+            {
+                x = x * 6364136223846793005ull + 1442695040888963407ull;
+                k <<= 32;
+                k.add_small(uint32_t(x >> 32));
+            }
+            ks.push_back(BigUint::mod(k, nf.count()));
+        }
+        const std::vector<uint8_t> png = {0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n'};
+        for (uint32_t len = 8; len <= L; ++len)
+        {
+            std::vector<uint8_t> first = png, last = png;
+            first.resize(len, 0), last.resize(len, 0xff);
+            const BigUint a = place(first);
+            BigUint b = place(last);
+            CHECK(!nf.passes(a) && !nf.passes(b));
+            b.add_small(1);
+            for (const BigUint& edge : {a, b})
+            {
+                const BigUint kept = nf.kept_below(edge);
+                for (int d = -2; d <= 2; ++d)
+                {
+                    BigUint k = kept;
+                    if (d < 0)
+                    {
+                        if (k < BigUint(uint64_t(-d))) continue;
+                        k -= BigUint(uint64_t(-d));
+                    }
+                    else k.add_small(uint32_t(d));
+                    if (k < nf.count()) ks.push_back(k);
+                }
+            }
+        }
+        for (const BigUint& k : ks)
+        {
+            const BigUint v = nf.unrank(k);
+            CHECK(v == bisect(k));
+            CHECK(nf.passes(v));
+        }
+    }
+    std::cout << "number files unrank checked\n";
+}
+
+// Review 6, group "tests-ci": tests for T6-5 and T6-11. Each is a function body in the style of
+// tests/test_core.cpp (CHECK, throws). They need sieve/filter.hpp, sieve/fractal.hpp, sieve/image.hpp,
+// sieve/notes3.hpp, <chrono> and <string>. The T6-6 change (max-run-v1's brute force ranking every 97th
+// kept unit) is an edit to test_cross_vectors, given as a patch: review6/T6-6.patch.
+
+// T6-5: fractal-drawn-v2 keeps the pictures it drew for a line, so a second stack on the same line is
+// built from them, with the same count and provenance, and much sooner. (The image and video lines of
+// the same size, and the mono and ega16 lines, are each told apart by the existing checks in
+// test_fractals, which would fail if the kept pictures of one were given to the other.)
+void test_fractal_drawn_kept()
+{
+    set_fractal_chart_folder(std::string(g_data) + "/fractals");
+    static const TestResources none(nullptr, nullptr);
+    ImageFormat fmt;
+    fmt.width = 9, fmt.height = 9, fmt.palette = &palette_by_id("mono");
+    FilterLine il{"image", fmt.symbols_id(), 2, 81, nullptr, 9, 9, 1};
+    const FilterSpec* d2 = find_filter("fractal-drawn-v2");
+    CHECK(d2 != nullptr);
+    if (!d2) return;
+    const auto t0 = std::chrono::steady_clock::now();
+    const FilterStack first(il, {{d2, {{"keep", "include"}}}}, none);
+    const auto t1 = std::chrono::steady_clock::now();
+    const FilterStack second(il, {{d2, {{"keep", "include"}, {"turns", "drawn"}, {"colours", "drawn"}}}}, none);
+    const FilterStack again(il, {{d2, {{"keep", "include"}}}}, none);
+    const auto t2 = std::chrono::steady_clock::now();
+    CHECK(first.ranker() && again.ranker() && second.ranker());
+    if (!first.ranker() || !again.ranker() || !second.ranker()) return;
+    CHECK(first.ranker()->count() == again.ranker()->count());
+    CHECK(first.provenance() == again.provenance());
+    // (the drawn set is the variants' starting point: fewer as drawn than turned and inverted)
+    CHECK(second.ranker()->count() < first.ranker()->count());
+    // Two stacks from the kept pictures take less than the one that drew them (with room for a busy
+    // machine: drawing takes seconds, building from what is kept a small part of that).
+    const double drew = std::chrono::duration<double>(t1 - t0).count(), kept = std::chrono::duration<double>(t2 - t1).count();
+    CHECK(drew < 0.5 || kept < drew);
+}
+
+// T6-11: the voice bound pinned from both sides: two R:33554432 (2^24 ticks of the longest length)
+// are still allowed, as the comment in test_notes3_voice_bound says; one rest more is refused there.
+// (A larger length keeps the result to few unit vectors, so it stays small under parallel ctest.)
+void test_notes3_voice_bound_allowed()
+{
+    const Notes3Set set = make_notes3_set(48, 72, 4, 4, 8, 1, 120, {0});
+    CHECK((!throws([&] { (void)canonicalise_notes3("R:33554432 R:33554432", set, 4096); })));
+    const Notes3CanonResult r = canonicalise_notes3("R:33554432 R:33554432", set, 4096);
+    CHECK(r.events == 2);
+}
+
+// Review 6, group cli: tests for R6-CLI-4 and R6-CLI-8.
+// tools/cli/args.hpp is header-only (it includes draft.hpp, whose inline helpers need nothing from a
+// library), so test_core.cpp can take it with: #include "../tools/cli/args.hpp"
+// (or add tools/cli to sieve_tests' include folders). Nothing here needs sieve_locate.
+
+void test_cli_checked_numbers()
+{
+    using sieve::cli::parse_number;
+    using sieve::cli::parse_whole;
+    const double big = 3.0e38;
+    // R6-CLI-8: the whole string is read, and only finite numbers in range are taken.
+    CHECK(parse_number("0.8", "--temperature", 0, big, "0 or more") == 0.8);
+    CHECK(parse_number("0", "--temperature", 0, big, "0 or more") == 0.0);
+    CHECK(parse_number("1", "--top-p", 0, 1, "0 to 1") == 1.0);
+    CHECK(parse_number("12", "--bearing", 0, 359, "0 to 359") == 12.0);
+    CHECK(throws([] { parse_number("0.8x", "--temperature", 0, 3.0e38, "0 or more"); }));
+    CHECK(throws([] { parse_number("12abc", "--bearing", 0, 359, "0 to 359"); }));
+    CHECK(throws([] { parse_number("nan", "--temperature", 0, 3.0e38, "0 or more"); }));
+    CHECK(throws([] { parse_number("inf", "--temperature", 0, 3.0e38, "0 or more"); }));
+    CHECK(throws([] { parse_number("abc", "--temperature", 0, 3.0e38, "0 or more"); }));
+    CHECK(throws([] { parse_number("", "--temperature", 0, 3.0e38, "0 or more"); }));
+    CHECK(throws([] { parse_number("-0.5", "--repeat-penalty", 0, 3.0e38, "0 or more"); }));
+    CHECK(throws([] { parse_number("1.5", "--top-p", 0, 1, "0 to 1"); }));
+    CHECK(throws([] { parse_number("360", "--bearing", 0, 359, "0 to 359"); }));
+    CHECK(throws([] { parse_number("1e400", "--temperature", 0, 3.0e38, "0 or more"); }));
+    // The message names the option and the text it was given.
+    try
+    {
+        parse_number("0.8x", "--temperature", 0, big, "0 or more");
+        CHECK(false);
+    }
+    catch (const std::invalid_argument& e)
+    {
+        const std::string w = e.what();
+        CHECK(w.find("--temperature") != std::string::npos && w.find("'0.8x'") != std::string::npos);
+    }
+    // R6-CLI-4: --instruments is read with parse_whole(..., 127): 4294967296 no longer wraps to 0.
+    CHECK(parse_whole("0", "--instruments", 127) == 0);
+    CHECK(parse_whole("127", "--instruments", 127) == 127);
+    CHECK(throws([] { parse_whole("128", "--instruments", 127); }));
+    CHECK(throws([] { parse_whole("4294967296", "--instruments", 127); }));
+    CHECK(throws([] { parse_whole("99999999999999999999", "--instruments", 127); }));
+}
+
+
 void run_all(int argc, char** argv)
 {
     PART("spaces");
@@ -12646,6 +13426,23 @@ void run_all(int argc, char** argv)
         RUN(test_write_varint_bytes());
         PART("filters");
         RUN(test_review5_filters());
+        // Review 6's fixes (21 November 2026).
+        PART("text-sound");
+        RUN(test_alphabet_parts());
+        RUN(test_model_count_bound());
+        RUN(test_notes3_padded_total());
+        RUN(test_notes3_voice_bound_allowed());
+        RUN(test_cli_checked_numbers());
+        PART("models");
+        RUN(test_gltf_animation_floats_roof());
+        RUN(test_cipher_break_counts());
+        RUN(test_tokenizer_id_past_vocabulary());
+        RUN(test_number_files_unrank());
+        PART("fractals");
+        RUN(test_fractal_space_fast_paths());
+        RUN(test_fractal_drawn_kept());
+        PART("filters");
+        RUN(test_review6_filters());
     }
 }
 

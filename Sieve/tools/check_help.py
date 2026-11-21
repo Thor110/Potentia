@@ -30,7 +30,10 @@ HELPERS = {"cmd_check_binary": "check", "cmd_check_book": "check", "cmd_filters_
 FILES = {"diffuse.cpp": "diffuse", "ai.cpp": ("ai", "filters"),  # filters --line ai is in ai.cpp
          "train_cmd.cpp": "ai-train", "rope.cpp": ("rope", "mix"),  # sieve mix is in rope.cpp
          "tensors.cpp": "tensors", "cipher_cmd.cpp": "cipher", "chat.cpp": "chat", "site.cpp": "site",
-         "compress.cpp": "compress"}
+         "compress.cpp": "compress", "seeds.cpp": "seeds"}
+# Files of helpers that several commands call (the item lines, the lines' options): their options belong to some
+# page, as a helper's in tools/sieve_cli.cpp do.
+HELPER_FILES = ("items.cpp", "lines.cpp")
 
 
 def text(path):
@@ -83,6 +86,13 @@ def main():
         page = names[0]
         for k in sorted(keys - set().union(*(pages.get(n, set()) for n in names)) - shared):
             missing.append(f"sieve {page}: --{k} is read (tools/cli/{name}) but not on its help page")
+    for name in HELPER_FILES:
+        for k in sorted(set(READS.findall(text("tools/cli/" + name))) - anywhere - shared):
+            missing.append(f"--{k} is read (tools/cli/{name}) but on no help page")
+    # A file that reads options and is in neither list would go unchecked, so it is named.
+    for f in sorted((ROOT / "tools" / "cli").glob("*.cpp")):
+        if f.name not in FILES and f.name not in HELPER_FILES and READS.search(f.read_text(encoding="utf-8", errors="replace")):
+            missing.append(f"tools/cli/{f.name} reads options but is not in check_help.py's FILES or HELPER_FILES")
     for cmd in sorted(set(re.findall(r'a\.command == "([a-z-]+)"', cli))):
         if PAGE_OF.get(cmd, cmd) not in pages:
             missing.append(f"sieve {cmd} has no help page")

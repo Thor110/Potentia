@@ -46,16 +46,48 @@ BigUint NumberFiles::unrank(const BigUint& k) const
 {
     if (!(k < count_)) throw std::out_of_range("survivor number beyond the survivors");
     // The smallest v with more than k survivors in 0..v: between k and the last number.
-    BigUint lo = k, hi = size_;
-    hi -= BigUint(1);
+    BigUint target = k;
+    target.add_small(1);
+    BigUint last = size_;
+    last -= BigUint(1);
+    auto kept_through = [&](const BigUint& v) {
+        BigUint t = v;
+        t.add_small(1);
+        return kept_below(t);
+    };
+    // Signed files are rare, so step from v = k by the survivors still missing. The count rises by
+    // at most one a number, so a step never passes the answer, and a step that adds nothing is it.
+    BigUint v = k;
+    for (int step = 0; step < 8; ++step)
+    {
+        const BigUint kept = kept_through(v);
+        if (kept >= target) return v;
+        BigUint missing = target;
+        missing -= kept;
+        v += missing;
+    }
+    // Next to a block of signed files (every file opening with one signature) the steps crawl, so
+    // gallop from v (still at or below the answer) to a number past it, then halve the gap.
+    BigUint lo = v, hi;
+    for (BigUint stride(1);; stride <<= 1)
+    {
+        hi = lo;
+        hi += stride;
+        if (!(hi < last))
+        {
+            hi = last;
+            break;
+        }
+        if (kept_through(hi) >= target) break;
+        lo = hi;
+        lo.add_small(1);
+    }
     while (lo < hi)
     {
         BigUint mid = lo;
         mid += hi;
         mid >>= 1;
-        BigUint through = mid;
-        through.add_small(1);
-        if (kept_below(through) > k) hi = mid;
+        if (kept_through(mid) >= target) hi = mid;
         else
         {
             lo = mid;

@@ -757,7 +757,10 @@ void add_page_filters(std::vector<FilterSpec>& out)
     r.make = [own = r.name()](const FilterLine& l, const FilterValues& v, const FilterResources&) -> std::unique_ptr<Filter> {
         const uint32_t most = uint32_t(param_int(*find_filter(own), v, "longest"));
         const std::string prov = "longest=" + std::to_string(most);
-        if (auto dfa = run_dfa(l.base, most)) return make_dfa_filter(std::move(*dfa), l.length, prov);
+        // Built once for each base and setting and kept: the menu and the hallway build stacks often, and on
+        // ascii95 working it out took over a second each time (review 6).
+        const auto d = kept_dfa("two-symbol-run/" + std::to_string(l.base) + "/" + std::to_string(most), [&] { return run_dfa(l.base, most); });
+        if (d->has_value()) return make_dfa_filter(std::shared_ptr<const Dfa>(d, &**d), l.length, prov);
         return std::make_unique<RunFilter>(l.base, most, prov);
     };
     r.counts_as_on = [own = r.name()](const FilterLine& l, const FilterValues* v) -> std::string {

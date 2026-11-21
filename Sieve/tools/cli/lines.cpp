@@ -185,7 +185,7 @@ Line make_line(const Args& a)
                 const std::string one = list.substr(at, c == std::string::npos ? std::string::npos : c - at);
                 if (one.empty() || one.find_first_not_of("0123456789") != std::string::npos)
                     throw std::invalid_argument("--instruments is General MIDI programs, comma separated (e.g. 0,40)");
-                ins.push_back(uint32_t(std::stoul(one)));
+                ins.push_back(uint32_t(parse_whole(one, "--instruments", 127)));
                 if (c == std::string::npos) break;
                 at = c + 1;
             }

@@ -35,6 +35,8 @@
 #include "sieve/plugin.hpp"
 
 #include <algorithm>
+#include <cstdint>
+#include <cstring>
 #include <map>
 #include <tuple>
 #include <cmath>
@@ -42,7 +44,6 @@
 #include <optional>
 #include <stdexcept>
 #include <string>
-#include <unordered_map>
 
 namespace sieve {
 
@@ -189,22 +190,52 @@ bool accepting(const FigureRule& r, const std::string& s)
 std::optional<Dfa> figure_dfa2(const FigureRule& r, size_t most)
 {
     if (r.width == 0 || r.width > 250) return std::nullopt;
-    std::string start(kHead + r.width, '\0');
+    const size_t stride = kHead + r.width;
+    std::string start(stride, '\0');
     start[3] = r.border == Border::Any ? 0 : 1;
-    std::unordered_map<std::string, int32_t> id;
-    std::vector<std::string> keys;
+    // Every state is the same number of bytes, so the states found are kept end to end in one
+    // block, in the order found, and looked up through an open-addressed table of their numbers.
+    // A wide picture explores millions of states before it is refused, and a string and a map
+    // node for each took several times the memory.
+    std::vector<char> keys;
+    size_t found = 0;
+    std::vector<int32_t> slots(size_t(1) << 10, -1);
+    auto hash = [&](const char* k) {
+        uint64_t h = 1469598103934665603ull;
+        for (size_t i = 0; i < stride; ++i) h = (h ^ uint8_t(k[i])) * 1099511628211ull;
+        return size_t(h ^ (h >> 29));
+    };
+    auto place = [&](int32_t at) {
+        const size_t mask = slots.size() - 1;
+        size_t h = hash(keys.data() + size_t(at) * stride) & mask;
+        while (slots[h] >= 0) h = (h + 1) & mask;
+        slots[h] = at;
+    };
     auto get = [&](const std::string& k) {
-        const auto [it, added] = id.emplace(k, int32_t(keys.size()));
-        if (added) keys.push_back(k);
-        return it->second;
+        const size_t mask = slots.size() - 1;
+        for (size_t h = hash(k.data()) & mask;; h = (h + 1) & mask)
+        {
+            const int32_t at = slots[h];
+            if (at < 0) break;
+            if (std::memcmp(keys.data() + size_t(at) * stride, k.data(), stride) == 0) return at;
+        }
+        const int32_t at = int32_t(found++);
+        keys.insert(keys.end(), k.begin(), k.end());
+        if (found * 2 > slots.size())
+        {
+            slots.assign(slots.size() * 2, -1);
+            for (int32_t j = 0; j < int32_t(found); ++j) place(j);
+        }
+        else place(at);
+        return at;
     };
     Dfa d;
     d.base = 2;
     d.start = get(start);
-    for (size_t i = 0; i < keys.size(); ++i)
+    for (size_t i = 0; i < found; ++i)
     {
-        if (keys.size() > most) return std::nullopt;
-        const std::string s = keys[i];
+        if (found > most) return std::nullopt;
+        const std::string s(keys.data() + i * stride, stride);
         d.accept.push_back(accepting(r, s) ? 1 : 0);
         for (bool ink : {false, true})
         {

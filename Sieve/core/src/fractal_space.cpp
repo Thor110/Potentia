@@ -60,6 +60,7 @@ BigUint FractalSpace::Family::rules(size_t j, uint32_t r, bool any) const
 
 BigUint FractalSpace::Family::after_header(uint32_t r) const
 {
+    if (r < after.size()) return after[r]; // (kept by the constructor)
     BigUint total;
     for (uint32_t n = 1; n <= kFractalWordMost && kAxiomOverhead + n <= r; ++n) total += times(words[n], rules(0, r - kAxiomOverhead - n, false));
     return total;
@@ -791,14 +792,31 @@ FractalSpace::FractalSpace(uint32_t longest) : longest_(longest)
         const size_t m = f.rule_symbols.size();
         f.ways.assign(m + 1, std::vector<BigUint>(longest + 1));
         f.ways[m][0] = BigUint(1);
+        // ways[j][r] = ways[j + 1][r] + S(r), where S(r) is the sum over n = 1 .. 64 of s^n x
+        // ways[j + 1][r - 8 - n] (s the symbols, 8 a rule line's own characters). S is kept as a
+        // sliding window rather than summed afresh: S(r) = s x S(r - 1) + s x W[r - 9] - s^65 x
+        // W[r - 73], with W = ways[j + 1]. The numbers are exactly those of the 64-term sum.
+        const uint32_t s = uint32_t(f.symbols.size());
+        BigUint s_past = f.words[kFractalWordMost]; // s^65: the term that leaves the window
+        s_past.mul_small(s);
         for (size_t j = m; j-- > 0;)
+        {
+            const std::vector<BigUint>& w = f.ways[j + 1];
+            BigUint window;
             for (uint32_t r = 0; r <= longest; ++r)
             {
-                BigUint v = f.ways[j + 1][r];
-                for (uint32_t n = 1; n <= kFractalWordMost && kRuleOverhead + n <= r; ++n)
-                    if (!f.ways[j + 1][r - kRuleOverhead - n].is_zero()) v += times(f.words[n], f.ways[j + 1][r - kRuleOverhead - n]);
+                window.mul_small(s);
+                if (r >= kRuleOverhead + 1) window.add_mul_small(w[r - kRuleOverhead - 1], s);
+                if (r >= kRuleOverhead + kFractalWordMost + 1 && !w[r - kRuleOverhead - kFractalWordMost - 1].is_zero())
+                    window -= times(s_past, w[r - kRuleOverhead - kFractalWordMost - 1]);
+                BigUint v = w[r];
+                v += window;
                 f.ways[j][r] = std::move(v);
             }
+        }
+        // Every axiom and its rules after a header, by length: asked for again and again.
+        f.after.clear();
+        for (uint32_t r = 0; r <= longest; ++r) f.after.push_back(f.after_header(r));
     };
     // (each in the order of its character codes)
     std::string digits_letters = "0123456789abcdefghijklmnopqrstuvwxyz";
@@ -956,6 +974,15 @@ std::string FractalSpace::body_at(const Family& f, uint32_t r, BigUint i) const
     // Its rules, symbol by symbol: a rule for it first (the shorter word first), then none.
     for (size_t j = 0; j < f.rule_symbols.size(); ++j)
     {
+        // The rulesets with a rule for this symbol number ways[j][r] - ways[j + 1][r] in all (the
+        // recurrence that builds `ways`), so a place past them all is skipped at once.
+        BigUint with = f.ways[j][r];
+        with -= f.ways[j + 1][r];
+        if (i >= with)
+        {
+            i -= with;
+            continue;
+        }
         for (uint32_t n = 1; n <= kFractalWordMost && kRuleOverhead + n <= r; ++n)
         {
             const BigUint rest = f.rules(j + 1, r - kRuleOverhead - n, true);
@@ -1090,8 +1117,9 @@ BigUint FractalSpace::body_index(const Family& fam, uint32_t r, const Fractal& f
     {
         if (f.rules[next].first != fam.rule_symbols[j])
         {
-            // (no rule for it: after every ruleset with one)
-            for (uint32_t n = 1; n <= kFractalWordMost && kRuleOverhead + n <= r; ++n) index += times(fam.words[n], fam.rules(j + 1, r - kRuleOverhead - n, true));
+            // (no rule for it: after every ruleset with one, which number ways[j][r] - ways[j + 1][r])
+            index += fam.ways[j][r];
+            index -= fam.ways[j + 1][r];
             continue;
         }
         const std::string& w = f.rules[next].second;

@@ -858,12 +858,23 @@ def run(cmd):
     return p.stdout.decode("utf-8", "replace").splitlines()
 
 
+def program(path):
+    """The program at path as the CI steps find it: the path itself, with .exe, or in the Release folder beside it
+    (a Visual Studio build's layout). A program found nowhere ends the check with one line saying where it looked."""
+    head, name = os.path.split(path)
+    tries = [path, path + ".exe", os.path.join(head, "Release", name + ".exe")]
+    for t in tries:
+        if os.path.isfile(t):
+            return t
+    sys.exit(f"check_formats.py: no program found at {', '.join(tries)}")
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
-    sieve = sys.argv[1]
-    hallway = sys.argv[2] if len(sys.argv) > 2 and not os.path.isdir(sys.argv[2]) else None
+    sieve = program(sys.argv[1])
+    hallway = program(sys.argv[2]) if len(sys.argv) > 2 and not os.path.isdir(sys.argv[2]) else None
     work = sys.argv[-1] if len(sys.argv) > 2 and os.path.isdir(sys.argv[-1]) else "."
     here = os.path.dirname(os.path.abspath(__file__))
     bad = 0

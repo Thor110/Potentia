@@ -5,6 +5,7 @@
 #include "cli/filter_config.hpp"
 #include "cli/locate.hpp"
 #include "sieve/digit_histogram.hpp"
+#include "sieve/hex.hpp"
 #include "sieve/mix.hpp"
 
 #include <algorithm>
@@ -171,10 +172,7 @@ std::vector<uint8_t> place_bytes(const std::string& hex, uint32_t width)
 
 std::string place_hex(std::span<const uint8_t> bytes)
 {
-    static const char k[] = "0123456789abcdef";
-    std::string h;
-    for (const uint8_t b : bytes) h += {k[b >> 4], k[b & 15]};
-    return h.empty() ? std::string("0") : h;
+    return bytes.empty() ? std::string("0") : sieve::hex_of(bytes);
 }
 
 std::vector<ItemLine> item_lines(const Args& a, bool with_ai)
@@ -409,9 +407,17 @@ void use_item_maker()
         {
             // v7: a coded place (digit-histogram-v1), its bytes in hex after the h.
             if (!line->ai) throw std::runtime_error("manifest: a coded place on a line that has no coding: " + spec);
+            // (Whole bytes of hex: an odd last digit was dropped here, and a stray character threw a
+            // bare "stoul". Review 6, CLI-7.)
             const std::string h = address.substr(1);
+            if (h.size() % 2) throw std::runtime_error("manifest: a coded place is not whole bytes: " + address.substr(0, 40));
             std::vector<uint8_t> code;
-            for (size_t i = 0; i + 1 < h.size(); i += 2) code.push_back(uint8_t(std::stoul(h.substr(i, 2), nullptr, 16)));
+            for (size_t i = 0; i < h.size(); i += 2)
+            {
+                const int hi = sieve::hex_digit_value(h[i]), lo = sieve::hex_digit_value(h[i + 1]);
+                if (hi < 0 || lo < 0) throw std::runtime_error("manifest: a coded place is not hex: " + address.substr(0, 40));
+                code.push_back(uint8_t(hi * 16 + lo));
+            }
             const std::string file = line->ai->safetensors_of(ai_digits_of_code(*line->ai, code));
             return std::vector<uint8_t>(file.begin(), file.end());
         }

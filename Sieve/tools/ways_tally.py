@@ -157,6 +157,9 @@ def main():
         except SystemExit as ex:  # (the oracle refuses what it cannot read: said, and the rest goes on)
             unread.append(f"{sp}: {ex}")
             continue
+        except (ValueError, IndexError, UnicodeDecodeError, LookupError) as ex:  # (a listing this script cannot take apart)
+            unread.append(f"{sp}: its listing could not be read ({type(ex).__name__}: {ex})")
+            continue
         es = entries(info)
         codes, adds_up = own_codes(info, es)
         if not adds_up:

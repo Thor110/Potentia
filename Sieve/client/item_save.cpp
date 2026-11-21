@@ -27,6 +27,7 @@
 #include <filesystem>
 #include <fstream>
 #include <set>
+#include <stdexcept>
 #include <string>
 
 namespace hallway::hall {
@@ -148,6 +149,8 @@ std::string Hallway::prepare_save()
         name = (title.empty() ? std::string("sieve-") + media_name(media()) + (where.empty() ? "" : "-" + where) : title) + ext;
     }
     save_item_ = bk; // what F was pressed on, whatever is in hand when the dialog answers
+    save_line_ = li_;
+    save_mode_ = mode_;
     save_ext_ = ext;
     // An item of the image, video or audio line can be saved in other formats through ffmpeg.
     save_formats_.clear();
@@ -292,6 +295,10 @@ void Hallway::item_save_poll()
     }();
     try
     {
+        // Everything below but a file made already reads the item through the line you are on, so
+        // after a door (or a change of address mode) it would write the wrong kind of file.
+        if (!blob && (li_ != save_line_ || mode_ != save_mode_))
+            throw std::runtime_error("the item's line was left before the save dialog answered; pick it up again and save it there");
         if (withheld(bk)) throw cli::VaultWithheld("withheld by the vault");
         if (blob) // a view's picture or title, made when F was pressed
         {

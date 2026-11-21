@@ -29,4 +29,7 @@ if [ -n "$base" ] && [ -d "$base" ]; then
 fi
 cmake -S . -B build-portable -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-DSIEVE_BIGUINT_PORTABLE" -DSIEVE_BUILD_CLIENT=OFF "${fetched[@]}"
 cmake --build build-portable --target sieve_tests --parallel
-./build-portable/sieve_tests tests | tail -1 | grep -q ", 0 failures"
+# The suite's parts run side by side, as in step 01 (SIEVE_CI_JOBS sets how many at once); only
+# the core-* tests are asked for, as the other tests' programs are not built here.
+jobs="${SIEVE_CI_JOBS:-$(nproc 2> /dev/null || getconf _NPROCESSORS_ONLN 2> /dev/null || echo 2)}"
+ctest --test-dir build-portable --output-on-failure -j "$jobs" -R '^core-'

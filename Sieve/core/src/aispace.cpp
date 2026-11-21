@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
 #include <functional>
 #include <stdexcept>
@@ -219,6 +220,13 @@ std::string AiSpace::tokenizer_json()
 
 std::optional<AiSpace::Digits> AiSpace::digits_of_safetensors(std::string_view file) const
 {
+    // The header's length is read first, and a header past 16 MiB is not this line's (a real one is a
+    // few hundred bytes a tensor): parsing JSON takes about 75 bytes of memory a byte, so a file
+    // whose header claims all of it is not parsed at all.
+    if (file.size() < 8) return std::nullopt;
+    uint64_t header_bytes = 0;
+    for (int i = 7; i >= 0; --i) header_bytes = (header_bytes << 8) | uint8_t(file[size_t(i)]);
+    if (header_bytes > (uint64_t(16) << 20)) return std::nullopt;
     safetensors::Header h;
     try
     {

@@ -626,11 +626,8 @@ SDL_Texture* Hallway::item_face(int64_t dt, uint32_t slot, bool ask, bool& asked
     }
     const int64_t place = key + face_shift_ * per;
     if (!ask || face_pending_.count(place)) return nullptr;
-    const Book& b = book(dt, slot);
-    if (effective_mode() == FilterMode::Hide && !b.passes) return nullptr; // it is not on the shelf
-    if (effective_mode() == FilterMode::Excluded && b.passes) return nullptr; // nor, here, is a survivor
-    if (b.withheld) return nullptr; // the vault: never drawn
-    Painter paint = face_painter(b);
+    if (!face_shown(dt, slot)) return nullptr; // not on the shelf (Hide, Excluded), or the vault's: never drawn
+    Painter paint = face_painter(book(dt, slot));
     if (!paint) return nullptr;
     start_face_workers();
     {
@@ -694,7 +691,10 @@ void Hallway::draw_item_faces(const bool* visible, int back, int ahead)
 
     const Uint64 start = SDL_GetTicksNS();
     const Uint64 until = start + Uint64(face_ms_per_frame() * 1e6);
-    collect_faces(until);
+    {
+        sieve::cli::timings::Scope timed("hallway.draw.collect"); // the pictures drawn meanwhile, made textures
+        collect_faces(until);
+    }
     // The workers are kept a little ahead, not given the whole field at once, so that what
     // they draw next is still what is nearest when they get to it.
     const size_t keep_ahead = 2 * std::max<size_t>(1, face_workers_.size());
@@ -728,7 +728,9 @@ void Hallway::draw_item_faces(const bool* visible, int back, int ahead)
             Vec3 f[4];
             picture_face(float(w.dt) * kTile, bs.side, bs.row, bs.col, rect.bottom, rect.top, rect.half_width, f, sizes_vary());
             const float sw = screen_width(f);
-            if (sw > 1.25f * float(line_px_))
+            // Only an item that is on the shelf and not held back by the vault gets one: the
+            // same test as item_face, or hidden and withheld items would be drawn up close.
+            if (sw > 1.25f * float(line_px_) && face_shown(w.dt, w.slot))
             {
                 ++near;
                 int level = 2 * line_px_;
@@ -769,7 +771,24 @@ void Hallway::draw_item_faces(const bool* visible, int back, int ahead)
         if ((t >= -face_rooms() && t <= face_rooms()) || !visible[t + back]) continue;
         const uint32_t books = books_in_tile(t);
         for (uint32_t k = 0; k < books; ++k)
-            if (auto it = faces_.find(int64_t(k)); it != faces_.end() && it->second.tex) draw(it->second.tex, t, k);
+        {
+            const auto it = faces_.find(int64_t(k));
+            if (it == faces_.end() || !it->second.tex) continue;
+            // Only where the far item itself is on the shelf and not withheld; and only where its
+            // display could be on screen, so that items out of sight are not worked out for this.
+            const BookSlot bs = BookSlot::of(t, k);
+            Vec3 f[4];
+            picture_face(float(t) * kTile, bs.side, bs.row, bs.col, rect.bottom, rect.top, rect.half_width, f, sizes_vary());
+            Vec3 lo = f[0], hi = f[0];
+            for (int i = 1; i < 4; ++i)
+            {
+                lo = {std::min(lo.x, f[i].x), std::min(lo.y, f[i].y), std::min(lo.z, f[i].z)};
+                hi = {std::max(hi.x, f[i].x), std::max(hi.y, f[i].y), std::max(hi.z, f[i].z)};
+            }
+            if (!cam_.box_visible(lo, hi)) continue;
+            if (!face_shown(t, k)) continue;
+            draw(it->second.tex, t, k);
+        }
     }
 }
 

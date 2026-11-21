@@ -806,7 +806,11 @@ void add_picture_filters(std::vector<FilterSpec>& out)
         const std::string scope = param_value(spec, v, "scope");
         const std::string prov = "colours=" + std::to_string(k) + (l.kind == "video" ? " scope=" + scope : "");
         const uint32_t sc = scope == "frame" && l.frames > 1 ? l.width * l.height : l.length;
-        if (auto dfa = palette_dfa(l.base, l.length, sc, uint32_t(k))) return make_dfa_filter(std::move(*dfa), l.length, prov);
+        // Built once for each shape and setting and kept, as the stacks are built often (review 6).
+        const auto d = kept_dfa("palette-size/" + std::to_string(l.base) + "/" + std::to_string(l.length) + "/" + std::to_string(sc) + "/" +
+                                    std::to_string(k),
+                                [&] { return palette_dfa(l.base, l.length, sc, uint32_t(k)); });
+        if (d->has_value()) return make_dfa_filter(std::shared_ptr<const Dfa>(d, &**d), l.length, prov);
         return std::make_unique<PaletteSize>(l, uint32_t(k), scope == "frame", prov);
     };
     // An automaton where every setting's would be small enough on this line: all its colours, and on
@@ -849,9 +853,11 @@ void add_picture_filters(std::vector<FilterSpec>& out)
     bo.counts_as = "automaton";
     bo.picks_a_kind = true; // (4 of 10 real pictures at 10 x 10 pass: a kind, not noise)
     bo.make = [](const FilterLine& l, const FilterValues&, const FilterResources&) -> std::unique_ptr<Filter> {
-        auto d = border_dfa(l.base, l.width, l.height);
-        if (!d) throw std::invalid_argument("border-v1: past what its automaton holds on this picture");
-        return make_dfa_filter(std::move(*d), l.length, "");
+        // Built once for each shape and kept, as the stacks are built often (review 6).
+        const auto d = kept_dfa("border/" + std::to_string(l.base) + "/" + std::to_string(l.width) + "/" + std::to_string(l.height),
+                                [&] { return border_dfa(l.base, l.width, l.height); });
+        if (!d->has_value()) throw std::invalid_argument("border-v1: past what its automaton holds on this picture");
+        return make_dfa_filter(std::shared_ptr<const Dfa>(d, &**d), l.length, "");
     };
     out.push_back(bo);
 

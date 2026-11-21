@@ -32,6 +32,14 @@ out.mkdir(parents=True, exist_ok=True)
 rng = random.Random(a.seed)
 
 PARAM = re.compile(rb"(mix[4tn]|W1|R1|M4|C2|B\d+|F80|I\d+x\d)")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "reference"))
+import sieve_ref as ref  # noqa: E402  (a .sieve's number read back to its manifest, where the parameters are text)
+
+
+def as_number(manifest):
+    """The .sieve bytes of a manifest: its place on the binary line (binary-v1), most significant byte first."""
+    v = ref.binary_index(manifest)
+    return v.to_bytes((v.bit_length() + 7) // 8, "big")
 
 
 def damage(b):
@@ -53,14 +61,23 @@ def damage(b):
     elif k == 5:
         i = pos(); del b[i]; what = f"deleted at {i}"
     else:  # a parameter of the mixing written differently (W1 to W2, B16 to B30, ...)
-        hits = [m for m in PARAM.finditer(bytes(b))]
+        # The parameters are text in the manifest, not in the number a .sieve holds (each of its bytes is about one
+        # more than the manifest's), so the manifest is changed and written back as its number. The other kinds
+        # above damage the number itself, so that its layer is tested too.
+        raw = ref.instructions_bytes(bytes(b))
+        numbered = raw != bytes(b)
+        m_b = bytearray(raw)
+        head = min(len(m_b), 400)
+        hits = [m for m in PARAM.finditer(raw)]
         if not hits:
-            i = pos(); b[i] ^= 0xFF; what = f"inverted at {i}"
+            i = rng.randrange(head) if rng.random() < 0.5 else rng.randrange(len(m_b))
+            m_b[i] ^= 0xFF; what = f"inverted at {i} of the manifest"
         else:
             m = rng.choice(hits); s, e = m.span()
-            i = rng.randrange(s, e); old = b[i]
-            b[i] = rng.choice(b"0123456789WRMCBFIXx ")
-            what = f"parameter {m.group().decode(errors='replace')} at {i}: {chr(old)} to {chr(b[i])}"
+            i = rng.randrange(s, e); old = m_b[i]
+            m_b[i] = rng.choice(b"0123456789WRMCBFIXx ")
+            what = f"parameter {m.group().decode(errors='replace')} at {i} of the manifest: {chr(old)} to {chr(m_b[i])}"
+        return (as_number(bytes(m_b)) if numbered else bytes(m_b)), what
     return bytes(b), what
 
 

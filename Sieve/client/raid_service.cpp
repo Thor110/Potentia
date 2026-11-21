@@ -122,11 +122,28 @@ std::string ensure_key(const AppSettings& s, const fs::path& settings_path, bool
     std::error_code ec;
     if (fs::exists(p, ec)) return "";
     if (!p.parent_path().empty()) fs::create_directories(p.parent_path(), ec);
+    // The file is made empty and closed to its owner first, and the key written only then, so it is
+    // never readable by others on this machine, not even for a moment. (On Windows the permission
+    // is only the read-only flag, and the file keeps the profile folder's access list.) A file left
+    // behind by a failure is removed, so the next attempt makes a new key rather than reading none.
+    auto fail = [&p](const std::string& why) {
+        std::error_code e;
+        fs::remove(p, e);
+        return why;
+    };
+    {
+        std::ofstream empty(p, std::ios::binary);
+        empty.close();
+        if (!empty) return fail("cannot write " + sieve::u8(p));
+    }
+    fs::permissions(p, fs::perms::owner_read | fs::perms::owner_write, ec);
+#ifndef _WIN32
+    if (ec) return fail("cannot make " + sieve::u8(p) + " readable by its owner alone (" + ec.message() + "), so no key was written there");
+#endif
     std::ofstream out(p, std::ios::binary);
     out << sieve::seal_key_text(sieve::new_seal_key());
     out.close();
-    if (!out) return "cannot write " + sieve::u8(p);
-    fs::permissions(p, fs::perms::owner_read | fs::perms::owner_write, ec);
+    if (!out) return fail("cannot write " + sieve::u8(p));
     if (made) *made = true;
     return "";
 }

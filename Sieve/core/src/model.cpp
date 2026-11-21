@@ -181,6 +181,10 @@ void CharModel::finish()
             const auto [s, n_s] = c.counts[j];
             if (s >= N || n_s == 0 || (j && s <= last)) throw std::runtime_error("model file: bad count list");
             last = s;
+            // Checked before each addition, so that counts summing past 2^64 cannot wrap the
+            // total back under the bound. n stays below 2^32 here, so the sum cannot overflow.
+            if (n_s >= (uint64_t(1) << 32) || n + n_s + N >= (uint64_t(1) << 32))
+                throw std::runtime_error("model file: a context count is too large");
             n += n_s;
         }
         if (n + N >= (uint64_t(1) << 32)) throw std::runtime_error("model file: a context count is too large");

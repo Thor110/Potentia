@@ -35,13 +35,24 @@ struct BitsOut
 std::vector<uint8_t> tiff_lzw_encode(const uint8_t* p, size_t n)
 {
     // The table: (string's code, next byte) to its code, -1 for none; the slots used, to empty it.
-    std::vector<int16_t> table(size_t(kCodeMax + 1) * 256, -1);
-    std::vector<uint32_t> used;
-    used.reserve(kCodeMax);
+    // (Kept for the thread and emptied on every way out, so each call does not fill 2 MiB afresh: a
+    // TIFF of one row a strip asked for it once a strip, several times over. Review 6, P6.)
+    thread_local std::vector<int16_t> table;
+    thread_local std::vector<uint32_t> used;
+    if (table.empty())
+    {
+        table.assign(size_t(kCodeMax + 1) * 256, -1);
+        used.reserve(kCodeMax);
+    }
     auto empty = [&] {
         for (const uint32_t u : used) table[u] = -1;
         used.clear();
     };
+    struct Emptied
+    {
+        decltype(empty)& f;
+        ~Emptied() { f(); }
+    } emptied{empty};
     BitsOut o;
     int width = 9, max_code = 511, free_code = kFirst;
     int64_t incount = 0, outcount = 0, checkpoint = kCheckGap, ratio = 0;

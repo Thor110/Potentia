@@ -159,6 +159,7 @@ std::vector<uint32_t> Ranker::unrank(const BigUint& k0) const
     const uint32_t L = length(), B = base();
     std::vector<uint32_t> u(L);
     std::vector<Run> runs;
+    BigUint all; // n times a run's length, worked out again for each run in the same memory
     State s = start();
     for (uint32_t i = 0; i < L; ++i)
     {
@@ -181,7 +182,8 @@ std::vector<uint32_t> Ranker::unrank(const BigUint& k0) const
                 k -= n;
                 continue;
             }
-            const BigUint all = BigUint::mul(n, BigUint(run.n));
+            all.set_zero();
+            all.add_mul_small(n, run.n);
             if (k < all)
             {
                 BigUint q, r;
@@ -223,9 +225,9 @@ BigUint Ranker::rank(std::span<const uint32_t> unit) const
         StepCounts counts(below.size());
         for (const auto& [t, n] : below)
         {
-            const BigUint& c = counts.get(*this, t, L - i - 1);
-            if (n == 1) k += c;
-            else k += BigUint::mul(c, BigUint(n));
+            // n counts symbols below unit[i] < base(), so it fits a uint32_t, and the product is
+            // added in place without building it.
+            k.add_mul_small(counts.get(*this, t, L - i - 1), uint32_t(n));
         }
         s = next(s, unit[i]);
         if (s == kDead) throw std::invalid_argument("unit is not a survivor");
@@ -452,7 +454,10 @@ std::shared_ptr<const Dfa> merge_plugins(const std::vector<const Filter*>& filte
     std::lock_guard<std::mutex> lock(g_merged_mx);
     const double bytes = dfa_bytes(*d);
     const double room = filter_memory() * merge_cache_share();
-    if (g_merged_bytes + bytes > room) // (also when the share or the filter memory was lowered)
+    // What is kept is cleared only to make room for this merge, or when the share or the filter
+    // memory was lowered under it. A merge too large to keep clears nothing: throwing the rest out
+    // would free nothing it needs.
+    if (bytes <= room ? g_merged_bytes + bytes > room : g_merged_bytes > room)
     {
         g_merged.clear(); // older stacks' merges and tables: made again if they are asked for
         g_tables_kept.clear();
@@ -535,7 +540,10 @@ std::shared_ptr<const DfaRanker> shared_table(const std::string& merge_key, cons
     g_tabling.erase(merge_key); // (as g_merging's: a thread still waiting holds its own copy of the mutex)
     const double bytes = DfaRanker::table_bytes(d->states(), d->base, length);
     const double room = filter_memory() * merge_cache_share();
-    if (g_merged_bytes + bytes > room)
+    // As in merge_plugins: cleared only to make room for this table, or when the room was lowered.
+    // A table too large to keep leaves what is kept alone, the merge it was just counted from
+    // among it.
+    if (bytes <= room ? g_merged_bytes + bytes > room : g_merged_bytes > room)
     {
         g_merged.clear(); // what was kept before: made again if it is asked for
         g_tables_kept.clear();

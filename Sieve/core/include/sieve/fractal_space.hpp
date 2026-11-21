@@ -118,6 +118,7 @@ private:
         std::vector<std::vector<BigUint>> ways;  // [rule_symbols.size() + 1][longest + 1]
         BigUint rules(size_t j, uint32_t r, bool any) const; // as ways, one rule at least unless `any`
         BigUint after_header(uint32_t r) const;  // an axiom and its rules in exactly r characters
+        std::vector<BigUint> after;              // after_header(r) for r = 0 .. longest, worked out once
     };
     // v2's L-system lines of one shape: angles of one width (and scales of one width), each line's
     // rulesets of one length as many as every other's in it.

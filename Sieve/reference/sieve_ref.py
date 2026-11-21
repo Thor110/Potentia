@@ -1218,6 +1218,10 @@ class Model:
                 s, v = item.split(":")
                 counts[int(s)] = int(v)
             total = sum(counts)
+            # The C++ reader keeps the sum in 64 bits and refuses it at 2^32 with the alphabet added; the same
+            # bound here makes both readers refuse the same files rather than build different tables.
+            if total + self.n >= 1 << 32:
+                sys.exit(f"{path}: model file: a context count is too large")
             if not ctx:
                 a, d = [x + 1 for x in counts], total + self.n
             else:
@@ -6256,6 +6260,9 @@ def parse_plugin(text):
         elif k in ("class", "states", "start", "accept", "t", "for", "done") or (head["v2"] and k in ("if", "else", "fi")):
             body.append((n, toks))
             if k in ("for", "if"):
+                # (as the C++: its compile calls itself a block deep, so the nesting is bounded)
+                if len(stack) >= 256:
+                    raise PluginError(f"line {n}: for and if blocks are nested more than 256 deep")
                 stack.append(k)
             if k == "done":
                 if not stack or stack[-1] != "for":
@@ -6371,7 +6378,13 @@ def compile_plugin(head, body, values, base, notes=None):
     if star:
         classes[star] = [d for d in range(base) if d not in owner]
 
-    state = {"N": None, "start": None, "next": None, "accept": None}
+    state = {"N": None, "start": None, "next": None, "accept": None, "cells": 0}
+
+    def charge(cells, n):
+        # The cells written, as the C++ counts them (a t line's symbols, an accept range's states).
+        state["cells"] += cells
+        if state["cells"] > 400_000_000:
+            raise PluginError(f"line {n}: the plugin writes too many cells (over 400 million)")
 
     def st(tok, n):
         v = _plugin_num(tok, env, n, v2)
@@ -6393,13 +6406,16 @@ def compile_plugin(head, body, values, base, notes=None):
                 for t in toks[1:]:
                     r = _split_range(t[0])
                     if r:
-                        for s in range(st((r[0], False), n), st((r[1], False), n) + 1):
+                        lo, hi = st((r[0], False), n), st((r[1], False), n)
+                        charge(max(0, hi - lo + 1), n)
+                        for s in range(lo, hi + 1):
                             state["accept"][s] = True
                     else:
                         state["accept"][st(t, n)] = True
             elif k == "t":
                 a, b = st(toks[1], n), st(toks[3], n)
                 syms = classes[toks[2][0]] if not toks[2][1] and toks[2][0] in classes else sorted(item(toks[2], n))
+                charge(len(syms), n)
                 for c in syms:
                     cur = state["next"][a][c]
                     if cur != -1 and cur != b:
@@ -7012,45 +7028,60 @@ def cmd_manifest(args):
     if os.path.isfile(root):
         # A single file: as a folder holding just it, the root named after the file (§12.2).
         data = open(root, "rb").read()
-        entries, files, total = [(os.path.basename(root), data)], 1, len(data)
-    for here, dirs, names in ([] if os.path.isfile(root) else os.walk(root, followlinks=False)):
+        name = os.fsencode(os.path.basename(root))
+        if any(c < 0x20 or c == 0x7F for c in name):
+            sys.exit("a name with a control character (a tab, a line break...) in it cannot be listed: "
+                     + name.decode("utf-8", "backslashreplace"))
+        entries, files, total = [(name, data)], 1, len(data)
+    def listed(full):
+        # The path relative to the root as the C++ lists it: its raw bytes with '/', and refused if it holds a
+        # control character, since a tab or a line break would break the listing's line (§12.2).
+        rel = os.path.relpath(full, broot).replace(os.fsencode(os.sep), b"/")
+        if any(c < 0x20 or c == 0x7F for c in rel):
+            sys.exit("a path with a control character (a tab, a line break...) in it cannot be listed: "
+                     + rel.decode("utf-8", "backslashreplace"))
+        return rel
+    broot = os.fsencode(root)  # walked as bytes, so that a name that is not UTF-8 is listed as its bytes
+    for here, dirs, names in ([] if os.path.isfile(root) else os.walk(broot, followlinks=False)):
         for d in list(dirs):
             full = os.path.join(here, d)
             if os.path.islink(full):
                 dirs.remove(d)
                 continue
-            entries.append((os.path.relpath(full, root).replace(os.sep, "/") + "/", None))
+            entries.append((listed(full) + b"/", None))
         for n in names:
             full = os.path.join(here, n)
             if os.path.islink(full) or not os.path.isfile(full):
                 continue
             data = open(full, "rb").read()
-            entries.append((os.path.relpath(full, root).replace(os.sep, "/"), data))
+            entries.append((listed(full), data))
             files += 1
             total += len(data)
-    entries.sort(key=lambda e: e[0].encode("utf-8"))
+    entries.sort(key=lambda e: e[0])
     if args.addresses:
         bad = 0
         for path, data in entries:
             if data is None:
                 continue
             want = format(binary_index(data), "x")
-            got = open(os.path.join(args.addresses, path + ".hex")).read().strip()
+            got = open(os.path.join(os.fsencode(args.addresses), path + b".hex"), "rb").read().strip().decode()
             if got != want:
                 bad += 1
-                print(f"address mismatch: {path}", file=sys.stderr)
+                print(f"address mismatch: {path.decode('utf-8', 'backslashreplace')}", file=sys.stderr)
         sys.exit(1 if bad else 0)
     v2 = args.with_addresses  # every file's binary-v1 address beside its hash
     v3 = args.with_contents   # an installer's manifest: the listing, then every file's bytes in order
-    out = [f"sieve-manifest-v{3 if v3 else 2 if v2 else 1}", f"root {os.path.basename(root)}", f"files {files}", f"bytes {total}"]
+    # The lines are bytes, so that a path that is not UTF-8 is written as the bytes the C++ writes.
+    out = [f"sieve-manifest-v{3 if v3 else 2 if v2 else 1}".encode(), b"root " + os.fsencode(os.path.basename(root)),
+           f"files {files}".encode(), f"bytes {total}".encode()]
     for path, data in entries:
         if data is None:
-            out.append(f"d\t{path}")
+            out.append(b"d\t" + path)
         else:
             addr = f"{format(binary_index(data), 'x')}\t" if v2 else ""
-            out.append(f"f\t{len(data)}\t{hashlib.sha256(data).hexdigest()}\t{addr}{path}")
-    out.append("end")
-    sys.stdout.buffer.write(("\n".join(out) + "\n").encode("utf-8"))
+            out.append(f"f\t{len(data)}\t{hashlib.sha256(data).hexdigest()}\t{addr}".encode() + path)
+    out.append(b"end")
+    sys.stdout.buffer.write(b"\n".join(out) + b"\n")
     if v3:
         for _, data in entries:
             if data is not None:
@@ -8219,10 +8250,11 @@ def cmd_unpack_v7(args, data):
             continue
         if r[0] in ("sk", "skm"):  # v21: the skeleton read and checked; made again where it is bytes and data alone
             _, skel, size = r
-            if r[0] == "skm" and any(k in remakes and remakes[k][0] in ("jbr", "pmp") for k in members if members[k] == i):
+            mine = under.get(files[i][0], [])  # its members, as the listing check above took them, in order
+            if r[0] == "skm" and any(k in remakes and remakes[k][0] in ("jbr", "pmp") for k in mine):
                 unchecked.add(i)  # (v34 draft: a member a JPEG as its brunsli form, or an MP3 as packMP3's, not made here, so neither is its archive)
                 continue
-            inner = got[i] + b"".join(got[k] for k in sorted(members) if members[k] == i) if r[0] == "skm" else got[i]  # v31: its members after it
+            inner = got[i] + b"".join(got[k] for k in mine) if r[0] == "skm" else got[i]  # v31: its members after it
             made = skeleton_remake(inner, skel, files[i][0])
             if made is None:
                 unchecked.add(i)
@@ -8265,7 +8297,7 @@ def cmd_unpack_v7(args, data):
     for i, r in remakes.items():  # (v33 draft) each text with its spans made again from its skeleton and members
         if r[0] != "spn":
             continue
-        mine = [k for k in sorted(members) if members[k] == i]
+        mine = under.get(files[i][0], [])  # its members, as the listing check took them, in order
         if any(k in unchecked for k in mine):
             unchecked.add(i)  # (a JPEG among them not made here, so neither is the text)
             continue

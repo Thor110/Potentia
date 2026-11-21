@@ -109,7 +109,9 @@ for f in format-actions-v1:135 format-actions-v1:195 format-save-v1:89 format-sa
   diff plugin.oracle plugin.engine
 done
 $S filters --plugin ../data/filters/format-actions-v1.sfilter --length 195 | tr -d '\r' | grep -c "^survivors  810544624661213367964996895060815354972889892659483948276203088055391907479552$" > /dev/null
-python ../tools/check_formats.py "$S" ../build/hallway . | tr -d '\r' > formats.txt
+HW=../build/hallway
+[ -f ../build/Release/hallway.exe ] && HW=../build/Release/hallway.exe
+python ../tools/check_formats.py "$S" "$HW" . | tr -d '\r' > formats.txt
 $S filters --plugin ../data/filters/format-world-v2.sfilter --length 33 | tr -d '\r' | grep -c "^survivors  940$" > /dev/null
 # The fractal dimension's line (IDEAS 19.191, 19.235): at 44 characters, the shortest, every L-system of
 # one digit's angle, one symbol's axiom and one rule of one symbol: 9 x 57 x 52 x 57.
@@ -1761,9 +1763,8 @@ if grep -q "^zlib " z34v33.txt; then exit 1; fi
 # MP3 (v34 draft, 8 November 2026, Edward: "lets focus on making the decoder safe for MP3"):
 # tests/mp3/tone.mp3 (two sine tones, LAME) carried as packMP3 codes it ("pmp <inner size>") and given
 # back byte for byte by Sieve and sieve-install; the oracle reads the listing and says it is not made
-# again by it (no packMP3); without the draft, not opened. Then packMP3's decoder given 2,000 damaged
-# forms of the MP3 (sieve_mp3_check, built with the tests): each refused or decoded, none ending the
-# program (it was made safe for damaged input: results/mp3-pmp-2026-11-08.md).
+# again by it (no packMP3); without the draft, not opened. (The decoder given 2,000 damaged forms of the
+# MP3 is the unit tests' "mp3" test, sieve_mp3_check, which step 01 runs: results/mp3-pmp-2026-11-08.md.)
 rm -rf m34 m34_inst m34_si m34_oracle
 mkdir m34
 cp ../tests/mp3/tone.mp3 m34/
@@ -1777,10 +1778,6 @@ diff -r m34 m34_si
 python -m sieve_ref unpack m34.sieve --to m34_oracle 2>&1 | tr -d '\r' | grep -q "^not made again by the oracle (.*packMP3): tone.mp3"
 $S locate m34 --installer m34v33.sieve --v33 --items --compressed-temporary 2>&1 | tr -d '\r' > m34v33.txt
 if grep -q "^mp3 \|	pmp " m34v33.txt; then exit 1; fi
-# (packMP3's decoder given 2,000 damaged forms of the MP3, where the build has the test program)
-if [ -x ../build/sieve_mp3_check ] || [ -x ../build/sieve_mp3_check.exe ]; then
-  ../build/sieve_mp3_check ../tests | tr -d '\r' | grep -q ", 0 failures$"
-fi
 # PCX pictures (v34 draft, 8 November 2026): written here by Pillow (RGB, grey with its palette after
 # the pixels, colour-mapped, and an odd width whose plane lines are padded to an even length), carried
 # as their pixels, planes interleaved ("pcx <skeleton size> <inner size>"), opened whatever they come

@@ -476,6 +476,7 @@ void Hallway::chain_save(const std::string& path)
     if (p.extension().empty()) p += ".chain";
     std::ofstream out(p, std::ios::binary);
     out << chain_text();
+    out.close(); // (a short text is still in the stream's buffer until then)
     message(out ? trf("chain.saved", {u8(p)}) : trf("chain.save_failed", {u8(p)}));
 }
 

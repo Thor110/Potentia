@@ -43,6 +43,8 @@
 #include <cstdint>
 #include <tuple>
 #include <functional>
+#include <map>
+#include <memory>
 #include <string>
 #include <mutex>
 #include <optional>
@@ -794,6 +796,46 @@ private:
     std::unique_ptr<Ranker> ranker_;
 };
 
+// sound-interval's window and its cosines and sines, for one transform size and run of bins, worked out once and
+// kept: each unit's transform then multiplies by the very values it would have worked out itself (the same
+// expressions, so the same doubles), summed in the same order, so every verdict is the same, and about twelve
+// times as fast as two calls to the maths library for every sample and bin (review 6).
+struct DftTable
+{
+    size_t n = 0, first = 0, last = 0;
+    std::vector<double> window; // n values
+    std::vector<double> waves;  // for each bin from first to last: n cosines, then n sines
+};
+
+std::shared_ptr<const DftTable> dft_table(size_t n, size_t first, size_t last)
+{
+    static std::mutex mx;
+    static std::map<std::tuple<size_t, size_t, size_t>, std::shared_ptr<const DftTable>> kept;
+    const auto key = std::make_tuple(n, first, last);
+    {
+        std::lock_guard<std::mutex> lock(mx);
+        if (const auto it = kept.find(key); it != kept.end()) return it->second;
+    }
+    auto t = std::make_shared<DftTable>();
+    t->n = n, t->first = first, t->last = last;
+    t->window.resize(n);
+    for (size_t i = 0; i < n; ++i) t->window[i] = 0.5 - 0.5 * std::cos(2 * 3.14159265358979323846 * double(i) / double(n - 1));
+    t->waves.resize((last - first + 1) * 2 * n);
+    for (size_t k = first; k <= last; ++k)
+    {
+        double* c = t->waves.data() + (k - first) * 2 * n;
+        double* sn = c + n;
+        const double w = 2 * 3.14159265358979323846 * double(k) / double(n);
+        for (size_t i = 0; i < n; ++i)
+        {
+            c[i] = std::cos(w * double(i));
+            sn[i] = std::sin(w * double(i));
+        }
+    }
+    std::lock_guard<std::mutex> lock(mx);
+    return kept.emplace(key, std::move(t)).first->second;
+}
+
 // sound-interval: the two strongest peaks of the sound's spectrum (50 Hz to 2 kHz, the first 2,048 samples or the
 // largest power of two the unit holds) a consonant interval apart, not an octave: a minor or major third, a fourth,
 // a fifth, a minor or major sixth, within `cents`. The weaker at least a quarter of the stronger.
@@ -806,21 +848,23 @@ public:
         size_t n = 1;
         while (n * 2 <= unit.size() && n * 2 <= 2048) n *= 2;
         if (n < 256) return false;
-        std::vector<double> x(n);
-        for (size_t i = 0; i < n; ++i)
-            x[i] = double(pcm_sample(f_, unit[i])) * (0.5 - 0.5 * std::cos(2 * 3.14159265358979323846 * double(i) / double(n - 1)));
         const double hz = double(f_.rate) / double(n);
         const size_t lo = std::max<size_t>(1, size_t(50 / hz)), hi = std::min<size_t>(n / 2 - 1, size_t(2000 / hz) + 1);
         if (lo + 2 > hi) return false;
+        // The bins from lo - 1 to hi + 1, short of n / 2.
+        const auto t = dft_table(n, lo - 1, std::min(hi + 1, n / 2 - 1));
+        std::vector<double> x(n);
+        for (size_t i = 0; i < n; ++i) x[i] = double(pcm_sample(f_, unit[i])) * t->window[i];
         std::vector<double> mag(hi + 2, 0.0);
-        for (size_t k = lo - 1; k <= hi + 1 && k < n / 2; ++k)
+        for (size_t k = t->first; k <= t->last; ++k)
         {
             double re = 0, im = 0;
-            const double w = 2 * 3.14159265358979323846 * double(k) / double(n);
+            const double* c = t->waves.data() + (k - t->first) * 2 * n;
+            const double* sn = c + n;
             for (size_t i = 0; i < n; ++i)
             {
-                re += x[i] * std::cos(w * double(i));
-                im -= x[i] * std::sin(w * double(i));
+                re += x[i] * c[i];
+                im -= x[i] * sn[i];
             }
             mag[k] = std::sqrt(re * re + im * im);
         }
@@ -908,9 +952,25 @@ public:
         if (!loud) return false;
         for (size_t p = lo; p <= hi && p * 2 <= s.size(); ++p)
         {
-            size_t close = 0;
-            for (size_t i = p; i < s.size(); ++i) close += std::abs(int64_t(s[i]) - s[i - p]) <= tolerance_;
-            if (int64_t(close) * 100 >= share_ * int64_t(s.size() - p)) return true;
+            // A lag passes when close * 100 >= share * m over its m pairs, that is when close reaches need. The pairs
+            // are counted a block at a time, and the lag stops as soon as close has reached need (it only grows), or
+            // as soon as so many pairs have missed that the rest could not bring it there. The verdict is the one the
+            // whole count gives.
+            const size_t m = s.size() - p;
+            const int64_t target = share_ * int64_t(m);
+            if (target <= 0) return true;
+            const uint64_t need = uint64_t((target + 99) / 100);
+            if (need > m) continue;
+            const uint64_t misses_allowed = m - need;
+            uint64_t close = 0, seen = 0;
+            for (size_t i = p; i < s.size();)
+            {
+                const size_t end = std::min(s.size(), i + 256);
+                for (; i < end; ++i) close += std::abs(int64_t(s[i]) - s[i - p]) <= tolerance_;
+                seen = i - p;
+                if (close >= need) return true;
+                if (seen - close > misses_allowed) break;
+            }
         }
         return false;
     }
@@ -1081,8 +1141,10 @@ void add_sound_filters(std::vector<FilterSpec>& out)
         const PcmFormat f = pcm_format_of(l.symbols_id);
         const uint32_t block = uint32_t(param_int(*find_filter(own), v, "block"));
         const std::string prov = "block=" + std::to_string(block);
-        if (auto dfa = envelope_dfa(f, block); dfa && DfaRanker::table_bytes(dfa->states(), dfa->base, l.length) <= filter_memory())
-            return make_dfa_filter(std::move(*dfa), l.length, prov);
+        // The automaton is built once for each format and block and kept, as the stacks are built often (review 6).
+        const auto dfa = kept_dfa("sound-envelope/" + l.symbols_id + "/" + std::to_string(block), [&] { return envelope_dfa(f, block); });
+        if (dfa->has_value() && DfaRanker::table_bytes((*dfa)->states(), (*dfa)->base, l.length) <= filter_memory())
+            return make_dfa_filter(std::shared_ptr<const Dfa>(dfa, &**dfa), l.length, prov);
         return std::make_unique<EnvelopeFilter>(f, block, l.length, prov); // (counted and ranked block by block)
     };
     env.counts_as_on = [own = env.name()](const FilterLine& l, const FilterValues* v) -> std::string {
@@ -1133,8 +1195,12 @@ void add_sound_filters(std::vector<FilterSpec>& out)
         const SyllableRule r = syllables_of(own, l, v);
         const std::string prov = "block=" + std::to_string(r.block) + " threshold=" + std::to_string(r.threshold) + " syllables=" +
                                  std::to_string(r.fewest) + ".." + std::to_string(r.most);
-        if (auto dfa = syllables_dfa(f, r); dfa && DfaRanker::table_bytes(dfa->states(), dfa->base, l.length) <= filter_memory())
-            return make_dfa_filter(std::move(*dfa), l.length, prov);
+        // The automaton is built once for each format and rule and kept, as the stacks are built often (review 6).
+        const auto dfa = kept_dfa("sound-syllables/" + l.symbols_id + "/" + std::to_string(r.block) + "/" + std::to_string(r.threshold) + "/" +
+                                      std::to_string(r.fewest) + "/" + std::to_string(r.most),
+                                  [&] { return syllables_dfa(f, r); });
+        if (dfa->has_value() && DfaRanker::table_bytes((*dfa)->states(), (*dfa)->base, l.length) <= filter_memory())
+            return make_dfa_filter(std::shared_ptr<const Dfa>(dfa, &**dfa), l.length, prov);
         return std::make_unique<SyllablesFilter>(f, r, l.length, prov); // (counted and ranked block by block)
     };
     syl.counts_as_on = [own = syl.name(), syllables_of](const FilterLine& l, const FilterValues* v) -> std::string {

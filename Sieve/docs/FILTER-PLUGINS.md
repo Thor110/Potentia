@@ -518,7 +518,9 @@ upgrades a filter to v2 when it uses something only v2 has.
   comparisons, `+ -`, `* / %`, then unary `-` and `!`. Every operand is worked out, whatever the
   other side says, so a mistake is never hidden by a short cut.
 - **`if {EXPR}` … `else` … `fi`**, around any lines of the table, nesting with `for` and with each
-  other.
+  other. `for` and `if` blocks nest 256 deep at most (in v1 too), and a compile writes at most 400
+  million cells in all (a `t` line one cell for each of its symbols, an `accept` range one for each
+  of its states) beside its 50 million lines: past either, the plugin is refused.
 - **`param NAME choice DEFAULT A,B,C [text]`**: one of a list, by name in the settings and the
   provenance, by its place in the list (from 0) in expressions. The menus cycle through it. A
   choice is ASCII letters, digits, `#` and `-` (so a time signature is written `3-4`), each listed

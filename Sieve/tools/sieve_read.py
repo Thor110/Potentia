@@ -59,7 +59,9 @@ def varint(b, at):
 
 def read(path):
     raw = ref.instructions_bytes(Path(path).read_bytes())
-    data = ref.v16_text(raw)
+    # As the oracle's unpack reads it: v16's head in bytes read back to text, then a listing carried as
+    # LZMA2 (v7 to v15 and v17) unpacked.
+    data = ref.v7_listing(ref.v16_text(raw))
     end = data.index(b"\nend\n") + len(b"\nend\n")
     lines = data[:end].decode("utf-8", "replace").split("\n")[:-1]
     payload = data[end:]
@@ -118,6 +120,20 @@ def own_codes(info):
     return out, not any(split_way(f["way"])[2][0] in OWN_CODE for f in info["files"])
 
 
+def find(tmp, info, path):
+    """The installed file at path: install --to writes it straight under the folder, so that first, then under
+    the root's name; by its base name alone only when exactly one file has it, never another file's bytes."""
+    tmp = Path(tmp)
+    tries = [tmp / path]
+    if info["lines"][1].startswith("root "):
+        tries.append(tmp / info["lines"][1][5:] / path)
+    for p in tries:
+        if p.is_file():
+            return p
+    same = [p for p in tmp.rglob(Path(path).name) if p.is_file()]
+    return same[0] if len(same) == 1 else None
+
+
 def way_kind(way):
     return way.split(" ", 1)[0]
 
@@ -157,10 +173,10 @@ def main():
             print("\nFull: each file in a shared stream packed alone by LZMA2 (xz -9e, raw), an estimate of its share:")
             for f in info["files"]:
                 if way_kind(f["way"]) in ("raw", "x86", "mixn", "mixt"):
-                    p = Path(tmp) / info["lines"][1][5:] / f["path"] if info["lines"][1].startswith("root ") else Path(tmp) / f["path"]
-                    if not p.exists():
-                        p = next(Path(tmp).rglob(Path(f["path"]).name), None)
-                    if p and p.is_file():
+                    p = find(tmp, info, f["path"])
+                    if p is None:
+                        print(f"  {'(not found)':>26}  {f['path']}")
+                    else:
                         x = p.read_bytes()
                         z = len(lzma.compress(x, format=lzma.FORMAT_RAW, filters=[{"id": lzma.FILTER_LZMA2, "preset": 9 | lzma.PRESET_EXTREME}]))
                         print(f"  {len(x):>12,} -> {z:>10,}  {f['path']}")

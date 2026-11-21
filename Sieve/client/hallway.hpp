@@ -423,6 +423,8 @@ public:
     bool sizes_vary() const { return media_sizes_vary(media()); }
     const Theme& theme() const { return theme_of(li_); }
     Camera& camera() { return cam_; }
+    // A step straight ahead, as walking takes it (into the next room past the tile's end): --bench-walk.
+    void walk_forward(float metres) { move_by({std::sin(cam_.yaw) * metres, 0, std::cos(cam_.yaw) * metres}); }
     bool guided_on() const { return !on_books() && !on_models() && !on_worlds() && !on_ai() && !on_listed() && !on_binary() && guided_at(li_); }
     // Guided order selected and there on line i: a model, and in compact mode a compact line with a guided order (a
     // range of lengths with a degree window ticked has none).
@@ -513,6 +515,23 @@ public:
     };
 
     const Book& book(int64_t dt, uint32_t slot);
+    // Whether an item stands on the shelf as this line's filter mode and the vault have it, and if
+    // so how faint (0 plain, 0.8 dimmed). Nothing means it is not there at all: Hide leaves out
+    // what fails, Excluded leaves out what passes, and Excluded never shows what the vault
+    // withholds. Everything that draws an item asks this one question.
+    std::optional<float> slot_dim(int64_t dt, uint32_t slot);
+    // As slot_dim, for the frame's draw loops: an item not yet worked out, once this frame's
+    // allowance for working items out is spent, is drawn as one whose verdict is still to come
+    // (dimmed; left out under Hide and Excluded) and worked out on a later frame, so a room
+    // coming into view is built over a few frames rather than stalling one.
+    std::optional<float> slot_dim_this_frame(int64_t dt, uint32_t slot);
+    // The allowance is the app's, where frames follow one another; a scripted picture works out
+    // every item in view before it is taken (the default), so it is as it always was.
+    void set_item_allowance(bool on) { item_allowance_ = on; }
+    // Whether an item's picture may be drawn: it is on the shelf, and the vault has passed it (an
+    // item whose verdict is still to come is withheld until it comes). Every picture, close-up
+    // and stand-in asks this.
+    bool face_shown(int64_t dt, uint32_t slot) { return slot_dim(dt, slot) && !book(dt, slot).withheld; }
     // A book's address in hex, and a binary file's bytes: kept on the book where they are small,
     // worked out on demand where they are not (the binary line), remembering the last one asked.
     // The reference holds until another file's is asked for.
@@ -1446,6 +1465,10 @@ private:
     std::vector<std::string> save_filter_text_;
     std::vector<SDL_DialogFileFilter> save_filters_;
     std::optional<Book> save_item_;
+    // The line and address mode the item was on when F was pressed: the dialog does not stop the
+    // hallway, and the item is read only through the line it came from.
+    int save_line_ = -1;
+    AddressMode save_mode_ = AddressMode::Positional;
     std::optional<std::vector<uint8_t>> save_blob_; // or a file made already: a view's picture or text
     std::string save_ext_;
     int hand_tabs();                       // ITEM, COST, SORT, META (with notes), HELP; CHAIN and CHAT for a model of the AI line
@@ -1596,6 +1619,8 @@ private:
     bool rings_open_ = false;
     Rings rings_;
     Uint64 rings_tick_ = 0;
+    bool item_allowance_ = false; // (set_item_allowance)
+    Uint64 items_until_ = 0;      // when this frame's allowance for working items out is spent
     std::vector<RingNote> rings_held_;
     void rings_event(const SDL_Event& e);
     void draw_rings(float W, float H);

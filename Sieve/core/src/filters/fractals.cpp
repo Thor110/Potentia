@@ -21,6 +21,7 @@
 #include <algorithm>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <optional>
 #include <array>
 #include <cmath>
@@ -775,6 +776,21 @@ protected:
     BigUint survivors_;
 };
 
+// The charted fractals drawn on a line, canonical, kept by the line they were drawn for (the chart's hash,
+// the line's size, frames and palette), as kept_dfa keeps the written filters' automata.
+std::shared_ptr<const std::set<std::vector<uint32_t>>> kept_drawn(const std::string& key, const std::function<std::set<std::vector<uint32_t>>()>& make)
+{
+    static std::mutex mx;
+    static std::map<std::string, std::shared_ptr<const std::set<std::vector<uint32_t>>>> cache;
+    {
+        std::lock_guard<std::mutex> lock(mx);
+        if (auto it = cache.find(key); it != cache.end()) return it->second;
+    }
+    auto made = std::make_shared<const std::set<std::vector<uint32_t>>>(make());
+    std::lock_guard<std::mutex> lock(mx);
+    return cache.emplace(key, std::move(made)).first->second;
+}
+
 class Drawn : public Listed
 {
 public:
@@ -790,31 +806,40 @@ public:
         fmt.palette = &palette_by_id(id.substr(a + 1, b - a - 1));
         const auto chart = fractal_chart();
         std::string all;
-        std::set<std::vector<uint32_t>> drawn;
-        for (const auto& c : *chart)
-        {
-            all += c.id + "\n" + c.text;
-            const uint32_t deepest = fractal_deepest_within(c.fractal, kDrawnMost);
-            const uint32_t w = std::min(l.width * kScale, kSideMost), h = std::min(l.height * kScale, kSideMost);
-            if (!video)
+        for (const auto& c : *chart) all += c.id + "\n" + c.text;
+        const std::string chart_hash = Sha256::hex_hash(all);
+        // The pictures depend only on the chart and the line's size, palette and frames, so they are drawn
+        // once for each such line and kept: drawing them all again took some 7 seconds a stack (review 6).
+        const std::string key = chart_hash + "/" + std::to_string(l.width) + "x" + std::to_string(l.height) + "x" +
+                                std::to_string(fmt.frames) + (video ? "/video/" : "/image/") + fmt.palette->id();
+        const auto drawn_kept = kept_drawn(key, [&] {
+            std::set<std::vector<uint32_t>> drawn;
+            for (const auto& c : *chart)
             {
-                for (uint32_t d = 0; d <= deepest; ++d)
-                    if (const auto img = draw_fractal(c.fractal, d, w, h)) drawn.insert(canonicalise_frame(*img, fmt));
-                continue;
+                const uint32_t deepest = fractal_deepest_within(c.fractal, kDrawnMost);
+                const uint32_t w = std::min(l.width * kScale, kSideMost), h = std::min(l.height * kScale, kSideMost);
+                if (!video)
+                {
+                    for (uint32_t d = 0; d <= deepest; ++d)
+                        if (const auto img = draw_fractal(c.fractal, d, w, h)) drawn.insert(canonicalise_frame(*img, fmt));
+                    continue;
+                }
+                // (a video: the frames from depth s on, one a depth, for each s that leaves room for them all;
+                // each depth drawn once)
+                if (deepest + 1 < fmt.frames) continue;
+                std::vector<std::optional<RgbaImage>> pictures(deepest + 1);
+                for (uint32_t d = 0; d <= deepest && d < kMovingStartsMost + fmt.frames; ++d) pictures[d] = draw_fractal(c.fractal, d, w, h);
+                for (uint32_t s0 = 0; s0 + fmt.frames - 1 <= deepest && s0 <= kMovingStartsMost; ++s0)
+                {
+                    std::vector<RgbaImage> frames;
+                    for (uint32_t d = s0; d < s0 + fmt.frames; ++d)
+                        if (pictures[d]) frames.push_back(*pictures[d]);
+                    if (frames.size() == fmt.frames) drawn.insert(canonicalise_image(frames, fmt));
+                }
             }
-            // (a video: the frames from depth s on, one a depth, for each s that leaves room for them all;
-            // each depth drawn once)
-            if (deepest + 1 < fmt.frames) continue;
-            std::vector<std::optional<RgbaImage>> pictures(deepest + 1);
-            for (uint32_t d = 0; d <= deepest && d < kMovingStartsMost + fmt.frames; ++d) pictures[d] = draw_fractal(c.fractal, d, w, h);
-            for (uint32_t s0 = 0; s0 + fmt.frames - 1 <= deepest && s0 <= kMovingStartsMost; ++s0)
-            {
-                std::vector<RgbaImage> frames;
-                for (uint32_t d = s0; d < s0 + fmt.frames; ++d)
-                    if (pictures[d]) frames.push_back(*pictures[d]);
-                if (frames.size() == fmt.frames) drawn.insert(canonicalise_image(frames, fmt));
-            }
-        }
+            return drawn;
+        });
+        const auto& drawn = *drawn_kept;
         // The variants: turned, then (inverted, any) coloured.
         const uint32_t turns = !v.turns ? 1 : l.width == l.height ? 8 : 4;
         for (const auto& u : drawn)
@@ -825,7 +850,7 @@ public:
                 units_.insert(std::move(turned_unit));
             }
         settle(l.base, l.length);
-        provenance_ = std::string("keep=") + (keep_ ? "include" : "exclude") + " chart=" + Sha256::hex_hash(all).substr(0, 16) + " fractals=" +
+        provenance_ = std::string("keep=") + (keep_ ? "include" : "exclude") + " chart=" + chart_hash.substr(0, 16) + " fractals=" +
                       std::to_string(chart->size()) + " pictures=" + std::to_string(drawn.size());
         if (v.turns || v.colours != Colours::Drawn)
             provenance_ += std::string(" turns=") + (v.turns ? "every" : "drawn") + " colours=" +

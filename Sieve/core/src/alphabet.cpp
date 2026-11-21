@@ -155,6 +155,26 @@ CodeRange parse_part(std::string_view part)
 
 } // namespace
 
+std::vector<std::string> alphabet_parts(std::string_view spec)
+{
+    // A '+' belongs to a "u+XXXX" code point only when the 'u' before it begins a part: it is the
+    // first character, or follows a '+' between parts or the '-' of a range. Any other 'u' ends a
+    // word such as "telugu", and the '+' after it separates two parts.
+    std::vector<std::string> parts;
+    size_t start = 0;
+    for (size_t i = 0; i <= spec.size(); ++i)
+    {
+        const bool end = i == spec.size();
+        const bool code_point = !end && i > 0 && (spec[i - 1] == 'u' || spec[i - 1] == 'U')
+            && (i == 1 || spec[i - 2] == '+' || spec[i - 2] == '-');
+        const bool sep = !end && spec[i] == '+' && !code_point;
+        if (!end && !sep) continue;
+        if (i > start) parts.emplace_back(spec.substr(start, i - start));
+        start = i + 1;
+    }
+    return parts;
+}
+
 const Alphabet& alphabet_of(std::string_view spec)
 {
     static std::mutex lock;
@@ -168,17 +188,7 @@ const Alphabet& alphabet_of(std::string_view spec)
         if (a.id() == spec) return a;
     if (spec.empty()) throw std::invalid_argument("no alphabet given");
 
-    // Split on '+', but not the '+' of a "u+XXXX" code point.
-    std::vector<std::string> parts;
-    size_t start = 0;
-    for (size_t i = 0; i <= spec.size(); ++i)
-    {
-        const bool end = i == spec.size();
-        const bool sep = !end && spec[i] == '+' && !(i > 0 && (spec[i - 1] == 'u' || spec[i - 1] == 'U'));
-        if (!end && !sep) continue;
-        if (i > start) parts.emplace_back(spec.substr(start, i - start));
-        start = i + 1;
-    }
+    std::vector<std::string> parts = alphabet_parts(spec);
     if (parts.empty()) throw std::invalid_argument("no alphabet given");
 
     std::vector<CodeRange> got;
