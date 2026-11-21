@@ -1919,8 +1919,21 @@ private:
     bool edge_glow_ = false, real_graphics_ = false;
     // Door Portals: one streaming texture, as big as the largest door drawn so far, and the
     // buffer the noise is rasterised into. The frame number drives the noise.
-    struct PortalCache { SDL_Texture* tex = nullptr; int w = 0, h = 0; std::vector<uint32_t> px; };
+    // Every door's portal noise for one frame, in one buffer of cells the size of the window and one texture,
+    // uploaded and drawn once when the doors are done (flush_portals). Doors on a wall never overlap on the
+    // screen, so each writes its own cells. (A texture of the door's size, made again whenever a door looked
+    // bigger than before, and uploaded once a door, stalled the frame as a door came near or into view.)
+    struct PortalCache
+    {
+        SDL_Texture* tex = nullptr;
+        int w = 0, h = 0;                   // the buffer's cells across and down
+        std::vector<uint32_t> px;
+        int lox = 0, loy = 0, hix = 0, hiy = 0; // the cells written this frame (hix, hiy past the last)
+        bool any = false;
+    };
     PortalCache portal_;
+    void begin_portals(int out_w, int out_h); // (a frame's start: the last frame's cells cleared)
+    void flush_portals();                     // (its doors' cells uploaded and drawn)
     // Portal titles (door_portal.cpp): one lettered sign per line, over every doorway leading to it.
     struct SignCache { SDL_Texture* tex = nullptr; };
     std::array<SignCache, kLines> signs_{};

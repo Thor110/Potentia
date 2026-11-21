@@ -2350,6 +2350,7 @@ void Hallway::render()
     // Doors: solid black. Start lines: checkered, where a loop of this line begins.
     // Far tile first, so a nearer door's black face covers the one behind it.
     std::vector<SDL_Vertex> sign_verts;
+    if (door_portals_) begin_portals(w, h);
     for (int t = kAhead; t >= -kBack; --t)
     {
         if (!visible[t + kBack]) continue;
@@ -2375,6 +2376,7 @@ void Hallway::render()
             if (all_start(t)) draw_start_line(z0 + 1.0f); // every line starts here: a double flag
         }
     }
+    if (door_portals_) flush_portals(); // (every door's noise at once, over the doors as drawn)
     // Every edge, faded towards the background with distance. Padding slots have no book.
     // (The buckets are kept between frames, so their memory is reused.)
     std::vector<std::vector<SDL_FPoint>>& buckets = edge_buckets_;
@@ -2922,8 +2924,8 @@ void Hallway::release_textures()
     {
         gpu::destroy(portal_.tex);
         portal_.tex = nullptr;
-        portal_.w = portal_.h = 0;
     }
+    portal_ = PortalCache{};
     for (PictureCache& c : picture_)
         if (c.tex)
         {

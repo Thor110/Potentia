@@ -345,6 +345,12 @@ MeshBatch::MeshBatch()
 
 MeshBatch::~MeshBatch() { release(); }
 
+void MeshBatch::run_bands(const std::function<void(unsigned, unsigned)>& f)
+{
+    const unsigned bands = pool_->bands();
+    pool_->run_all([&](unsigned b) { f(b, bands); });
+}
+
 void MeshBatch::release()
 {
     if (texture_) gpu::destroy(texture_);

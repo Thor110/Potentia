@@ -173,6 +173,9 @@ public:
     // Rasterises everything added and draws it over the whole render target.
     void draw(SDL_Renderer* r);
     size_t drawn() const { return drawn_; } // triangles in the last draw
+    // Runs f(band, bands) for every band on the batch's threads (band 0 on this one) and returns when all are
+    // done: for other per-frame pixel work between draws, such as the door portals' noise.
+    void run_bands(const std::function<void(unsigned, unsigned)>& f);
     // The depth the last draw() left behind: 1 / camera depth for each pixel, row by row, larger
     // being nearer. Anything drawn over the models afterwards (the door portals) tests against
     // it so the models still hide what is behind them. Null before the first draw.

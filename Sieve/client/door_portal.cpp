@@ -5,6 +5,7 @@
 
 #include "hallway.hpp"
 #include "gpu_memory.hpp"
+#include "cli/timings.hpp"
 
 namespace hallway::hall {
 
@@ -46,6 +47,7 @@ SDL_Color Hallway::portal_colour(const Theme& th)
 // through the bookcases between you and it.
 void Hallway::draw_portal(const std::vector<Vec3>& quad, const Theme& dest, const float* depth, int dw, int dh)
 {
+    sieve::cli::timings::Scope timed("hallway.portal"); // (each door's noise, upload and draw)
     const std::vector<Point2> pts = cam_.project_polygon(quad);
     if (pts.size() < 3) return;
     int ow = 0, oh = 0;
@@ -117,16 +119,14 @@ void Hallway::draw_portal(const std::vector<Vec3>& quad, const Theme& dest, cons
     // margin keeps the portal from being rejected by the surface it belongs to.
     constexpr float kNearer = 1.002f;
 
-    std::vector<uint32_t>& px = portal_.px;
-    px.assign(size_t(nw) * size_t(nh), 0u);
+    PortalCache& pc = portal_;
+    std::vector<uint32_t>& px = pc.px;
+    if (pc.w <= 0 || pc.h <= 0) return; // (begin_portals not called: no buffer this frame)
     const uint32_t frame = portal_frame_;
     // The field is a smooth cloud with a little grain on it, not raw static: the cloud is
     // value noise on a lattice one node every kCloud cells, drifting downwards a quarter of a
     // cell a frame, and the grain is the old per-cell hash at a fifth of the strength. Pure
     // per-cell noise at full contrast flickers hard enough to be painful to look at.
-    Octave coarse, fine;
-    coarse.init(18, 1);
-    fine.init(6, 2);
     const uint32_t drift = frame * 64, churn = frame >> 3; // the cloud flows, the grain stirs
     // Top to bottom across the door itself, so the shading does not slide about when the
     // door is clipped by the edge of the screen.
@@ -137,99 +137,141 @@ void Hallway::draw_portal(const std::vector<Vec3>& quad, const Theme& dest, cons
     for (int i = 0; i < 256; ++i)
         ramp[i] = 0xFF000000u | (uint32_t(col.r * i / 255) << 16) | (uint32_t(col.g * i / 255) << 8) | uint32_t(col.b * i / 255);
     const int cx0 = x0 / kGrain, cy0 = y0 / kGrain; // this door's first cell on the lattice
-    bool any = false; // a door wholly behind a bookcase is not uploaded or drawn at all
-    for (int by = 0; by < nh; ++by)
-    {
-        const int y = y0 + by * kGrain;
-        // The span of this scanline inside the polygon: every edge either bounds it on the
-        // left or on the right, depending on which way it runs.
-        float xl = float(x0), xr = float(x1);
-        bool empty = false;
-        const float fy = float(y) + 0.5f * kGrain;
-        for (const Edge& e : edges)
+    // The rows are shared out among the model batch's threads, a row in every so many to each, as a door
+    // close up covers much of the screen: each cell's noise is a handful of hashes, and a door filling a
+    // 1920 x 1080 window has half a million of them (about 7 ms a frame on one thread, measured here).
+    // Each band has its octaves of its own; the rows it writes are its own.
+    std::vector<char> any(64, 0);
+    auto rows = [&](unsigned band, unsigned bands) {
+        Octave coarse, fine;
+        coarse.init(18, 1);
+        fine.init(6, 2);
+        for (int by = int(band); by < nh; by += int(bands))
         {
-            const float row = e.ny * fy + e.c;
-            if (std::fabs(e.nx) < 1e-6f)
+            const int y = y0 + by * kGrain;
+            // The span of this scanline inside the polygon: every edge either bounds it on the
+            // left or on the right, depending on which way it runs.
+            float xl = float(x0), xr = float(x1);
+            bool empty = false;
+            const float fy = float(y) + 0.5f * kGrain;
+            for (const Edge& e : edges)
             {
-                if (row < 0) { empty = true; break; }
-                continue;
+                const float row = e.ny * fy + e.c;
+                if (std::fabs(e.nx) < 1e-6f)
+                {
+                    if (row < 0) { empty = true; break; }
+                    continue;
+                }
+                const float cut = -row / e.nx;      // where this edge crosses the scanline
+                if (e.nx > 0) xl = std::max(xl, cut); // inside lies to the right of it
+                else xr = std::min(xr, cut);          // and to the left of this one
             }
-            const float cut = -row / e.nx;      // where this edge crosses the scanline
-            if (e.nx > 0) xl = std::max(xl, cut); // inside lies to the right of it
-            else xr = std::min(xr, cut);          // and to the left of this one
+            if (empty) continue;
+            // The cells of this row whose centres are inside the door.
+            const int sb = std::max(0, int(std::ceil((xl - float(x0)) / kGrain - 0.5f)));
+            const int eb = std::min(nw, int(std::floor((xr - float(x0)) / kGrain - 0.5f)) + 1);
+            if (sb >= eb) continue;
+            if (cy0 + by >= pc.h || cx0 + eb > pc.w) continue; // (never, with the buffer one cell past the window)
+            uint32_t* row_px = px.data() + size_t(cy0 + by) * size_t(pc.w) + size_t(cx0 + sb);
+            // This row's place on each cloud lattice, and the gentle top-to-bottom shading.
+            const uint32_t yq = (uint32_t(cy0 + by) << 8) + drift;
+            coarse.row(yq);
+            fine.row(yq);
+            coarse.start(cx0 + sb);
+            fine.start(cx0 + sb);
+            const float shade = 1.0f - 0.34f * std::clamp((fy - loy) / span, 0.0f, 1.0f);
+            // The distance to the frame, stepped along the row: one add per edge per cell.
+            float d[8], dd[8];
+            const size_t ne = std::min<size_t>(edges.size(), 8);
+            const float fx = float(x0 + sb * kGrain) + 0.5f * kGrain;
+            for (size_t k = 0; k < ne; ++k)
+            {
+                d[k] = edges[k].nx * fx + edges[k].ny * fy + edges[k].c;
+                dd[k] = edges[k].nx * kGrain;
+            }
+            // The octaves step with the loop, so a cell skipped for being outside the door or
+            // behind a bookcase still moves them on and the cloud stays where it belongs.
+            for (int bx = sb; bx < eb; ++bx, ++row_px, coarse.step(), fine.step())
+            {
+                float near = d[0];
+                for (size_t k = 1; k < ne; ++k) near = std::min(near, d[k]);
+                for (size_t k = 0; k < ne; ++k) d[k] += dd[k];
+                if (near <= 0) continue;
+                const int sx = x0 + bx * kGrain, sy = y;
+                // Hidden by a model in front of it? (The cell's centre stands for the cell.)
+                if (test_depth && depth[size_t(sy) * size_t(dw) + size_t(sx)] > (zA * float(sx) + zB * float(sy) + zC) * kNearer)
+                    continue;
+                any[band] = 1;
+                // How far in from the frame, 0..255, then smoothed so the field has no hard rim.
+                const float t = near * inv_fall;
+                const uint32_t f = kSmooth[t >= 1.0f ? 255 : uint32_t(t * 255.0f)];
+                const int cxi = cx0 + bx;
+                // Two octaves of cloud: broad shapes with finer ones inside them.
+                const float cloud = coarse.value() * 0.62f + fine.value() * 0.38f;
+                // The grain on top of it, at a fifth of the strength.
+                uint32_t hsh = uint32_t(cxi) * 0x9E3779B1u ^ uint32_t(cy0 + by) * 0x85EBCA77u ^ churn * 0xC2B2AE3Du;
+                hsh ^= hsh >> 15;
+                hsh *= 0x2545F491u;
+                hsh ^= hsh >> 13;
+                // Lifted off black and held short of white, so the field reads as lit rather than
+                // as sparks; the fade to the frame still takes it all the way down.
+                const float v = (34.0f + (cloud * 0.79f + float(hsh >> 24) * 0.21f) * 0.72f) * shade;
+                *row_px = ramp[(f * uint32_t(std::clamp(v, 0.0f, 255.0f))) >> 8];
+            }
         }
-        if (empty) continue;
-        // The cells of this row whose centres are inside the door.
-        const int sb = std::max(0, int(std::ceil((xl - float(x0)) / kGrain - 0.5f)));
-        const int eb = std::min(nw, int(std::floor((xr - float(x0)) / kGrain - 0.5f)) + 1);
-        if (sb >= eb) continue;
-        uint32_t* row_px = px.data() + size_t(by) * size_t(nw) + size_t(sb);
-        // This row's place on each cloud lattice, and the gentle top-to-bottom shading.
-        const uint32_t yq = (uint32_t(cy0 + by) << 8) + drift;
-        coarse.row(yq);
-        fine.row(yq);
-        coarse.start(cx0 + sb);
-        fine.start(cx0 + sb);
-        const float shade = 1.0f - 0.34f * std::clamp((fy - loy) / span, 0.0f, 1.0f);
-        // The distance to the frame, stepped along the row: one add per edge per cell.
-        float d[8], dd[8];
-        const size_t ne = std::min<size_t>(edges.size(), 8);
-        const float fx = float(x0 + sb * kGrain) + 0.5f * kGrain;
-        for (size_t k = 0; k < ne; ++k)
-        {
-            d[k] = edges[k].nx * fx + edges[k].ny * fy + edges[k].c;
-            dd[k] = edges[k].nx * kGrain;
-        }
-        // The octaves step with the loop, so a cell skipped for being outside the door or
-        // behind a bookcase still moves them on and the cloud stays where it belongs.
-        for (int bx = sb; bx < eb; ++bx, ++row_px, coarse.step(), fine.step())
-        {
-            float near = d[0];
-            for (size_t k = 1; k < ne; ++k) near = std::min(near, d[k]);
-            for (size_t k = 0; k < ne; ++k) d[k] += dd[k];
-            if (near <= 0) continue;
-            const int sx = x0 + bx * kGrain, sy = y;
-            // Hidden by a model in front of it? (The cell's centre stands for the cell.)
-            if (test_depth && depth[size_t(sy) * size_t(dw) + size_t(sx)] > (zA * float(sx) + zB * float(sy) + zC) * kNearer)
-                continue;
-            any = true;
-            // How far in from the frame, 0..255, then smoothed so the field has no hard rim.
-            const float t = near * inv_fall;
-            const uint32_t f = kSmooth[t >= 1.0f ? 255 : uint32_t(t * 255.0f)];
-            const int cxi = cx0 + bx;
-            // Two octaves of cloud: broad shapes with finer ones inside them.
-            const float cloud = coarse.value() * 0.62f + fine.value() * 0.38f;
-            // The grain on top of it, at a fifth of the strength.
-            uint32_t hsh = uint32_t(cxi) * 0x9E3779B1u ^ uint32_t(cy0 + by) * 0x85EBCA77u ^ churn * 0xC2B2AE3Du;
-            hsh ^= hsh >> 15;
-            hsh *= 0x2545F491u;
-            hsh ^= hsh >> 13;
-            // Lifted off black and held short of white, so the field reads as lit rather than
-            // as sparks; the fade to the frame still takes it all the way down.
-            const float v = (34.0f + (cloud * 0.79f + float(hsh >> 24) * 0.21f) * 0.72f) * shade;
-            *row_px = ramp[(f * uint32_t(std::clamp(v, 0.0f, 255.0f))) >> 8];
-        }
-    }
-    if (!any) return;
-    if (!portal_.tex || portal_.w < nw || portal_.h < nh)
+    };
+    if (size_t(nw) * size_t(nh) >= 16384) models_batch_.run_bands([&](unsigned b, unsigned n) {
+            if (n <= any.size()) rows(b, n);
+        });
+    else rows(0, 1);
+    if (std::find(any.begin(), any.end(), 1) == any.end()) return;
+    // The cells this door may have written, for the one upload at the frame's end.
+    if (!pc.any) pc.lox = cx0, pc.loy = cy0, pc.hix = cx0 + nw, pc.hiy = cy0 + nh;
+    else
     {
-        if (portal_.tex) gpu::destroy(portal_.tex);
-        portal_.w = std::max(portal_.w, nw);
-        portal_.h = std::max(portal_.h, nh);
-        portal_.tex = gpu::create(r_, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, portal_.w, portal_.h);
-        if (portal_.tex)
-        {
-            SDL_SetTextureBlendMode(portal_.tex, SDL_BLENDMODE_BLEND);
-            SDL_SetTextureScaleMode(portal_.tex, SDL_SCALEMODE_NEAREST);
-        }
+        pc.lox = std::min(pc.lox, cx0), pc.loy = std::min(pc.loy, cy0);
+        pc.hix = std::max(pc.hix, cx0 + nw), pc.hiy = std::max(pc.hiy, cy0 + nh);
     }
-    if (!portal_.tex) return;
-    const SDL_Rect area{0, 0, nw, nh};
-    SDL_UpdateTexture(portal_.tex, &area, px.data(), nw * 4);
-    // Nearest-neighbour back up to the grain: one noise cell becomes one kGrain square.
-    const SDL_FRect src{0, 0, float(nw), float(nh)};
-    const SDL_FRect dst{float(x0), float(y0), float(nw * kGrain), float(nh * kGrain)};
-    SDL_RenderTexture(r_, portal_.tex, &src, &dst);
+    pc.hix = std::min(pc.hix, pc.w), pc.hiy = std::min(pc.hiy, pc.h);
+    pc.any = true;
+}
+
+void Hallway::begin_portals(int out_w, int out_h)
+{
+    PortalCache& pc = portal_;
+    const int w = out_w / kGrain + 2, h = out_h / kGrain + 2; // (a cell past the window on each side)
+    if (w != pc.w || h != pc.h)
+    {
+        // A new window size: the buffer and the texture made again, once.
+        if (pc.tex) gpu::destroy(pc.tex);
+        pc.tex = gpu::create(r_, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, w, h);
+        if (pc.tex)
+        {
+            SDL_SetTextureBlendMode(pc.tex, SDL_BLENDMODE_BLEND);
+            SDL_SetTextureScaleMode(pc.tex, SDL_SCALEMODE_NEAREST);
+        }
+        pc.w = w, pc.h = h;
+        pc.px.assign(size_t(w) * size_t(h), 0u);
+        pc.any = false;
+        return;
+    }
+    // Only the cells the last frame's doors wrote are cleared, not the whole window.
+    if (pc.any)
+        for (int y = pc.loy; y < pc.hiy; ++y)
+            std::fill_n(pc.px.data() + size_t(y) * size_t(pc.w) + size_t(pc.lox), size_t(pc.hix - pc.lox), 0u);
+    pc.any = false;
+}
+
+void Hallway::flush_portals()
+{
+    PortalCache& pc = portal_;
+    if (!pc.any || !pc.tex || pc.hix <= pc.lox || pc.hiy <= pc.loy) return;
+    // Only the rectangle the doors wrote is uploaded, then drawn back up to the grain: one cell a kGrain square.
+    const SDL_Rect area{pc.lox, pc.loy, pc.hix - pc.lox, pc.hiy - pc.loy};
+    SDL_UpdateTexture(pc.tex, &area, pc.px.data() + size_t(pc.loy) * size_t(pc.w) + size_t(pc.lox), pc.w * 4);
+    const SDL_FRect src{float(area.x), float(area.y), float(area.w), float(area.h)};
+    const SDL_FRect dst{float(area.x * kGrain), float(area.y * kGrain), float(area.w * kGrain), float(area.h * kGrain)};
+    SDL_RenderTexture(r_, pc.tex, &src, &dst);
 }
 
 // ---- portal titles
