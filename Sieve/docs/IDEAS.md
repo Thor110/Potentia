@@ -10971,3 +10971,15 @@ and 28 bots; research as named presets on "a new type of slider"; every match re
 and files, and where it fell back to the base ones; all 30 alike, or each its colour, or a dark look; all Humans, all
 Martians or mixed. "A free flowing faction changing scaling system of absolute potential for this game." (WoWEngine's
 PLAN I36, I42, I45, I46.)
+
+**19.309 A possibility space described well enough to test (Edward, 30 November 2026, for WoWEngine).** "Focusing on
+wowengine's state space potential within the base framework of the game engine being the potential or possibility
+space": every switch and range of the engine as one space, single-byte limits, sides from 2 to 30 "as the dice roll
+ranges for the random preset skirmish vs all ai button would achieve as an example". The description proved a
+working brief as it stood (switches, ranges, their sizes, one example to test against) and became WoWEngine's
+configuration tests and STATESPACE.md "The possibility space"; kept as an example of describing a state space to a
+collaborator, human or AI, in conversation. Beside it: colours as every player's own preference for any game type,
+"almost a programming language for potential preferred colour types", catalogued as they're met rather than listed
+ahead; time control for a server's host ("the nature of the message would just fill in to its own state space and
+infinite folds"); and "who knows what will happen once AI explore that times infinite". (WoWEngine PLAN I47-I49.)
+

@@ -252,6 +252,7 @@ enumerated and stored later. Nothing is guaranteed (IDEAS §19.77).
 - **Edward** (22 October 2026, quote; IDEAS §19.98): Isn't every real file 'rare'?
 - **Edward** (22 October 2026, quote; IDEAS §19.92): If we utilise an automated harness for updating html pages or entire websites, so that links also point to hashes for the .sieves themselves, each and every page becomes an immutable link in a chain of hashes.
 - **Edward** (25 October 2026, quote; IDEAS §19.92): No to signing, I don't trust myself or any human being alive to keep a key safe.
+- **Edward** (30 November 2026, quote; IDEAS §19.309): With time control the nature of the message would just fill in to its own state space and infinite folds.
 
 ## Gemini
 
