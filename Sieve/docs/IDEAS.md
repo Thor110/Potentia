@@ -10961,3 +10961,13 @@ arena's result lines, never needed by the engine. And the aim beyond: "extractin
 simulations by trying to O(1) everything through state space prediction and wave forms and shapes, through all types
 and forms, as best as theoretically possible": each game's state space known well enough that its next states are
 looked up rather than worked out.
+
+**19.308 The British Isles as one health bar (Edward, 30 November 2026, shared on the Discord).** "With just 2
+factions you can think of the British Isles like a single health bar and scale all possible preset building placements
+and unit combinations and sizes within the original save files' limits as well as with new save format variants,
+updates to scalers of the seeds, infinite state space with a scaling seed system essentially, with handicap, bots, all
+sorts": skirmishes from one against one to four against four and on, on either map, up to 30; a host with two players
+and 28 bots; research as named presets on "a new type of slider"; every match recording its actions, factions, mods
+and files, and where it fell back to the base ones; all 30 alike, or each its colour, or a dark look; all Humans, all
+Martians or mixed. "A free flowing faction changing scaling system of absolute potential for this game." (WoWEngine's
+PLAN I36, I42, I45, I46.)

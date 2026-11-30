@@ -4971,3 +4971,5 @@ VOICES candidates.
 
 **Round 341**: engine/hooks.md "The principles both games follow" (padding by kind, trim last, the order of
 operations, the asset round-trip test still missing); IDEAS 19.307.
+
+**Round 342**: IDEAS 19.308 (the British Isles as one health bar; matches of many sides; presets on a slider).
