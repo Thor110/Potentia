@@ -10837,3 +10837,11 @@ to all potential at one point in time through simulation and state space". "Only
 become an artifact and Sieve data anchor or note, that is to say the Sieve AI for WoW should be not attached to or
 require Sieve as a project to work with WoWEngine." Ideas 19.257-19.291 that tie games to Sieve are read under this
 rule: notes for a future that may be opted into, not plans for the engines.
+
+**19.293 Each its own state space (Edward, 30 November 2026).** "Everything should aim for its own state space, and
+many if not all infinite state spaces already exist through the existential information lattice of language; many
+state spaces and games exist, and then they also exist through save formats and languages to versions through
+conversions and more." So each game and engine aims first at its own state space, complete in itself (WoWEngine's:
+its settings, seeds, records, saves and manifest; docs/STATESPACE.md there), and these already sit inside the larger
+lattice that language describes, and again in every save format, language and version a conversion reaches. Sieve
+is one way of walking that lattice, never a requirement for any of them (19.292).

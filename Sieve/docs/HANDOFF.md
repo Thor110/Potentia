@@ -4942,3 +4942,6 @@ WoWEngine and ALTEngine keep their own status and state space; Sieve is never ti
 barely a side note in their documents, implemented there only if an eventual full-scale infinite RAID ratio system is
 engaged. WoWEngine's trained AI is the engine's own, at most a data anchor Sieve could point at. From round 325 the
 sessions work on WoWEngine only, so Potentia isn't changed by them unless Edward asks.
+
+**Round 325**: IDEAS 19.293 (each project its own state space). The last Potentia delivery from the WoWEngine sessions
+for now (`Potentia-update-015-325`); they work on WoWEngine only from here.
