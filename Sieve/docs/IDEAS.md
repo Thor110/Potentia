@@ -10915,3 +10915,12 @@ AI detail added that states its preset to random colour rangings." WoWEngine's p
 side's turn, random colours, each game's own kept beside its saves, a custom campaign's from its file) is one small
 instance of a colour dimension with presets and ranges. And on Sieve itself: no Sieve implementation in the games,
 "maybe ever", until perhaps a Sieve operating system, and even then optional, with virtual machines for the rest.
+
+**19.303 The rule of state spaces; every version kept (Edward, 30 November 2026).** "When constructing things with
+state spaces, one must never forget that there are simply infinite state spaces or state space combinations, and
+perhaps a true assignable value through equations and ratios and math, but a value so large that it is immeasurable
+and just fun for state space sake." Hoped to come down to "a very simple series of rulesets": give each state its
+smallest form, keep every version, refuse what can't be held and say why, add to any range by the rules for adding
+(WoWEngine's docs/MODES.md and SKIRMISH.md "Extending the ranges"). And for custom campaigns' authors: room to send
+updates, every version and the changes between them kept, "a simple git to Sieve translation layer map", and a
+launcher hook to fetch and try old, new, variant or modded versions of games and saves instantly.

@@ -4959,3 +4959,5 @@ SIEVE-PROJECTS.md brought up to round 330 from WoWRevived's copies (rounds 326-3
 **Round 334**: IDEAS 19.301 (the trailers); SIEVE-PROJECTS.md "The trailers".
 
 **Round 336**: IDEAS 19.302 (colours as presets and ranges; a Sieve operating system, if ever, optional).
+
+**Round 337**: IDEAS 19.303 (the rule of state spaces; every version of a campaign kept); a VOICES candidate.
