@@ -10820,3 +10820,20 @@ languages and more", "as a series of ratios or potential interactions". Built so
 every build (`sieve_notes.py`, round 322). Next steps in order: heavy tests run on a schedule (the waves, sweeps);
 releases drawn from the builds' kept files with their notes; a release manifest naming every number; Sieve packing
 the release; unpacking to each platform.
+
+**19.291 One state, three forms (Edward, 30 November 2026).** "As replays and games or saves are all just the same
+state overall for this game it is a lot simpler, and this method of time could be used to assist with scaling many
+games across resolutions." In WoWEngine a record, a game in play and a save are one state: a seed and settings, orders
+by tick, checksums; a save is the state at a moment, a replay the orders again, a game the orders as they come. The
+ticks don't change with the picture, so a game kept as its record plays back at any view size, zoom or frame rate:
+the state is resolution-free and only its drawing isn't. For Sieve that makes a game's record its address across
+renderings, and the same for any game whose engine is deterministic (ALTEngine once it records).
+
+**19.292 Sieve stays optional (Edward, 30 November 2026).** "Do not include Sieve with any projects always, it is an
+optional attachment or harness, it is never to be ticked on, and these two engines retain their own status; Sieve is
+barely to be a side note as they retain their natural state space until and if Sieve implementation is opted for",
+"only ever implemented if an eventual Sieve to full scale infinite RAID ratio system is engaged, connecting everything
+to all potential at one point in time through simulation and state space". "Only the AI is to be trained for WoW and
+become an artifact and Sieve data anchor or note, that is to say the Sieve AI for WoW should be not attached to or
+require Sieve as a project to work with WoWEngine." Ideas 19.257-19.291 that tie games to Sieve are read under this
+rule: notes for a future that may be opted into, not plans for the engines.

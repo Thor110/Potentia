@@ -4936,3 +4936,9 @@ expected. IDEAS 19.289-19.290. The preparation for games is closed with this rou
 stage 4 makes the first Sieve-to-WoW AI (training data in a versioned text format meant for Sieve's `games`
 dimension, a small model named by its seeds), so Sieve/engine/hooks.md's reader of hook files will have real
 records, arena tables and training data to read when its turn comes.
+
+**Sieve is optional in the two engines** (Edward, round 324, a standing rule; SIEVE-PROJECTS.md "Sieve is optional"):
+WoWEngine and ALTEngine keep their own status and state space; Sieve is never ticked on in them, never required, and
+barely a side note in their documents, implemented there only if an eventual full-scale infinite RAID ratio system is
+engaged. WoWEngine's trained AI is the engine's own, at most a data anchor Sieve could point at. From round 325 the
+sessions work on WoWEngine only, so Potentia isn't changed by them unless Edward asks.
