@@ -10935,3 +10935,11 @@ exist." In WoWEngine: every mode a combination of simple choices (side, faction,
 multiplayer: seven combinations checked for the retreat arrows so far, the Martian side of a match next), every count in a range that
 can widen a byte to two bytes and on, an "overkill" scale kept as a note behind the original's numbers. And Edward's
 aim for WoWEngine: perfection.
+
+**19.305 Every value a slider, every side a colour (Edward, 30 November 2026).** In WoWEngine: "the green to red scale
+of the war map is almost like a single health slider and could be adjusted like one in the editor or skirmish
+controls through the minimap imagery", which "enables control and visuals on everything"; 30 players, one a sector,
+"with 30 colour shades or specific colours alongside the classic red and green, like orange and blue, plus all the
+possible variations", in a lobby that grows, "with the ability to scale by agreed upon group handicap or individual
+handicap scaling systems across them as binary choices", "with base seeding rules and recording", "plus whatever
+comes from all of those systems and hooks". (WoWEngine's PLAN I36, I42.)

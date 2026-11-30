@@ -4964,3 +4964,5 @@ SIEVE-PROJECTS.md brought up to round 330 from WoWRevived's copies (rounds 326-3
 
 **Round 338**: IDEAS 19.304 (all data already exists; the trailers' theme; WoWEngine's aim of perfection); three
 VOICES candidates.
+
+**Round 339**: IDEAS 19.305 (every value a slider; 30 sides' colours; handicaps as choices).
