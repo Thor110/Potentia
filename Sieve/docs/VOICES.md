@@ -118,6 +118,25 @@ placed in the sections below when the file is cleaned:
 - **Edward** (12 November 2026, quote; a point about everything): It really does just unpack itself, this system! It folds out from a simple ruleset and creates itself procedurally: one barrier, one wall, reveals or illuminates another, and each element of the system appears to create itself. Fascinating.
 - **Edward** (12 November 2026, rule): It also locks a core component of my system behind a licence that will enforce and encourage charitable works, as well as democratic debate and intervention.
 - **Edward** (12 November 2026, metaphor; a point about everything): It turns it into an infinite, aesthetically warping, n-dimensional state space that configures and tracks all information across all time, even throughout the chaotic nature of the moral landscape, by triggering a natural-born limit to tie democracy to itself through eternal debate.
+- **Edward** (30 November 2026, quote): Every game is just a seed.
+- **Edward** (30 November 2026, rule): It is all one system, and it should flow as such.
+- **Edward** (30 November 2026, quote): Everything becomes just a straight line from everything to everything.
+- **Edward** (30 November 2026, metaphor): The editor is every possible variant of the seed system.
+- **Edward** (30 November 2026, quote): Every game has its theoretical minimum and maximum saves, its playthroughs and its potential energy.
+- **Edward** (30 November 2026, metaphor): A battle map is the potential energy of the save, the seed and the game's own rules.
+- **Edward** (30 November 2026, quote): Each game has its best way to be computed, Kolmogorov complexity style and much more.
+- **Edward** (30 November 2026, rule): Help users trim the padding bytes from every game in the universe, forever, and compress them to their absolute minimum.
+- **Edward** (30 November 2026, quote): Reproduce everything as procedurally as possible: from cell to skeleton to paper, and more.
+- **Edward** (30 November 2026, quote): A collaborative processing attempt between all living beings in the far future.
+- **Edward** (30 November 2026, metaphor): An infinite folding, weaving string of state spaces, sewing games like this one up to No Man's Sky through the realms of imagination.
+- **Edward** (30 November 2026, rule): Ownership through cryptography, and sharing as an inbuilt ethos.
+- **Edward** (30 November 2026, rule): Every save, from multiplayer to custom to anything, should be easy to pick up, edit, record, check and log.
+- **Edward** (30 November 2026, quote): People once made campaigns by playing a save, renaming it from Human to Martian, and playing the other side.
+- **Edward** (30 November 2026, quote; to the libraries): Translate every campaign into at least the five regions' languages, and one day into every spoken language.
+- **Edward** (30 November 2026, quote): Keep version numbers to the minimum, and add new numbers only as the state space needs them.
+
+(Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
+game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 
 **Longer pieces.** Whole paragraphs and speeches, for a speaker to give at a chosen moment or on a chosen path, are kept in [SPEECHES.md](SPEECHES.md), not here.
 
