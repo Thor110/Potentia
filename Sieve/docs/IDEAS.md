@@ -10943,3 +10943,11 @@ controls through the minimap imagery", which "enables control and visuals on eve
 possible variations", in a lobby that grows, "with the ability to scale by agreed upon group handicap or individual
 handicap scaling systems across them as binary choices", "with base seeding rules and recording", "plus whatever
 comes from all of those systems and hooks". (WoWEngine's PLAN I36, I42.)
+
+**19.306 Every asset replaceable, factions as mods (Edward, 30 November 2026).** "Arrows and all assets can easily be
+recoloured and replaced, along with models, textures and more, under basically all circumstances, and even just in
+theory brand new factions, backgrounds, theme tracks, CD sounds or music and more, factions across the infinite
+multiverse as a state space mod addon or not", "all revolving off of binary to seed best manifest format variants,
+with aim of most potential complexity in all crossover of dimensional state spaces". In WoWEngine, an idea only (its
+PLAN I43): handicaps through skirmishes too, "like Risk for The War of the Worlds", and one day a faction such as the
+Martians' Human worshippers, kept simple for now.
