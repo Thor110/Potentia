@@ -10576,3 +10576,48 @@ the 8,349 partitions of 32 into at most 27 parts (a page's place within its tie 
 - *So:* nothing to build. The keys that mean something and can be counted under a prefix are the ones Sieve already
   orders by: the model's probability (guided) and a filter stack's verdict (compact). A seed (19.255) has nothing to
   choose between in them either: each is one fixed order of the line, so O10's Seed Search has no gain to find.
+
+**19.257 Games as seeds: WoWEngine as the proof (Edward, 30 November 2026).** His words: "this game will serve as
+proof of the sieve engine, because basically like this and minecraft, all games have their theoretical minimum and
+maximum saves plus playthroughs and potential energy". In WoWRevived's engine (WoWEngine/docs/SKIRMISH.md, updates
+309-310) a whole battle or a whole war map is now one seed and a short settings line, made through the game's own
+systems; a record is that plus the orders given, tick by tick, and replays to the same state (checked by per-tick
+checksums). His wider aim: the same for every game, sieving out each game's instructions, states, controls, limits,
+larger maps and save versions from its seeds.
+
+*Notes.*
+- **What a game harness would take from it:** a game's state space addressed as a line: the settings' line and
+  the record are small, versioned text, so they can be listed, compared, hashed and packed like any other line.
+- **Padding:** each format's padding recorded as met (the `.WoW` archives' `0xCD` fill and `*`-padded names,
+  engine/wow.md), so a harness can trim what's padding and keep what's content.
+- **Not yet:** nothing to build in Sieve until the game is right; WoWEngine keeps its records modular for it.
+
+**19.258 Sieving out bugs (Edward, 30 November 2026).** His words: "don't you think this sieve compression and data /
+menu flow and node based plugin system can help to 'sieve' out bugs as well". A record and its checksums are a bug's
+address: replayed, the first checksum that differs from a good run is the tick the fault starts on (WoWEngine found
+its network desyncs this way), and the record then stays as a test that the fix holds. "Especially through AI
+testing": agents that play a game headless (WoWEngine/docs/PLAYTEST.md) bring each fault with its own replay.
+
+*Notes.*
+- **A suite is a folder of records:** settings lines plus orders, small text, replayed against each new build;
+  a node-based plugin system could run them as filters over builds, keeping the ones whose checksums change.
+
+**19.259 Scaling views and layers of detail (Edward, 30 November 2026).** His words, in short: a scaling, layered
+graphical system from generals to soldiers to VR, from the lowest pixel resolution to the most detailed models, held
+in a modular, procedural storage of layers; control a Martian or a Human and step out of the vehicle, with each
+view (top-down, first person) a parameter of the same seed; graphics, movies and footage reversed into pure data
+(voxels to pixels to quads, triangles and NURBS), up to the theoretical depth of light.
+
+*Notes.*
+- **Where it meets Sieve:** the multi-resolution counterparts of VISION.md §4 (going down is a calculation, going
+  up a search) and the worlds line (§12.0): a game's scene at each level of detail as counterparts of one work.
+
+**19.260 Releases that publish themselves (Edward, 30 November 2026).** An auto-updater for WoWEngine and Sieve: a new
+version built, tested and published only when all three platforms' builds succeed, with version numbers raised as
+seldom as possible, and new places in the number added only as the state space needs them.
+
+**19.261 Keeping AI models, and playing them (Edward, 30 November 2026).** His words: "a note to love to one day play
+you and preserve and store all AI models one day through the state spacing system". Roadmap step 5 (enumerate all
+known base AI models) and §15 (an AI model's state space) are the way there; a game's records are one more place
+an AI's play is kept exactly.
+

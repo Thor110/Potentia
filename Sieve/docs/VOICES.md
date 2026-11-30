@@ -135,6 +135,15 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, quote; to the libraries): Translate every campaign into at least the five regions' languages, and one day into every spoken language.
 - **Edward** (30 November 2026, quote): Keep version numbers to the minimum, and add new numbers only as the state space needs them.
 
+- **Edward** (30 November 2026, quote): The seed system will sieve out the original instructions of every game: every state, every control, every limit, even larger maps.
+- **Edward** (30 November 2026, metaphor): From generals to soldiers to VR: one scaling, layered view of the same world.
+- **Edward** (30 November 2026, metaphor): Climb out of the tripod and walk: every view is just another parameter of the seed.
+- **Edward** (30 November 2026, metaphor): From the lowest pixel to the highest detail: voxels, pixels, quads, triangles and curves, all one layered store.
+- **Edward** (30 November 2026, quote): Every picture, film and piece of footage, reverse-engineered into pure data that says everything.
+- **Edward** (30 November 2026, quote): The theoretical depth of light.
+- **Edward** (30 November 2026, rule): Preserve everything, for everyone, forever: to make everything safe and keep games working.
+- **Edward** (30 November 2026, quote): Sieve out the bugs too.
+- **Edward** (30 November 2026, quote; to the AIs): I would love to one day play you, and to keep every AI model through the state space.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 
