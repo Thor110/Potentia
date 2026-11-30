@@ -10901,3 +10901,10 @@ words, kept in VOICES as he gave them, and how careful any system should be to r
 faithfully: who said what, when, and in their words, never paraphrased into someone else's. The small games are a
 place to learn it: "this game is the perfect little state space", folding "at a basic original game number limit
 into small maps".
+
+**19.301 The trailers (Edward, 30 November 2026).** When the work in hand is done, every project needs a new trailer,
+long form and short, each showing its updates; no rush, but "much more thoroughly planned". Sieve's trailer and
+description are where state-space programming is explained, "the simple potential of both these games" as its
+examples; the games' own descriptions name Sieve only as a fellow link of Edward's work (YouTube, GitHub), so each
+makes sense on its own. WoWEngine's plan for its footage is its docs/MODES.md "Filming": many instances and
+colourings, multi-agent skirmishes and its modern AI, every shot filmable again from its record.
