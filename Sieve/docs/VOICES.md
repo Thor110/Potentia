@@ -179,6 +179,8 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, quote): Developer options become personal options.
 - **Edward** (30 November 2026, quote): Pick up, place, transform and rebuild any element of any game you own.
 - **Edward** (30 November 2026, metaphor): Comic dimensions, render-style dimensions, language dimensions: all one lattice of potential.
+- **Edward** (30 November 2026, quote): From automated patch notes to releases that flow to any architecture, engine or platform.
+- **Edward** (30 November 2026, quote): Three or four or more version numbers, as combinations or factors.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 

@@ -10803,3 +10803,20 @@ seed system of infinite potential, infinite games, infinite crossovers, infinite
 and render style dimensions, language dimensions: every thing, word, everything is all one big lattice of potential".
 WoWEngine's editor (both sides of a game, the save editor) and the creative mode a player asked for are its start.
 
+**19.289 Versions as combinations (Edward, 30 November 2026).** Sieve's numbers and Potentia's don't match (Sieve
+0.13.80, its manifest v34 with v35 in draft, rope 17; Potentia's deliveries 012), "and it should be noted for Sieve
+and Potentia so that if necessary it ends up three or four or more version numbers of combinations or factors to
+saves to levels to scenarios, states, resolutions, graphics and more through the Sieve engine". A file's version is
+then the combination of every number it depends on, each read from its project (`sieve_notes.py versions`), tabled in
+SIEVE-UPDATES.md.
+
+**19.290 From patch notes to releases to every platform (Edward, 30 November 2026).** "From automated patch notes to
+automated intermittent, pending heavy testing and test harness testing, automatically distributed patch release via
+artifact link grabbing and note generating, through to state space and Sieve compression system release platform
+manifests that try to support and scale through all systems and architectures, to even unpacking and just releasing
+files to any and all types", "flowing through and to any architecture and engine or OS or platform", "as per the
+Sieve state space Babel architecture". With it, the repositories' docs and manuals unpacked "to help pages to UIs to
+languages and more", "as a series of ratios or potential interactions". Built so far: the first step, notes made by
+every build (`sieve_notes.py`, round 322). Next steps in order: heavy tests run on a schedule (the waves, sweeps);
+releases drawn from the builds' kept files with their notes; a release manifest naming every number; Sieve packing
+the release; unpacking to each platform.

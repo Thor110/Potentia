@@ -4927,3 +4927,7 @@ first and copied to the others.
 repository; deliveries from these sessions are now named `Potentia-update-NNN-RRR.zip`, the second number the round's
 (WoWEngine's update). IDEAS 19.287-19.288.
 
+**Patch notes by the build** (round 322): `sieve_notes.py` at the top of the repository (shared with the other two;
+change it here first) and a "Patch notes" step in .github/workflows/build.yml (Linux, kept as `patch-notes`). The
+numbers' mismatch (Sieve 0.13.80 / manifest v34 / rope 17 / Potentia delivery 012) is tabled in SIEVE-UPDATES.md and
+expected. IDEAS 19.289-19.290. The preparation for games is closed with this round; next is WoWEngine's final list.
