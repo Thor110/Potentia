@@ -10908,3 +10908,10 @@ description are where state-space programming is explained, "the simple potentia
 examples; the games' own descriptions name Sieve only as a fellow link of Edward's work (YouTube, GitHub), so each
 makes sense on its own. WoWEngine's plan for its footage is its docs/MODES.md "Filming": many instances and
 colourings, multi-agent skirmishes and its modern AI, every shot filmable again from its record.
+
+**19.302 Colours as presets and ranges, everywhere (Edward, 30 November 2026).** "Just like the full range of colours
+and state spaces in the Sieve Potentia menu, we can use them as a preset, expanding as per dimension, and a depth of
+AI detail added that states its preset to random colour rangings." WoWEngine's picker (its updates 332-336: each
+side's turn, random colours, each game's own kept beside its saves, a custom campaign's from its file) is one small
+instance of a colour dimension with presets and ranges. And on Sieve itself: no Sieve implementation in the games,
+"maybe ever", until perhaps a Sieve operating system, and even then optional, with virtual machines for the rest.

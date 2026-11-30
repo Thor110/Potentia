@@ -4957,3 +4957,5 @@ SIEVE-PROJECTS.md brought up to round 330 from WoWRevived's copies (rounds 326-3
 **Round 333**: IDEAS 19.300 (languages as layers; people's words recorded with care); four VOICES candidates.
 
 **Round 334**: IDEAS 19.301 (the trailers); SIEVE-PROJECTS.md "The trailers".
+
+**Round 336**: IDEAS 19.302 (colours as presets and ranges; a Sieve operating system, if ever, optional).
