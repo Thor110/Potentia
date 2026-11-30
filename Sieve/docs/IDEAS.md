@@ -10924,3 +10924,14 @@ smallest form, keep every version, refuse what can't be held and say why, add to
 (WoWEngine's docs/MODES.md and SKIRMISH.md "Extending the ranges"). And for custom campaigns' authors: room to send
 updates, every version and the changes between them kept, "a simple git to Sieve translation layer map", and a
 launcher hook to fetch and try old, new, variant or modded versions of games and saves instantly.
+
+**19.304 All data already exists (Edward, 30 November 2026: for the trailers).** To highlight when WoWEngine is 100%
+finished: "the infinite flexibility of the overall state space nature of all mathematics and video games, such that it
+is just true math and isn't something anyone can control, as per Sieve rules and the nature of file formats and the
+gallery or library of Babel or Sieve", "many ways to angle it, and I think file format was always the best way to
+say all ways are possible": "as per Sieve with compression through encryption dimensions tying all dimensions
+together, it is just known, a given, that all data types and interpretations or numbers exist and simply must
+exist." In WoWEngine: every mode a combination of simple choices (side, faction, kind of campaign, single player or
+multiplayer: seven combinations checked for the retreat arrows so far, the Martian side of a match next), every count in a range that
+can widen a byte to two bytes and on, an "overkill" scale kept as a note behind the original's numbers. And Edward's
+aim for WoWEngine: perfection.

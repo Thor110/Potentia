@@ -190,6 +190,9 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, quote): Layer and translate all spoken languages, real and generated.
 - **Edward** (30 November 2026, quote): Be careful to record people's input and output.
 - **Edward** (30 November 2026, quote): There are simply infinite state spaces, a value so large it is immeasurable, and just fun for state space sake.
+- **Edward** (30 November 2026, quote): It is just true math, and isn't something anyone can control.
+- **Edward** (30 November 2026, quote): File format was always the best way to say all ways are possible.
+- **Edward** (30 November 2026, quote): All data types and interpretations or numbers exist, and simply must exist.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 
