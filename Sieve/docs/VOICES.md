@@ -193,6 +193,7 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, quote): It is just true math, and isn't something anyone can control.
 - **Edward** (30 November 2026, quote): File format was always the best way to say all ways are possible.
 - **Edward** (30 November 2026, quote): All data types and interpretations or numbers exist, and simply must exist.
+- **Edward** (30 November 2026, quote): Any game is a state space, and any game, story or faction could be crossed over right now, as if multiverse.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 

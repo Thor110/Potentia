@@ -10951,3 +10951,13 @@ multiverse as a state space mod addon or not", "all revolving off of binary to s
 with aim of most potential complexity in all crossover of dimensional state spaces". In WoWEngine, an idea only (its
 PLAN I43): handicaps through skirmishes too, "like Risk for The War of the Worlds", and one day a faction such as the
 Martians' Human worshippers, kept simple for now.
+
+**19.307 Achievements, order of operations, O(1) by prediction (Edward, 30 November 2026).** Edward's notes on
+Sieve's, Potentia's and The War of the Worlds' achievements, on the order of decompressing and recompressing, on
+padding bytes, and on the trimming order Alien Trilogy follows, are to be highlighted as one principle shared across
+the projects (engine/hooks.md "The principles both games follow"). WoWEngine's AI is trained in its own arena (its
+tools/train_ai.py, update 341), with a training harness for Sieve planned as an optional plug-in that reads the
+arena's result lines, never needed by the engine. And the aim beyond: "extracting potential from virtual reality and
+simulations by trying to O(1) everything through state space prediction and wave forms and shapes, through all types
+and forms, as best as theoretically possible": each game's state space known well enough that its next states are
+looked up rather than worked out.

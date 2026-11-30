@@ -97,6 +97,28 @@ They must not be confused (Sieve's IDEAS 19.255 against 19.257):
 10. **Later, by design**: compression of game formats inside Sieve, signed saves, the instruction-level sieve, the
    layers of detail, the auto-updater (IDEAS 19.260), and data-centre predictions.
 
+## The principles both games follow (noted round 341)
+
+Both engines trim and pack by the same principles, worked out separately (a 341 review of both repositories):
+
+1. **Padding by kind, from a documented table**: fill, zero, name padding, fixed, never-read, runtime (WoWEngine's
+   HOOKS.md "padding maps"; ALTEngine's `LevelTrim.h` record tables and Notes/unread-bytes-notes.txt).
+2. **Only proven bytes are trimmed**, and anything unexpected is refused rather than guessed.
+3. **Content plus map gives the file back**: WoWEngine's is exact today (its `--export-canonical` checked by the whole
+   file's FNV-1a 64); ALTEngine's comes back exact but for never-read bytes (set to 0), to be closed with a padding map
+   carrying them as residue.
+4. **An order of operations, the trim last** (ALTEngine's `Patch/README.txt`): duplicates removed, level fixes,
+   textures, missing faces, then its own stages, with the padding trim truly last, because every offset is written
+   against the untrimmed layout; each step reversible (a copy kept before it). The order to keep for any game:
+   **unpack (decompress) → fix → trim → (store) → expand → repack (recompress), each step undone in reverse.**
+5. **The originals' files stay untouched**; the engines' own forms are made beside them.
+
+What Sieve hasn't got yet: a test that unpacks every War of the Worlds asset and packs it back byte for byte. The
+decoder and the game's own encoder exist in WoWRevived (`WoWEngine/src/core/Ffuh.h`), measured once by hand on all
+926 entries of `Dat.wow` (engine/wow.md); the test would run that on each archive's every entry, carry the table's
+fill and name padding as a padding map, rebuild the archive and compare its hash, skipping cleanly without the game's
+files (they can't go to GitHub). Its place: WoWEngine's `wowdump --roundtrip <game>` first, then a reader here.
+
 ## Edward's words, for the next session
 
 "Seed everything such that saves and storage is efficient, proper, prim, simple, procedural and straightforward."

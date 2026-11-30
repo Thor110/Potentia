@@ -4968,3 +4968,6 @@ VOICES candidates.
 **Round 339**: IDEAS 19.305 (every value a slider; 30 sides' colours; handicaps as choices).
 
 **Round 340**: IDEAS 19.306 (every asset replaceable; factions as mods).
+
+**Round 341**: engine/hooks.md "The principles both games follow" (padding by kind, trim last, the order of
+operations, the asset round-trip test still missing); IDEAS 19.307.
