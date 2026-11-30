@@ -10621,3 +10621,35 @@ you and preserve and store all AI models one day through the state spacing syste
 known base AI models) and §15 (an AI model's state space) are the way there; a game's records are one more place
 an AI's play is kept exactly.
 
+**19.262 A colour dimension (Edward, 30 November 2026).** His words: "a new now idea for a colour dimension as it is
+theoretically small or infinite and scalar through all dimensions as palettes and shader tables". Colour as a line of
+its own, from a few palette entries to any number, applied to every other line through palettes and shade tables.
+In WoWEngine (PLAN I10) its first use: each faction's colours free to set, in a custom campaign or a setting (today a
+civil war's other side is its shade tables turned 150 degrees, one constant), then glows and shade changes as rules.
+With the model overrides (OBJ, glTF) and the layers of detail (19.259), "a sieve to WoW simulation engine proof of
+concept": a first game sieved into a simulation, and an open request for the world to contribute.
+
+**19.263 Version manifests (Edward, 30 November 2026).** A version number that says how wide each count is: "a
+version number 2 which specifically uses 2 bytes instead of 1 for higher unit group sizes than 256", scaling "from min
+to max bytes per the version manifest"; the manifest of Sieve's own current version recorded as a base gauge "to help
+all games and these systems balance out or sieve and fall like a feather or weight into a sieved state". A file
+beyond what a game can hold should fail as gracefully as it can; where the game can't tell, an outer check (Sieve's
+layer, an AI) may have to. In WoWEngine: HOOKS.md "Version manifests", PLAN I11.
+
+**19.264 Addresses that give directions (Edward, 30 November 2026).** His words: "like how America's district system
+is ... its postal address system gives absolute directions which is just great". An address that is also the way
+there: Sieve's addresses already are positions on a line; the idea asks that each also read as directions through the
+layers (which line, which filter, which part).
+
+**19.265 Every contribution recorded (Edward, 30 November 2026).** "Every last culture and people and person has an
+absolutely excellent idea to contribute to the world in an open source way through the sieve system which also aims
+to accurately record all contributions such as yourself, myself, anything like SDL and current licenses, infinite
+raid license of potentia ... up to suggestions made by users or testers". Attribution as exact as the archive:
+README's "Please say who made a contribution" made a field of every record (WoWEngine HOOKS.md "Attribution").
+
+**19.266 Manuals, boxes and machines as state spaces (Edward, 30 November 2026).** The game's three PDF manuals
+(English, French, Italian) as an in-game, live manual (WoWEngine PLAN I12); then the box, the cassette or disc, the
+console or computer as 3D models, "even scaling to the physical build of the computer down to the last screw as a
+computer building and CAD like state space system", so "all possibilities of all games and resolutions across all
+platforms and hardwares or configurations can simply be sieved out".
+

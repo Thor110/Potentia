@@ -121,3 +121,16 @@ to some extent.")
 > graphical layers from voxel through to pixel and quads, triangles and NURBS, for all graphics and movies and
 > footage to be reverse-engineerable into pure data that says everything, to the theoretical maximum depth of light.
 
+### Everything sievable
+
+`who` Edward · `date` 30 November 2026 · `kind` speech · `when` at the library's door, or on a contributor's shelf
+
+> I reckon every last culture and people and person has an absolutely excellent idea to contribute to the world in
+> an open source way through the Sieve system, which also aims to accurately record all contributions, such as
+> yourself, myself, anything like SDL and current licences, the infinite RAID licence of Potentia, and overall aims
+> to as accurately as possible record anyone and everyone's contributions, up to suggestions made by users or
+> testers, and the ideas and possibilities that arise or flow from the Sieve or seed system and the sieving process:
+> an infinite and ultimate scalar archive or library that reduces all games, simulations and information to their
+> absolute minimum or maximum in theory, or at least to an understood range, through the sieving system that
+> constrains all games and information to its absolute best, to just make everything sievable and straightforward.
+

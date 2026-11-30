@@ -144,6 +144,15 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, rule): Preserve everything, for everyone, forever: to make everything safe and keep games working.
 - **Edward** (30 November 2026, quote): Sieve out the bugs too.
 - **Edward** (30 November 2026, quote; to the AIs): I would love to one day play you, and to keep every AI model through the state space.
+- **Edward** (30 November 2026, metaphor): A colour dimension: small or infinite, scalar through every dimension as palettes and shade tables.
+- **Edward** (30 November 2026, quote): Assign any colours to either faction, in any way, shape or form.
+- **Edward** (30 November 2026, quote): The first game sieved into a simulation: a proof of concept, and an open request for the world to contribute.
+- **Edward** (30 November 2026, metaphor): An address should be the directions too.
+- **Edward** (30 November 2026, quote): Every last culture, people and person has an excellent idea to give the world.
+- **Edward** (30 November 2026, rule): Record every contribution: yours, mine, the libraries', the testers', the players'.
+- **Edward** (30 November 2026, metaphor): Let everything fall like a feather, or a weight, into its sieved state.
+- **Edward** (30 November 2026, rule): When a version asks for more than a game can hold, fail as gracefully as you can.
+- **Edward** (30 November 2026, metaphor): From the game's manual to its box, to the machine it ran on, down to the last screw.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 
