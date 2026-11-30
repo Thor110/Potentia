@@ -167,6 +167,8 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, metaphor): A sphere of maximum potential, containing every combination of all things in all ways.
 - **Edward** (30 November 2026, quote): Turn the battle a degree at a time, then step down into it.
 - **Edward** (30 November 2026, metaphor): Every option, control, style and mod: one great flow chart of nodes.
+- **Edward** (30 November 2026, metaphor): Pre-render the finest game there is, then scale it down to the plainest machine.
+- **Edward** (30 November 2026, quote): Infinite combinations of infinite words, and of the ways to order them, through theoretical multiverses.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 

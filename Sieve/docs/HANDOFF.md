@@ -4918,3 +4918,8 @@ variable `AUTO_BUILD` is "off", always by "Run workflow" (IDEAS 19.267). Fixed i
 Deliveries from these sessions are named `Potentia-update-NNN.zip` from now on (the next 005), beside
 `WoWEngine-update-NNN.zip` and `ALTEngine-update-NNN.zip` (engine/hooks.md, "The update numbers").
 
+**SIEVE-PROJECTS.md** (30 November 2026), at the top of this repository and the two game repositories: the shared
+handoff of the three projects (the principle, where each stands, the rules all three keep, WoWEngine's remaining work
+in order, the plans for ALTEngine and for Sieve's games and dimension layering). This repository's copy is changed
+first and copied to the others.
+
