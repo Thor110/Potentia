@@ -4931,3 +4931,8 @@ repository; deliveries from these sessions are now named `Potentia-update-NNN-RR
 change it here first) and a "Patch notes" step in .github/workflows/build.yml (Linux, kept as `patch-notes`). The
 numbers' mismatch (Sieve 0.13.80 / manifest v34 / rope 17 / Potentia delivery 012) is tabled in SIEVE-UPDATES.md and
 expected. IDEAS 19.289-19.290. The preparation for games is closed with this round; next is WoWEngine's final list.
+
+**WoWEngine's final task list** (round 323): WoWRevived WoWEngine/docs/FINAL.md, summarised in SIEVE-PROJECTS.md. Its
+stage 4 makes the first Sieve-to-WoW AI (training data in a versioned text format meant for Sieve's `games`
+dimension, a small model named by its seeds), so Sieve/engine/hooks.md's reader of hook files will have real
+records, arena tables and training data to read when its turn comes.
