@@ -181,6 +181,10 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, metaphor): Comic dimensions, render-style dimensions, language dimensions: all one lattice of potential.
 - **Edward** (30 November 2026, quote): From automated patch notes to releases that flow to any architecture, engine or platform.
 - **Edward** (30 November 2026, quote): Three or four or more version numbers, as combinations or factors.
+- **Edward** (30 November 2026, quote): Original state spaces first, expanded state spaces later, bridge in the middle.
+- **Edward** (30 November 2026, quote): The music can always be toggled straight off.
+- **Edward** (30 November 2026, metaphor): Saves strung together like a git chain, the moves between them worked out.
+- **Edward** (30 November 2026, quote): Just encourage state space gaming.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 

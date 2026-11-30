@@ -4945,3 +4945,7 @@ sessions work on WoWEngine only, so Potentia isn't changed by them unless Edward
 
 **Round 325**: IDEAS 19.293 (each project its own state space). The last Potentia delivery from the WoWEngine sessions
 for now (`Potentia-update-015-325`); they work on WoWEngine only from here.
+
+**Round 330** (a WoWEngine session, at Edward's asking): IDEAS 19.294-19.297 (chains of saves, pictures scaled
+without limit, WoWEngine as a node graph, state-space gaming) and four VOICES candidates; SIEVE-UPDATES.md and
+SIEVE-PROJECTS.md brought up to round 330 from WoWRevived's copies (rounds 326-329 were WoWEngine's only).

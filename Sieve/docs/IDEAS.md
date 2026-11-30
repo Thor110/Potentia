@@ -10845,3 +10845,33 @@ conversions and more." So each game and engine aims first at its own state space
 its settings, seeds, records, saves and manifest; docs/STATESPACE.md there), and these already sit inside the larger
 lattice that language describes, and again in every save format, language and version a conversion reaches. Sieve
 is one way of walking that lattice, never a requirement for any of them (19.292).
+
+**19.294 Chains of saves (Edward, 30 November 2026).** "State spaces like this attaching to their recording systems,
+like many games throughout time, is absolutely perfect, as they can be chained together as deltas through a git-like
+chain, plus a vector-like movement chain, where you could string a series of saves together and work out what moves
+were likely performed between the two, or could have been performed between the two, to a certain depth of
+detection." Mostly Sieve's to do one day; WoWEngine keeps its own form of it, its records holding the moves (its
+PLAN I34). "Most no one will go past basic save state types, shapes or sizes, because it just makes sense to use the
+original limits", while "the ability to store any old game state at any old point in time should translate through
+all Sieve systems and games, from native to sieved games".
+
+**19.295 Pictures scaled without limit (Edward, 30 November 2026).** "With infinite scale and resolution through
+infinite AI systems and much more, this game could attach and scale through to infinite scale graphics, in theory
+through reverse engineered projection systems, plus manual labour when necessary to fill in the gaps": from the base
+to any scale, "with safety barriers for the original game when opening it if both are installed at once".
+WoWEngine's walk about (rebuilding a view from the game's own projected pictures) is a first small step of that kind.
+
+**19.296 WoWEngine as one of Sieve's first node graphs (Edward, 30 November 2026).** In time, "one of the first node
+graphs over in Sieve, between all the variants and version numbers of Sieve crossing into WoWEngine", a recorded node
+of a game "unpacked, trimmed, recoded, decoded, compressed", reduced to "its absolute minimum but absolute maximum
+meaningful seed", acting "like a plug or transformer, showcasing how all things can act like that without stepping
+on each other's toes, or project breaching space with other creators": everything reduced to its state spaces (UIs,
+HUDs, game types, programming languages, languages). Never forced on the engine (19.292).
+
+**19.297 State-space gaming (Edward, 30 November 2026).** "The game and skirmish system and user and now colour
+systems all have so much potential with simple crossable wires; all games should do it and many do", "so long as it
+can cover and flow between the H menu state" (WoWEngine's editor switch) "and offer absolute freedom ... through also
+the editor and save and multiplayer states, all in their proper restraints". "If any or all of that happens, just
+encourage state space gaming." And a further idea of Edward's, noted only: a free and open-source path from local
+to the infinite RAID for everyone, social media and video included, aimed at the best compression and decoding speed
+"to make the best decisions for data storage and security forever".
