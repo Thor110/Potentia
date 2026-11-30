@@ -10757,3 +10757,14 @@ options, saves and versions catalogued as dimensions (WoWEngine docs/STATESPACE.
 versions named by its manifest, so the combinations can be ordered and searched as any line is. The shared handoff
 of the three projects is SIEVE-PROJECTS.md at the top of each repository.
 
+**19.283 Every engine an editor, and one editor for every engine (Edward, 30 November 2026).** "Blender and game
+engines are all editors of types, and even Alien Trilogy has this strange cell based level engine system; there could
+be an editor for ALTEngine that would be capable of scaling and installing and creating game maps and things for
+every possible engine and version of the game, like new maps on the DOS engines of old games and new games and all
+engines, through the sieve process, just as a result of its n-dimensional state space nature." Alien Trilogy's levels
+are built of cells, "an easy-ish level editor through to Blender and OBJ and graphics scaling too; it would be
+intense". A level as a point in its game's state space: edited once, written out for each engine and version that
+can hold it (the original's DOS engine through ALTEngine's patch stages, ALTEngine itself, a model for Blender), and
+refused or brought down where one can't (the save-version layer, 19.263). WoWEngine's sectors are the same kind of
+map, its editor (PLAN F2) the other half of the idea.
+
