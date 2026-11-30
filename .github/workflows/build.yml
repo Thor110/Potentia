@@ -2,10 +2,27 @@
 #
 # GitHub only runs workflows from the repository root's .github/workflows folder, so this file is
 # there (moved from Sieve/.github on 21 October 2026), and every step runs in the project's folder,
-# PROJECT_DIR below.
+# PROJECT_DIR below.#
+# Building as seldom as possible (the owner, 30 November 2026): pushes start a build only when they change the
+# project's code (docs and .md files don't); the repository variable AUTO_BUILD set to "off" (Settings, Secrets and
+# variables, Actions, Variables) stops pushes and pull requests building at all, for times of testing and editing;
+# "Run workflow" on the Actions tab always builds; and "[skip ci]" in a commit message skips that one push.
 name: build
 
-on: [push, pull_request]
+on:
+  push:
+    paths:
+      - 'Sieve/**'
+      - '!Sieve/docs/**'
+      - '!**/*.md'
+      - '.github/workflows/build.yml'
+  pull_request:
+    paths:
+      - 'Sieve/**'
+      - '!Sieve/docs/**'
+      - '!**/*.md'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
 
 # A new push to a branch (or a pull request) cancels its run still in progress, on all three
 # systems, so only the latest commit is tested and GitHub's runners are not kept busy with old ones
@@ -23,6 +40,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest, macos-latest]
+    # (AUTO_BUILD "off": only builds started by hand)
+    if: github.event_name == 'workflow_dispatch' || vars.AUTO_BUILD != 'off'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 180 # (a run takes about 70; a hang ends here, not at GitHub's six hours)
     defaults:

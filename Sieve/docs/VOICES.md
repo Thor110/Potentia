@@ -153,6 +153,10 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, metaphor): Let everything fall like a feather, or a weight, into its sieved state.
 - **Edward** (30 November 2026, rule): When a version asks for more than a game can hold, fail as gracefully as you can.
 - **Edward** (30 November 2026, metaphor): From the game's manual to its box, to the machine it ran on, down to the last screw.
+- **Edward** (30 November 2026, rule): Build as few times as possible, and only when it matters.
+- **Edward** (30 November 2026, metaphor): From No Man's Sky through Alien Isolation down to Alien Trilogy and The War of the Worlds: one range.
+- **Edward** (30 November 2026, metaphor): Down to the fewest lines drawn, on the oldest consoles of all.
+- **Edward** (30 November 2026, quote): Sieve the bugs into features.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 

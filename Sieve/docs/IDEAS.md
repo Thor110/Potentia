@@ -10653,3 +10653,20 @@ console or computer as 3D models, "even scaling to the physical build of the com
 computer building and CAD like state space system", so "all possibilities of all games and resolutions across all
 platforms and hardwares or configurations can simply be sieved out".
 
+**19.267 Built as seldom as possible (Edward, 30 November 2026).** All three projects (Sieve, WoWEngine, ALTEngine)
+are SDL3 and build on GitHub's servers; his wish: built "as few times as possible", with the automatic builds turned
+on and off around testing and editing. Done in each repository's workflow: a push builds only when it changes the
+project's code, the repository variable `AUTO_BUILD` set to "off" stops pushes building, "Run workflow" always
+builds, and "[skip ci]" skips one push. The auto-updater (19.260) would take only builds that passed on all three.
+
+**19.268 A modern AI, trained through seeds (Edward, 30 November 2026).** "Learn to train and store, process and
+publish a new advanced AI model through the seed system and sieve system for wowengine in specific which needs the
+new modern ai option as well, as will alien trilogy." The skirmishes are its games, the records what it learns from,
+the rules fingerprint what it learned under; training recorded and replayable as `sieve ai-train` already makes it.
+And "trial the sieving process with AI models, you, multi agent tests".
+
+**19.269 Every game a range (Edward, 30 November 2026).** Resolution, frame rate, player counts, styles, networking
+and complexity as ranges across engines, "from No Man's Sky through Alien Isolation down to Alien Trilogy and The War
+of the Worlds", and down to the fewest lines drawn on the oldest vector consoles: a game's settings as a state space,
+as the library and galleries are.
+
