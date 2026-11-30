@@ -10875,3 +10875,12 @@ the editor and save and multiplayer states, all in their proper restraints". "If
 encourage state space gaming." And a further idea of Edward's, noted only: a free and open-source path from local
 to the infinite RAID for everyone, social media and video included, aimed at the best compression and decoding speed
 "to make the best decisions for data storage and security forever".
+
+**19.298 Overboard!, the third game (Edward, 30 November 2026).** After WoWEngine (*The War of the Worlds*) and
+ALTEngine (*Alien Trilogy*), Edward's planned third project is *Overboard!* (1997; *Shipwreckers!* in North America),
+"to create a sort of x y z of game state spaces and platforms across architectures, and more state spaces that
+connect and unify everything in a wild infinite matrice of state spaces". At their simple scale each game's state
+space is manageable, which is why these three. Not begun. And WoWEngine's colour picker, per Edward: for custom
+campaigns and online play, every kind of side (the two factions and each civil war's two sides), made from the war
+map's minimap panel; with the deeper settings (map and unit scale, limits, save version) behind a Depth menu, each
+able to come in as a mod.
