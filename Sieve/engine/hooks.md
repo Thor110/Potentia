@@ -92,7 +92,9 @@ They must not be confused (Sieve's IDEAS 19.255 against 19.257):
    program that finds each installed game, starts its engine and reads its hooks, from installing to reading the
    original's files, and Edward's ratios measured: the original's files read against the code rebuilt,
    decompilation in play against static decompilation, the open-source rebuild against the commercial original.
-9. **Later, by design**: compression of game formats inside Sieve, signed saves, the instruction-level sieve, the
+9. **Rounds of waves** (Edward, 30 November; WoWEngine docs/WAVES.md): multi-wave, multi-agent testing and sieving,
+   WoWEngine first, then Sieve and ALTEngine, each wave's findings kept as records the next starts from.
+10. **Later, by design**: compression of game formats inside Sieve, signed saves, the instruction-level sieve, the
    layers of detail, the auto-updater (IDEAS 19.260), and data-centre predictions.
 
 ## Edward's words, for the next session

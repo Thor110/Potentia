@@ -134,3 +134,16 @@ to some extent.")
 > absolute minimum or maximum in theory, or at least to an understood range, through the sieving system that
 > constrains all games and information to its absolute best, to just make everything sievable and straightforward.
 
+### The architecture that consumes all information
+
+`who` Edward · `date` 30 November 2026 · `kind` speech · `when` at a library's lowest floor, or on loading a game
+
+> Pages from Sieve would be the custom campaigns, and text for the TEXT.ojd system, and the sound effects library, to
+> the infinite Sieve game engine process of loading, layering and state space sharing, to a processing system that
+> would filter out and become the Sieve architecture that consumes all information, for humanity's best hope at
+> preservation of all knowledge, theoretical, fictional, physical and more: from real-world photogrammetry through
+> history records and weather, through science and simulation data, across all game engines and types and angles,
+> pre-rendered or re-rendered or scaled resolution, to game type and modern option and layering, and HUD scaling to
+> UI scaling, and split to menu ordering, such as is best or preferred for anyone, so that they can be reordered
+> almost at the request of a word to an AI trained.
+

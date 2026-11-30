@@ -10710,3 +10710,34 @@ installed game, starts its engine and reads its hooks (engine/hooks.md, task 8),
 of a game is the original's files read and how much code rebuilt; decompilation done in play against static; the
 open-source rebuild against the commercial original.
 
+**19.276 Sieve's pages as a game's text, campaigns and sounds (Edward, 30 November 2026).** "Pages from sieve would be
+the custom campaigns and text for the text.ojd system and sound effects library to infinite sieve game engine process
+to loading, layering and state space sharing." Sieve's lines as a game's own content: the pages line as campaign
+briefings and TEXT.ojd strings (WoWEngine reads custom campaigns and loose sounds already: docs/CUSTOM.md, MODERN.md
+"Loose sound files"), the audio line as its sound effects; then everything else humanity keeps, "from real world
+photogrammetry through history records and weather through science and simulation data", across every engine,
+angle, pre-rendered or re-rendered picture, resolution, game type, modern option, HUD and UI scale.
+
+**19.277 Menus ordered by a word (Edward, 30 November 2026).** Every menu split and ordered "as is best or preferred
+for anyone", reorderable "almost at the request of a word to an AI trained": a menu's order as one more setting of a
+game's state space, kept with the player's settings and changed by asking.
+
+**19.278 A Sieve AI that plays (Edward, 30 November 2026).** "Training a Sieve AI or series of Sieve AIs on the WoW
+Engine to play the WoW Engine as the new modern gameplay modern AI option", scaled "through the AI dimensions": AIs of
+every kind trained across "a theoretical sphere of maximum potential containing all potential combinations of all
+things in all ways". The skirmish seeds are its games, the records and their checksums what it learns from and how it
+is checked (19.268; WoWEngine PLAN I13); training recorded and replayed exactly, as `sieve ai-train` does.
+
+**19.279 Rotation, two ways, and one graph of every option (Edward, 30 November 2026).** For The War of the Worlds'
+2.5D battle map: first, top-down rotation all the way round, a degree at a time, with its own controls; then, "with
+some trickery and testing", full first-person rendering in the Doom manner, "as other games and AI projects pulled it
+off with sprites meant for different systems". Two Modern Gameplay options with their parameters (degrees of
+rotation, the view, the controls), and all of a game's options, retro and modern, controls, rendering and art styles
+and mods, as "one massive flow chart or 3D node or graph chart" through Sieve's state space (WoWEngine PLAN I17).
+
+**19.280 Waves of agents (Edward, 30 November 2026).** "Prepare for the next round of rounds, preparing for multi wave
+and multi agent testing and sieving of the WoW Engine through to the Sieve engine and every other engine, in such a
+way that we do this naturally and natively." Rounds of agents, each wave given its own part of a game to play, review
+or sieve, their findings kept as records and checksums (19.258), the next wave starting from them (WoWEngine
+docs/WAVES.md).
+

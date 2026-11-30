@@ -161,6 +161,12 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, quote): Infinite leaderboards across infinite state spaces.
 - **Edward** (30 November 2026, question): I wonder if it's even possible to turn the infinite RAID on, to some extent.
 - **Edward** (30 November 2026, rule): Everything is a state space, remember.
+- **Edward** (30 November 2026, metaphor): Sieve's pages become a game's campaigns, its text and its sound library.
+- **Edward** (30 November 2026, quote): From real-world photogrammetry through history records and weather, to science and simulation data.
+- **Edward** (30 November 2026, quote): Menus reordered at the request of a word.
+- **Edward** (30 November 2026, metaphor): A sphere of maximum potential, containing every combination of all things in all ways.
+- **Edward** (30 November 2026, quote): Turn the battle a degree at a time, then step down into it.
+- **Edward** (30 November 2026, metaphor): Every option, control, style and mod: one great flow chart of nodes.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 
