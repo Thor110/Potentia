@@ -157,6 +157,10 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, metaphor): From No Man's Sky through Alien Isolation down to Alien Trilogy and The War of the Worlds: one range.
 - **Edward** (30 November 2026, metaphor): Down to the fewest lines drawn, on the oldest consoles of all.
 - **Edward** (30 November 2026, quote): Sieve the bugs into features.
+- **Edward** (30 November 2026, metaphor): From oscilloscope Pong to as fancy as such a thing could ever be.
+- **Edward** (30 November 2026, quote): Infinite leaderboards across infinite state spaces.
+- **Edward** (30 November 2026, question): I wonder if it's even possible to turn the infinite RAID on, to some extent.
+- **Edward** (30 November 2026, rule): Everything is a state space, remember.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 

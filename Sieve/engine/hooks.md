@@ -21,6 +21,14 @@ All three build on GitHub only when they must (30 November): a push builds only 
 (docs and `.md` files don't); the repository variable `AUTO_BUILD` set to "off" stops pushes building, for times of
 testing and editing; "Run workflow" always builds; "[skip ci]" in a message skips one push.
 
+## The update numbers (30 November 2026)
+
+Deliveries are named `Potentia-update-NNN.zip`, `WoWEngine-update-NNN.zip` and `ALTEngine-update-NNN.zip`, each
+numbered on from its own last (Potentia's next 005, WoWEngine's 316, ALTEngine's 201). Edward's intent: the numbers go
+into each project's version manifest (WoWEngine docs/STATESPACE.md has the first draft), so every save, record and
+build names the update it came from, and a game joining the sieve can be worked backwards and forwards through its
+versions, "from programming through programming languages and natural or spoken languages as state spaces".
+
 ## Two meanings of "seed"
 
 They must not be confused (Sieve's IDEAS 19.255 against 19.257):

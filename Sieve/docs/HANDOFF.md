@@ -4915,4 +4915,6 @@ come with it (FILTER-PLUGINS §23). The ideas are IDEAS 19.257-19.269; the passa
 candidates. Also that day: the build workflow builds only for code changes under Sieve/, never while the repository
 variable `AUTO_BUILD` is "off", always by "Run workflow" (IDEAS 19.267). Fixed in passing: VISION.md's version
 (0.13.80) and IDEAS' and HANDOFF's "rests at v33" (v34).
+Deliveries from these sessions are named `Potentia-update-NNN.zip` from now on (the next 005), beside
+`WoWEngine-update-NNN.zip` and `ALTEngine-update-NNN.zip` (engine/hooks.md, "The update numbers").
 

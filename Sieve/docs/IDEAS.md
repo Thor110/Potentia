@@ -10670,3 +10670,29 @@ and complexity as ranges across engines, "from No Man's Sky through Alien Isolat
 of the Worlds", and down to the fewest lines drawn on the oldest vector consoles: a game's settings as a state space,
 as the library and galleries are.
 
+**19.270 Every padding byte, and what the original accepts (Edward, 30 November 2026).** "The byte savings on Alien
+Trilogy also go down to trimming every last padding byte, both the original game (if possible ... I don't think we
+figured out what the original game accepts here) and or up to the new engines and state spaces." For every game,
+across systems and architectures: 32 to 64 bit in the long run, and digital to analog, "think analog on an
+oscilloscope style Pong through to as fancy as such a thing could theoretically be", if only as designs in the state
+space. In the engines: padding maps with residue (WoWEngine HOOKS.md; ALTEngine LevelTrim), then a test of what each
+original loads.
+
+**19.271 Leaderboards across seeds, and the RAID switched on (Edward, 30 November 2026).** "There will be infinite
+leaderboards across infinite state spaces and saves to seeds and the infinite RAID ... I wonder if it's even possible
+to turn infinite RAID on to some extent." A result is comparable where the same seed and rules fingerprint were
+played (WoWEngine PLAN I18); kept in the RAID, a leaderboard is a line of results. Whether the RAID can be run for
+real, even small, is the open question (INFINITE-RAID.md, `sieve raid`).
+
+**19.272 Update numbers in the manifest (Edward, 30 November 2026).** The deliveries' numbers (Potentia-update,
+WoWEngine-update, ALTEngine-update) tied into each version manifest (19.263), so every game that joins the sieve
+names its versions the same way and can be worked backwards and forwards through them, "through all theoretical forms
+from programming through programming languages and natural or spoken languages as state spaces and dimensions of
+state, voice, noise, species".
+
+**19.273 Turning a 2.5D game round (Edward, 30 November 2026).** The War of the Worlds' battle map is 2.5D (vehicles
+as 3D models seen from one angle, buildings pre-rendered, the land in height cells): "use trickery and the old half
+implemented BSP models to triangle ratio and mirroring to implement and allow for better rotation, to Quake and Doom
+level implementations", with sprite generation at any scale for modding (a Doom-like sprite set as the hope). A
+game's view as one more dimension of its state space (WoWEngine PLAN I17).
+
