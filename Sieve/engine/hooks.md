@@ -68,9 +68,11 @@ They must not be confused (Sieve's IDEAS 19.255 against 19.257):
 
 1. **Docs in step** (done 30 November): this file, the three handoffs, WoWEngine's HOOKS.md (save versions),
    ALTEngine's Notes/game-hooks.md.
-2. **WoWEngine's hooks finished**: `--hooks`; `--replay <rec> --verify` headless; the save-version check (the
-   table in HOOKS.md) as a command and a page of its launcher; a padding map for saves and `KAT!` archives with a
-   round-trip test; the canonical export; a version manifest file (`manifest 1`) naming each count's width.
+2. **WoWEngine's hooks finished**: *done in WoWEngine-update-316* but for two pieces: `--hooks` prints its
+   version manifest (`manifest 1`, with its update number), `--check-manifest`, `--check-save` (the save-version
+   check), `--padmap`, `--export-canonical` and `--expand-canonical` (the game's own archives trimmed and made again
+   byte for byte), and seed sweeps compared across builds (`tools/seed_sweep.py`). Left: a one-step `--replay
+   --verify` with an exit code, and the save check as a page of the launcher.
 3. **ALTEngine's hooks begun**: the shared hash and a rules fingerprint (`slotN.rules`); a state checksum and a test
    that one demo run twice sums alike; a recorder (mouse look made a fixed value a tick); saves that migrate (an
    older version loaded, a newer refused with a reason, an unknown snapshot loaded as the level's start); `--hooks`
@@ -86,7 +88,11 @@ They must not be confused (Sieve's IDEAS 19.255 against 19.257):
 6. **The launcher's harness**: the save check and warnings in WoWEngine's launcher and the C# WoWLauncher; the same
    for ALTEngine's console; then "bring it down to the nearest state" where a game can.
 7. **A modern AI**: trained, stored and published through records (WoWEngine PLAN I13, then ALTEngine).
-8. **Later, by design**: compression of game formats inside Sieve, signed saves, the instruction-level sieve, the
+8. **The round after** (Edward, 30 November): look every new system over and test it in play; then one Sieve
+   program that finds each installed game, starts its engine and reads its hooks, from installing to reading the
+   original's files, and Edward's ratios measured: the original's files read against the code rebuilt,
+   decompilation in play against static decompilation, the open-source rebuild against the commercial original.
+9. **Later, by design**: compression of game formats inside Sieve, signed saves, the instruction-level sieve, the
    layers of detail, the auto-updater (IDEAS 19.260), and data-centre predictions.
 
 ## Edward's words, for the next session

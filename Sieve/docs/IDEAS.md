@@ -10696,3 +10696,17 @@ implemented BSP models to triangle ratio and mirroring to implement and allow fo
 level implementations", with sprite generation at any scale for modding (a Doom-like sprite set as the hope). A
 game's view as one more dimension of its state space (WoWEngine PLAN I17).
 
+**19.274 Movies, briefings and lines as dimensions (Edward, 30 November 2026).** "The briefings and descriptions and
+video intro to outro scaling to resolution to dimension addressing system and even extended interlacing to analog or
+digital theoretical limits would be fascinating as dimensional potential." A game's movies and texts scaled with its
+resolution and addressed like any line: frames, lines and fields as ranges, down to interlacing and the limits of an
+analog or a digital picture. A note (WoWEngine PLAN I20).
+
+**19.275 One program into every game, and its ratios (Edward, 30 November 2026).** For the round after: "link all three
+games through an instant access sieve executable to installed game through installation process to original game
+file reading ratio combined with decompilation over static decompilation and open source to commercial project ratio
+or some mad series of ratios and numbers to dimension and state spaces like that." One Sieve program that finds each
+installed game, starts its engine and reads its hooks (engine/hooks.md, task 8), and the ratios as measures: how much
+of a game is the original's files read and how much code rebuilt; decompilation done in play against static; the
+open-source rebuild against the commercial original.
+
