@@ -4923,3 +4923,7 @@ handoff of the three projects (the principle, where each stands, the rules all t
 in order, the plans for ALTEngine and for Sieve's games and dimension layering). This repository's copy is changed
 first and copied to the others.
 
+**SIEVE-UPDATES.md** (round 321): the update log of the three projects, one line a round, at the top of each
+repository; deliveries from these sessions are now named `Potentia-update-NNN-RRR.zip`, the second number the round's
+(WoWEngine's update). IDEAS 19.287-19.288.
+

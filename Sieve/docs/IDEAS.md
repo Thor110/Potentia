@@ -10768,3 +10768,38 @@ can hold it (the original's DOS engine through ALTEngine's patch stages, ALTEngi
 refused or brought down where one can't (the save-version layer, 19.263). WoWEngine's sectors are the same kind of
 map, its editor (PLAN F2) the other half of the idea.
 
+**19.284 Bounds as a shell (Edward, 30 November 2026).** Every game and engine "aimed at bounds and Kolmogorov
+complexity like a frame or rigid shell, almost like a Faraday cage of information potential in simulation and game
+engine bounds, to create information state space potential bound limitation energy". A game's state space held in by
+its rules, its manifest and its smallest description, so that what's inside can be counted and what's outside
+refused: "almost like everything would truly link together".
+
+**19.285 Crossovers (Edward, 30 November 2026).** "Both of our initial target games use very similar but different
+systems; we can or could even make an automated harness or system for crossing both games over. For example, if we
+already were looking at first person drop-in WoWEngine, why not opposite ALTEngine to WoWEngine style games and
+gameplay systems, and game crossovers and systems for editing and games through game and Sieve state space systems."
+A harness that maps one game's systems (its maps, units, views, controls, saves) onto another's: The War of the
+Worlds seen from the ground in first person; Alien Trilogy's levels played as a strategy map. With the editors
+(19.283) and the hooks (engine/hooks.md), and "complete to open source" and the other ratios as its measures.
+
+**19.286 The harness's name (Edward, 30 November 2026).** "Sieve Potentia game engine harness to state space
+compression engine, etc.: infinite name, quantum everything piece harness thing; infinite names but infinite combos of
+language." The thing being built has many names because it is one system seen from many sides: the game engine
+harness, the state space compression engine, the editor of every engine; a name chosen when it is built.
+
+**19.287 Version numbers on a lattice (Edward, 30 November 2026).** "The version numbers of all projects are to be
+sieved and scalable": each delivery names its own number and the round's (`Potentia-update-011-321`,
+`ALTEngine-update-205-321` beside `WoWEngine-update-321`), recorded in a shared update log (SIEVE-UPDATES.md) and in
+the version manifests, so that "all games can exist across a multiversal lattice or web of versions of engines and
+platforms and systems and architectures across digital and analog and board games", "enabling version numbers to be
+stabilised and traversable through the node graphing system and storage system of Sieve for all games' seed to
+resolution ratios". Sieve's own automatic update notes are the model the other two now follow.
+
+**19.288 Developer options as personal options (Edward, 30 November 2026).** "There will end up being Sieve to developer
+options like Sieve options in the game engines, such as an overlay, or perhaps it would just be more that developer
+options become personal options, and people can pick up, place, transform and reconstruct just about any element of
+any game that they own, play, implement, reconstruct or transform", so that games become "a free flowing Sieve to
+seed system of infinite potential, infinite games, infinite crossovers, infinite forms of renders, comic dimensions
+and render style dimensions, language dimensions: every thing, word, everything is all one big lattice of potential".
+WoWEngine's editor (both sides of a game, the save editor) and the creative mode a player asked for are its start.
+

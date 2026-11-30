@@ -171,6 +171,14 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, quote): Infinite combinations of infinite words, and of the ways to order them, through theoretical multiverses.
 - **Edward** (30 November 2026, metaphor): Blender and every game engine are editors of a kind.
 - **Edward** (30 November 2026, quote): One editor, making maps for every engine and every version of a game, the old DOS ones too.
+- **Edward** (30 November 2026, metaphor): A rigid shell round every game: a Faraday cage of information potential.
+- **Edward** (30 November 2026, quote): Almost like everything would truly link together.
+- **Edward** (30 November 2026, quote): Drop into The War of the Worlds in first person; play Alien Trilogy as a strategy map.
+- **Edward** (30 November 2026, metaphor): The quantum everything piece harness thing: infinite names, infinite combinations of language.
+- **Edward** (30 November 2026, metaphor): Every version of every game, one multiversal lattice of engines, platforms and boards.
+- **Edward** (30 November 2026, quote): Developer options become personal options.
+- **Edward** (30 November 2026, quote): Pick up, place, transform and rebuild any element of any game you own.
+- **Edward** (30 November 2026, metaphor): Comic dimensions, render-style dimensions, language dimensions: all one lattice of potential.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 
