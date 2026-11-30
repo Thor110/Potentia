@@ -86,3 +86,38 @@ for a given amount or period of time"; the last sentence is his reason, from tha
 > In theory, doesn't it make all problems tractable through a state space map? Well, given you limit
 > how many problems you wish to solve, it at least becomes a guiding force of nature, like time itself.
 > This landscape carves its own canyons and grooves in its digital realm.
+
+### Sieving it to its minimum
+
+`who` Edward · `date` 30 November 2026 · `kind` passage · `when` on opening a game's records, or where a game's seed is shown
+
+> Theorise ideas and leave all the necessary hooks for the infinite seeding system to hook The War of the Worlds
+> into Sieve, and Alien Trilogy, our other project, and much, much more, to allow for Sieve to store everything in
+> theory, in a system designed to try and "sieve" it to its minimum: through not just compression, but procedural,
+> nature, game-style save systems and design systems.
+
+(Edward, the same day: "make note of the way I describe things sometimes like this as I think it is well described
+to some extent.")
+
+### The sewing string of state spaces
+
+`who` Edward · `date` 30 November 2026 · `kind` speech · `when` at the far end of a line of games, or on saving
+
+> So there is just the absolute and best potential for minimum storage of saves, saving systems, multiplayer systems,
+> game systems, storage systems, infinite RAID systems, backup and archival systems, language systems, AI systems and
+> everything, as an infinite folding, weaving and infinite expanse, a state space string or sewing string system
+> that combines games like this one up to No Man's Sky, through the realms of imagination, with ownership through
+> cryptography and sharing as an inbuilt ethos or recommended style.
+
+### Every view a lens
+
+`who` Edward · `date` 30 November 2026 · `kind` passage · `when` on changing view, or on stepping out of a vehicle
+
+> A scaling and layered graphical jumping system that scales from generals and soldiers through VR, and all levels
+> of detail, from the lowest of pixel resolution to the highest of detail models, through a modular, scalar,
+> dynamic, procedural storage and data layering system hosted throughout the infinite RAID system of Sieve, for all of
+> humanity to try and preserve everything for everyone forever, just to make everything safe and keep games working.
+> So you could control a Martian or a Human and get out of the vehicle, every view a lens and a parameter, seeding
+> graphical layers from voxel through to pixel and quads, triangles and NURBS, for all graphics and movies and
+> footage to be reverse-engineerable into pure data that says everything, to the theoretical maximum depth of light.
+
