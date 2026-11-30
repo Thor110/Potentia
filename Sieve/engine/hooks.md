@@ -1,0 +1,90 @@
+# Game hooks: Sieve, WoWEngine and ALTEngine as one system (30 November 2026)
+
+Edward's principle, for these three projects and for handing them on: **everything is a seed**. "I only want us to
+seed everything such that saves and storage is efficient, proper, prim, simple, procedural and straightforward, then
+all servers, saves, everything and everyone gets an easy life from that, safe multiplayer and complete control."
+This file is Sieve's side of how the two game engines and Sieve fit together, and the list of work that ties them.
+It sits here, beside Sieve and not in it, by this folder's rule (README.md): game formats stay out of Sieve's core.
+
+## The three projects
+
+| | Sieve (Potentia) | WoWEngine (WoWRevived) | ALTEngine (AlienTrilogyResurrection) |
+| --- | --- | --- | --- |
+| What | exact addresses for every line; packing that comes back byte for byte; replayable training; the RAID | *The War of the Worlds* (1998) rebuilt from its executable, 1:1 with the original, modern options beside | *Alien Trilogy* (1996) ported, 1:1 with every Modern option off |
+| Language, libraries | C++20, SDL3 (the hallway) | C++20, SDL3 | C++20, SDL3 (vcpkg on Windows) |
+| Version | 0.13.80 (raised just after each release) | 0.3.3 (`CMakeLists.txt`), updates numbered (313 the last) | 1.0.1 (`ALTEngine/VERSION`), zips numbered (199, then 200) |
+| Delivered | commits and zips Edward applies | one zip an update, never pushed by a session | one zip at a time, never pushed by a session |
+| Handoff | Sieve/docs/HANDOFF.md | WoWEngine/HANDOFF.md, docs/PLAN.md | HANDOFF.md, Notes/what-remains.md |
+| Built on GitHub | `.github/workflows/build.yml` | `.github/workflows/wowengine.yml` | `.github/workflows/build.yml` |
+
+All three build on GitHub only when they must (30 November): a push builds only when it changes the project's code
+(docs and `.md` files don't); the repository variable `AUTO_BUILD` set to "off" stops pushes building, for times of
+testing and editing; "Run workflow" always builds; "[skip ci]" in a message skips one push.
+
+## Two meanings of "seed"
+
+They must not be confused (Sieve's IDEAS 19.255 against 19.257):
+
+- **Sieve's seeds** order a line (a keyed shuffle); measured, no seed pays: an address is as long as what it names
+  (IDEAS §0, "addressing is not compression").
+- **A game's seed** is a generator's input: the engine is the decompressor, so a seed of 13 characters and a settings
+  line make a whole battle or a whole war map (WoWEngine docs/SKIRMISH.md), and a record of the orders given makes a
+  whole played game. That is where a game's saves and recordings can be small: not by searching a line, but because
+  the program that made the state can make it again. The same reason a training record is small (`sieve ai-train`).
+
+## The layers
+
+1. **The game** keeps its rules exact and deterministic: the same seed, settings and orders give the same state on
+   any machine (WoWEngine's network game is the test: two machines in step, checksums compared tick by tick).
+2. **The hooks** (Game Hooks v1; the spec is WoWRevived's `WoWEngine/docs/HOOKS.md`, not copied here): a record
+   (header with game, version, rules fingerprint, tick rate and start; the engine's settings line; orders by tick;
+   `=tick checksum` lines; how it ended), the rules beside each save, a padding map of each file, a canonical export
+   without the padding, version manifests (how wide each count is in each version), and the save-version table
+   (which saves the original game can load, which only the engine, which can be brought down).
+3. **The outer harness**: a layer round the game that reads those files: the launcher (WoWEngine's own, the C#
+   WoWLauncher for the original, ALTEngine's MU/TH/UR console), and in time Sieve's. It records and checks every
+   save and record, warns or refuses when a save won't work with the game or version asked for, and where it can,
+   brings a save to the nearest state the target holds ("semi equal in game state"), so it still works. Where a game
+   can't tell, an outside check (Sieve's, an AI's) has to.
+4. **Sieve's store**: records and saves as lines named by their hash; the same game kept once; padding kept as a map;
+   a folder of records as a test suite, replayed against each build (IDEAS 19.258). Compression only where it pays:
+   POWER-USAGE.md's break-even (bytes saved for each second of a user's machine) decides, and the time a user will
+   give it is one of the settings.
+5. **Beyond, noted not planned**: a modern AI trained through records (19.268); every game a range of resolution,
+   frame rate, players and networking (19.269); the colour dimension (19.262); manuals, boxes and machines as models
+   down to the last screw (19.266); an instruction-level sieve that shortens a program's machine code only through
+   rugged, structured testing round every change (a harness can catch what breaks); git as the store of seeds and
+   records (text that diffs); and data-centre predictions of whether compressing is worth its power.
+
+## The tasks that tie them (in order; the first four are next)
+
+1. **Docs in step** (done 30 November): this file, the three handoffs, WoWEngine's HOOKS.md (save versions),
+   ALTEngine's Notes/game-hooks.md.
+2. **WoWEngine's hooks finished**: `--hooks`; `--replay <rec> --verify` headless; the save-version check (the
+   table in HOOKS.md) as a command and a page of its launcher; a padding map for saves and `KAT!` archives with a
+   round-trip test; the canonical export; a version manifest file (`manifest 1`) naming each count's width.
+3. **ALTEngine's hooks begun**: the shared hash and a rules fingerprint (`slotN.rules`); a state checksum and a test
+   that one demo run twice sums alike; a recorder (mouse look made a fixed value a tick); saves that migrate (an
+   older version loaded, a newer refused with a reason, an unknown snapshot loaded as the level's start); `--hooks`
+   and `--padmap` from `LevelTrim`, never-read bytes kept as residue.
+4. **Sieve's reader**: a tool here, beside Sieve, that reads Game Hooks files (records, rules, padding maps), checks
+   them against their grammar (as FILTER-PLUGINS §23 does Sieve's own formats: a `format-game-record-v1` filter),
+   dedupes records, and packs saves with their maps; measured on WoWEngine's and ALTEngine's files
+   (STATISTICS.md already has both games' files against 7z).
+5. **WoWEngine's state space sieved**: sweeps of skirmish seeds replayed for checksums across builds; agents playing
+   seeds at scale (docs/PLAYTEST.md); a menu over records to find a bug's first tick and keep it as a test (PLAN
+   I15); then network skirmishes, the colour settings (I10), version manifests (I11), the keyboard shortcuts screen
+   (I9; the C# WoWLauncher has one already, `KeyboardShortcutsForm.cs`), the manuals (I12).
+6. **The launcher's harness**: the save check and warnings in WoWEngine's launcher and the C# WoWLauncher; the same
+   for ALTEngine's console; then "bring it down to the nearest state" where a game can.
+7. **A modern AI**: trained, stored and published through records (WoWEngine PLAN I13, then ALTEngine).
+8. **Later, by design**: compression of game formats inside Sieve, signed saves, the instruction-level sieve, the
+   layers of detail, the auto-updater (IDEAS 19.260), and data-centre predictions.
+
+## Edward's words, for the next session
+
+"Seed everything such that saves and storage is efficient, proper, prim, simple, procedural and straightforward."
+"So that all games to features and player counts, styles, numbers, features, even networking scale across all
+engines, systems, numbers, versions, complexity levels, resolution, from No Man's Sky through Alien Isolation down to
+Alien Trilogy and The War of the Worlds, through Sieve and seeding and infinite RAID saving of procedural infinity."
+The longer passages are in SPEECHES.md; the ideas are IDEAS 19.257-19.269.

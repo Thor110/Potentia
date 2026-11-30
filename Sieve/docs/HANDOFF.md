@@ -147,7 +147,7 @@ thirty-two-column shelf is half of it; never larger than one.
 | `client/door_portal.cpp`, `client/binary_edge.cpp`, `client/item_faces.cpp` | The doorway noise; the rain and the drop; every item's face (pages, pictures, covers, crates, files) and their render workers. |
 | `client/app_main.cpp` | Options, the menus, the screenshot and scripting paths, the event loop, `main`. |
 | `client/menu.cpp` | The setup menu, `find_limits()`, the budget model. |
-| `tools/cli/pack.cpp`, `tools/cli/locate.cpp` | Installers: the manifest versions, packing (v4 and every version since, to v33) and unpacking (the LZMA SDK), installing. |
+| `tools/cli/pack.cpp`, `tools/cli/locate.cpp` | Installers: the manifest versions, packing (v4 and every version since, to v34) and unpacking (the LZMA SDK), installing. |
 | `client/tailoring.cpp`, `tools/cli/tailor.cpp`, `tools/cli/weigh.cpp` | COST's K and Return, the search behind them and `sieve tailor` (a line's filters tailored to items, by their shortest routes), and files weighed against their own addresses (`sieve locate --weigh`, the File Locator). |
 | `client/mesh.cpp` | The software rasteriser behind Real Graphics. |
 | `core/src/aispace.cpp`, `core/src/llm.cpp`, `core/src/training.cpp` | The AI line (`aispace-v1`), the engine that runs its models, and `training-v1` and `training-v2` (new runs' version; `training-v1` runs still train), training them in pinned integer arithmetic. |
@@ -4898,3 +4898,21 @@ Edward asked for the next most important steps, from the documents. In order:
     here, plus any CI lines a change adds. Compile every changed file after the last edit, and when
     a change touches the hallway, build it whole before handing over (17 October 2026: a missing
     include reached Edward's build).
+
+### Game hooks: Sieve, WoWEngine and ALTEngine as one system (30 November 2026)
+
+Edward, over the WoWEngine sessions of 29-30 November: every game is a seed; "I only want us to seed everything such
+that saves and storage is efficient, proper, prim, simple, procedural and straightforward". WoWEngine (WoWRevived)
+now makes whole battles and campaigns from a seed and a settings line, records the orders given with per-tick
+checksums, and replays them exactly (its docs/SKIRMISH.md); its docs/HOOKS.md is the spec of "Game Hooks v1", the
+small text files either engine gives Sieve (records, rules fingerprints, padding maps, canonical exports, version
+manifests, the table of which saves the original game can load). ALTEngine's first steps are in its
+Notes/game-hooks.md. **Sieve's side is engine/hooks.md**: the three projects compared, the two meanings of "seed"
+(Sieve's ordering seeds don't pay, IDEAS 19.255; a game's seed is a generator's input, small because the engine
+rebuilds the state), the layers (game, hooks, outer harness, Sieve's store), and the tasks in order. Nothing is built
+in Sieve for it yet: a reader of the hook files belongs in engine/, and a `format-game-record-v1` grammar filter would
+come with it (FILTER-PLUGINS §23). The ideas are IDEAS 19.257-19.269; the passages SPEECHES.md; the lines VOICES.md's
+candidates. Also that day: the build workflow builds only for code changes under Sieve/, never while the repository
+variable `AUTO_BUILD` is "off", always by "Run workflow" (IDEAS 19.267). Fixed in passing: VISION.md's version
+(0.13.80) and IDEAS' and HANDOFF's "rests at v33" (v34).
+

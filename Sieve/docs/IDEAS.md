@@ -30,7 +30,7 @@ aside. Look for the italic notes at the end of an entry (*Built*, *Measured*, *S
   orderings in this file (§19.53). How Sieve is to be shown: SHOWCASE-PLAN.md.
 
 **Waiting for the next format version.** The `.sieve` format rested at `sieve-manifest-v31` (Edward,
-27 October 2026: let it sit before pressing on); it rests now at `sieve-manifest-v33` (frozen 3
+27 October 2026: let it sit before pressing on); it rests now at `sieve-manifest-v34` (v33 frozen 3
 November 2026), and five of the ideas below are built since, each marked. These ideas would each need a new manifest version
 and so wait; most are small, and are best gathered into one version when the pause ends:
 - an archive's format as a number rather than text, with its recipe (§19.88, "The format as a

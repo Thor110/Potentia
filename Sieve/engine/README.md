@@ -11,6 +11,7 @@ for the day an engine needs it.
 | Notes | Game | What |
 | :--- | :--- | :--- |
 | [`wow.md`](wow.md) | Jeff Wayne's *The War of the Worlds* (1998) | its `.WoW` archives, `KAT!` and `SfxL`, measured |
+| [`hooks.md`](hooks.md) | both engines, WoWEngine and ALTEngine | Sieve's side of Game Hooks v1: how the three projects fit, the two meanings of "seed", the layers, the tasks that tie them |
 
 **Game hooks (30 November 2026).** The two engine rebuilds will give Sieve the same small set of text files: a game's
 record (its seed or start, its settings, then each order with its tick and the state's checksum every so often), its
