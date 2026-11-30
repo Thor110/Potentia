@@ -10884,3 +10884,11 @@ space is manageable, which is why these three. Not begun. And WoWEngine's colour
 campaigns and online play, every kind of side (the two factions and each civil war's two sides), made from the war
 map's minimap panel; with the deeper settings (map and unit scale, limits, save version) behind a Depth menu, each
 able to come in as a mod.
+
+**19.299 Texture packs made and painted by players (Edward, 30 November 2026).** "To scale so natively, then custom
+texture packs can just be plugged in natively through a system and user interface for the Sieve platform, where
+people can build and even paint their own texture packs, or just use the base glow and preset colour picker, as well
+as it all being scalable to any moddable detail at all depths." WoWEngine's colour picker (its update 332) and its
+texture packs (TEXTURES.md there) are the engine's own side of it; a painting tool on the Sieve platform would be
+Sieve's, optional as always (19.292). And an idea for WoWEngine's network play: up to 30 players, one to a sector,
+"ultimate WoWEngine risk", noted in its PLAN.
