@@ -185,6 +185,10 @@ placed in the sections below when the file is cleaned:
 - **Edward** (30 November 2026, quote): The music can always be toggled straight off.
 - **Edward** (30 November 2026, metaphor): Saves strung together like a git chain, the moves between them worked out.
 - **Edward** (30 November 2026, quote): Just encourage state space gaming.
+- **Edward** (30 November 2026, quote): This game is the perfect little state space.
+- **Edward** (30 November 2026, quote): Any colour or shade you want now, and everything existing as a series of state space configurations.
+- **Edward** (30 November 2026, quote): Layer and translate all spoken languages, real and generated.
+- **Edward** (30 November 2026, quote): Be careful to record people's input and output.
 (Added at Edward's asking, 30 November 2026. The working side of these ideas, the seeds, records and editors of a
 game, and the hooks left for Sieve's game harness, is in WoWRevived's WoWEngine/docs/SKIRMISH.md, "Later".)
 

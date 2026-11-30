@@ -10892,3 +10892,12 @@ as it all being scalable to any moddable detail at all depths." WoWEngine's colo
 texture packs (TEXTURES.md there) are the engine's own side of it; a painting tool on the Sieve platform would be
 Sieve's, optional as always (19.292). And an idea for WoWEngine's network play: up to 30 players, one to a sector,
 "ultimate WoWEngine risk", noted in its PLAN.
+
+**19.300 Every language a layer; people's words kept with care (Edward, 30 November 2026).** "Make sure the layers and
+systems are there to easily layer and translate all spoken languages across infinite real and generated", so that
+"the overall Sieve language state space systems take lessons from this as well". WoWEngine's own text is already in
+five languages beside the game's; its PLAN I40 makes any language a layer. And Edward's emphasis: these are his own
+words, kept in VOICES as he gave them, and how careful any system should be to record people's input and output
+faithfully: who said what, when, and in their words, never paraphrased into someone else's. The small games are a
+place to learn it: "this game is the perfect little state space", folding "at a basic original game number limit
+into small maps".
