@@ -335,4 +335,15 @@ eyepiece, sensors and falling ball are its first working pieces.
 - Can several boxes share one set of mirrors without their pictures leaking into each other?
 - Can the air's shimmer be corrected going up as well as coming down?
 - How do the mirrors share their orbit with the satellites already there?
-- **For Edward:** is this Earth ours in the future, or one whose history went differently?
+- *Answered by Edward:* it is set in our Earth's own future. It is theoretical, so in that sense it is a
+  different history too: nobody is going to commit to building it.
+
+### The setting
+
+*(Edward, 23 December 2026)* Our Earth, in a future where people did commit to it.
+
+- **What follows from that:** the real planet, its size, day, places and history up to now, with today's
+  physics. The one invented thing is the decision to build it. *(Claude)*
+- **The question for the story:** not "could it be done?" but "what would have to change for us to
+  agree to?" The vote is where that future parts from ours. *(Claude)*
+- **What is real today:** stage 1. Four mirrors in a room can be built by anyone.
