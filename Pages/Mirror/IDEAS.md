@@ -40,6 +40,9 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 27. [The walkable link](#27-the-walkable-link)
 28. [One level in Sieve](#28-one-level-in-sieve)
 29. [Real data, and a book you can walk through](#29-real-data-and-a-book-you-can-walk-through)
+30. [Book three: from one point, out into space](#30-book-three-from-one-point-out-into-space)
+31. [The real Earth](#31-the-real-earth)
+32. [Chapters: a story you can walk off](#32-chapters-a-story-you-can-walk-off)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -978,6 +981,8 @@ small game of the games dimension. The web page stays the main way in. **Nothing
 - **It fills the menu too.** Leave the main menu alone and it picks a part of the book at random and plays it. Move the
   mouse or press a key, and it stops and fades back to the menu.
 
+*(Section 32 has since replaced `tour.js` with chapters, in `story.js`.)*
+
 **Begun:** a tour is a plain list (`tour.js`, `mirror-tour-v1`). Each stop is a map's number, how long to stay, and the
 words. The map's *Walk me through it* plays one of eight stops, with subtitles and the browser's voice if wanted, and
 any key or click hands control back. A chapter of the book would be the same kind of list. For scenes inside the
@@ -999,3 +1004,136 @@ into another program, so check those first. These are open alternatives, each st
 | How the continents moved | GPlates, for the deep past, and the far future as an estimate |
 
 The data should change the design, not only the picture: heights, quakes and cloud would decide where the loop goes.
+
+---
+
+## 30. Book three: from one point, out into space
+
+*(Edward, 23 December 2026)* It starts from a single point and in the end consumes all of the Earth. Its goal is to see
+something, so it must not close itself in: it has to see out, in and all around. It has points where what it sees is
+recorded and sent on. It covers the surface, builds up on top of itself, and goes on out into space.
+**[Open the map](map.html).** This is now how the map opens. The older way, loops everywhere that are spliced together
+(section 26), is still there under *From everywhere at once*.
+
+### One point, always one loop
+
+- **It starts in the easiest ground on Earth:** old granite in the middle of Canada, 53° N, 94° W ✓, far from any
+  plate edge. Tap anywhere on the Earth to read its ground, and to start it there instead.
+- **It grows a step at a time.** The new stretch is built first. Then the loop is opened beside it, led round it, and
+  closed. It is a single whole loop at every step, forwards or backwards ✓, so it never goes dark.
+- **It takes the easiest ground it can reach first,** so it keeps to quiet land, and leaves the deep sea and the
+  earthquake belts until late.
+
+### Its eyes
+
+Some ground is never built over. Each open place is an **eye**: a shaft from the loop to the sky, as deep as the stack
+is tall. It does three things:
+
+- **Looks out** at the sky, **in** to the loop, and **across** to the other eyes.
+- **Records** what it sees, and lets that light into the loop. So the Mirror remembers the sky, and not only your back.
+- **Transmits:** it can play out what the loop holds, to anywhere on the Earth or away into space.
+
+At 3% of the ground there are 46 eyes, and nowhere is more than 2,760 km ✓ from one. **They cost almost nothing:** the
+same tube only has to be stacked about 3% higher. With none, it closes itself in, and only ever sees itself. Together
+they work as one telescope as wide as the Mirror, sharp but dim: details 2.1 km ✓ across at the nearest star when the
+surface is full, and 87 m ✓ at the end.
+
+### How big it gets
+
+Tubes 50 m apart, a tonne for each metre (both **assumed**), weigh 0.4 kg a cubic metre ✓: about a third as much as air. So
+it takes up far more room than what it is made from, and simply piling it up reaches space. All Mirror, digging that
+doubles every 20 years:
+
+| Year | What happens |
+|---|---|
+| 2412 ✓ | The surface is full |
+| 2552 ✓ | 6.5 km tall: about as high as plain steel could stand |
+| 2631 ✓ | **It reaches space, 100 km up** |
+| 2662 ✓ | Lifting it takes as much power as all the sunlight that falls on the Earth |
+| 2706 ✓ | It grows by more than a light-second every second |
+| 2882 ✓ | **It grows past the tops of its own elevators,** 36,000 km up |
+| 2994 ✓ | The Earth is used up. The Mirror is 24 times ✓ as wide as the Earth was |
+
+At the end you would weigh 1/575 ✓ of what you do now, and one day would last about 1.9 years ✓, because a spinning thing
+slows as it spreads.
+
+### Layers or elevators? Layers, by far
+
+- In 2472 it needs 7.7 billion tonnes ✓ of tube a day. At 100,000 tonnes a day for each elevator, which is generous,
+  that is 77,500 elevators ✓. Layers are built where they stand, in millions of places at once.
+- Lifting a kilogram to the top of an elevator takes about 48 million joules ✓. Lifting it onto the stack that year
+  takes about 2,000 ✓.
+- **So use both, for different things.** Layers make it long. Eight elevators take the people off and hold the first
+  far-apart mirrors, long before the stack gets there. Then the stack swallows them.
+
+### What stands in the way
+
+- **Its own weight.** Plain steel gives up at a few kilometres. After that each layer needs a fast ring spinning inside
+  it, pushing outwards to hold it up. Such *orbital rings* have been worked out on paper with ordinary materials. No
+  one has built one.
+- **Power is the real limit.** Taking the whole Earth apart takes 2 × 10³² joules ✓. On the sunlight that falls on the
+  Mirror alone, that is about 230,000 years ✓, not 332. To keep to the dates above it needs, at its peak, 0.035% ✓ of
+  everything the Sun gives out. So before it can finish, somebody must first build around the Sun. That may be a book
+  of its own.
+- **Heat.** That much work done on the Earth would leave the ground too hot for people. They have to have gone, or
+  OLAP has to keep them cool.
+
+**The odds:** a loop of a few kilometres could be built today. A layer over a country needs centuries of growth, and no
+new physics. Eating the planet breaks no law either, but nothing about it is likely.
+
+## 31. The real Earth
+
+*(Edward: "These repos have some real data you might be able to use.")* They do. Everything here comes from his own
+[UCBID](https://github.com/Thor110/UCBID) and [Small Bodies](https://github.com/Thor110/ABID), whose registers have
+already read and recorded each source's licence.
+
+| Now in the map | From | Terms |
+|---|---|---|
+| Heights and sea depths | ETOPO 2022, NOAA | CC0 |
+| Land, and city lights by night | Natural Earth | public domain |
+| Rock at the surface | GLiM v1.0, Hartmann and Moosdorf 2012 | CC BY 3.0 |
+| Plate edges | PB2002, Bird 2003; Ahlenius, Nordpil | ODC-By 1.0 |
+| The Earth's pictures, by day and night | Small Bodies, made from the first two | as above |
+
+- UCBID has 2,016,842 cells. `tools/bake_earth.py` reads them all and makes `earth.js`: 13,824 squares, and two smaller
+  pictures. The full credits travel inside it.
+- **The data changes the design.** Height, slope, sea, rock and plate edges give every place a score for how hard it is
+  to build on, and the loop follows it. The *weights* are a judgement, in `ground.js`, and easy to change.
+- **OLAP now sits where UCBID puts it:** 13 of its 26 stations on land ✓, the first of them in Finland.
+- **A new map number,** `mirror-map-v2`, adds the start and the eyes: about 6 × 10²³ ✓ maps. Old numbers still open the
+  old maps.
+
+**Still to find:** cloud and clear skies, to choose the eyes' places; earthquakes themselves, rather than plate edges;
+and past coastlines and people, for the past side of the slider.
+
+## 32. Chapters: a story you can walk off
+
+*(Edward, 23 December 2026)* The book is something you can play, or rather watch, that explores the world; and you can
+take over and walk off. The main menu and the pause menu become the same thing. Finished chapters are catalogued.
+Someone's life through all the changes; people who stay behind; you become a robot, or both.
+
+**Claude's view:** this is the best idea in the project for the book, because it removes the menu. There is only the
+world. Either the story is steering, or you are. "Pause" is what a story does while you wander, and "main menu" is what
+the world does while nobody is there.
+
+**Working on the map now:**
+
+- **Watch the story** plays a chapter. Touch anything and you have walked off, with the world just as it was.
+- **It keeps your place,** even after the page is closed. The button then reads *Back to the story, stop 3*.
+- **Chapters** lists every one: not started, paused at a stop, or finished, with the day it was finished kept for
+  achievements later. It is kept in the browser only, and sent nowhere.
+- **Leave it alone for a minute** and the story carries on by itself, from where it was left. When every chapter is
+  finished it picks one at random.
+
+**The system** is `story.js` (`mirror-story-v1`). A chapter is a plain list of stops: a map's number, how long to stay,
+and the words. Adding a chapter is adding to the list. Sieve could read the same list.
+
+**Two chapters so far, both drafts for Edward to read:** *The long building*, the whole plan in ten stops; and *The one
+who stayed*, one life in eight: a child who sees themselves in the loop, minds one of its eyes, stays behind, and is
+slowly rebuilt by the Mirror.
+
+**Stories as state spaces.** A chapter is a path through the maps, so every possible path is there to be found, as
+every book is in Sieve. Almost none would be worth reading. Choosing the good ones is the writing.
+
+**Next:** stops inside the walkable link, so a chapter can lead you through a door and not only round a globe; branches,
+where walking off in the right place finds another chapter; and achievements for places as well as chapters.

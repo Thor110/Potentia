@@ -28,9 +28,26 @@
     P.at = u => u <= .75 ? u / .75 * end : end * Math.pow(P.last / end, (u - .75) / .25); P.where = t => t <= end ? t / end * .75 : .75 + .25 * Math.log(t / end) / Math.log(P.last / end);
     return P;
   }
+  // Book three: how big the Mirror stands. Tubes are 50 m apart both ways, so a metre of tube takes up 2,500 m^3 but
+  // weighs a tonne: 0.4 kg a cubic metre, a third of the weight of air. So a Mirror made of the whole Earth is far
+  // bigger than the Earth. `open` is the share of the ground left as eyes; the stack stands on the rest.
+  const ME = 5.972e24, G = 6.674e-11, ROOM = 2500, THIN = 1000 / ROOM;
+  function stack(km, share = 1, open = 0) {
+    const m = km * 1e6, core = Math.cbrt(Math.max(0, 1 - m / ME)), top = Math.cbrt(core ** 3 + 3 * km * 1000 * ROOM / (4 * Math.PI * K.R ** 3 * share * (1 - open)));
+    return { core, top, height: (top - 1) * K.R };                         // core and top in Earth radii, height in metres
+  }
+  // Energy to lift that much of the Earth into the stack, in joules (all Mirror, no eyes).
+  function lifted(km) {
+    const of = m => { const c = ME - m, r = K.R * Math.cbrt(c / ME), R = Math.cbrt(r ** 3 + 3 * m / THIN / 4 / Math.PI), a = 4 / 3 * Math.PI * THIN, q = c - a * r ** 3; return -(r ? .6 * G * c * c / r : 0) - 4 * Math.PI * G * THIN * (q * (R * R - r * r) / 2 + a * (R ** 5 - r ** 5) / 5); };
+    return of(Math.min(ME, km * 1e6)) - of(0);
+  }
+  const power = (P, t) => (lifted(P.tube(t + .5)) - lifted(P.tube(Math.max(0, t - .5)))) / K.year, SUNLIGHT = 1361 * Math.PI * K.R ** 2;   // watts, and all the sunlight on the Earth
+  const until = (P, test) => { let a = 0, b = P.end; if (!test(b)) return Infinity; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; test(m) ? b = m : a = m; } return b; };   // the first year something is true
+  // OLAP's grid as UCBID lays it: 13 of the 26 stations on land (its first station at 20.2034 S, 75.0782 E, rolled 21.4339).
+  const lay = v => { const D = Math.PI / 180, z = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a), p[2]], y = (p, a) => [p[0] * Math.cos(a) + p[2] * Math.sin(a), p[1], p[2] * Math.cos(a) - p[0] * Math.sin(a)]; return z(y(z(v, 21.4339 * D), 110.2034 * D), 75.0782 * D); };
   // Ground kept for OLAP's cities: the cells nearest its 26 stations, as many as its share.
-  function ground(B, mirror) {
-    const n = Math.round((1 - mirror) * B.N), d = Array.from({ length: B.N }, (_, i) => [i, Math.max(...STATIONS.map(q => { const c = B.middle(i); return q[0] * c[0] + q[1] * c[1] + q[2] * c[2]; }))]);
+  function ground(B, mirror, stations = STATIONS) {
+    const n = Math.round((1 - mirror) * B.N), d = Array.from({ length: B.N }, (_, i) => [i, Math.max(...stations.map(q => { const c = B.middle(i); return q[0] * c[0] + q[1] * c[1] + q[2] * c[2]; }))]);
     return new Set(d.sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, n).map(x => x[0]));
   }
   // One whole number for every map: planet, share, doubling and moment, in that order of size. Every number from 0 up
@@ -38,21 +55,28 @@
   const NAME = "mirror-map-v1", SHARES = 1001n, TWICE = 91n, MOMENTS = 10001n, PLANETS = 1n << 32n, COUNT = PLANETS * SHARES * TWICE * MOMENTS;
   const number = ({ planet = 0, share = 1000, twice = 20, moment = 0 }) => ((BigInt(planet) * SHARES + BigInt(1000 - share)) * TWICE + BigInt(twice >= 20 ? twice - 20 : twice + 71)) * MOMENTS + BigInt(moment);
   const read = v => { let n = BigInt(v); if (n < 0n || n >= COUNT) return null; const moment = Number(n % MOMENTS); n /= MOMENTS; const w = Number(n % TWICE); n /= TWICE; return { planet: Number(n / SHARES), share: 1000 - Number(n % SHARES), twice: w <= 80 ? w + 20 : w - 71, moment }; };
+  // The second version: grown from one point, with eyes left open. It adds where it starts (one of 1,536 places) and how
+  // much ground is left as eyes (tenths of a per cent, 0 to 100). Number 0 is the map the page opens with. Anything that
+  // changes what a number shows (earth.js, or the weights in ground.js) needs a version 3.
+  const NAME2 = "mirror-map-v2", STARTS = 1536n, EYES = 101n, FIRST = 1393, COUNT2 = COUNT * STARTS * EYES;
+  const number2 = ({ start = FIRST, eyes = 30, planet = 0, ...m }) => ((BigInt(planet) * STARTS + BigInt((start - FIRST + 1536) % 1536)) * EYES + BigInt((eyes + 71) % 101)) * (COUNT / PLANETS) + number(m);
+  const read2 = v => { let n = BigInt(v); if (n < 0n || n >= COUNT2) return null; const one = COUNT / PLANETS, m = read(n % one); n /= one; const e = Number(n % EYES); n /= EYES; return { ...m, planet: Number(n / STARTS), start: (Number(n % STARTS) + FIRST) % 1536, eyes: (e + 30) % 101 }; };
   // The map as a personal dimension for Potentia Sieve (its world file, version 2, as Sieve itself writes it). The six
   // faces of the planet are laid flat, three by two. High ground is what the loops enclose, so to walk the edge of the
   // high ground is to walk the Mirror. OLAP's city ground is left low, with a bookcase at each city's heart.
-  function world(B, steps, { skip = null, homes = 0, number: id = 0n, high = 9 } = {}) {
+  function world(B, steps, { skip = null, homes = 0, number: id = 0n, high = 9, eyes = null } = {}) {
     const n = Math.round(Math.sqrt(B.N / 6)), up = new Set(), X = c => { const f = Math.floor(c / (n * n)), k = c % (n * n); return [((f % 3) * n + Math.floor(k / n)) * 3 - 31, (Math.floor(f / 3) * n + k % n) * 3 - 21]; };
     const put = (x, z) => up.add(x + " " + z), near = (a, b) => { const [x, z] = X(a), [u, v] = X(b), dx = u - x, dz = v - z; return Math.floor(a / (n * n)) === Math.floor(b / (n * n)) && Math.abs(dx) + Math.abs(dz) === 3 ? [dx / 3, dz / 3, x, z] : null; };
     for (const s of B.steps.slice(0, Math.min(steps, B.steps.filter(q => q.L === 0).length))) {
-      if (s.kind === "loop") { const [x, z] = X(s.cells[0]); for (const i of [0, 1]) for (const j of [0, 1]) put(x + i, z + j); }
-      else { const e = near(...s.cells); if (e) { const [dx, dz, x, z] = e; for (const i of [0, 1]) dx ? put(dx > 0 ? x + 2 : x - 1, z + i) : put(x + i, dz > 0 ? z + 2 : z - 1); } }
+      if (s.kind !== "join") { const [x, z] = X(s.cells.at(-1)); for (const i of [0, 1]) for (const j of [0, 1]) put(x + i, z + j); }
+      if (s.cells.length > 1) { const e = near(...s.cells); if (e) { const [dx, dz, x, z] = e; for (const i of [0, 1]) dx ? put(dx > 0 ? x + 2 : x - 1, z + i) : put(x + i, dz > 0 ? z + 2 : z - 1); } }
     }
     const out = ["sieve-personal-world-v2", "seed " + (id % (1n << 64n))], c = [...up].map(k => k.split(" ").map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    for (const [x, z] of c) out.push(`ground ${x * 10} ${z * 10} ${high}`);
+    const tall = new Set(); for (const q of eyes || []) { const [x, z] = X(q); for (const i of [0, 1]) for (const j of [0, 1]) tall.add((x + i) + " " + (z + j)); }    // an eye is a tower
+    for (const [x, z] of c) out.push(`ground ${x * 10} ${z * 10} ${tall.has(x + " " + z) ? high * 2 : high}`);
     if (skip && homes > 0) for (const q of [...skip].sort((a, b) => a - b).slice(0, Math.ceil(Math.min(skip.size, 60) * homes))) { const [x, z] = X(q); out.push(`place bookcase ${x * 10 + 5} 0 ${z * 10 + 5} 0 0 0 physics`); }
     return out.join("\n") + "\n";
   }
   const sharp = (across, ly) => 1.22 * K.lambda / across * ly * K.c * K.year;                                    // metres of detail
-  root.MAP = { NOW, START, LAYER, CITY, KMY, WHOLE, STATIONS, RINGS, GEO: 42164000 / K.R, plan, ground, sharp, NAME, COUNT, number, read, world };
+  root.MAP = { NOW, START, LAYER, CITY, KMY, WHOLE, STATIONS, RINGS, GEO: 42164000 / K.R, plan, ground, sharp, NAME, COUNT, number, read, world, stack, lifted, power, SUNLIGHT, until, lay, NAME2, COUNT2, FIRST, number2, read2 };
 })(typeof window !== "undefined" ? window : globalThis);

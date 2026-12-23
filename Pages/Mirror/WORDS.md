@@ -161,3 +161,35 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 > the story itself can take place across space and time and be a trilogy, or series of trilogies that explore different parts of the architecture across time and space, the user, reader or player can explore and read the book at the same time, the book can be built into the game eventually and put up like subtitles, read out by Sieves voice, turned on and off like a developer commentary type feature almost, but not an actual developer commentary, just a reading of the book across time and space as an optional walkthrough of the game you can turn on that walks you through the book and takes control from the player, this can be repurposed as the mini games main menus inactivity playthrough like some games have where it would randomly pick a part of the book or story and play through it then stop and fade back to the main menu if you move the mouse or press a key on the keyboard.
 >
 > this would make it multi purpose, a way to expeience the story and to take that main menu space.
+
+### Half-baked ideas that are more state spaces than games
+
+> This should make for a really fun side to add to Sieve, alongside its upcoming games dimension, a bunch of minigames like this and other half bakes ideas I have come up with that are more state spaces than games.
+>
+> It would be wild to see this across all time and space as a series of sliders where you can weigh up OLAP or a single Mirror that gets built across the surface of the Earth across time, even eventually being built out into space and high up into space as an infinite mirror designed to see "back" in time and far out into space in the far future for a super advanced humanity using all of Earth as some sort of telescope.
+
+### From one point, out into space, with its eyes open
+
+> the point is it would start from a single point and consume all of Earth eventually, with the goal of seeing something, so it cant close itself in, it has to see out and in and all around.
+>
+> plus have points from which it is recorded and transmits and it would then build out so much it covers the surface of the Earth and builds up even further on top of itself and eventually out into space.
+>
+> maybe layering more and more instead of using space elevators, or both to make it faster. Whichever is faster. This would all be book three.
+>
+> So space and real data first.
+>
+> These repos have some real data you might be able to use.
+
+*(The repositories are UCBID and ABID, "Small Bodies".)*
+
+### A book you can play, or watch, or walk off
+
+> what do you think of the book being a thing you can "play" or rather watch, which explores the world, but you can also take over and just walk off of the story.
+>
+> Have that as a possibility so that the main menu and the pause menu are essentially the same thing, but you control it.
+
+### Chapters, and stories as state spaces
+
+> that way we can plan the book or story or game around chapters, when you finish a chapter it can get catalogued for potential achievements or whatever in the future, plus a chapter viewer, plus future chapters, a system for all of this, it would walk you through the chapter of the book explaining someones life living through the planet going through these changes, maybe even some people stay behind, who knows, or you become a robot, or both, or infinite stories really as stories are state spaces.
+>
+> and you can just walk off of the trail or story and the chapter gets left on pause, you can resume from where you were or just wander off.
