@@ -48,6 +48,9 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 35. [Room below, and stories without end](#35-room-below-and-stories-without-end)
 36. [Who may look, and walking in](#36-who-may-look-and-walking-in)
 37. [The last lift](#37-the-last-lift)
+38. [The signal](#38-the-signal)
+39. [How far the signal reaches](#39-how-far-the-signal-reaches)
+40. [The last gap](#40-the-last-gap)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1176,9 +1179,9 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | | **Book two: No Ground Left** | | |
 | 2350 | Everyone's loop | a mayor who says no | planned |
 | 2400 | Room below | a family who can't agree, and all who follow | **draft, plays on the map; branches, 49 endings** |
-| 2412 | The last gap | the crew that closes it | planned |
+| 2412 | The last gap | the crew that closes it, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2501 | The last lift | a lift operator, and whoever comes after | **draft, plays on the map; branches, 32 endings** |
-| 2502 | The signal | everyone who left | planned |
+| 2502 | The signal | everyone who left, in front of one wall | **draft, plays on the map; branches, 28 endings** |
 | | **Book three: The Long Loop** | | |
 | 2552 | Standing up | the Mirror, learning | planned |
 | 2631 | Black at noon | the one who stayed, and a robot who used to be someone | planned |
@@ -1391,3 +1394,149 @@ long enough to get to know somebody.
 
 **Not said in the story:** thirty people at a time would never empty the Earth. There have to be a great many lifts on
 the eight elevators, most of them far bigger, and this is one small one, at the end.
+
+---
+
+## 38. The signal
+
+*(Edward, 23 December 2026: "Draft The signal". The signal itself is Edward's idea, and his words are in WORDS.md: "as
+humanity leaves … they leave it to build itself and send a signal out into space".)*
+**[Play it](map.html#play-the-signal)**, or find it on the [Story page](story.html). A draft by Claude, for Edward to
+read.
+
+### The story
+
+The last lift has gone, and the Mirror opens. Four light-hours away, a town of two thousand people has been sitting in
+front of a wall since breakfast. Then there is a street, in the rain.
+
+You look for your house, or for somebody who stayed, or go outside and feel it going past. On the ninth day it comes to
+the end: a platform, a short queue, and somebody with a list. Then somebody asks who else has seen it. The town can send
+something after it, find a way to see it again, play it from the beginning, or keep very quiet. There are 28 endings ✓
+and twelve later moments ✓, and it can always go on.
+
+### What the design says a signal would be
+
+- **It is nine days long.** In 2502 the loop holds 8.9 days of light ✓. Open it, and it takes exactly that long to run
+  out. So the signal is not all of history. It is the last nine days, in order, oldest first.
+- **It plays forwards, at normal speed,** because the light comes out in the order it went in.
+- **It goes everywhere it is pointed, for ever.** Nothing can catch it up. It reaches the nearest star in a little over
+  four years.
+- **But it can come back.** If a mirror is already out there, ahead of it, the light turns round and comes home. A mirror
+  ten light-years away would show the Earth its own past from twenty years ago. That is the Mirror's own idea at the
+  largest size: one mirror, very far off, and no loop at all. The catch is that it has to be put there first.
+- **The practical limit is brightness.** Light spreads out as it goes. To be seen as a picture four light-hours away, let
+  alone at another star, it needs a tight beam and a very large dish. **Now worked out in section 39,** which corrects
+  what stood here: the eight elevator mirrors do not add up to one big dish for sending. They are eight separate beams.
+
+**To square with an earlier chapter:** in one later moment of *Room below*, the signal shows "everybody it ever saw". The
+loop's own light cannot do that, because it only holds nine days. The cameras' records can (section 18). So take it that
+the nine days came first, and the records were sent after them.
+
+### How it joins the others
+
+*The last lift* is the end of the nine days. The person on the ladder is still cleaning the glass. And in the far future,
+from 3200, something may come back that is nobody's street that we know, which leads to *Somebody else's light*.
+
+**Book two now has an ending:** *Room below*, *The last lift* and *The signal* can be played one after another. In the
+middle of it, *Everyone's loop* still has to be written. (*The last gap* is now in section 40.)
+
+---
+
+## 39. How far the signal reaches
+
+*(Edward, 23 December 2026: "Work out the signal".)* **[Try it](signal.html):** choose where to watch from, and see the
+street as well as the light allows. The sums are in `signal.js`.
+
+### The answer
+
+**The town in the story really could watch it, with nothing added.** The loop's own light is only 3.4 millionths of a
+watt, and all nine days hold 2.6 joules ✓: enough to lift an apple a couple of metres. Sent from a 100 m mirror and caught in
+a 40 m dish four light-hours away, it still delivers 8.2 million specks of light a second ✓. That is a grainy moving
+picture, 361 dots by 226 ✓, ten times a second.
+
+| Watching from | Power for a small moving picture, in one beam | In every direction at once |
+|---|---|---|
+| The town, 4 light-hours | less than the loop's own light | 135 billion watts ✓ |
+| The nearest star | 36 watts ✓, a light bulb | 67 times all the sunlight on the Earth ✓ |
+| 1,000 light-years | 2 million watts ✓ | far more again |
+
+One power station, a billion watts, could send a picture 22,500 light-years ✓ if there were no dust in the way. Most of
+the Galaxy's nearer half is inside that.
+
+### What it means for the design
+
+1. **It is a beam, not a broadcast.** At the town it is 24 km wide ✓. At the nearest star it is 228,000 km wide ✓, about
+   18 Earths: wide enough for a planet, and nothing like wide enough for the whole system. So it has to be aimed at a
+   planet, at the place where that planet will be in four years' time.
+2. **Nobody else sees it,** except whoever is behind the people it is aimed at. That is a kind of privacy, and it is a
+   choice. Somebody has to decide who gets a beam. (*Who may look*, again.)
+3. **Eight mirrors, eight beams.** Far-apart mirrors give very sharp sight when they look, but they do not add up to one
+   big dish when they send. Use each one for a different place.
+4. **It has to be sent a dot at a time.** Over these distances a whole picture side by side blurs into one spot. So the
+   picture is read out dot by dot, as in the control room, and put together again at the other end.
+5. **Past about 11 light-hours ✓ it must be boosted.** From far away the Earth is right beside the Sun. The loop's own
+   light is every colour, like sunlight, and is lost in the glare. Boosted and made one pure colour, it can be told apart.
+   Then it is a copy of the light, not the light itself. **So the town sees the real thing, and the stars see a copy.**
+
+### Getting it back
+
+A flat mirror waiting ten light-years away, 3.4 km across ✓, would return the picture twenty years later, if a billion
+watts were sent. At one light-year it need only be 343 m ✓, and it shows two years ago.
+
+**Without a signal, by plain daylight,** a curved mirror ten light-years away would have to be 63 km across ✓ to make out a
+country, and 0.42 times the distance to the Sun ✓ to make out a person. So sending a beam to the mirror saves an
+enormous amount of glass.
+
+**The catch is time.** Carried at a hundredth of the speed of light, a mirror takes a thousand years to get ten light-years
+away. So the Mirror should start sending small ones out early, a few every year, for ever. Each one opens a longer view
+than the last. In the story, the signal comes back to the town within a lifetime from much further away than anyone could
+have carried a mirror. So what turned it round was not ours, which is the third long shot in section 20.
+
+### Assumed
+
+Half the light is lost in the mirrors. A dot needs ten specks to be a shade of grey, and a small moving picture is 10,000
+dots, ten times a second. A filter can let through one part in a hundred million of the sunlight. Mirrors are perfect and
+aimed exactly, and there is no dust. The glare is a rough estimate, probably good to a factor of ten. **Not yet
+possible:** aiming this finely, for nine days, at something that is moving.
+
+---
+
+## 40. The last gap
+
+*(Edward, 23 December 2026: "Draft The last gap".)* **[Play it](map.html#play-the-last-gap)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### Where it is
+
+The outline said that the last open ground would be a football pitch. **The map says where:** the last place it builds
+on is at 11° north, 138° east ✓, on the floor of the western Pacific, 4.2 km down ✓. The deepest trenches on the Earth are
+close by, so it is some of the hardest ground there is, and the Mirror leaves it until the end. So the pitch is at the
+bottom of the sea, pumped dry, with a roof over it. (Each square on the map is about 580 km across, so the exact spot is a
+choice. In the map, dry land runs out sooner, and the last of it is in the Andes, in northern Chile.)
+
+### The story
+
+Two crews have dug towards each other for nine years, and they have until Friday to close the gap. It is mud, a hundred
+metres by sixty. Somebody says that's a football pitch. So they play one match, with helmets for goalposts, and in the
+last minute nobody can agree whether it went in.
+
+You are the referee. You can give the goal, or not give it, or ask the loop, which saw everything. But the light has to go
+all the way round the world first, so the replay takes nine and a half hours. Then you decide what happens to the last
+piece of ground. There are 26 endings ✓ and eleven later moments ✓, and it can always go on.
+
+### The sums behind it
+
+| In the story | In the design |
+|---|---|
+| The replay takes nine and a half hours | The loop holds 9.5 hours of light on the day it closes ✓ |
+| Nearly four hundred years | 386 years after the first tunnel ✓ |
+| The machines do a million kilometres a day | 970,000 km of tube a day by then ✓ |
+| The last two hundred metres | Two lanes, 50 m apart, each the length of the pitch |
+
+**Joining the others:** when it closes, everyone cheers, and then looks round for somewhere to stand. *The one who stayed*
+remembers the same day in the same words. And the eyes are still open: they are never built over, but nobody is allowed
+to stand on them.
+
+**A thought for the design:** the loop makes a perfect referee, and a very slow one. Anything that happens beside a window
+can be seen again exactly one lap later, for as long as the light lasts. In 2412 that is tea time. By 2706 it is 29
+years ✓.

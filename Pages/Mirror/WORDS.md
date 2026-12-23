@@ -213,3 +213,13 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 ### The last lift
 
 > Draft The last lift
+
+### The signal
+
+> Draft The signal
+
+> Work out the signal
+
+### The last gap
+
+> Draft The last gap

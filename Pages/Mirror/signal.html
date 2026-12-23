@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potentia // The Mirror: The Signal</title><style>
+:root{color-scheme:dark;--bg:#0a0a0f;--line:#2f2f42;--ink:#e8e5e0;--soft:#b5b1aa;--blue:#6db4f2;--rose:#ee7ba0;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Courier New',Courier,monospace;padding:22px max(4vw,16px)}
+main{max-width:1180px;margin:auto}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:0 0 10px}p{margin:0 0 12px;max-width:75ch}small{color:var(--soft);font-size:14px;display:block}a{color:var(--blue)}canvas{display:block;width:100%}
+button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);border:1px solid #66667a;font:16px 'Courier New',monospace;cursor:pointer}button:hover{background:#1a1a26}button[aria-pressed=true]{background:var(--gold);color:#0a0a0f;border-color:var(--gold);font-weight:bold}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}input[type=range]{width:100%;height:44px;accent-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}label{display:flex;justify-content:space-between;gap:12px}output{color:var(--gold);text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}#globe{aspect-ratio:1;}
+.big{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:bold;color:var(--gold);display:block}.n{border-top:1px solid var(--line);padding:10px 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+#view{aspect-ratio:8/5;background:#000;border:1px solid var(--line)}.two{align-items:start}.row label{display:inline}button{padding:6px 12px}table{border-collapse:collapse;width:100%;max-width:75ch;margin:0 0 14px}th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:normal}h2{font-size:24px;margin:30px 0 8px}
+@media(max-width:560px){table{font-size:13px}th,td{padding-right:8px;overflow-wrap:anywhere}}</style></head><body><div style="margin:-22px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="map.html" style="padding:8px 0;">Map</a><a href="story.html" style="padding:8px 0;">Story</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="link.html" style="padding:8px 0;">One link</a><a href="walk.html" style="padding:8px 0;">Walk it</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="signal.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Signal</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
+</div><main>
+<h1>The signal</h1>
+<p>When the last people have gone, the loop opens and lets its light out: the last nine days of the Earth. Who could see it, and how well? Choose where to watch from.</p>
+<div class="row" id="places"></div>
+<div class="two"><div><canvas id="view" role="img" aria-label="A street in the rain, as it would arrive"></canvas><small id="note" role="status" style="margin-top:8px;min-height:4.6em"></small></div><div>
+<div class="n"><span class="big" id="specks"></span><span id="specks-is"></span></div>
+<div class="n"><span class="big" id="wide" style="color:var(--blue)"></span><span id="wide-is"></span></div>
+<div class="n"><span class="big" id="when" style="color:var(--rose)"></span>old when it arrives</div>
+<label for="far">How far away<output id="o-far"></output></label><input id="far" type="range" min="8.4" max="20" step="0.01">
+<label for="watts">Power of the light<output id="o-watts"></output></label><input id="watts" type="range" min="0" max="100" step="1">
+<label for="send">Sending mirror<output id="o-send"></output></label><input id="send" type="range" min="0" max="3" step="0.01">
+<label for="dish">Dish that catches it<output id="o-dish"></output></label><input id="dish" type="range" min="0" max="3" step="0.01">
+<div class="row"><button id="beam" aria-pressed="true">One beam</button><button id="every" aria-pressed="false">Every direction</button></div></div></div>
+
+<h2>What it comes to</h2>
+<p>All nine days hold about <b id="joules"></b> joules of light, enough to lift an apple a couple of metres. Yet with nothing added, a town four light-hours away could watch a moving picture of it, through a dish the size of the biggest telescope now being built.</p>
+<table><thead><tr><th>Watching from</th><th>Power for a picture, in one beam</th><th>In every direction at once</th></tr></thead><tbody id="table"></tbody></table>
+<p><b>A beam is narrow.</b> It reaches the people it is aimed at, and whoever is behind them, for ever. Nobody else sees a thing. To shine a picture at every star at once would take many times all the sunlight that falls on the Earth. So the eight mirrors on the elevators are best used as eight separate beams, one for each place.</p>
+<p><b>Past about 11 light-hours, it has to be boosted.</b> From another star the Earth sits right beside the Sun, and the loop's own light is lost in the glare. Made into one pure colour, and as bright as a light bulb, it stands out again.</p>
+
+<h2>Getting it back</h2>
+<p>Nothing can catch the signal up. But if a mirror is already out there, it turns the light round, and the Earth sees its own past. How far away is the mirror?</p>
+<div class="two"><div><label for="ly">The mirror is this far away<output id="o-ly"></output></label><input id="ly" type="range" min="-2" max="3" step="0.01" value="1">
+<label for="gw">Power of the beam sent to it<output id="o-gw"></output></label><input id="gw" type="range" min="0" max="15" step="0.1" value="9">
+<small>A flat mirror, with a 100 m mirror sending and a 100 m dish listening.</small></div><div>
+<div class="n"><span class="big" id="ago"></span>ago is what you would see</div>
+<div class="n"><span class="big" id="need" style="color:var(--blue)"></span>across is the mirror it needs</div>
+<div class="n"><span class="big" id="trip" style="color:var(--rose)"></span>to carry it there, at a hundredth of the speed of light</div></div></div>
+<p id="day"></p>
+<p>That is the Mirror's own idea at its largest: one mirror, very far away, and no loop at all. It has to be put there first, so it only ever shows what happened after it arrived, unless somebody else got there before us.</p>
+<p><small>Assumed: half the light is lost on the way through the mirrors; a dot needs ten specks of light to be a shade of grey; every mirror is perfect and aimed exactly; no dust in between. Nobody can yet make or aim mirrors this well. <a href="https://github.com/Thor110/Potentia/blob/main/Pages/Mirror/IDEAS.md">All the ideas</a></small></p>
+<p><a href="map.html#play-the-signal">Play The signal</a> · <a href="longloop.html">The long loop</a> · <a href="map.html">The map</a></p>
+</main><script src="mirror.js"></script><script src="link.js"></script><script src="signal.js"></script><script>
+{
+const $=i=>document.getElementById(i),G=window.SIGNAL,H=G.LIGHTHOUR,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PLACES=[['The Moon',3.844e8],['Mars, at its furthest',3.8e11],['The town in the story',4*H],['The nearest star',4.25*G.LY],['100 light-years',100*G.LY],['1,000 light-years',1000*G.LY]];
+const s={L:4*H,watts:G.OWN,send:100,dish:40,every:false};let A,P,wait=0,grid=null;
+const n3=x=>x>=100?Math.round(x).toLocaleString('en'):x>=10?String(+x.toFixed(0)):String(+x.toPrecision(2));
+const big=x=>{for(const [v,w] of [[1e24,' trillion trillion'],[1e21,' billion trillion'],[1e18,' million trillion'],[1e15,' thousand trillion'],[1e12,' trillion'],[1e9,' billion'],[1e6,' million']])if(x>=v)return n3(x/v)+w;return n3(x)};
+const time=t=>t<1?'under a second':t<90?n3(t)+' seconds':t<5400?n3(t/60)+' minutes':t<1.5*86400?n3(t/3600)+' hours':t<60*86400?n3(t/86400)+' days':t<1.5*G.YEAR?n3(t/86400/30.44)+' months':big(t/G.YEAR)+' years';
+const metres=m=>m<1000?n3(m)+' m':m<1.5e10?big(m/1000)+' km':n3(m/G.AU)+' times the distance to the Sun';
+const light=L=>{const t=L/G.c;return t<90?n3(t)+' light-seconds':t<5400?n3(t/60)+' light-minutes':t<86400*1.5?n3(t/3600)+' light-hours':t<45*86400?n3(t/86400)+' light-days':t<G.YEAR?n3(t/86400/30.44)+' light-months':n3(t/G.YEAR)+' light-years'};
+const watt=w=>{const e=w/G.SUNLIGHT;if(e>=.01)return e<1?n3(e*100)+'% of all the sunlight on the Earth':big(e)+' times all the sunlight on the Earth';for(const [v,u] of [[1e12,' million million watts'],[1e9,' billion watts'],[1e6,' million watts'],[1e3,' thousand watts'],[1,' watts'],[1e-3,' thousandths of a watt'],[1e-6,' millionths of a watt'],[1e-9,' billionths of a watt']])if(w>=v&&(v<1e12||w<1e15))return n3(w/v)+u;return big(w)+' watts'};
+// The street. Drawn sharp, then shown only as well as the light allows.
+const W=640,HH=400,src=document.createElement('canvas');src.width=W;src.height=HH;const g=src.getContext('2d'),small=document.createElement('canvas'),k=small.getContext('2d',{willReadFrequently:true});
+const rnd=i=>{const x=Math.sin(i*127.1+3.7)*43758.5;return x-Math.floor(x)};
+function person(x,y,z,t,hue,brolly){const b=Math.abs(Math.sin(t*3+x))*2*z;g.save();g.translate(x,y-b);g.scale(z,z);g.strokeStyle='#15151c';g.lineWidth=5;const st=Math.sin(t*6+x)*6;g.beginPath();g.moveTo(-3,-26);g.lineTo(-4-st,0);g.moveTo(3,-26);g.lineTo(4+st,0);g.stroke();g.fillStyle=hue;g.beginPath();g.ellipse(0,-42,11,20,0,0,7);g.fill();g.fillStyle='#3a2a22';g.beginPath();g.arc(0,-68,8,0,7);g.fill();if(brolly){g.fillStyle=brolly;g.beginPath();g.arc(2,-74,25,Math.PI,0);g.fill();g.strokeStyle='#999';g.lineWidth=2;g.beginPath();g.moveTo(2,-74);g.lineTo(9,-44);g.stroke()}g.restore()}
+function street(t){const sky=g.createLinearGradient(0,0,0,HH);sky.addColorStop(0,'#2b3547');sky.addColorStop(1,'#56607a');g.fillStyle=sky;g.fillRect(0,0,W,HH);
+  g.fillStyle='#3a3d49';g.beginPath();g.moveTo(290,205);g.lineTo(350,205);g.lineTo(600,HH);g.lineTo(40,HH);g.fill();
+  for(const side of[-1,1])for(let i=4;i>=0;i--){const n=p=>320+side*(30+p*p*300),a=1-i*.19,b=1-(i+1)*.19+.01,xa=n(a),xb=n(b),ya=205+a*a*200,yb=205+b*b*200,ta=205-a*a*330,tb=205-b*b*330;const c=['#7c5246','#6d5a4a','#80634a','#5f5560','#74504f'][(i*2+(side>0?1:0))%5];g.fillStyle=c;g.beginPath();g.moveTo(xa,ya);g.lineTo(xb,yb);g.lineTo(xb,tb);g.lineTo(xa,ta);g.fill();
+    for(let r=0;r<2;r++)for(let q=0;q<2;q++){const u=.2+q*.42,v=.22+r*.32,X=u=>xa+(xb-xa)*u,Y=(u,v)=>{const lo=ya+(yb-ya)*u,hi=ta+(tb-ta)*u;return hi+(lo-hi)*v};g.fillStyle=(side<0&&i===1&&r===0&&q===0)?'#ffd98a':rnd(i*9+r*3+q+side)>.62?'#c9a765':'#252a36';g.beginPath();g.moveTo(X(u),Y(u,v));g.lineTo(X(u+.22),Y(u+.22,v));g.lineTo(X(u+.22),Y(u+.22,v+.2));g.lineTo(X(u),Y(u,v+.2));g.fill()}}
+  for(const [x,y,z] of [[150,330,1.5],[505,330,1.5],[250,250,.75],[392,250,.75]]){g.strokeStyle='#17181f';g.lineWidth=5*z;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-120*z);g.stroke();const l=g.createRadialGradient(x,y-122*z,0,x,y-122*z,60*z);l.addColorStop(0,'#fff0c0');l.addColorStop(.18,'#ffd98a');l.addColorStop(1,'#ffd98a00');g.fillStyle=l;g.fillRect(x-60*z,y-182*z,120*z,120*z);g.fillStyle='#ffe9b01a';g.beginPath();g.ellipse(x,y+14*z,40*z,9*z,0,0,7);g.fill()}
+  const w=(o,sp)=>((t*sp+o)%1+1)%1;for(const [o,sp,lane,h,b] of [[.1,.02,-.45,'#40506e','#b8434f'],[.6,.025,.35,'#6b4a63',null],[.35,.016,.1,'#3f5f55','#d9b04a']]){const p=1-w(o,sp)*.85,y=205+p*p*190,z=.25+p*p*1.35;person(320+lane*p*p*430,y,z,t,h,b)}
+  g.strokeStyle='#c8d6ee66';g.lineWidth=1.2;g.beginPath();for(let i=0;i<150;i++){const x=(rnd(i)*W+t*30)%W,y=(rnd(i+500)*HH+t*(420+rnd(i+90)*160))%HH;g.moveTo(x,y);g.lineTo(x-3,y+15)}g.stroke()}
+const poisson=m=>{if(m>40){const u=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());return Math.max(0,m+u*Math.sqrt(m))}let l=Math.exp(-m),p=1,n=0;do{n++;p*=Math.random()}while(p>l);return n-1};
+function paint(t,dt){const v=$('view'),c=v.getContext('2d');street(t);
+  if(P.every<=2){const {w,h}=P;if(v.width!==w||v.height!==h){v.width=w;v.height=h}if(small.width!==w||small.height!==h){small.width=w;small.height=h}wait-=dt;if(wait>0)return;wait=Math.max(.1,P.every)-.001;k.imageSmoothingEnabled=true;k.imageSmoothingQuality='high';k.drawImage(src,0,0,w,h);const d=k.getImageData(0,0,w,h),per=Math.min(4000,A.dots/(w*h)*Math.max(.1,P.every)*10);if(per<2500)for(let i=0;i<d.data.length;i+=4){const m=(d.data[i]+d.data[i+1]+d.data[i+2])/3,q=poisson(per*m/110+.02)/(per*m/110+.02);d.data[i]*=q;d.data[i+1]*=q;d.data[i+2]*=q}c.putImageData(d,0,0);v.style.imageRendering=w<200?'pixelated':'auto'}
+  else{// Too few for a picture: the specks themselves, at the rate they would really come, each fading slowly
+    if(v.width!==320){v.width=320;v.height=200;v.style.imageRendering='auto'}if(!grid){grid=true;c.fillStyle='#000';c.fillRect(0,0,320,200)}c.fillStyle='rgba(0,0,0,'+Math.min(.5,dt*.12)+')';c.fillRect(0,0,320,200);k.canvas.width=320;k.canvas.height=200;k.drawImage(src,0,0,320,200);const d=k.getImageData(0,0,320,200).data,dot=(x,y,h)=>{c.fillStyle=h;c.fillRect(x,y,2,2)};
+    for(let i=Math.min(500,poisson(A.specks*dt));i>0;i--)for(let j=0;j<40;j++){const x=Math.floor(Math.random()*320),y=Math.floor(Math.random()*200),q=(y*320+x)*4;if(Math.random()*255<d[q]){dot(x,y,'#ffe7b0');break}}
+    for(let i=Math.min(900,poisson(A.glare*dt));i>0;i--)dot(Math.random()*320,Math.random()*200,'#8f98ad')}}
+function show(){A=G.arrive(s);P=G.picture(A.dots);grid=null;wait=0;const own=s.watts<=G.OWN*1.001;
+  $('specks').textContent=A.specks>=1?big(A.specks):A.specks*3600>=1?n3(A.specks*3600):A.specks*31557600>=1?n3(A.specks*31557600):'None';$('specks-is').textContent=A.specks>=1?'specks of light caught every second':A.specks*3600>=1?'specks of light caught every hour':A.specks*31557600>=1?'specks of light caught in a year':'at all, even in a year';
+  $('wide').textContent=s.every?'Everywhere':metres(A.wide);$('wide-is').textContent=s.every?'and very thin':'wide, the beam when it gets there';$('when').textContent=time(s.L/G.c);
+  $('o-far').textContent=light(s.L);$('o-watts').textContent=own?"the loop's own light":watt(s.watts);$('o-send').textContent=metres(s.send)+' wide';$('o-dish').textContent=metres(s.dish)+' wide';
+  const lost=A.glare>A.specks*3&&P.every>2;$('note').textContent=P.every<=.1?`A moving picture, ${P.w} dots by ${P.h}, ten times a second.`:P.every<=2?`A rough picture, ${P.w} dots by ${P.h}, ${P.every<1?'more than one a second':'one every second or two'}.`:lost?`Lost in the glare of the Sun. ${own?'The loop\'s own light is every colour, just like sunlight, so nothing can tell them apart. Give it some power, and it is sent as one pure colour.':'It needs more power, or a bigger mirror.'} You are seeing the specks as they would come: grey is sunlight, gold is the signal.`:`Too little for a moving picture. One rough picture, ${P.w} dots by ${P.h}, would take ${time(P.every)}. You are seeing the specks as they would come.`;
+  for(const b of $('places').children)b.setAttribute('aria-pressed',Math.abs(b.dataset.l/s.L-1)<.02);$('beam').setAttribute('aria-pressed',!s.every);$('every').setAttribute('aria-pressed',s.every)}
+const put=()=>{$('far').value=Math.log10(s.L);$('watts').value=s.watts<=G.OWN*1.001?0:(Math.log10(s.watts)+5.4)/20.5*99+1;$('send').value=Math.log10(s.send);$('dish').value=Math.log10(s.dish);show()};
+for(const [t,L] of PLACES){const b=document.createElement('button');b.textContent=t;b.dataset.l=L;b.onclick=()=>{s.L=L;put()};$('places').append(b)}
+$('far').oninput=e=>{s.L=10**+e.target.value;show()};$('watts').oninput=e=>{const v=+e.target.value;s.watts=v===0?G.OWN:10**((v-1)/99*20.5-5.4);show()};$('send').oninput=e=>{s.send=10**+e.target.value;show()};$('dish').oninput=e=>{s.dish=10**+e.target.value;show()};$('beam').onclick=()=>{s.every=false;show()};$('every').onclick=()=>{s.every=true;show()};
+$('joules').textContent=(G.OWN*8.914*86400).toFixed(1);
+for(const [t,L] of PLACES){const r=document.createElement('tr');for(const x of [t,watt(G.needs(1e5,{L})),watt(G.needs(1e5,{L,every:true}))]){const d=document.createElement('td');d.textContent=x;r.append(d)}$('table').append(r)}
+const again=()=>{const y=10**+$('ly').value,w=10**+$('gw').value,L=y*G.LY,m=G.back({watts:w,L});$('o-ly').textContent=light(L);$('o-gw').textContent=watt(w);$('ago').textContent=time(2*y*G.YEAR);$('need').textContent=metres(m);$('trip').textContent=time(y*100*G.YEAR);$('day').textContent=`With no signal at all, just daylight, a curved mirror at that distance would have to be ${metres(G.daylight(1e6,L))} across to make out a country, and ${metres(G.daylight(1,L))} to make out you.`};
+$('ly').oninput=$('gw').oninput=again;again();put();let last=performance.now(),clock=20;
+const frame=n=>{const dt=Math.min(.1,(n-last)/1000);last=n;const r=$('view').getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){clock+=still?0:dt;paint(clock,dt)}requestAnimationFrame(frame)};requestAnimationFrame(frame);
+window.signalPage={s,put,get A(){return A},get P(){return P}};
+}
+</script></body></html>
