@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potentia // The Mirror: One Link</title><style>
+:root{color-scheme:dark;--bg:#0a0a0f;--line:#2f2f42;--ink:#e8e5e0;--soft:#b5b1aa;--blue:#6db4f2;--rose:#ee7ba0;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Courier New',Courier,monospace;padding:22px max(4vw,16px)}
+main{max-width:1180px;margin:auto}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:0 0 10px}p{margin:0 0 12px;max-width:75ch}small{color:var(--soft);font-size:14px;display:block}a{color:var(--blue)}canvas{display:block;width:100%}
+button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);border:1px solid #66667a;font:16px 'Courier New',monospace;cursor:pointer}button:hover{background:#1a1a26}button[aria-pressed=true]{background:var(--gold);color:#0a0a0f;border-color:var(--gold);font-weight:bold}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}input[type=range]{width:100%;height:44px;accent-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}label{display:flex;justify-content:space-between;gap:12px}output{color:var(--gold);text-align:right}
+
+section{margin-top:44px}h2{font-size:clamp(21px,3vw,29px);line-height:1.15;margin:0 0 12px}h3{font-size:17px;margin:0;color:var(--blue)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 40px;align-items:center}.scroll{overflow-x:auto}svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font:14px 'Courier New',monospace}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;margin-top:18px}.list>div{border-top:1px solid var(--line);padding-top:8px}.list b{display:block;font-size:24px;line-height:1.25}.list p{margin:0}
+#loops{aspect-ratio:2.1}
+</style></head><body><div style="margin:-22px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="map.html" style="padding:8px 0;">Map</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="link.html" style="padding:8px 0;color:#f2c14e" aria-current="page">One link</a><a href="walk.html" style="padding:8px 0;">Walk it</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
+</div><main>
+<h1>One link, 20 km</h1>
+<p>The ring is this one piece, 2,000 times. Two chambers, one straight vacuum tube, and light that crosses it in 67 millionths of a second.</p>
+<div class="scroll"><svg viewBox="0 0 1000 400" style="min-width:760px" role="img" aria-label="Cutaway of one link: a tunnel with a vacuum tube between two mirror chambers, a cross-section, and a spare tube">
+<rect width="1000" height="400" fill="#1b1a24"/><path d="M0 34Q500 6 1000 34V0H0Z" fill="#0a0a0f"/><path d="M0 34Q500 6 1000 34" fill="none" stroke="#77778c"/>
+<rect x="60" y="150" width="620" height="64" fill="#0d0d14" stroke="#4b4b60"/><rect x="60" y="160" width="620" height="34" rx="4" fill="#07070b" stroke="#77778c" stroke-width="2"/><path d="M60 204H680" stroke="#55556a" stroke-dasharray="10 6"/>
+<g fill="#07070b" stroke="#77778c" stroke-width="2"><rect x="28" y="96" width="74" height="124" rx="6"/><rect x="640" y="96" width="74" height="124" rx="6"/></g>
+<path d="M0 118H65V177H677V118H742" fill="none" stroke="#ee7ba0" stroke-width="4"/><g stroke="#d7ecff" stroke-width="6" stroke-linecap="round"><path d="M50 103L80 133M50 162L80 192M662 192L692 162M662 133L692 103"/></g>
+<g fill="none" stroke="#9a9aae" stroke-width="2"><path d="M65 96V34M677 96V30"/></g>
+<text x="372" y="145" text-anchor="middle">vacuum tube, 4.7 m across</text><text x="372" y="236" text-anchor="middle">service track beside it</text><text x="78" y="72">shaft</text><text x="28" y="244">chamber</text><text x="640" y="244">chamber</text>
+<path d="M65 270H677M65 262v16M677 262v16" stroke="#e8e5e0"/><text x="371" y="292" text-anchor="middle">20 km</text><text x="60" y="330">Chambers take turns to step the beam down and up,</text><text x="60" y="350">bending it 0.18° each time to follow the Earth.</text>
+<circle cx="870" cy="220" r="92" fill="#0d0d14" stroke="#77778c" stroke-width="3"/><circle cx="850" cy="214" r="56" fill="#07070b" stroke="#b5b1aa" stroke-width="3"/><circle cx="850" cy="214" r="44" fill="#ee7ba0" opacity=".35"/><rect x="915" y="224" width="30" height="42" rx="3" fill="#6db4f2"/><path d="M800 278H942" stroke="#77778c" stroke-width="3"/>
+<text x="850" y="211" text-anchor="middle">beam</text><text x="850" y="229" text-anchor="middle">3.7 m</text><text x="870" y="112" text-anchor="middle">cut through: 7.7 m</text><text x="870" y="336" text-anchor="middle">a repair cart fits beside</text></svg></div>
+<small>Not to scale. Each ring also has a spare tube alongside, joined at the chambers.</small>
+<div class="list" id="facts"></div>
+
+<section><h2>Changing a mirror without the picture going dark</h2>
+<div class="two"><canvas id="swap" style="aspect-ratio:1.5" role="img" aria-label="The beam, seen end on, as the spare mirror pair slides across"></canvas><div>
+<p>Two mirror pairs sit side by side on one carriage. To change them, the carriage creeps sideways for about an hour. Part of the light uses the old pair and the rest uses the new one, so the picture never stops.</p>
+<label for="slide">Carriage<output id="o-slide"></output></label><input id="slide" type="range" min="0" max="1000" value="380">
+<p style="margin-top:10px">Light getting through: <b id="through" style="color:var(--gold)"></b></p>
+<p>The trick: put all the curve on one mirror, and move it along that curve, on a track bent to a 14 km radius. A ball rolled in its socket looks the same. Slide it straight instead, and 3 m of travel would throw the picture 1,650 dots off.</p></div></div></section>
+
+<section><h2>Splicing two towns</h2>
+<p>The same sort of carriage can hold a crossover, which sends each loop's light into the other. No light is lost. But look what the towns see.</p>
+<canvas id="loops" role="img" aria-label="Two loops of light, one for each town, that can be joined into one"></canvas>
+<div class="two" style="margin-top:12px"><p id="sa" role="status" style="min-height:3em"></p><p id="sb" role="status" style="min-height:3em"></p></div>
+<div class="row"><button id="join" aria-pressed="false">Splice the loops</button><button id="boxb" aria-pressed="false">Blueton closes its box</button><button id="again">Start again</button></div>
+<p>After the splice, <b>each town sees the other town's back.</b> The only way to see yourself in the longer loop is for the other town to close its box. One loop, one box for each window of light. That is not politics, it is geometry; the politics comes straight after.</p></section>
+
+<section><h2>When things go wrong</h2><div class="list">
+<div><h3>A mirror wears out</h3><p>Slide in the spare, then recoat the old one in the bay beside the chamber.</p></div>
+<div><h3>A tube leaks</h3><p>Move the light to the spare tube at both ends, the same slow way, then let air into the broken one and mend it.</p></div>
+<div><h3>The ground shakes</h3><p>Mirrors hang on pendulums, as in gravitational-wave detectors. A big quake still blurs the picture until they settle.</p></div>
+<div><h3>The worst</h3><p>Gates shut to save the rest of the ring from the air. The light in it is gone, all of it, in one lap. There is no backup. That is the point of it.</p></div></div></section>
+
+<section><h2>Building it</h2><div class="list" id="build"></div>
+<small style="margin-top:18px">Assumed: steel tube averaging 15 mm thick with stiffening rings, mirrors at 250 kg per square metre, clean steel giving off 10⁻⁷ Pa·m³/s of gas per square metre, digging at 15 m a day. Nobody has made mirrors this large and this accurate, or held them this still. Figures from <code>link.js</code>, checked by <code>check.mjs</code>.</small></section>
+</main><script src="link.js"></script><script>
+{
+const K=window.LINK,S=K.spec(),$=i=>document.getElementById(i),TAU=Math.PI*2,f=(x,d=0)=>x.toLocaleString('en',{maximumFractionDigits:d});
+const list=(id,a)=>$(id).innerHTML=a.map(([h,b,p])=>`<div><h3>${h}</h3><b>${b}</b><p>${p}</p></div>`).join('');
+list('facts',[['Mirrors','3.7 by 5.2 m',`Two in each chamber: one flat, one curved. About ${f(S.mirrorMass/1000,1)} tonnes each.`],
+ ['Held still to',f(S.point*1e9,2)+' billionths of a radian','One end of the mirror may move by less than a nanometre, about the width of a few atoms, compared with the other.'],
+ ['Vacuum','0.01 Pa','Pumps at the two chambers are enough: gas from the walls adds only about 0.006 Pa halfway along.'],
+ ['Light in the tube',f(S.power*1e6,1)+' millionths of a watt','All that machinery, for less light than a firefly. The mirrors never warm up.'],
+ ['Steel stretches',f(S.stretch*100)+' cm a degree','Over the whole length, so the tube has bellows, and the rock keeps it at one temperature.'],
+ ['Air to pump out',f(S.air/1000)+' tonnes','Once, at the start.']]);
+list('build',[['Rock to dig',f(S.rock/1e6,2)+' million m³','A tunnel 7.7 m across, the size of a railway tunnel.'],['Steel',f(S.tubePerMetre*K.L/1e6)+' thousand tonnes',`For the tube: ${f(S.tubePerMetre/1000,1)} tonnes a metre.`],
+ ['One link',f(S.dig,1)+' years','Two machines, one from each end.'],['One ring',f(S.ringDig)+' years','A hundred machines, never stopping. Four hundred would do it in 18.']]);
+const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return[c.getContext('2d'),w,h,d]};
+function swap(){const v=$('slide').value/1000,seam=-3.8+7.6*v,[g,w,h,d]=fit($('swap')),k=h/5.2,X=x=>w/2+x*k,inside=Math.abs(seam)<K.D/2;g.fillStyle='#07070b';g.fillRect(0,0,w,h);
+  const mir=(a,b,c,n)=>{g.fillStyle=c;g.fillRect(X(a),h*.1,(b-a)*k,h*.8);g.fillStyle='#e8e5e0';g.font=`bold ${15*d}px 'Courier New',monospace`;g.textAlign='center';const l=Math.max(0,X(a)),r=Math.min(w,X(b));if(r-l>50*d)g.fillText(n,(l+r)/2,h*.965)};
+  mir(seam-3.9,seam-.02,'#9fd0f5','new pair');mir(seam+.02,seam+3.9,'#c9c5bd','old pair');
+  g.beginPath();g.arc(w/2,h/2,K.D/2*k,0,TAU);g.fillStyle='rgba(238,123,160,.55)';g.fill();g.strokeStyle='#ee7ba0';g.lineWidth=2*d;g.stroke();g.fillStyle='#0a0a0f';g.fillRect(X(seam)-1.5*d,h*.1,3*d,h*.8);g.fillStyle='#0a0a0f';g.fillText('the beam, end on',w/2,h*.53);
+  $('through').textContent=f((1-K.blocked(seam))*100,2)+'%';const n=1-K.half(-seam)*1,part=Math.round((K.half(seam))*100);$('o-slide').textContent=v===0?'old pair':v===1?'new pair':part+'% on the new pair'}
+$('slide').oninput=swap;new ResizeObserver(swap).observe($('swap'));swap();
+let T;const NAME={a:'Roseville',b:'Blueton'},COL={a:'#ee7ba0',b:'#6db4f2'},SEC=.25;
+const reset=()=>{T=K.towns(32,48);for(let i=0;i<90;i++)T.tick();$('join').setAttribute('aria-pressed',false);$('boxb').setAttribute('aria-pressed',false)};
+const says=(k)=>{const o=T[k],v=o.see;if(!o.open)return `${NAME[k]}: box closed. The light passes straight through.`;if(!v)return `${NAME[k]} sees nothing yet.`;const s=((T.t-v.t)*SEC).toFixed(0);return v.who===k?`${NAME[k]} sees its own back, ${s} seconds ago.`:`${NAME[k]} sees ${NAME[v.who]}'s back, ${s} seconds ago.`};
+function paint(){const [g,w,h,d]=fit($('loops')),y=h/2,ra=h*.3,rb=h*.4,x0=w*.45;g.fillStyle='#07070b';g.fillRect(0,0,w,h);
+  const at=(k,i)=>{const n=T[k].n,a=i/n*TAU;return k==='a'?[x0-ra+ra*Math.cos(a),y+ra*Math.sin(a)]:[x0+rb-rb*Math.cos(a),y-rb*Math.sin(a)]};
+  for(const k of['a','b']){const o=T[k];o.light.forEach((v,i)=>{const[p,q]=at(k,i+.5);g.fillStyle=v?COL[v.who]:'#333';g.beginPath();g.arc(p,q,h*.016,0,TAU);g.fill()});
+    const[p,q]=at(k,(o.n>>1)+.5),left=k==='a';g.fillStyle=o.open?COL[k]:'#2a2a3a';g.strokeStyle='#e8e5e0';g.lineWidth=2*d;g.beginPath();g.roundRect(p-h*.05,q-h*.05,h*.1,h*.1,h*.015);g.fill();g.stroke();
+    const vx=left?w*.09:w*.91,v=o.see;g.fillStyle='#e8e5e0';g.font=`${Math.max(12*d,h*.045)}px 'Courier New',monospace`;g.textAlign='center';g.fillText(NAME[k],vx,h*.12);
+    g.fillStyle='#14141d';g.beginPath();g.arc(vx,h*.3,h*.13,0,TAU);g.fill();if(o.open&&v){g.save();g.clip();g.fillStyle=COL[v.who];g.beginPath();g.ellipse(vx,h*.45,h*.1,h*.1,0,0,TAU);g.fill();g.fillStyle='#35241d';g.beginPath();g.arc(vx,h*.28,h*.05,0,TAU);g.fill();g.restore()}}
+  g.fillStyle='#f2c14e';g.fillRect(x0-h*.028,y-h*.028,h*.056,h*.056);g.font=`${Math.max(12*d,h*.04)}px 'Courier New',monospace`;g.fillText(T.joined?'crossover in':'carriage',x0,y+h*.42);
+  $('sa').textContent=says('a');$('sb').textContent=says('b')}
+$('join').onclick=()=>{T.joined=!T.joined;$('join').setAttribute('aria-pressed',T.joined);paint()};$('boxb').onclick=()=>{T.b.open=!T.b.open;$('boxb').setAttribute('aria-pressed',!T.b.open);paint()};$('again').onclick=()=>{reset();paint()};
+reset();new ResizeObserver(paint).observe($('loops'));paint();let lt=0;const run=n=>{if(n-lt>SEC*400){lt=n;T.tick();paint()}requestAnimationFrame(run)};requestAnimationFrame(run);
+}
+</script></body></html>

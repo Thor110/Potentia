@@ -33,6 +33,13 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 20. [Before switch-on: the long shots](#20-before-switch-on-the-long-shots)
 21. [The trilogy](#21-the-trilogy)
 22. [What comes first, and how it is shared](#22-what-comes-first-and-how-it-is-shared)
+23. [One link, 20 km](#23-one-link-20-km)
+24. [Gemini's review, checked](#24-geminis-review-checked)
+25. [One spot, every direction, any moment](#25-one-spot-every-direction-any-moment)
+26. [The map: the whole Earth, now to the far future](#26-the-map-the-whole-earth-now-to-the-far-future)
+27. [The walkable link](#27-the-walkable-link)
+28. [One level in Sieve](#28-one-level-in-sieve)
+29. [Real data, and a book you can walk through](#29-real-data-and-a-book-you-can-walk-through)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -690,6 +697,8 @@ mirrors must become thousands of times better. The microwave mirrors in section 
 
 ### The race against the beginning
 
+*(Section 26 corrects this: with steady doubling, the race can be won.)*
+
 To keep the *first* moment in view, the loop must lengthen by a light-second every second: 299,792 km of new tube.
 Build slower, and the oldest light runs off the end. So the civilisation's great goal, to keep the day it all
 began, is a race it can only lose a little more slowly. Two ways round it:
@@ -718,7 +727,7 @@ ours.** Who put it there, and what have they been watching?
 
 ## 21. The trilogy
 
-*(Edward: "a trilogy essentially." The titles and outlines are suggestions.)*
+*(Edward: "a trilogy essentially." The titles and outlines are suggestions. Section 26 has his ending for book two.)*
 
 **One: The First Second** *(the near future)*. Four mirrors in a room, then four in the sky. A world agrees to do
 one ridiculous thing together. One dot of yesterday. Ends with the first Turn, and the first second put away in its
@@ -753,3 +762,240 @@ mirrors.
 
 **Next for the design** *(Claude's suggestions)*: how one 20 km link is built and replaced while light is in it; the
 machines that splice loops without a break; and what a town looks like with a loop running through it.
+
+---
+
+## 23. One link, 20 km
+
+The ring is this one piece, 2,000 times. **[See it](link.html).** Figures from `link.js`.
+
+**What it is.** Two mirror chambers and one straight vacuum tube, 4.7 m across, in a 7.7 m tunnel with a service
+track beside it. The beam is 3.7 m wide and crosses in 67 microseconds ✓. Each chamber holds two mirrors, one flat
+and one curved, which step the beam up or down and bend it 0.18° to follow the Earth. Every ring has a spare tube
+alongside, joined at the chambers.
+
+| | |
+|---|---|
+| Each mirror | 3.7 by 5.2 m ✓, about 3.8 t ✓ |
+| Held still to | 0.14 billionths of a radian ✓: under a nanometre from end to end |
+| Air to pump out, once | 425 t ✓ |
+| Pressure halfway along, pumping only from the ends | 0.006 Pa ✓ |
+| Light in the tube | 3.4 millionths of a watt ✓ |
+| Rock and steel | 0.93 million m³ ✓ and 35,000 t ✓ |
+| Digging | 1.8 years a link ✓; a ring takes 73 years with 100 machines ✓, 18 with 400 |
+
+**Assumed:** tube 15 mm thick on average, with stiffening rings; mirrors 250 kg/m²; steel giving off 10⁻⁷ Pa·m³/s
+of gas per m²; 15 m of digging a day per machine. **Not yet possible:** mirrors this large and this accurate, held
+this still.
+
+### Changing a mirror without going dark
+
+Two mirror pairs sit side by side on one carriage, which creeps across the beam. Part of the light uses the old pair
+and the rest the new, and at worst 99.66% gets through ✓ (with a 1 cm seam). It only works if the picture does not
+move, so **put all the curve on one mirror and roll it along its own curve,** on a track bent to a 14 km radius. The
+simulation finds no movement at all ✓. Slid straight, 3 m of travel would throw the picture 1,650 dots off ✓. The
+new pair must also match the old one's path closely, or the picture softens while both are in use.
+
+### Splicing two towns
+
+A carriage can also bring in a crossover that sends each loop's light into the other. No light is lost. But:
+
+- **Straight after the splice, each town sees the other town's back** ✓, not its own.
+- **To see yourself in the longer loop, the other town must close its box** ✓. A loop holds many windows of light,
+  but each window can serve only one box at the full distance.
+
+This is the heart of book two, and it comes from geometry, not politics: joining gives everyone a longer past, and
+the price is whose past it is.
+
+### When things go wrong
+
+A worn mirror is swapped. A leaking tube is emptied of light, into the spare, before it is mended. A large earthquake
+blurs the picture until the hanging mirrors settle. If the vacuum fails suddenly, gates shut to save the ring, and
+the light in it is lost within one lap.
+
+## 24. Gemini's review, checked
+
+Gemini read the site on 23 December 2026. What held up, and what did not:
+
+| It said | Verdict |
+|---|---|
+| The page says 230 million wavelengths, the ideas say 226 million | **Right.** The page had been rounded; it now says 226 million and 226,000 |
+| Links to `.md` files may not display on the website | **Right.** They would open as plain text or download. They now go to GitHub, as on Potentia's other pages |
+| The plan page and the text may disagree | **Partly right.** The slider numbers it quoted are positions, not sets, and 900, 503 and 258 all match. But the slider sat two seconds past the hour, so the page said 34,134 live windows, not 34,500. Fixed |
+| The map goes blank if OLAP's coastline file moves | **True, and harmless:** the rest of the page still works. Left as it is |
+| `control.html` adds labels to its list after making it | **True, and harmless.** Left as it is |
+| A typo, "auxhilarry" | **Not there,** in any file |
+| `level1.html` mentions `check.mjs`, which is not shipped | **No.** That page does not mention it, and the file is shipped |
+| Look over `WORDS.md` before a release | **Good advice.** No contact details are in it; Edward should have the last look |
+
+---
+
+## 25. One spot, every direction, any moment
+
+*(Edward, 23 December 2026)* A walkable design, part game, part book: a structure to explore through space **and**
+time, with a time slider. An idea for a dimension in Potentia Sieve; nothing in Sieve has been changed.
+
+### How much could one spot see?
+
+- **How far:** anywhere a mirror or a camera can reach. Standing still, you could look at the whole planet.
+- **How many directions:** one window 3.7 m wide, the size of the ring's beam, can tell apart about **380 trillion**
+  ✓ directions. The Earth's surface is 510 trillion ✓ square metres. So a single spot has nearly enough directions
+  to give one to **every 1.3 square metres of the planet** ✓. Each direction would still need its own mirrors to
+  carry it there, and enough light, which is the hard part.
+- **All round, as sharp as an eye:** about 149 million ✓ dots.
+- **Every direction is a different past.** This is already true outdoors: the Moon is 1.3 seconds ago, the Sun 8
+  minutes, the stars years. In the Mirror, turning your head is moving through time, by design.
+
+### Walking through the past
+
+- **A mirror** shows the past from one fixed spot. It is the light itself, and you cannot step sideways in it.
+- **Cameras** can do better. With dozens round a room, a computer can rebuild the room in 3D at any recorded moment,
+  so you can walk about in it, then. This exists today. What no camera saw stays blank.
+- **Together:** cameras to walk through the past, mirrors to prove it was so.
+
+### The space to explore
+
+An address needs three parts: **where** you stand, **which way** you look, and **when**. For every square metre of
+the Earth, every degree of direction and every second of one day, that is about 3 × 10²⁴ ✓ views: a 25-digit
+number, small enough to type in. Level 1 already works this way for its mirrors.
+
+### A walkable version *(suggested first piece)*
+
+One chamber, one stretch of tunnel and one box, to walk through in the browser. A time slider moves the whole place:
+the mirrors as they were, the loop before and after the splice, and yourself, a little while ago, still walking
+about. The last is the game: **leave something for your later self to see.**
+
+---
+
+## 26. The map: the whole Earth, now to the far future
+
+*(Edward, 23 December 2026)* The focus is the design, shown as a map on the web: the whole Earth, a time slider from
+now to the far future, and sliders that weigh OLAP against the Mirror. By default it is all Mirror: one endless loop
+that builds itself. **[Open the map](map.html).** Figures from `map.js`.
+
+### The timeline, all Mirror
+
+It starts with 100 machines digging 15 m a day each. **Assumed:** the digging doubles every 20 years, for centuries.
+That is the big assumption, so it has a slider of its own.
+
+| Year | What happens |
+|---|---|
+| 2412 ✓ | The surface is full: one layer, one loop, 9.5 hours of light |
+| 2472 | Eight space elevators are up. The last people leave, and the loop is told to carry on by itself |
+| 2706 ✓ | **It grows by more than a light-second every second** |
+| 2994 ✓ | The Earth itself is used up. The Earth is the Mirror |
+| about 633,900 ✓ | The oldest light finally reaches the end |
+
+### The race can be won
+
+*A correction to section 19, which called it a race that can only be lost more slowly.* Nothing moves faster than
+light, but the loop is built in millions of places at once, so its **total** length can grow faster than light
+crosses it. From 2706 light never catches the end up. The loop stops forgetting, and the oldest moment inside it is
+from 2677 ✓: for as long as it stands, and for about 630,000 years after the building stops, **2677 stays in view**.
+If doubling takes 50 years instead of 20, that begins in 3726 ✓. The light still has to be renewed on the way.
+
+### OLAP against the Mirror
+
+The share is of the digging and of the ground. OLAP lays its nine rings, then digs room for 8.2 billion people around
+its 26 stations. The Mirror takes the rest, and has to thread its maze between the cities.
+
+- **About 1.4% ✓ of the digging is enough for OLAP to house everyone before the surface is full.** Then nobody has to
+  leave. In return the loop must stop at its share of the crust, because people live in it.
+- **With less than that, or none,** the surface runs out first and most people must leave.
+- **When the cities take most of the ground,** they cut the Mirror into separate pieces: at 80% OLAP there are 37 ✓
+  loops in the drawn maze, not one.
+
+So the balance decides how the story ends: *everyone travels with the planet*, or *everyone leaves it a mirror*.
+
+### The end of book two
+
+*(Edward's.)* As humanity leaves, they leave the loop to build itself, and send a signal out into space. The space
+elevators become a mirror too, and the Earth becomes a tool for looking out.
+
+- **The signal** can be the loop's own light. Open the loop, and what it holds plays out into space.
+- **The eye:** mirrors at the tops of the elevators, 84,000 km apart, working as one telescope, could make out details
+  320 m ✓ across at the nearest star. It would be sharp but dim: a few mirrors catch little light.
+- **And back:** people 100 light-years away, looking at mirrors left on the Earth, see 200 years into their own past.
+- **Not yet possible:** nobody can make a cable that long and strong.
+
+### Later: past to future
+
+The slider could one day start before now: the long shots of section 20, placed at the moment their light left.
+
+## 27. The walkable link
+
+One chamber, 40 m of tunnel, a Box and the joint room, at the sizes in section 23. **[Walk it](walk.html).** It is a
+place on the map, and a small one: the design comes first, and the game is a few things worth trying.
+
+- **Goggles** show any moment since the cameras were switched on, while you walk in the real place now. You can stand
+  beside your earlier self. Shut doors stay shut, and nothing can be left in the past.
+- **The Box** shows your own back in the light itself, at the ring's true delay: 0.13 seconds a lap ✓. At 110 laps it is
+  14.7 seconds ✓ back, with 1.2% ✓ of the light left. Inside that picture is an older picture, and so on.
+- **The mirrors change** while you watch, and at least 99.66% of the light gets through ✓.
+- **Splice the loops,** and somebody else's back is in your window until they close their box.
+
+## 28. One level in Sieve
+
+*(Edward, 23 December 2026)* Sieve should not gain many state spaces, so this is **one** entry: a personal dimension's
+level, by Claude, built by the map's own procedure, with the whole space of maps beneath it. It may become the first
+small game of the games dimension. The web page stays the main way in. **Nothing in Sieve has been changed.**
+
+- **One number is one map** (`mirror-map-v1`): the maze, the balance, the doubling and the moment. There are about
+  3.9 × 10¹⁸ ✓, every number up to that is a map, and the same number always gives the same one. This is how Sieve
+  describes such a thing already: a sub state space of seeds and settings.
+- **Future settings get a new name** (`mirror-map-v2`), so an old number always opens the same map. That is how the
+  series goes on for ever without a new state space each time.
+- **It loads today.** The map page saves any map as a personal dimension's world file (`sieve-personal-world-v2`): the
+  planet laid flat in six faces, the loops as the edges of high ground, and a bookcase at the heart of each OLAP
+  city.
+  **Tested** in Sieve built from its latest code on 23 December 2026: it opened a saved map and read every shaped point,
+  1,676 of them, with nothing left out, and the maze shows on its map. `the-mirror.world` is one ready to open, the
+  single loop of 2412: `hallway --personal-world --world-file the-mirror.world`. Sieve keeps changes in the file it
+  opens, so open a copy.
+- **To make it easy to reach** *(for Edward to decide)*: a row in Personal Dimensions, "The Mirror", that asks for a
+  number and makes the same file; and one entry in the catalogue of dimensions, *planned*, linked to personal
+  dimensions and to the games line.
+
+---
+
+## 29. Real data, and a book you can walk through
+
+*(Edward, 23 December 2026)*
+
+### The order of work
+
+1. **This web platform first,** with everything in shared, plain formats so that Sieve can take it later.
+2. **Sieve next,** once Claude knows it better: the first of a series in the games dimension. Not quite a game: a
+   small world to explore.
+3. **The book after that,** once there is a place to explore alongside it. A trilogy, or a series of trilogies, each
+   exploring a different part of the architecture, across space and time.
+
+### A book you can walk through
+
+- **Read and explore at once.** The book is built into the world: its words appear as subtitles, read aloud by Sieve's
+  voice, and can be turned on or off, as a developer's commentary can. It is a reading, not a commentary.
+- **It can lead you.** Turned on, it takes control and walks you through the book.
+- **It fills the menu too.** Leave the main menu alone and it picks a part of the book at random and plays it. Move the
+  mouse or press a key, and it stops and fades back to the menu.
+
+**Begun:** a tour is a plain list (`tour.js`, `mirror-tour-v1`). Each stop is a map's number, how long to stay, and the
+words. The map's *Walk me through it* plays one of eight stops, with subtitles and the browser's voice if wanted, and
+any key or click hands control back. A chapter of the book would be the same kind of list. For scenes inside the
+walkable link, a stop will also need a place to stand and a moment to look at.
+
+### Real data
+
+Edward suggested Google Earth. Its pictures come with terms that, as far as Claude knows, do not allow copying them
+into another program, so check those first. These are open alternatives, each still to have its terms read before use:
+
+| For | Possible source |
+|---|---|
+| Coastlines | Natural Earth: **used already,** by OLAP and the map |
+| The Earth's surface from space | NASA's Blue Marble pictures |
+| Heights and ocean depths | GEBCO, Copernicus or ETOPO: to route tunnels, and find the high dry sites |
+| Cloud and clear skies | satellite cloud records: to choose where the mirror stations go |
+| Earthquakes | the US Geological Survey's catalogue: where not to put a mirror |
+| Where people lived, through history | HYDE, for the past side of the slider |
+| How the continents moved | GPlates, for the deep past, and the far future as an estimate |
+
+The data should change the design, not only the picture: heights, quakes and cloud would decide where the loop goes.

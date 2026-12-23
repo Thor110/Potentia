@@ -2,6 +2,10 @@
 import "./mirror.js";
 import "./level.js";
 import "./loop.js";
+import "./link.js";
+import "./map.js";
+import "./walk.js";
+import "./tour.js";
 const M = globalThis.MIRROR, r = M.ring(), s = M.square(), low = M.square({ lap: 1.4e7 * 4 / M.K.c, D: 97 }), g = M.gyro();
 const best = M.square({ ref: 0.99999 });
 let bad = 0;
@@ -58,6 +62,36 @@ t("sail: 10% of light, 100 years, sees back", M.sail(0.1, 100).back, 18.2); t("s
 t("long shot: Gaia BH1, billions of years a photon", 1 / M.retro(1560, 9.6) / Y / 1e9, 47);
 t("gag: a millisecond, km of tube", M.tube(0.001) / 1e3, 300); t("gag: 400 ms, km", M.tube(0.4) / 1e3, 120000); t("gag: half a second, times round the Earth", M.tube(0.5) / (2 * Math.PI * M.K.R), 3.74);
 t("gag: 1890, seen in 2026, light-years away", (2026 - 1890) / 2, 68, 0);
+{ const ways = 4 * Math.PI / globalThis.LINK.spec().dot ** 2, ground = 4 * Math.PI * M.K.R ** 2;
+t("one spot: directions, trillions", ways / 1e12, 382); t("Earth, trillion square metres", ground / 1e12, 510); t("one spot: m2 of Earth a direction", ground / ways, 1.3, 0.03);
+t("one spot: dots all round, as sharp as the eye, millions", 4 * Math.PI * (180 / Math.PI * 60) ** 2 / 1e6, 149);
+t("addresses: place, way, second of a day (x 10^24)", ground * 360 * 180 * 86400 / 1e24, 2.86); }
+{ const K = globalThis.LINK, S = K.spec(), ray = (y, s, r) => K.chamber(y, s, r), off = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+t("link: light in flight, microseconds", S.inFlight * 1e6, 66.7); t("link: mirror length, m", S.mirrorLong, 5.2); t("link: mirror, tonnes", S.mirrorMass / 1e3, 3.8);
+t("link: aim, billionths of a radian", S.point * 1e9, 0.14, 0.03); t("link: air, tonnes", S.air / 1e3, 425); t("link: light, millionths of a watt", S.power * 1e6, 3.4);
+t("link: rock, million m3", S.rock / 1e6, 0.93); t("link: steel, thousand t", S.tubePerMetre * K.L / 1e6, 35); t("link: pressure halfway, Pa", S.midPressure, 0.0059);
+t("link: years to dig", S.dig, 1.8); t("ring: years with 100 machines", S.ringDig, 73); t("swap: least light through, %", (1 - K.blocked(0)) * 100, 99.66, 0.001);
+t("swap: rolled 3 m, picture moves (dots)", Math.max(...[-1.5, 0, 1.5].map(y => off(ray(y, 0, true), ray(y, 3, true)))) / S.dot, 0, 1e-6); t("swap: slid straight 3 m, dots off", off(ray(0, 0), ray(0, 3)) / S.dot, 1650);
+const T = K.towns(8, 12), go = n => { for (let i = 0; i < n; i++) T.tick(); }; go(40);
+t("splice: before, own backs", (T.a.see.who === "a" && T.b.see.who === "b") ? 1 : 0, 1); T.joined = true; go(40);
+t("splice: after, each other's", (T.a.see.who === "b" && T.b.see.who === "a") ? 1 : 0, 1); T.b.open = false; go(40);
+t("splice: one box closed, own back, whole loop", T.a.see.who === "a" ? T.t - T.a.see.t : 0, 20); }
+{ const A = globalThis.MAP, P = A.plan(), L = globalThis.LONGLOOP, y = x => A.NOW + x;
+t("map: surface full", y(P.surface), 2412, .0004); t("map: grows faster than light", y(P.rate), 2706, .0004); t("map: oldest moment kept", y(P.kept), 2677, .0004); t("map: Earth used up", y(P.end), 2994, .0004); t("map: oldest light slips out", y(P.last), 633900);
+t("map: 50-year doubling, faster than light", y(A.plan({ twice: 50 }).rate), 3726, .0004);
+let lo = 0, hi = .1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; A.plan({ mirror: 1 - m }).stay ? hi = m : lo = m; } t("map: OLAP share that houses everyone in time, %", hi * 100, 1.4, .03);
+// Count the light by brute force: a moment stays inside only while the loop is longer than the way it has come.
+let old = 0; for (let x = 1; x < 960; x += 1) while (x - old > P.light(x) + 1e-9) old += .05; t("map: oldest moment, counted step by step", y(old), y(P.kept), .0004);
+const B = L.build({}), cut = L.build({ skip: A.ground(B, .2) }); t("map: 80% OLAP, loops", L.loops(cut).length, 37, 0); t("map: 30% OLAP, loops", L.loops(L.build({ skip: A.ground(B, .7) })).length, 1, 0);
+t("map: elevator telescope at the nearest star, m", A.sharp(2 * A.GEO * M.K.R, 4.25), 320); t("map: how many, 10^18", Number(A.COUNT) / 1e18, 3.9);
+let same = 0; for (let i = 0n; i < 500n; i++) { const n = i * (A.COUNT / 499n - 1n), m = A.read(n); if (A.number(m) === n) same++; } t("map: numbers that come back the same", same, 500, 0); t("map: past the last number", A.read(A.COUNT) === null ? 1 : 0, 1, 0);
+const w = A.world(B, 587, { number: 7n }).trimEnd().split("\n"), g = w.slice(2); t("level: lines as Sieve writes them", w[0] === "sieve-personal-world-v2" && w[1] === "seed 7" && g.every(l => { const q = l.match(/^ground (-?\d+) (-?\d+) 9$/); return q && [q[1], q[2]].every(v => v % 10 == 0 && Math.abs(v) <= 320); }) && new Set(g).size === g.length ? 1 : 0, 1, 0); }
+t("tour: every stop is a map", globalThis.TOUR.stops.filter(s => globalThis.MAP.read(s.map) && s.stay > 0 && s.say).length, 8, 0);
+{ const W = globalThis.WALK.create({ code: 1234 }), p = { x: 2.2, z: -19, yaw: 0 }; t("walk: delay a lap, s", W.window(0, 1).ago, 0.134); t("walk: 110 laps, s", W.window(0, 110).ago, 14.7); t("walk: 110 laps, light", W.window(0, 110).light, 0.012, .03);
+W.record(0, p); W.step(1, p, 0, 19.5); W.record(1, p); t("walk: you, halfway, z", W.you(.5).z, (-19 + p.z) / 2); t("walk: walls hold", W.free(1, 1, -5) || W.free(1, 8, 14) ? 1 : 0, 0, 0);
+t("walk: board before and after", W.board(-30) && !W.board(0) ? 1 : 0, 1, 0); t("walk: wrong number", W.unlock(2, 9999) ? 1 : 0, 0, 0); t("walk: right number opens it, from then on", W.unlock(3, "1234") && !W.door(2) && W.door(3) && W.free(3, 8, 14) ? 1 : 0, 1, 0);
+W.leave(5, 3, 1); W.take(9, 3, 1); t("walk: a lantern only while it was there", [4, 6, 10].map(x => W.thing(x).length).join("") === "010" ? 1 : 0, 1, 0);
+W.pull(20); let least = 1; for (let x = 20; x < 35; x += .01) least = Math.min(least, W.through(x)); t("walk: least light during the change, %", least * 100, 99.66, .0005); W.join(40); t("walk: spliced", W.window(41, 8).who === "blue" ? 1 : 0, 1, 0); W.call(42); t("walk: their box closed, twice round", W.window(43, 8).ago / W.LAP || W.window(43, 8).ago / globalThis.WALK.LAP, 16); }
 const day = M.tie(12067), sky = e.side, G = globalThis.MIRRORLEVEL, V = G.LEVELS[0];
 t("tie: sky reach, 99.999%, hours", M.reach(0.99999, sky) / 3600, 25.4); t("tie: sky reach, 99.99%, hours", M.reach(0.9999, sky) / 3600, 2.5);
 t("tie: sky reach, silver, s", M.reach(0.98, sky), 45); t("tie: 20 km tubes reach, s", M.reach(0.99999, 1e4), 15.4);

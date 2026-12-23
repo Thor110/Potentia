@@ -117,3 +117,47 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 > we will focus on the design and time factor and present it as a website as well, then maybe we can sell a book. Purely AI written, though I will actually be reading it first to make sure it is good and to be honest my focus isn't even the book it is the design side and architecture side of this fun challenge.
 >
 > I might even give the pdf away for free as well, like Sieve itself does.
+
+### The planet you can turn
+
+> can you make it so that the planet simulation at the top can be dragged to any orientation as well, but by default it spins, then if you leave it alone for a few seconds it goes back to spinning the way it does currently, and give it a tiny toggle in the top right that turns the spin on or off, just for the fun of it.
+
+### A place to walk through, in space and time
+
+> having a physical walkable design / semi game / book based around this and series of books should make for some real fun
+>
+> plus the super camera series system thing, I do wonder how far and how much you could see through and or from a single point and from how many different angles from that single location, plus the past and present via cameras at physical locations, or some, this would all become a wild state space to explore.
+>
+> It could have a time slider and be an explorable structure throughout time and space within the Sieve of potentia.
+
+### The map, and the Earth as a mirror
+
+> it could even have another toggle that turns OLAP on or off and builds for that over the mirror
+>
+> dont focus too much on the 'game' just make it a planned map for sieve or make the map, either way, the focus is the mirror design and potential web interface to also view the map from.
+>
+> it could scale time to space across the entire Earth, now to future, eventually past to future, across the entire earth weighing OLAP against the mirror design as much as you choose via sliders. creating varying state spaces and maze like structures across time filling up the Earth.
+>
+> the default view would be Earth focused entirely one one infinitely long Mirror, that builds itself up over time, then as humanity leaves Earth towards the end of the second book(maybe) they leave it to build itself and send a signal out into space while also becoming a mirror via space elevator built infratstructure to become a tool for humanity to look out into space.
+
+### One level in Sieve, and an infinite series beneath it
+
+> it would be a toggleable state space in Sieve itself or sub state space rather, but the focus is it viewable from the web platform, in Sieve it would be a sub state space accessible via the "game" or some state space.
+>
+> because for Sieve the aim is not to add too many state spaces, or to reduce it to categories and eventually sub categories.
+>
+> so our focus is a Sieve personal dimensions level, by Claude, but that level itself can be built via this procedural system, maybe we can make it easily accessible in Sieve as well, make it our first mini game for the games dimension.
+>
+> to give access to an infinite series of dimensions based on the varying specs we offer and any future specs across time and space.
+
+### Real data, and a book inside the world
+
+> we could also source Google Earth data and various other data for the simulation across time and space, it wouldn't be a game per-se, but it would be a mini game world available as the first of a series of games in the games dimension within Sieve. We can build that into Sieve when you familiarise yourself with Sieve more later on and we can focus on the same simulation accessible via this web platform first.
+>
+> well as you are make it all compatible essentially.
+>
+> then we focus on the book stories a little later on after a physical dimension exists to explore alongside the story.
+>
+> the story itself can take place across space and time and be a trilogy, or series of trilogies that explore different parts of the architecture across time and space, the user, reader or player can explore and read the book at the same time, the book can be built into the game eventually and put up like subtitles, read out by Sieves voice, turned on and off like a developer commentary type feature almost, but not an actual developer commentary, just a reading of the book across time and space as an optional walkthrough of the game you can turn on that walks you through the book and takes control from the player, this can be repurposed as the mini games main menus inactivity playthrough like some games have where it would randomly pick a part of the book or story and play through it then stop and fade back to the main menu if you move the mouse or press a key on the keyboard.
+>
+> this would make it multi purpose, a way to expeience the story and to take that main menu space.

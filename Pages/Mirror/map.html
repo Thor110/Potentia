@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potentia // The Mirror: The Map</title><style>
+:root{color-scheme:dark;--bg:#0a0a0f;--line:#2f2f42;--ink:#e8e5e0;--soft:#b5b1aa;--blue:#6db4f2;--rose:#ee7ba0;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Courier New',Courier,monospace;padding:22px max(4vw,16px)}
+main{max-width:1180px;margin:auto}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:0 0 10px}p{margin:0 0 12px;max-width:75ch}small{color:var(--soft);font-size:14px;display:block}a{color:var(--blue)}canvas{display:block;width:100%}
+button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);border:1px solid #66667a;font:16px 'Courier New',monospace;cursor:pointer}button:hover{background:#1a1a26}button[aria-pressed=true]{background:var(--gold);color:#0a0a0f;border-color:var(--gold);font-weight:bold}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}input[type=range]{width:100%;height:44px;accent-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}label{display:flex;justify-content:space-between;gap:12px}output{color:var(--gold);text-align:right}
+
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}#globe{aspect-ratio:1}#sub{position:absolute;left:4%;right:4%;bottom:8px;margin:0;padding:10px 14px;background:#0a0a0fe6;border:1px solid var(--line);text-align:center;max-width:none}#year{font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:bold;color:var(--gold)}#era{min-height:6.2em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.facts div{border-top:1px solid var(--line);padding:7px 0;font-size:14px;color:var(--soft)}.facts b{display:block;font-size:19px;line-height:1.25;color:var(--ink)}
+#marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}#marks button{text-align:left;font-size:14px;line-height:1.3}#marks b{color:var(--gold);display:block}h2{font-size:22px;margin:30px 0 10px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 40px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}#era{min-height:0}}
+</style></head><body><div style="margin:-22px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="map.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Map</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="link.html" style="padding:8px 0;">One link</a><a href="walk.html" style="padding:8px 0;">Walk it</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
+</div><main>
+<h1>The map</h1>
+<div class="two"><div style="position:relative"><canvas id="globe" role="img" aria-label="The Earth, with the Mirror and OLAP being built on it over time"></canvas><p id="sub" role="status" hidden></p></div>
+<div><div id="year" role="status"></div><p id="era"></p><div class="facts" id="facts"></div></div></div>
+<label for="time" style="margin-top:8px">Time<output id="o-time"></output></label><input id="time" type="range" min="0" max="10000" value="0">
+<div class="row"><button id="play" aria-pressed="true">Play</button><button id="tour" aria-pressed="false">Walk me through it</button><button id="voice" aria-pressed="false">Read aloud</button><button data-zoom="auto" aria-pressed="true">Follow the story</button><button data-zoom="near" aria-pressed="false">Close</button><button data-zoom="far" aria-pressed="false">From space</button></div>
+<div id="marks"></div>
+<h2>Mirror against OLAP</h2>
+<div class="row"><button id="mirror" aria-pressed="true">Mirror</button><button id="olap" aria-pressed="false">OLAP</button><button id="new">Another maze</button></div>
+<div class="set"><div><label for="share">Share of the digging and the ground<output id="o-share"></output></label><input id="share" type="range" min="0" max="1000" value="1000"></div>
+<div><label for="twice">Digging doubles every<output id="o-twice"></output></label><input id="twice" type="range" min="10" max="100" step="1" value="20"></div></div>
+<p id="verdict" role="status" style="min-height:3.2em"></p>
+<h2>Every map has a number</h2>
+<form class="row" id="goto"><label for="num" style="flex:1 1 260px;display:block"><small>mirror-map-v1</small><input id="num" inputmode="numeric" autocomplete="off" style="width:100%;min-height:44px;font:18px 'Courier New',monospace;background:#0a0a0f;color:var(--gold);border:1px solid #66667a;padding:4px 10px"></label><button>Go</button><button type="button" id="any">Any map at all</button></form>
+<p>The number holds the maze, the balance, the doubling and the moment. There are about 3.9 quintillion, and every one is a map. The address bar keeps it, so you can share it.</p>
+<div class="row"><button id="sieve">Save this map as a Sieve level</button><a href="walk.html">Go inside one link</a></div>
+<small id="saved" role="status">It is a personal dimension for Potentia Sieve: the planet laid flat, with the loops as the edges of high ground. Open it with <code>hallway --personal-world --world-file</code> and the file's name.</small>
+<small style="margin-top:16px">Gold: the longest loop. Rose: loops still separate. Blue: OLAP's rings, stations and city ground. The Mirror starts with 100 machines digging 15 m a day and doubles from there; steady doubling for centuries is the big assumption. Lanes and layers are 50 m apart. The maze is drawn with at most 294 loops a layer and three layers, standing for millions; early loops are drawn far too big and layers far too tall. Holding light for years needs it renewed on the way. Space elevators need a material nobody can make at that length yet. Figures from <code>map.js</code>, checked by <code>check.mjs</code>.</small>
+</main><script src="../space/data/land.js"></script><script src="mirror.js"></script><script src="link.js"></script><script src="loop.js"></script><script src="map.js"></script><script src="tour.js"></script><script src="spin.js"></script><script>
+{
+const $=i=>document.getElementById(i),A=window.MAP,LL=window.LONGLOOP,TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion: reduce)').matches,RAD=Math.PI/180;
+const xyz=(la,lo)=>[Math.cos(la*RAD)*Math.cos(lo*RAD),Math.cos(la*RAD)*Math.sin(lo*RAD),Math.sin(la*RAD)],land=JSON.parse(window.OLAP?.snap?.land||'{"features":[]}'),coast=[];
+for(const q of land.features)for(const poly of q.geometry.type==='Polygon'?[q.geometry.coordinates]:q.geometry.coordinates)coast.push(poly[0].map(([lo,la])=>xyz(la,lo)));
+const circle=n=>{const l=Math.hypot(...n),a=n.map(x=>x/l),b=Math.abs(a[2])<.9?[0,0,1]:[1,0,0],u=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],k=Math.hypot(...u),e=u.map(x=>x/k),f=[a[1]*e[2]-a[2]*e[1],a[2]*e[0]-a[0]*e[2],a[0]*e[1]-a[1]*e[0]];return Array.from({length:97},(_,i)=>{const t=i/96*TAU;return e.map((x,j)=>x*Math.cos(t)+f[j]*Math.sin(t))})},rings=A.RINGS.map(circle);
+let seed=0,share=1,twice=20,u=0,play=!still,zoom='auto',P,B,skip,pts,cells,now=[],shown=-1,before=.9,z=1,last=0;
+const turn=window.spinGlobe($('globe'),{period:80,tilt:.38,start:1.2});
+const big=n=>n<1e6?Math.round(n).toLocaleString('en'):n<1e9?(n/1e6).toFixed(n<1e7?1:0)+' million':n<1e12?(n/1e9).toFixed(n<1e10?1:0)+' billion':n<1e17?Math.round(n/1e12).toLocaleString('en')+' trillion':(n/1e18).toFixed(1)+' million trillion',yr=t=>{const y=A.NOW+t;return y<1e4?String(Math.floor(y)):Math.round(y/100)*100>=1e4?(Math.round(y/100)*100).toLocaleString('en'):String(Math.floor(y))};
+const hold=y=>{const s=y*31557600;return s<1?s.toFixed(2)+' seconds':s<120?s.toFixed(1)+' seconds':s<7200?Math.round(s/60)+' minutes':s<172800?(s/3600).toFixed(1)+' hours':y<2?Math.round(y*365.25)+' days':big(y)+' years'};
+function make(){B=LL.build({seed});skip=share<1?A.ground(B,share):null;if(skip)B=LL.build({seed,skip});pts=Array.from({length:B.nodes},(_,i)=>{const p=B.place(i),r=1+p.L*.1;return p.v.map(x=>x*r)});cells=skip?[...skip].map(i=>B.cell(i)):[];shown=-1;
+  B.first=[0,1,2].map(L=>B.steps.filter(s=>s.L<=L).length)}
+function set(t){P=A.plan({mirror:share,twice});if(t!==undefined)u=Math.min(1,P.where(Math.min(t,P.last)));
+  $('share').value=share*1000;$('o-share').textContent=`Mirror ${f(share)}%, OLAP ${f(1-share)}%`;$('o-twice').textContent=twice+' years';$('mirror').setAttribute('aria-pressed',share>0);$('olap').setAttribute('aria-pressed',share<1);
+  const m=[[0,'Now']];if(share>0){m.push([P.surface,'The surface is full: one layer, one loop']);if(P.wins)m.push([P.rate,'The loop grows faster than light can cross it']);m.push([P.end,P.stay?'The loop reaches its limit, its share of the crust':'The Earth itself is used up']);m.push([P.last,'The oldest light finally slips out'])}
+  if(share<1)m.push([P.housed,'OLAP has room for everyone']);m.push([(P.stay?P.housed:P.surface)+90,P.stay?'The elevators are up. People stay.':'The last people leave. The signal goes out.']);
+  $('marks').innerHTML=m.filter(x=>isFinite(x[0])).sort((a,b)=>a[0]-b[0]).map(([t,s])=>`<button data-t="${t}"><b>${yr(t)}</b>${s}</button>`).join('');
+  $('verdict').textContent=share===1?'All Mirror. The surface goes to the loop, so people must leave the Earth to it.':share===0?'All OLAP. Everyone has room underground, and the planet steers. Nobody sees their own back.':P.stay?`OLAP has room for everyone by ${yr(P.housed)}, before the surface is full. Nobody has to leave, but the loop must stop at its share of the crust.`:`Too little digging for OLAP: the surface is full by ${yr(P.surface)}, before there is room for everyone. Most people must leave.`;shown=-1}
+const f=x=>{const p=x*100;return p===0||p===100?p:p<10||p>90?p.toFixed(1):p.toFixed(0)};
+const id=()=>A.number({planet:seed,share:Math.round(share*1000),twice,moment:Math.round(u*10000)});
+function words(t){const y=P.drawn(t),L=P.lift(t),sig=P.signal(t);
+  if(share===0)return P.homes(t)<1?(P.rings(t)<9?'OLAP lays its nine rings of trains, and the first of its 26 stations.':'The rings are done. The cities spread out from the stations.'):'Everyone has a place below. The trains steer the planet, and everyone travels together.';
+  if(t<1)return share===1?'One world, one ridiculous plan: see as far back as possible.':'One world, two plans, and one lot of digging machines.';
+  if(y<.5)return 'Little loops go up wherever anyone will have one.';if(y<.998)return 'The loops are taken apart and spliced together, two by two.';
+  if(P.stay&&t<P.end)return P.oldest(t)>=P.kept?'The loop has stopped forgetting. Below it, everybody is at home.':'Layer on layer. People stay, in the cities below.';
+  if(!P.stay&&L<1)return 'No ground is left. Elevators rise, and people start to leave. The loop is told to carry on by itself.';
+  if(!P.stay&&sig<60)return 'The last people go. The loop opens for a moment and sends its light out, as a signal. The mirrors on the elevators turn the whole Earth into an eye.';
+  if(t<P.rate)return 'It builds itself. The people out there use it to look further out, and back.';
+  if(t<P.end)return `It now grows by more than a light-second every second. From here on it forgets nothing: ${yr(P.kept)} will stay in view.`;
+  if(t<P.last*.98)return P.stay?'The loop is as long as it may be. It holds its light, and the people below look up at it.':'There is no more Earth to build with. The Earth is the Mirror. It holds its light, and waits for somebody to look.';
+  return `The light of ${yr(P.kept)} has reached the end of the loop at last.`}
+function facts(t){const o=P.oldest(t),l=now[0]?.length||0,all=now.reduce((a,b)=>a+b.length,0);$('year').textContent=yr(t);$('o-time').textContent=yr(t);$('era').textContent=words(t);
+  const r=[];if(share>0)r.push([big(P.tube(t))+' km','of tube'],[hold(P.light(t)),'of light it could hold'],[yr(o),'oldest moment still inside'],[now.length||'none',now.length===1?'loop: just the one':'separate loops']);
+  if(share<1)r.push([P.rings(t)>=9?'all 9':P.rings(t).toFixed(1)+' of 9','OLAP rings'],[Math.round(P.homes(t)*100)+'%','of everyone has room below']);
+  const L=P.lift(t);r.push([L===0?'not yet':L<1?Math.round(L*100)+'% up':'8 up','space elevators']);if(L===1)r.push([Math.round(A.sharp(2*A.GEO*6371000,4.25))+' m','detail it could see at the nearest star']);
+  const h=r.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');if($('facts').innerHTML!==h)$('facts').innerHTML=h;const a=String(id());if(document.activeElement!==$('num')&&$('num').value!==a)$('num').value=a;if(!play&&location.hash!=='#'+a)history.replaceState(null,'','#'+a)}
+function refresh(t){const d=P.drawn(t);let k=0;if(share>0&&d>0){const i=Math.min(2,Math.floor(d)),lo=i?B.first[i-1]:0;k=d>2.995?B.steps.length:Math.min(B.first[i],Math.round(lo+(d-i)*(B.first[i]-lo)))}if(k!==shown){shown=k;now=k?LL.loops(B,k).sort((a,b)=>b.length-a.length):[]}}
+function draw(n,t){const c=$('globe'),dp=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*dp);if(c.width!==w)c.width=c.height=w;const g=c.getContext('2d'),view=turn(n);
+  const story=P.lift(t)>0&&P.signal(t)<150||u>.93?1:0,want=zoom==='far'?1:zoom==='near'?0:story;before+=((want?.068:.375)-before)*Math.min(1,z*.0022);const r=w*before,cx=w/2,fine=Math.min(1,before/.2);
+  const J=(v,k=1)=>{const q=view(v);return[cx+q[0]*r*k,cx-q[1]*r*k,q[2]]};g.clearRect(0,0,w,w);g.lineCap='round';
+  // The signal, and the elevators behind the Earth
+  const sig=P.signal(t);if(sig>0&&share>0)for(let i=0;i<5;i++){const a=((n/5200+i/5)%1);g.globalAlpha=(1-a)*.5;g.strokeStyle='#f2c14e';g.lineWidth=dp*1.5;g.beginPath();g.arc(cx,cx,r+a*w*.62,0,TAU);g.stroke()}g.globalAlpha=1;
+  const L=P.lift(t),arms=Array.from({length:8},(_,i)=>[Math.cos(i*TAU/8),Math.sin(i*TAU/8),0]);
+  const lifts=front=>{if(!L)return;for(const [i,v] of arms.entries()){const q=J(v);if((q[2]>=0)!==front)continue;const e=J(v,1+(A.GEO-1)*L),m=J(arms[(i+1)%8],A.GEO);g.globalAlpha=front?1:.55;g.strokeStyle='#d7ecff';g.lineWidth=dp*1.4;g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(e[0],e[1]);g.stroke();
+    if(L===1){g.strokeStyle='#ee7ba0';g.lineWidth=dp;g.beginPath();g.moveTo(e[0],e[1]);g.lineTo(m[0],m[1]);g.stroke()}g.fillStyle='#d7ecff';g.beginPath();g.arc(e[0],e[1],dp*4,0,TAU);g.fill();
+    if(!P.stay&&sig<40)for(let j=0;j<4;j++){const a=(n/4200+j/4+i*.13)%1,p=J(v,1+a*(A.GEO-1)*(L<1?L:1.35));g.fillStyle='#fff';g.beginPath();g.arc(p[0],p[1],dp*1.6,0,TAU);g.fill()}}g.globalAlpha=1};lifts(false);
+  // The Earth, eaten away from within at the very end
+  const eaten=P.stay?0:Math.min(1,P.tube(t)/A.WHOLE),core=r*.985*Math.cbrt(1-eaten);if(core>1){const s=g.createRadialGradient(cx-r*.3,cx-r*.35,0,cx,cx,core);s.addColorStop(0,'#1d3a55');s.addColorStop(1,'#0c1622');g.fillStyle=s;g.beginPath();g.arc(cx,cx,core,0,TAU);g.fill()}
+  const path=(l,shut)=>{let on=false;g.beginPath();for(const v of l){const q=J(v);if(q[2]>0){on?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);on=true}else on=false}if(shut)g.closePath()};
+  const bare=Math.max(.0,1-P.layers(t));if(bare>0){g.globalAlpha=.25+.6*bare;g.strokeStyle='#7f93a8';g.lineWidth=dp*fine;for(const l of coast){path(l);g.stroke()}g.globalAlpha=1}
+  const homes=P.homes(t);if(cells.length&&homes>0){g.fillStyle='#6db4f2';g.globalAlpha=.5;const m=Math.ceil(cells.length*homes);for(const q of cells.slice(0,m)){const e=q.map(v=>J(v));if(e.some(x=>x[2]<0))continue;g.beginPath();e.forEach((x,i)=>g[i?'lineTo':'moveTo'](x[0],x[1]));g.fill()}g.globalAlpha=1}
+  const q=now.length?pts.map(p=>J(p)):[],lines=(l,col,wd)=>{for(const fr of[0,1]){if(!fr&&fine<.9)continue;g.strokeStyle=col;g.globalAlpha=fr?1:.09;g.lineWidth=wd;g.beginPath();l.forEach((a,i)=>{const b=l[(i+1)%l.length];if((q[a][2]+q[b][2]>0)===!!fr){g.moveTo(q[a][0],q[a][1]);g.lineTo(q[b][0],q[b][1])}});g.stroke()}g.globalAlpha=1};
+  for(let i=now.length-1;i>0;i--)lines(now[i],'#c9688a',w/700*(.35+.65*fine));if(now[0]){lines(now[0],'#f2c14e',w/440*(.3+.7*fine));const l=now[0],m=Math.min(60,l.length),h=Math.floor(n/14);for(let i=0;i<m;i++){const p=q[l[(h-i+l.length*999999)%l.length]];if(p[2]<0)continue;g.globalAlpha=1-i/m;g.fillStyle='#fff';g.beginPath();g.arc(p[0],p[1],w/180*(1-i/m*.6)*(.3+.7*fine),0,TAU);g.fill()}g.globalAlpha=1}
+  const R=P.rings(t);if(R>0){for(let i=0;i<Math.ceil(R);i++){const l=rings[i],m=Math.ceil(l.length*Math.min(1,R-i));g.strokeStyle='#6db4f2';g.lineWidth=dp*2*(.4+.6*fine);path(l.slice(0,m).map(v=>v.map(x=>x*1.012)));g.stroke();if(R>=i+1)for(let k=0;k<4;k++){const p=J(l[Math.floor(n/60+k*24)%96],1.012);if(p[2]>0){g.fillStyle='#fff';g.fillRect(p[0]-dp*1.5,p[1]-dp*1.5,dp*3,dp*3)}}}
+    g.fillStyle='#fff';for(const v of A.STATIONS){const p=J(v,1.012);if(p[2]>0){g.beginPath();g.arc(p[0],p[1],dp*4*(.35+.65*fine),0,TAU);g.fill()}}}
+  lifts(true)}
+const go=v=>{play=v;$('play').setAttribute('aria-pressed',play);$('play').textContent=play?'Pause':'Play'};
+// The tour takes over, and gives control back at the first touch of anything.
+const T=window.TOUR;let stop=-1,since=0,from=0,to=0,aloud=false;
+const speak=s=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();if(aloud&&s){const w=new SpeechSynthesisUtterance(s);w.lang='en-GB';w.rate=.95;speechSynthesis.speak(w)}};
+const visit=i=>{stop=i;const s=T.stops[i],m=A.read(s.map),same=m.planet===seed&&m.share===Math.round(share*1000)&&m.twice===twice;from=u;if(!same){read(s.map);from=u}to=m.moment/10000;go(false);since=performance.now();$('sub').textContent=s.say;$('sub').hidden=false;$('tour').setAttribute('aria-pressed',true);speak(s.say)};
+const leave=()=>{if(stop<0)return;stop=-1;$('sub').hidden=true;$('tour').setAttribute('aria-pressed',false);speak('')};
+$('tour').onclick=()=>{if(stop>=0)return leave();if($('tour').dataset.left){delete $('tour').dataset.left;return}document.querySelector('[data-zoom=auto]').click();visit(0)};
+$('voice').onclick=()=>{aloud=!aloud;$('voice').setAttribute('aria-pressed',aloud);if(stop>=0)speak(aloud?T.stops[stop].say:'')};if(!window.speechSynthesis)$('voice').hidden=true;
+for(const k of['pointerdown','keydown'])addEventListener(k,e=>{if(stop<0||e.target.id==='voice'||['Shift','Control','Alt','Meta','Tab'].includes(e.key))return;if(e.target.id==='tour'&&k==='pointerdown')e.target.dataset.left=1;leave();if(e.target.id==='tour'&&k==='keydown')e.preventDefault()},true);
+$('play').onclick=()=>{if(!play&&u>=1)u=0;go(!play)};$('time').oninput=()=>{go(false);u=$('time').value/10000};$('marks').onclick=e=>{const b=e.target.closest('button');if(b){go(false);u=Math.min(1,P.where(+b.dataset.t))}};
+document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{zoom=b.dataset.zoom;document.querySelectorAll('[data-zoom]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const change=s=>{const t=P.at(u);share=s;make();set(t)};let mixed=.9;$('share').oninput=()=>{const s=$('share').value/1000;if(s>0&&s<1)mixed=s;change(s)};$('twice').oninput=()=>{const v=u;twice=+$('twice').value;set();u=v};
+$('olap').onclick=()=>change(share<1?1:mixed);$('mirror').onclick=()=>change(share>0?0:mixed);$('new').onclick=()=>{seed=(seed+1)%2**32;make();shown=-1};
+function read(v=location.hash.slice(1)){if(!/^\d{1,20}$/.test(v))return false;const m=A.read(v);if(!m)return false;seed=m.planet;share=m.share/1000;twice=m.twice;if(share>0&&share<1)mixed=share;make();set();u=m.moment/10000;go(false);return true}
+$('goto').onsubmit=e=>{e.preventDefault();const v=$('num').value.replace(/[\s,]/g,'');$('num').blur();if(!read(v))$('saved').textContent='Maps are numbered from 0 to '+(A.COUNT-1n).toLocaleString('en')+'.'};
+$('any').onclick=()=>{const r=crypto.getRandomValues(new Uint32Array(4));read(String(A.number({planet:r[0],share:r[1]%1001,twice:10+r[2]%91,moment:r[3]%10001})))};
+$('sieve').onclick=()=>{const t=P.at(u),n=id(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([A.world(B,Math.max(0,shown),{skip,homes:P.homes(t),number:n})],{type:'text/plain'}));a.download=`mirror-map-${n}.world`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('saved').textContent=`Saved mirror-map-${n}.world. Open it with: hallway --personal-world --world-file mirror-map-${n}.world`};
+addEventListener('hashchange',()=>read());
+if(!read()){make();set();go(play)}
+let slow=-1e9;function frame(n){z=Math.min(100,n-last);last=n;if(stop>=0){const s=T.stops[stop],a=(n-since)/1000,k=Math.max(0,Math.min(1,a/4));u=from+(to-from)*k*k*(3-2*k);if(a>s.stay&&!(aloud&&window.speechSynthesis?.speaking&&a<s.stay+15)){if(stop+1<T.stops.length)visit(stop+1);else leave()}}if(play){u=Math.min(1,u+z/75000);if(u>=1)go(false)}const t=P.at(u);refresh(t);draw(still?0:n,t);if(n-slow>150||!play&&u!==frame.u){slow=n;frame.u=u;facts(t);if(play||document.activeElement!==$('time'))$('time').value=u*10000}requestAnimationFrame(frame)}
+window.map={get state(){return{t:P.at(u),u,loops:now.length,P}}};requestAnimationFrame(frame);
+}
+</script></body></html>

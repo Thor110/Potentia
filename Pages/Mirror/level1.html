@@ -15,7 +15,7 @@ button:hover{background:#1a1a26}button[aria-pressed=true]{background:var(--blue)
 input{height:44px;width:15ch;background:var(--bg);color:var(--ink);border:1px solid #66667a;font:16px 'Courier New',monospace;padding:0 8px}
 ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 20px}li{border-top:1px solid var(--line);padding-top:6px}li.got{color:var(--gold)}
 @media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.play>:nth-child(2){order:-1}#room{max-width:440px;margin:auto}}
-</style></head><body><div style="margin:-20px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Play level 1</a></nav>
+</style></head><body><div style="margin:-20px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="map.html" style="padding:8px 0;">Map</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="link.html" style="padding:8px 0;">One link</a><a href="walk.html" style="padding:8px 0;">Walk it</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Play level 1</a></nav>
 </div><main>
 <h1>Level 1: four mirrors in a room</h1>
 <p>Turn the mirrors until you see your own back. You are standing at the bottom of the room, looking right.</p>
@@ -28,7 +28,7 @@ ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:r
 <p style="margin-top:20px">This arrangement's address: <b id="addr"></b></p>
 <div class="row"><label for="go">Go to an address</label><input id="go" inputmode="numeric" autocomplete="off"><button id="jump">Go</button></div>
 <p style="margin-top:14px"><small>Drag a mirror, or use keys 1 to 4 and the arrows (Shift for 5°). There are 268,738,560,000 arrangements in half-degree steps. 2,168,348 of them win, about 1 in 124,000, counted exactly by <code>check.mjs</code>.</small></p>
-<p><a href="index.html">The Mirror</a> · <a href="IDEAS.md">All the ideas</a></p>
+<p><a href="index.html">The Mirror</a> · <a href="https://github.com/Thor110/Potentia/blob/main/Pages/Mirror/IDEAS.md">All the ideas</a></p>
 </main><script src="level.js"></script><script>
 {
 const G=window.MIRRORLEVEL,L=G.LEVELS[0],$=i=>document.getElementById(i),TAU=Math.PI*2,N=L.steps;

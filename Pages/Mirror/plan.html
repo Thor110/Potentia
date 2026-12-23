@@ -10,7 +10,7 @@ input{width:100%;height:44px;accent-color:var(--blue)}:focus-visible{outline:2px
 #bar{display:flex;height:54px;border:1px solid var(--line);margin:18px 0 8px;overflow:hidden}#bar div{height:100%}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 32px;margin-top:18px}.list p{margin:0}.list>div{border-top:3px solid var(--c,var(--line));padding-top:8px}.list b{font-size:23px;line-height:1.25;display:block}
 #warn{color:var(--gold);min-height:1.6em}
-</style></head><body><div style="margin:-28px calc(-1*max(4vw,16px)) 24px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="plan.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Worldwide plan</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
+</style></head><body><div style="margin:-28px calc(-1*max(4vw,16px)) 24px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="map.html" style="padding:8px 0;">Map</a><a href="plan.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Worldwide plan</a><a href="link.html" style="padding:8px 0;">One link</a><a href="walk.html" style="padding:8px 0;">Walk it</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
 </div><main>
 <h1>The worldwide plan</h1>
 <p>First goal: see as far back as possible. Second goal: as many observation stations as possible. They share the same mirrors, so every choice here takes light from another.</p>
@@ -31,15 +31,15 @@ input{width:100%;height:44px;accent-color:var(--blue)}:focus-visible{outline:2px
 <div style="--c:var(--gold)"><h3>The past</h3><b>Mirrors to a screen</b><p>The same light, never stored. A camera at the end lets everyone watch.</p></div>
 <div style="--c:var(--blue)"><h3>Cameras inside the loop</h3><b>5.5 days to 185 years</b><p>Each pass is redrawn, so only room limits it: your back at one end, a single spot at the other, with the orbit full. It is then a copy.</p></div>
 <div style="--c:var(--rose)"><h3>Four mirrors round the Sun</h3><b>47 minutes a lap</b><p>Light could last about 10 years. A full picture needs mirrors 12 km wide.</p></div></div>
-<p style="margin-top:20px">Our own mirrors cannot show anything from before they were switched on. There are <a href="IDEAS.md">long shots</a> that might.</p>
+<p style="margin-top:20px">Our own mirrors cannot show anything from before they were switched on. There are <a href="https://github.com/Thor110/Potentia/blob/main/Pages/Mirror/IDEAS.md">long shots</a> that might.</p>
 <small>An upper limit. It assumes the beam is cleaned up as it goes round, which nobody can do yet. Mirror mass is assumed at 20 kg per square metre. Coastlines: Natural Earth. Figures from <code>mirror.js</code>, checked by <code>check.mjs</code>.</small>
-<p style="margin-top:20px"><a href="control.html">The control room</a> · <a href="longloop.html">The long loop</a> · <a href="index.html">The Mirror</a> · <a href="level1.html">Play level 1</a> · <a href="IDEAS.md">All the ideas</a> · <a href="WORDS.md">Edward's words</a></p>
+<p style="margin-top:20px"><a href="control.html">The control room</a> · <a href="longloop.html">The long loop</a> · <a href="index.html">The Mirror</a> · <a href="level1.html">Play level 1</a> · <a href="https://github.com/Thor110/Potentia/blob/main/Pages/Mirror/IDEAS.md">All the ideas</a> · <a href="https://github.com/Thor110/Potentia/blob/main/Pages/Mirror/WORDS.md">Edward's words</a></p>
 </main><script src="mirror.js"></script><script src="../space/data/land.js"></script><script>
 {
 const M=window.MIRROR,$=i=>document.getElementById(i),f=(x,d=0)=>x.toLocaleString('en',{maximumFractionDigits:d}),MAX=66231;
 const time=s=>s<90?f(s,s<10?1:0)+' s':s<3580?f(s/60,s<600?1:0)+' minutes':f(s/3600,1)==='1'?'1 hour':f(s/3600,1)+' hours';
 const calc=()=>{
-  const raw=MAX**($('sets').value/1000),sets=Math.abs(raw/900-1)<.006?900:Math.max(1,Math.round(raw)),great=.7956*(86400/.7956)**($('great').value/1000),picture=+$('picture').value,spot=+$('spot').value,p=M.plan({sets,great,picture,spot});
+  const raw=MAX**($('sets').value/1000),sets=Math.abs(raw/900-1)<.006?900:Math.max(1,Math.round(raw)),long=.7956*(86400/.7956)**($('great').value/1000),great=Math.abs(long/3600-1)<.006?3600:long,picture=+$('picture').value,spot=+$('spot').value,p=M.plan({sets,great,picture,spot});
   $('o-sets').textContent=f(sets);$('o-great').textContent=time(great);$('o-picture').textContent=picture;$('o-spot').textContent=spot;
   const over=p.left<0,rows=[['Great Box',p.use.great,'var(--gold)',time(great)+' back',`${f(M.kept(great)*100,0)}% of the light left. You can see your own back.`],
     ['Picture stations',p.use.picture,'var(--blue)',f(picture)+' stations','32 dots across, a day back.'],

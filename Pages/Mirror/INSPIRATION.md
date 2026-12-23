@@ -35,3 +35,14 @@ decisions: what is decided is in [IDEAS.md](IDEAS.md), and Edward's own words ar
 - **"Its own past as an engineering material"** fits the long loop exactly: old loops are its only spare parts.
 - **Satire or mystery?** Both have a place: the satire as the spine, since it comes straight from the design, and
   the star bounce as the thread that runs through and pays off at the end.
+
+## Gemini, on selling the book and giving it away (shared by Edward, 23 December 2026)
+
+*From a longer review of the site; its bug reports are checked in [IDEAS.md](IDEAS.md), section 24.*
+
+> Offering a free PDF (plus EPUB/HTML/Markdown) alongside a paid edition works best when the free download is genuinely complete, not a crippled teaser:
+>
+> 1. Put the free formats right on the Mirror landing page & `IDEAS.md` §22: Ship a clean, compiled `the-mirror-trilogy.pdf` (and ideally a single-file print/reader HTML or `.md` bundle) with zero paywall friction—matching Potentia's openness.
+> 2. Make the paid version about convenience, edition craft, or bundle support: E.g., a typeset print/POD edition, high-res diagram pack, or "supporter edition" bundles—while keeping the exact same text free so nobody feels tricked.
+> 3. Disclosure up front (matching your `WORDS.md` stance): Put a one-line colophon on the cover and store page stating it was AI-drafted, human-read/audited by you, and built around the architecture/simulation rather than traditional prose craft.
+> 4. Watch `WORDS.md` before the release push: Since it's verbatim and public, do one final privacy/context scrub on it before attaching a book release to the repo.
