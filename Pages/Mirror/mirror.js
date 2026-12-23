@@ -60,6 +60,29 @@
       fall: 9.81 / 2 * (laps * lap + leg) ** 2
     });
   };
+  // How far back tied-together paths can reach. `hop` is the distance light travels per reflection.
+  M.reach = (ref, hop) => Math.log(100) / -Math.log(ref) * hop / K.c;    // s, until 1% of the light is left
+  // Tie `sets` of four mirrors together at one box's quality: each set lends all its picture's tiles.
+  M.tie = (sets, ref = 0.99999) => {
+    const e = M.earth(), laps = sets * e.boxes;
+    return { laps, past: laps * e.lap, light: ref ** (4 * laps), mirrors: 4 * sets, mass: 4 * sets * e.mass };
+  };
+  // The most sets one orbit can hold, with neighbouring mirrors `gap` metres apart.
+  M.sets = gap => Math.floor(2 * Math.PI * M.earth().radius / gap / 4);
+  // Light held by one layer of tubes under the whole surface, side by side at `spacing` metres.
+  M.layer = spacing => 4 * Math.PI * K.R ** 2 / spacing / K.c;
+  // The worldwide plan: one pool of mirror sets, shared by one Great Box and many small stations.
+  // A set's picture is cut into square windows, with 2 dots left dark between them so they don't mix.
+  M.windows = dots => { const n = Math.round(M.earth().loopDots); return Math.floor(n / (dots + 2)) ** 2; };
+  M.laps = past => Math.max(1, Math.round(past / M.earth().lap));
+  M.need = (dots, past) => M.laps(past) / M.windows(dots);                 // sets for one station
+  M.scope = dots => dots * 1.22 * K.lambda * M.earth().up / 200;           // its ground telescopes, m
+  M.kept = (past, ref = 0.99999) => ref ** (4 * M.laps(past));             // light left after the loops
+  M.plan = ({ sets = 900, great = 3600, picture = 2, spot = 100 } = {}) => {
+    const use = { great: M.need(325, great), picture: picture * M.need(32, 86400), spot: spot * M.need(1, 86400) };
+    const left = sets - use.great - use.picture - use.spot;
+    return { use, left, live: Math.max(0, Math.floor(left * M.windows(32))), mirrors: 4 * sets, mass: 4 * sets * M.earth().mass };
+  };
   // Light on one dot of the picture, in photons a second, from a scene lit at `lux` (half reflected).
   M.photons = (lux = 50000, light = 1) =>
     lux * 0.5 / Math.PI / 683 * (1.22 * K.lambda) ** 2 * (Math.PI / 4) ** 2 * light / (6.626e-34 * K.c / K.lambda);

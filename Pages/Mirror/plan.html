@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potentia // The Mirror: Worldwide Plan</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0a0f;--line:#2f2f42;--ink:#e8e5e0;--soft:#b5b1aa;--blue:#6db4f2;--rose:#ee7ba0;--gold:#f2c14e;--grey:#77778c}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Courier New',Courier,monospace;padding:28px max(4vw,16px)}
+main{max-width:1180px;margin:auto}h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 14px}h2{font-size:clamp(21px,3vw,28px);margin:40px 0 12px}h3{font-size:17px;margin:0;color:var(--blue)}
+p{margin:0 0 12px;max-width:75ch}canvas{display:block;width:100%;aspect-ratio:2.6;border:1px solid var(--line)}small{color:var(--soft);font-size:14px;display:block}a{color:var(--blue)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 48px}label{display:flex;justify-content:space-between;gap:12px;margin-top:10px}output{color:var(--blue);text-align:right}
+input{width:100%;height:44px;accent-color:var(--blue)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#bar{display:flex;height:54px;border:1px solid var(--line);margin:18px 0 8px;overflow:hidden}#bar div{height:100%}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 32px;margin-top:18px}.list p{margin:0}.list>div{border-top:3px solid var(--c,var(--line));padding-top:8px}.list b{font-size:23px;line-height:1.25;display:block}
+#warn{color:var(--gold);min-height:1.6em}
+</style></head><body><main>
+<h1>The worldwide plan</h1>
+<p>First goal: see as far back as possible. Second goal: as many observation stations as possible. They share the same mirrors, so every choice here takes light from another.</p>
+<canvas id="map" role="img" aria-label="World map with the ring of mirrors over the Equator and suggested station sites"></canvas>
+<small>Rose: mirrors above the Equator. Gold: the Great Box, in the Atacama Desert. Blue: suggested high, dry sites for picture stations.</small>
+<h2>Share out the light</h2>
+<div class="two"><div><label for="sets">Sets of four mirrors<output id="o-sets"></output></label><input id="sets" type="range" min="0" max="1000" value="613"></div>
+<div><label for="great">Great Box sees back<output id="o-great"></output></label><input id="great" type="range" min="0" max="1000" value="726"></div>
+<div><label for="picture">Picture stations, a day back<output id="o-picture"></output></label><input id="picture" type="range" min="0" max="100" value="2"></div>
+<div><label for="spot">Spot stations, a day back<output id="o-spot"></output></label><input id="spot" type="range" min="0" max="500" step="5" value="100"></div></div>
+<div id="bar" aria-hidden="true"></div><div id="warn" role="status"></div><div class="list" id="out"></div>
+<h2>Why small stations see further back</h2>
+<p>The mirrors hold a fixed amount of light. Spend it on a big picture a moment old, or a tiny one that is far older. One set of four mirrors can hold any one of these:</p>
+<div class="list"><div><h3>Your back</h3><b id="h325"></b><p>325 dots across, 39 m telescope</p></div><div><h3>A small picture</h3><b id="h32"></b><p>32 dots across, 3.8 m telescope</p></div><div><h3>A single spot</h3><b id="h1"></b><p>One dot, 12 cm telescope: brightness, colour, or sound read from a trembling surface</p></div></div>
+<p style="margin-top:20px">No station can see much past 25 hours. By then even the best mirrors, reflecting 99.999%, have absorbed 99% of the light.</p>
+<small>An upper limit. It assumes the beam is cleaned up as it goes round, which nobody can do yet. Mirror mass is assumed at 20 kg per square metre. Coastlines: Natural Earth. Figures from <code>mirror.js</code>, checked by <code>check.mjs</code>.</small>
+<p style="margin-top:20px"><a href="index.html">The Mirror</a> · <a href="level1.html">Play level 1</a> · <a href="IDEAS.md">All the ideas</a></p>
+</main><script src="mirror.js"></script><script src="../space/data/land.js"></script><script>
+{
+const M=window.MIRROR,$=i=>document.getElementById(i),f=(x,d=0)=>x.toLocaleString('en',{maximumFractionDigits:d}),MAX=66231;
+const time=s=>s<90?f(s,s<10?1:0)+' s':s<3580?f(s/60,s<600?1:0)+' minutes':f(s/3600,1)==='1'?'1 hour':f(s/3600,1)+' hours';
+const calc=()=>{
+  const raw=MAX**($('sets').value/1000),sets=Math.abs(raw/900-1)<.006?900:Math.max(1,Math.round(raw)),great=.7956*(86400/.7956)**($('great').value/1000),picture=+$('picture').value,spot=+$('spot').value,p=M.plan({sets,great,picture,spot});
+  $('o-sets').textContent=f(sets);$('o-great').textContent=time(great);$('o-picture').textContent=picture;$('o-spot').textContent=spot;
+  const over=p.left<0,rows=[['Great Box',p.use.great,'var(--gold)',time(great)+' back',`${f(M.kept(great)*100,0)}% of the light left. You can see your own back.`],
+    ['Picture stations',p.use.picture,'var(--blue)',f(picture)+' stations','32 dots across, a day back.'],
+    ['Spot stations',p.use.spot,'var(--rose)',f(spot)+' stations','One dot each, a day back.'],
+    ['Live windows',Math.max(0,p.left),'var(--grey)',f(p.live)+' windows','32 dots across, about a second back, for towns and schools.']],total=Math.max(sets,sets-p.left);
+  $('bar').innerHTML=rows.map(r=>`<div style="width:${r[1]/total*100}%;background:${r[2]}"></div>`).join('');
+  $('warn').textContent=over?`Not enough light: this needs ${f(Math.ceil(sets-p.left))} sets. Add mirrors, or look less far back.`:sets>900?'More than 900 sets means mirrors closer than satellites keep today.':'';
+  $('out').innerHTML=rows.map(r=>`<div style="--c:${r[2]}"><h3>${r[0]}</h3><b>${r[3]}</b><p>${r[4]} Uses ${f(r[1],r[1]<10?1:0)} sets.</p></div>`).join('')+`<div><h3>To build</h3><b>${f(p.mirrors)} mirrors</b><p>${p.mass<1e9?f(p.mass/1e6,1)+' thousand':f(p.mass/1e9,1)+' million'} tonnes, ${f(2*Math.PI*42164/p.mirrors,1)} km apart.</p></div>`;
+};
+for(const d of[325,32,1])$('h'+d).textContent=time(M.windows(d)*M.earth().lap);
+for(const i of['sets','great','picture','spot'])$(i).addEventListener('input',calc);
+const land=JSON.parse(window.OLAP?.snap?.land||'{"features":[]}'),sites=[[-24.6,-70.2,'Atacama',1],[-1.5,-78.8,'Ecuador'],[-.15,37.3,'Mount Kenya'],[23.3,5.5,'Hoggar'],[32.8,79,'Ladakh'],[-4.1,137.2,'New Guinea'],[28.8,-17.9,'La Palma']];
+const map=()=>{const c=$('map'),d=Math.min(devicePixelRatio||1,2),w=c.width=c.clientWidth*d,h=c.height=c.clientHeight*d,g=c.getContext('2d'),X=l=>(l+180)/360*w,Y=l=>h/2-l/360*w;
+  g.fillStyle='#0c1622';g.fillRect(0,0,w,h);g.fillStyle='#2b3a49';
+  for(const q of land.features)for(const poly of q.geometry.type==='Polygon'?[q.geometry.coordinates]:q.geometry.coordinates){g.beginPath();for(const r of poly)r.forEach((p,i)=>g[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));g.fill('evenodd')}
+  g.fillStyle='#ee7ba0';for(let l=-180;l<180;l+=2)g.fillRect(X(l),Y(0)-1.5*d,w/360,3*d);
+  g.font=`${13*d}px 'Courier New',monospace`;g.textBaseline='middle';
+  for(const [a,l,n,big] of sites){g.fillStyle=big?'#f2c14e':'#6db4f2';g.beginPath();g.arc(X(l),Y(a),(big?7:5)*d,0,7);g.fill();if(w/d>560||big){g.fillStyle='#fff';g.textAlign=l<-75?'right':'left';g.fillText(n,X(l)+(l<-75?-11:11)*d,Y(a)+(Math.abs(a)<3?-12*d:0))}}};
+new ResizeObserver(map).observe($('map'));map();calc();
+}
+</script></body></html>

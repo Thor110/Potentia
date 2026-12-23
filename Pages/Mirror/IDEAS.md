@@ -23,8 +23,12 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 11. [Open questions](#11-open-questions)
 12. [The Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth)
 13. [The civilisation that builds it](#13-the-civilisation-that-builds-it)
+14. [How many, how far, and how far back](#14-how-many-how-far-and-how-far-back)
+15. [Level 1, and an idea for Sieve](#15-level-1-and-an-idea-for-sieve)
+16. [The worldwide plan](#16-the-worldwide-plan)
 
-> **Chosen direction (23 December 2026): [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).**
+> **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
+> [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
 > Sections 2 to 6 are the designs it grew from.
 
 ---
@@ -347,3 +351,179 @@ eyepiece, sensors and falling ball are its first working pieces.
 - **The question for the story:** not "could it be done?" but "what would have to change for us to
   agree to?" The vote is where that future parts from ours. *(Claude)*
 - **What is real today:** stage 1. Four mirrors in a room can be built by anyone.
+
+---
+
+## 14. How many, how far, and how far back
+
+*(Edward, 23 December 2026: how many could be built, and how many tied together to see further back,
+using the surface of the planet as well as possible?)*
+
+**In short:** about a day back is the practical ceiling, with 12,067 sets of four mirrors in the sky.
+The surface is best used for boxes and telescopes, not for the light's journey.
+
+### Two limits
+
+1. **How far back: lost light.** Each reflection loses a little, so what counts is how far light travels
+   *between* reflections. Until 1% is left (about the least that is comfortable to see by):
+
+   | Path | Silver, 98% | 99.99% | 99.999% |
+   |---|---|---|---|
+   | Sky, 59,629 km a hop | 45 s ✓ | 2.5 hours ✓ | **25.4 hours** ✓ |
+   | 500 km tubes, 4.9 km deep ✓, 18 m beam ✓ | 0.2 s | 38 s | 6.4 minutes ✓ |
+   | 20 km tubes (OLAP's rings) | 0.008 s | 1.5 s | 15.4 s ✓ |
+
+2. **How much at once: room.** A path holds only the light travelling in it. To watch a live view from an
+   hour ago, a whole hour of light must be in flight.
+
+### Tying sets together
+
+Light passes through one set, then the next. One box can borrow all nine tiles of each set's picture.
+
+| Sets | Mirrors | Live view of | Light left (99.999%) |
+|---|---|---|---|
+| 1 | 4 | 7.2 s ago ✓ | nearly all |
+| 20 | 80 | 2.4 minutes ago ✓ | 99% |
+| 900 | 3,600 | 1.8 hours ago ✓ | 72% ✓ |
+| 12,067 | 48,268 | **yesterday** ✓ | 1.3% ✓ |
+
+- **How many fit:** 900 sets ✓ at about 74 km between mirrors, roughly today's satellite spacing;
+  66,231 ✓ at 1 km. A day's worth weighs about 43 million tonnes ✓ (at the assumed 20 kg/m²).
+- **It is shared.** Tied together for one box, or split among many: 900 sets give one box 1.8 hours, or
+  8,100 boxes 0.8 s each (1.03 s with the trip up and down).
+- **What the ceiling leaves out:** over a day the light meets 434,000 mirrors. Uncorrected, each would
+  have to be accurate to 0.04 nm ✓, less than an atom, so the beam must be cleaned up on the way. Extra
+  mirrors between sets are not counted either.
+
+### Using the surface
+
+- **One layer of tubes under the whole planet,** 50 m apart, would hold 9.5 hours of light ✓. But no
+  single view could go back more than 15 s (20 km tubes) or 6.4 minutes (500 km): many short views, not
+  one long one.
+- **OLAP's nine rings** at 20 tubes each hold 24 s ✓ in all, so with the best mirrors lost light and room
+  run out at about the same point.
+- **Best use:** boxes on high, dry ground near the Equator, under each of the four mirror positions; the
+  rings for the gyroscope.
+
+**And still:** nobody can see back to before the first light was sent. A day after switching on, you could
+watch yesterday, all day, a day late.
+
+## 15. Level 1, and an idea for Sieve
+
+**[Level 1](level1.html) is playable:** four mirrors in a 2 m square, turned in half-degree steps until you
+see your own back. What you see is worked out by following the light, not drawn by hand.
+
+- **Four routes win,** found by counting: once round (A B C D), two short cuts with three mirrors (A B D
+  and A C D), and a crossover (A C B D).
+- **An odd number of mirrors swaps your hands;** an even number does not. *Raise right hand* shows it.
+- **Every arrangement has an address:** 720⁴ = 268,738,560,000 ✓ of them, of which exactly 2,168,348 ✓ win,
+  about 1 in 124,000.
+
+### Idea only: the Mirror in Sieve
+
+*(Edward: noted as an idea. How it would be loaded is not known yet; there are plans for a game dimension,
+and there are the model dimension and personal dimensions.)* Nothing in Sieve has been changed.
+
+- **As a dimension of its own.** It is already a small state space: an address is an arrangement, and the
+  number of steps is its resolution. "You see your own back" would be a filter whose survivors are counted
+  exactly.
+- **In the game dimension.** A level is a small record (`LEVELS` in `level.js`) and a rule, which is
+  "a game as a starting state and a rule" ([GAME.md](../../Sieve/docs/GAME.md)). It is far too large for the
+  proposed 256-byte console, so it would need a larger setting, or to be built in.
+- **In a personal dimension.** A mirror as an object you place and turn, as other objects are. Then the
+  room is one you built, and the back you see is your own character's.
+- **From the model dimension:** the room, the mirrors and the figure as models.
+- **What a port would need:** the record and one function, `trace`. The page uses ordinary decimals; to give
+  the same answer on every machine, as Sieve requires, it would need whole-number angles from a fixed table.
+- **A name to settle:** Sieve's ideas already have a "Mirror", one in a room that opens the map. They could
+  be the same object: look into it for the map, line it up to see yourself.
+
+---
+
+## 16. The worldwide plan
+
+*(Edward, 23 December 2026)* The main plan: a real worldwide design to support the story. **First goal:
+see as far back as possible. Second goal: many observation stations.** Scalable, and measured with small
+mirrors as well as large ones. Perhaps one real box where you can see your back, and many tiny ones for
+other experiments; or as many as is practical. The plan can be adjusted on [its own page](plan.html).
+
+### The finding that shapes it
+
+**Size trades against time.** Mirrors in the sky hold a fixed amount of light. Spend it on a large picture
+a moment old, or a small one that is far older. So Edward's guess is right: one Great Box, and many tiny
+stations that see further back than it does.
+
+| Station | Picture | Ground telescope | Sets of mirrors to see a whole day back | Good for |
+|---|---|---|---|---|
+| Great Box | 325 dots | 39 m | about 12,100 | seeing your own back |
+| Picture station | 32 dots | 3.8 m ✓ | 129 ✓ | shapes, movement, a pendulum, a flame |
+| Spot station | 1 dot | 12 cm ✓ | about 1 ✓ | brightness, colour, sound from a trembling surface |
+
+**The very first set of four mirrors could show yesterday,** as a single dot of light. A telescope for it
+would fit in a garden or a school.
+
+### The plan: 900 sets
+
+3,600 mirrors, 74 km apart round the Equator, about the spacing satellites keep today. About 3.2 million
+tonnes ✓ (at the assumed 20 kg/m²).
+
+| Share | What it buys | Sees back |
+|---|---|---|
+| 503 sets ✓ | **one Great Box** | an hour, with 83% of the light left ✓ |
+| 258 sets | **2 picture stations** | a day |
+| 98 sets | **100 spot stations** | a day |
+| 41 sets ✓ | **about 34,500 live windows** ✓ of 32 dots, for schools and towns | 1 second |
+
+The shares are not fixed. The same light can be handed back and forth: a week of open live windows, then
+everything lent to the Great Box for a longer look.
+
+### How far, and how many
+
+- **Furthest back:** about 25 hours, for any station, set by the best mirror coatings (section 14). A
+  coating ten times better would reach ten days.
+- **Most sets:** 900 at today's spacing; 66,231 at 1 km, if the orbit were given over to them. That is
+  enough for the Great Box to see a full day back, with four-fifths of the sets left over.
+- **Most stations:** at 900 sets, up to about 750,000 live 32-dot windows, if nothing looked further back
+  than a second.
+
+### Where
+
+Mirrors all round the Equator mean any site within reach of it will do, so choose dry, high and clear.
+
+- **Great Box:** the Atacama Desert, Chile, where a 39 m telescope is already being built.
+- **Picture stations:** two far apart, so that weather or night never closes both. Suggested: the Andes in
+  Ecuador and Mount Kenya; also possible: the Hoggar in Algeria, Ladakh, New Guinea's mountains, La Palma.
+- **Spot stations:** anywhere within sight of the mirrors.
+
+### Measuring it with small mirrors first
+
+The rules are the same at every size: the delay follows the path, and the sharpness follows
+*beam × beam ÷ distance*. So each step tests the next.
+
+| Model | Size | Shows |
+|---|---|---|
+| Room | four mirrors, 2 m apart | your back, 26 billionths of a second ago |
+| Valley | two 46 cm mirrors 10 km apart in a vacuum tube ✓ | a 32-dot picture held for up to 15 s ✓, at 99.999% |
+| First set | four mirrors in orbit | your back a second ago, and one spot a day ago |
+| 130 sets | | a 32-dot picture, a day ago |
+| 503 sets | | your back, an hour ago |
+| 900 sets | the plan above | all of it at once |
+| 12,067 sets | | your back, yesterday |
+
+### What could break it
+
+- **Clean-up on every lap.** A day is 434,000 reflections. Without correcting the beam as it goes round,
+  every long look fails. This is the invention the story needs.
+- **Windows mixing.** Two dark dots are left between windows; over many laps more may be needed, which would
+  cut the numbers of small stations.
+- **Faint light.** After a day about 116,000 photons a second reach each dot ✓, before air and optics: plenty
+  for a camera, dim for an eye.
+- **Launching.** 3.2 million tonnes is far beyond today's rockets, so most of it would be made from lunar or
+  asteroid material, or use much lighter mirrors.
+- **The satellites already there** would have to share the orbit, or move.
+
+### What it gives the story
+
+- The first light held for a day is one dot: a candle, a heartbeat, a voice read from a pane of glass.
+- Every year the picture grows. The world watches one dot become a shape, then a person, then themselves.
+- The choice never ends: a longer look for one box, or a window for every town.

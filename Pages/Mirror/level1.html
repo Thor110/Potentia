@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potentia // The Mirror: Level 1</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0a0f;--line:#2f2f42;--ink:#e8e5e0;--soft:#b5b1aa;--blue:#6db4f2;--rose:#ee7ba0;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Courier New',Courier,monospace;padding:20px max(4vw,16px)}
+main{max-width:1180px;margin:auto}h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px}p{margin:0 0 12px;max-width:75ch}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+canvas{display:block;width:100%;border:1px solid var(--line);background:#07070b}#room{aspect-ratio:1;touch-action:none;cursor:grab}#view{aspect-ratio:8/5}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button{min-height:44px;min-width:44px;padding:6px 14px;background:transparent;color:var(--ink);border:1px solid #66667a;font:16px 'Courier New',monospace;cursor:pointer}
+button:hover{background:#1a1a26}button[aria-pressed=true]{background:var(--blue);color:#0a0a0f;border-color:var(--blue);font-weight:bold}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#say{min-height:3.2em;margin-top:12px;font-size:17px}small{color:var(--soft);font-size:14px}a{color:var(--blue)}
+input{height:44px;width:15ch;background:var(--bg);color:var(--ink);border:1px solid #66667a;font:16px 'Courier New',monospace;padding:0 8px}
+ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 20px}li{border-top:1px solid var(--line);padding-top:6px}li.got{color:var(--gold)}
+@media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.play>:nth-child(2){order:-1}#room{max-width:440px;margin:auto}}
+</style></head><body><main>
+<h1>Level 1: four mirrors in a room</h1>
+<p>Turn the mirrors until you see your own back. You are standing at the bottom of the room, looking right.</p>
+<div class="play"><div><canvas id="room" tabindex="0" role="application" aria-label="The room from above. Keys 1 to 4 choose a mirror, left and right arrows turn it."></canvas></div>
+<div><canvas id="view" role="img" aria-label="What you see"></canvas><div id="say" role="status"></div>
+<div class="row" id="pick"></div>
+<div class="row"><button id="l5" aria-label="Turn left 5 degrees">◀◀</button><button id="l" aria-label="Turn left half a degree">◀</button><button id="r" aria-label="Turn right half a degree">▶</button><button id="r5" aria-label="Turn right 5 degrees">▶▶</button>
+<button id="wave" aria-pressed="false">Raise right hand</button><button id="beam" aria-pressed="true">Show line of sight</button><button id="reset">Start again</button></div></div></div>
+<h2 style="font-size:20px;margin:24px 0 0">Routes found: <span id="n">0</span> of 4</h2><ul id="routes"></ul>
+<p style="margin-top:20px">This arrangement's address: <b id="addr"></b></p>
+<div class="row"><label for="go">Go to an address</label><input id="go" inputmode="numeric" autocomplete="off"><button id="jump">Go</button></div>
+<p style="margin-top:14px"><small>Drag a mirror, or use keys 1 to 4 and the arrows (Shift for 5°). There are 268,738,560,000 arrangements in half-degree steps. 2,168,348 of them win, about 1 in 124,000, counted exactly by <code>check.mjs</code>.</small></p>
+<p><a href="index.html">The Mirror</a> · <a href="IDEAS.md">All the ideas</a></p>
+</main><script src="level.js"></script><script>
+{
+const G=window.MIRRORLEVEL,L=G.LEVELS[0],$=i=>document.getElementById(i),TAU=Math.PI*2,N=L.steps;
+const ROUTES={ABCD:'Once round the room',ABD:'The short cut past C',ACD:'The short cut past B',ACBD:'The crossover'};
+let s=L.mirrors.map(m=>m.start),pick=0,wave=false,beam=true,moves=0,found=new Set();
+try{found=new Set(JSON.parse(localStorage.getItem('mirror-room-routes')||'[]').filter(k=>ROUTES[k]))}catch{}
+$('pick').innerHTML='<span>Mirror</span>'+L.mirrors.map((m,i)=>`<button data-i="${i}">${m.name}</button>`).join('');
+const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return[c.getContext('2d'),w,h]};
+// The person, drawn once for each side: 46 cm wide, 215 cm tall with room for a raised hand.
+function person(back,up){const c=document.createElement('canvas');c.width=230;c.height=1075;const g=c.getContext('2d');g.scale(5,5);
+  const right=back?1:-1,ell=(x,y,a,b)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fill()};
+  g.fillStyle='#2b3550';g.fillRect(9,125,13,85);g.fillRect(24,125,13,85);
+  g.fillStyle='#8c3355';for(const k of[-1,1]){if(up&&k===right)g.fillRect(23+k*18-4,18,8,60);else g.fillRect(23+k*18-4,70,8,52)}
+  g.fillStyle='#c98f6b';for(const k of[-1,1])ell(23+k*18,up&&k===right?12:126,4.5,6);
+  g.fillStyle='#a63d66';g.beginPath();g.roundRect(5,66,36,64,9);g.fill();
+  g.fillStyle='#b97f5d';g.fillRect(19,58,8,11);g.fillStyle='#c98f6b';ell(23,51,8.5,12);
+  g.fillStyle='#35241d';if(back)ell(23,49,9,12.5);else{g.beginPath();g.ellipse(23,45,9,8,0,Math.PI,TAU);g.fill();ell(20,51,1.1,1.4);ell(26,51,1.1,1.4);g.fillRect(20.5,57,5,1)}
+  return c}
+const P={};for(const b of[0,1])for(const u of[0,1])P[b+''+u]=person(!!b,!!u);
+const WALL=['#4d6b86','#6d5a80','#5d7a66','#84674f'];
+function drawView(){
+  const [g,W,H]=fit($('view')),fov=30*Math.PI/180,F=W/2/Math.tan(fov/2),mid=H*.46,step=Math.max(1,Math.round(W/520));
+  g.fillStyle='#07070b';g.fillRect(0,0,W,H);
+  for(let px=0;px<W;px+=step){
+    const off=-Math.atan((px+step/2-W/2)/F),r=G.look(L,s,off),z=Math.max(.05,r.dist*Math.cos(off)),k=F/z,top=mid-k*.9,floor=mid+k*1.6,dim=.95**r.via.length;
+    g.fillStyle='#23232f';g.fillRect(px,0,step,H);g.fillStyle='#3a3129';g.fillRect(px,mid,step,H-mid);
+    let w=r;if(r.what==='player'){const i=s.slice(),q=Object.assign({},L,{player:{...L.player,radius:0}});w=G.look(q,i,off)}
+    const kw=F/Math.max(.05,w.dist*Math.cos(off)),wt=mid-kw*.9,wh=kw*2.5;
+    if(w.what==='wall'){const along=w.id%2?w.x:w.y;g.fillStyle=WALL[w.id];g.fillRect(px,wt,step,wh);if(((along*4)%1+1)%1<.08){g.fillStyle='rgba(255,255,255,.16)';g.fillRect(px,wt,step,wh)}g.fillStyle='#d8d2c6';g.fillRect(px,wt+wh*.95,step,wh*.05)}
+    else if(w.what==='back'){g.fillStyle='#2a2a33';g.fillRect(px,wt,step,wh)}
+    if(r.what==='player'){const u=.5+r.right/(2*L.player.radius),c=P[(r.behind>0?1:0)+''+(wave?1:0)],h=k*2.15;
+      g.drawImage(c,Math.max(0,Math.min(229,Math.floor(u*230))),0,1,1075,px,mid+k*1.6-h,step,h)}
+    g.fillStyle=`rgba(7,12,20,${1-dim})`;g.fillRect(px,0,step,H);
+  }
+  let prev='';for(let px=0;px<W;px+=2){const key=G.look(L,s,-Math.atan((px-W/2)/F)).via.join();if(px&&key!==prev){g.fillStyle='rgba(215,236,255,.35)';g.fillRect(px-1,0,2,H)}prev=key}
+}
+const pos=(x,y,w)=>[w/2+x/L.room*w*.48,w/2-y/L.room*w*.48];
+function drawRoom(r,won){
+  const [g,w]=fit($('room')),m1=w*.48/L.room;g.fillStyle='#07070b';g.fillRect(0,0,w,w);
+  WALL.forEach((c,i)=>{const e=L.room,a=[[e,-e,e,e],[-e,e,e,e],[-e,-e,-e,e],[-e,-e,e,-e]][i];g.strokeStyle=c;g.lineWidth=w*.02;g.beginPath();g.moveTo(...pos(a[0],a[1],w));g.lineTo(...pos(a[2],a[3],w));g.stroke()});
+  if(beam){g.strokeStyle=won?'#f2c14e':'#ee7ba0';g.lineWidth=w/170;g.lineJoin='round';g.beginPath();r.pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...pos(p[0],p[1],w)));g.stroke();
+    const e=r.pts[r.pts.length-1],q=pos(e[0],e[1],w);g.fillStyle=g.strokeStyle;g.beginPath();g.arc(q[0],q[1],w/85,0,TAU);g.fill()}
+  const [x,y]=pos(L.player.x,L.player.y,w),R=L.player.radius*m1;g.fillStyle='#a63d66';g.beginPath();g.ellipse(x,y,R*.5,R,0,0,TAU);g.fill();
+  if(wave){g.fillStyle='#c98f6b';g.beginPath();g.arc(x+R*.3,y+R*.85,R*.25,0,TAU);g.fill()}
+  g.fillStyle='#35241d';g.beginPath();g.arc(x,y,R*.45,0,TAU);g.fill();g.fillStyle='#c98f6b';g.beginPath();g.arc(x,y,R*.45,-1,1);g.fill();
+  g.font=`bold ${Math.round(w/24)}px 'Courier New',monospace`;g.textAlign='center';g.textBaseline='middle';
+  L.mirrors.forEach((m,i)=>{const [mx,my]=pos(m.x,m.y,w),a=s[i]/N*TAU,nx=Math.cos(a),ny=-Math.sin(a),h=m.length/2*m1;
+    if(i===pick){g.strokeStyle='#6db4f2';g.lineWidth=w/300;g.setLineDash([6,6]);g.beginPath();g.arc(mx,my,h*1.12,0,TAU);g.stroke();g.setLineDash([])}
+    g.lineCap='butt';g.lineWidth=w/60;g.strokeStyle='#55556a';g.beginPath();g.moveTo(mx-ny*h-nx*w/130,my+nx*h-ny*w/130);g.lineTo(mx+ny*h-nx*w/130,my-nx*h-ny*w/130);g.stroke();
+    g.lineWidth=w/110;g.strokeStyle='#d7ecff';g.beginPath();g.moveTo(mx-ny*h,my+nx*h);g.lineTo(mx+ny*h,my-nx*h);g.stroke();
+    g.fillStyle='#e8e5e0';g.fillText(m.name,mx-Math.sign(m.x)*h*1.45,my+Math.sign(m.y)*h*1.2)});
+}
+function draw(){
+  const r=G.look(L,s),won=G.wins(L,r),route=r.via.map(i=>L.mirrors[i].name),key=route.join('');
+  if(won&&ROUTES[key]&&!found.has(key)){found.add(key);try{localStorage.setItem('mirror-room-routes',JSON.stringify([...found]))}catch{}}
+  drawView();drawRoom(r,won);
+  const path=route.length?'you → '+route.join(' → '):'you';
+  $('say').textContent=won?`That's you, ${r.dist.toFixed(1)} m ahead and ${(r.dist/G.C*1e9).toFixed(0)} billionths of a second ago. ${route.length%2?'Three mirrors: raise your right hand and the figure raises its left.':'Four mirrors: raise your right hand and it raises its right.'} Moves: ${moves}.`
+    :r.what==='player'?(r.behind>0?`${path} → your shoulder. Nearly: bring it to the middle.`:`${path} → your front. You have found your own face, not your back.`)
+    :`${path} → ${r.what==='back'?`the back of mirror ${L.mirrors[r.id].name}`:'the wall'}.`;
+  $('addr').textContent=G.address(L,s).toLocaleString('en');$('n').textContent=found.size;
+  $('routes').innerHTML=Object.entries(ROUTES).map(([k,t])=>found.has(k)?`<li class="got">${t}<br><small>${k.split('').join(' → ')}</small></li>`:'<li>Not found yet<br><small>'+k.length+' mirrors</small></li>').join('');
+  document.querySelectorAll('#pick button').forEach((b,i)=>b.setAttribute('aria-pressed',i===pick));
+}
+const turn=(d)=>{s[pick]=((s[pick]+d)%N+N)%N;moves++;draw()};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=+b.dataset.i;draw()}});
+for(const [i,d] of [['l5',10],['l',1],['r',-1],['r5',-10]]){let h;const stop=()=>clearInterval(h);
+  $(i).addEventListener('click',()=>turn(d));$(i).addEventListener('pointerdown',()=>{stop();let k=0;h=setInterval(()=>{if(++k>4)turn(d)},90)});for(const x of['pointerup','pointerleave','pointercancel'])$(i).addEventListener(x,stop)}
+$('wave').addEventListener('click',()=>{wave=!wave;$('wave').setAttribute('aria-pressed',wave);draw()});
+$('beam').addEventListener('click',()=>{beam=!beam;$('beam').setAttribute('aria-pressed',beam);draw()});
+$('reset').addEventListener('click',()=>{s=L.mirrors.map(m=>m.start);moves=0;draw()});
+$('jump').addEventListener('click',()=>{const t=$('go').value.replace(/[\s,]/g,'');if(!/^\d{1,15}$/.test(t)||BigInt(t)>=G.count(L)){$('say').textContent='Addresses run from 0 to 268,738,559,999.';return}s=G.arrangement(L,BigInt(t));draw()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k='1234'.indexOf(e.key);if(e.key.length===1&&k>=0){pick=k;draw()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn((e.key==='ArrowLeft'?1:-1)*(e.shiftKey?10:1))}});
+const c=$('room');let grab=null;const at=e=>{const b=c.getBoundingClientRect(),w=b.width;return[((e.clientX-b.left)-w/2)/(w*.48)*L.room,-((e.clientY-b.top)-w/2)/(w*.48)*L.room]};
+c.addEventListener('pointerdown',e=>{const [x,y]=at(e);let b=0,d=9;L.mirrors.forEach((m,i)=>{const q=Math.hypot(x-m.x,y-m.y);if(q<d){d=q;b=i}});if(d>.6)return;pick=b;const m=L.mirrors[b];grab={a:Math.atan2(y-m.y,x-m.x),s:s[b]};c.setPointerCapture(e.pointerId);draw()});
+c.addEventListener('pointermove',e=>{if(!grab)return;const [x,y]=at(e),m=L.mirrors[pick],d=Math.atan2(y-m.y,x-m.x)-grab.a,v=((Math.round(grab.s+d/TAU*N))%N+N)%N;if(v!==s[pick]){s[pick]=v;grab.m=1;draw()}});
+for(const x of['pointerup','pointercancel'])c.addEventListener(x,()=>{if(grab&&grab.m)moves++;grab=null;draw()});
+new ResizeObserver(draw).observe($('view'));draw();
+}
+</script></body></html>

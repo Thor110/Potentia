@@ -1,5 +1,6 @@
 // Checks the figures quoted in IDEAS.md and on the page:  node Pages/Mirror/check.mjs
 import "./mirror.js";
+import "./level.js";
 const M = globalThis.MIRROR, r = M.ring(), s = M.square(), low = M.square({ lap: 1.4e7 * 4 / M.K.c, D: 97 }), g = M.gyro();
 const best = M.square({ ref: 0.99999 });
 let bad = 0;
@@ -31,4 +32,24 @@ t("box: 1.5 m drop takes, s", Math.sqrt(3 / 9.81), 0.553); t("box: loop dots at 
 t("box: loop dots at 10 um", L(1e-5).loopDots, 55); t("box: photons a dot a second, millions", M.photons(50000, e.light) / 1e6, 4.7, 0.05);
 t("box: years, 20 loops, a minute each", M.K.people * 60 / (20 * e.boxes) / M.K.year, 87);
 t("box: one dot at the Moon, m", 1.22 * M.K.lambda / 200 * 3.844e8, 1.3); t("box: area against Webb", Math.PI * 1e4 / 25.4, 1240);
+const pl = M.plan();
+t("plan: windows a set, 325 dots", M.windows(325), 9, 0); t("plan: windows, 32 dots", M.windows(32), 841, 0); t("plan: windows, 1 dot", M.windows(1), 110889, 0);
+t("plan: sets, Great Box, an hour", pl.use.great, 503); t("plan: Great Box, light", M.kept(3600), 0.83); t("plan: sets, 32 dots, a day", M.need(32, 86400), 129);
+t("plan: sets, 1 dot, a day", M.need(1, 86400), 0.98); t("plan: sets spare", pl.left, 41, 0.03); t("plan: live windows", pl.live, 34500, 0.03);
+t("plan: telescope, 32 dots, m", M.scope(32), 3.8); t("plan: telescope, 1 dot, cm", M.scope(1) * 100, 12); t("plan: million tonnes", pl.mass / 1e9, 3.2);
+t("plan: photons a dot a second after a day", M.photons() * M.kept(86400), 116000); t("model: 10 km pair holds, s", M.reach(0.99999, 1e4), 15.4); t("model: its mirrors for 32 dots, m", M.beamFor(32, 1e4), 0.46);
+const day = M.tie(12067), sky = e.side, G = globalThis.MIRRORLEVEL, V = G.LEVELS[0];
+t("tie: sky reach, 99.999%, hours", M.reach(0.99999, sky) / 3600, 25.4); t("tie: sky reach, 99.99%, hours", M.reach(0.9999, sky) / 3600, 2.5);
+t("tie: sky reach, silver, s", M.reach(0.98, sky), 45); t("tie: 20 km tubes reach, s", M.reach(0.99999, 1e4), 15.4);
+t("tie: 500 km tubes reach, minutes", M.reach(0.99999, 2.5e5) / 60, 6.4); t("tie: 500 km tube depth, km", 2.5e11 / 8 / M.K.R / 1e3, 4.9);
+t("tie: 500 km tube beam, m", M.beamFor(1000, 5e5), 18); t("tie: one layer of tubes holds, hours", M.layer(50) / 3600, 9.45);
+t("tie: OLAP's 180 tubes, s", 180 * r.delay, 24); t("tie: sets at 74 km", M.sets(73590), 900); t("tie: sets at 1 km", M.sets(1000), 66231, 0.0001);
+t("tie: 1 set, s", M.tie(1).past, 7.2); t("tie: 20 sets, minutes", M.tie(20).past / 60, 2.4); t("tie: 900 sets, hours", M.tie(900).past / 3600, 1.8);
+t("tie: 900 sets, light", M.tie(900).light, 0.72); t("tie: a day, hours", day.past / 3600, 24); t("tie: a day, light", day.light, 0.013);
+t("tie: a day, million tonnes", day.mass / 1e9, 43); t("tie: a day, surface error, nm", M.surface(4 * day.laps) * 1e9, 0.042);
+const four = [270, 450, 630, 90], three = G.arrangement(V, 101033697645n), rightHand = s => G.look(V, s, -0.01).right > G.look(V, s, 0.01).right;
+t("level: solved arrangement wins", +G.wins(V, G.look(V, four)), 1, 0); t("level: opening arrangement does not", +G.wins(V, G.look(V, V.mirrors.map(m => m.start))), 0, 0);
+t("level: four mirrors keep right on the right", +rightHand(four), 1, 0); t("level: three mirrors swap it", +rightHand(three), 0, 0);
+t("level: arrangements", Number(G.count(V)), 268738560000, 0); const sol = G.solutions(V);
+t("level: winning arrangements", Number(sol.total), 2168348, 0); t("level: routes", Object.keys(sol.routes).length, 4, 0);
 console.log(bad ? `${bad} FAILED` : "All figures hold."); process.exit(bad ? 1 : 0);
