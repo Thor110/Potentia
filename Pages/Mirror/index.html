@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Potentia // The Mirror</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0f;--panel:#11111a;--line:#2f2f42;--ink:#e8e5e0;--soft:#b5b1aa;--blue:#6db4f2;--rose:#ee7ba0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Courier New',Courier,monospace;overflow-x:clip}
+section,header,footer{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1200px;margin-inline:auto}
+section:nth-of-type(odd){background:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 18px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 auto 18px}
+h3{font-size:17px;margin:0 0 4px;color:var(--blue)}
+p{margin:0 0 14px;max-width:68ch}section>p{margin-inline:auto;max-width:1200px}
+.soft,small{color:var(--soft)}small{font-size:14px;display:block}
+canvas{display:block;width:100%;aspect-ratio:1}
+#eye{border-radius:50%;background:#000;max-width:460px;margin:auto;touch-action:pan-y;border:1px solid var(--line)}
+label{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+output{color:var(--blue);text-align:right}
+input,select{width:100%;height:44px;accent-color:var(--blue);font:inherit;color:var(--ink);background:transparent}
+select{background:var(--bg);border:1px solid var(--line);padding:0 10px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px 30px;margin-top:34px}
+.nums b{display:block;font-size:27px;line-height:1.2}
+.nums div{border-top:1px solid var(--line);padding-top:10px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+.list p{margin:0}.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:680px;height:auto}
+svg text{fill:var(--ink);font:15px 'Courier New',monospace}
+a{color:var(--blue)}button{min-height:44px;margin-top:24px;padding:8px 20px;background:var(--blue);color:#0a0a0f;border:0;font:bold 16px 'Courier New',monospace;cursor:pointer}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="two"><div>
+<h1>The Mirror</h1>
+<p>Step into a box, look ahead, and see your own back, by light that has just travelled round the planet. Put any experiment behind you and watch it a second late.</p>
+<p>The chosen design is the Mirror Box: rooms on the ground, sharing four mirrors that hang above the Earth. It grew out of two others. The ring runs underground beside OLAP's nine rings, and doubles as a planet-sized gyroscope for its flywheels.</p>
+<p>The square is four large mirrors in orbit, needing 4 reflections a lap, not 4,000.</p>
+<small>Concept study. The physics allows it; mirrors of this size and accuracy do not exist yet. Concept: Edward James Gordon. Worked out with Claude. <a href="IDEAS.md">All the ideas</a> · <a href="../space.html">OLAP simulation</a></small>
+</div><div><canvas id="globe" role="img" aria-label="Globe with OLAP's nine great-circle rings and 26 stations, and a pulse of light travelling round one ring"></canvas>
+<small>The ring design: nine rings, 26 stations. The pulse is slowed about 45 times.</small></div></div></header>
+
+<section><h2>Look through the eyepiece</h2>
+<div class="two"><div><canvas id="eye" role="img" aria-label="Simulated view of yourself from behind, delayed by the light's trip"></canvas>
+<small id="cap" style="text-align:center;margin-top:10px"></small></div>
+<div><p>Move your pointer or finger across the view to wave. Outlines show what is happening now; the picture shows what was happening when the light left.</p>
+<label for="design">Design</label><select id="design"><option value="box">Mirror Box, on the ground</option><option value="ring">OLAP ring, underground</option><option value="square">Four mirrors, in orbit</option></select>
+<label for="laps">Laps of the Earth<output id="o-laps"></output></label><input id="laps" type="range" min="1" max="20" step="1" value="1"><small>Each extra lap needs its own path, or the images would overlap: on the ring, one more tube per viewer; in orbit, another set of mirrors or a share of the beam.</small>
+<div id="g-sense"><label for="sense">Sensor</label><select id="sense"><option value="5.5e-7">Colour camera</option><option value="1.6e-6">Near infrared</option><option value="1e-5">Heat</option></select></div>
+<div id="g-ring"><label for="dia">Beam width<output id="o-dia"></output></label><input id="dia" type="range" min="0.5" max="8" step="0.1" value="3.7">
+<label for="gap">Distance between mirror chambers<output id="o-gap"></output></label><input id="gap" type="range" min="5" max="100" step="5" value="20">
+</div><div id="g-square" hidden><label for="lap">Time for one lap<output id="o-lap"></output></label><input id="lap" type="range" min="0.2" max="4" step="0.1" value="1">
+<label for="wide">Beam width<output id="o-wide"></output></label><input id="wide" type="range" min="25" max="600" step="25" value="225"></div>
+<label for="ref">Mirror quality</label><select id="ref"><option value=".9">Household mirror, 90%</option><option value=".98">Good silver, 98%</option><option value=".999">Coated, 99.9%</option><option value=".9999" selected>Fine laser coating, 99.99%</option><option value=".99999">Best laboratory coating, 99.999%</option></select>
+<div id="g-tubes"><label for="tubes">Mirror tubes beside each ring<output id="o-tubes"></output></label><input id="tubes" type="range" min="1" max="100" step="1" value="20"></div>
+</div></div>
+<button id="drop" type="button">Drop a ball behind you</button>
+<div class="nums" id="nums"></div></section>
+
+<section><h2>The Mirror Box, on Earth</h2>
+<p>A room on the ground. Behind you is a stage for any experiment; in front, a wall of sensors. Light leaves the stage, climbs to a mirror hanging overhead, circles the planet and comes back down to the sensors. Step inside and the thing being studied is your own back.</p>
+<div class="scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="Cutaway of the Mirror Box: a stage at the left, a person facing right towards the sensors, with light leaving to the sky and returning">
+<rect x="60" y="120" width="880" height="170" rx="6" fill="#0a0a0f" stroke="#77778c" stroke-width="3"/>
+<path d="M75 290V205H45M500 205" fill="none"/>
+<g fill="none" stroke="#ee7ba0" stroke-width="4"><path d="M455 200H105V20"/><path d="M895 20V200H690"/></g>
+<g stroke="#d7ecff" stroke-width="7" stroke-linecap="round"><path d="M88 183L122 217"/><path d="M912 183L878 217"/></g>
+<path d="M88 40L105 14L122 40M878 90L895 116L912 90" fill="none" stroke="#ee7ba0" stroke-width="4"/>
+<rect x="215" y="262" width="170" height="28" fill="#28577f"/><text x="300" y="250" text-anchor="middle">stage</text>
+<circle cx="490" cy="182" r="22" fill="#c98f6b"/><path d="M468 182a22 22 0 0 1 24 -22v44a22 22 0 0 1 -24 -22" fill="#5b4032"/><path d="M466 290V230q0 -20 24 -20t24 20V290Z" fill="#a63d66"/><text x="535" y="250">you, facing the sensors</text>
+<rect x="655" y="170" width="36" height="60" fill="#6db4f2"/><text x="673" y="160" text-anchor="middle">sensors</text>
+<text x="135" y="50">up to the mirrors</text><text x="865" y="50" text-anchor="end">back, 1.03 seconds later</text></svg></div>
+<div class="list" style="margin-top:28px">
+<div><h3>One loop, then many boxes</h3><p>The four mirrors are the part so large that only one set gets built at first. It can serve 9 boxes at once. Twenty sets would serve 180, enough for everyone alive to have a minute within 87 years.</p></div>
+<div><h3>Drop a ball behind you</h3><p>From 1.5 m it lands in 0.55 seconds. You hear it hit the floor before you see it leave the hand.</p></div>
+<div><h3>Choose after the fact</h3><p>Send single particles of light through two slits. A person then has a full second to decide how to measure them, after they have already gone through.</p></div>
+<div><h3>Watch the Earth turn</h3><p>Send a flash both ways round. The two return 11.5 microseconds apart, because the planet moved while they were travelling.</p></div>
+<div><h3>Many kinds of sight</h3><p>Colour, near infrared, heat, very fast cameras, even sound, read from the tremble of a surface. Longer waves give coarser pictures: heat shows only 18 dots across in one box.</p></div>
+<div><h3>Turn one mirror outwards</h3><p>As a telescope it has over 1,200 times the area of Webb's mirror. That is the deep past: light that has been travelling for billions of years.</p></div></div></section>
+
+<section><h2>The square: four mirrors that hang in the sky</h2>
+<div class="two"><div><svg viewBox="0 0 520 520" style="min-width:0;max-width:520px;margin:auto" role="img" aria-label="To-scale plan of the four mirrors, the light's square path and the planet">
+<circle cx="260" cy="260" r="212" fill="none" stroke="#4b4b60" stroke-dasharray="4 7"/>
+<circle cx="260" cy="260" r="25.5" fill="#28577f"/><text x="260" y="308" text-anchor="middle">planet</text>
+<path d="M110 110H410V410H110Z" fill="none" stroke="#ee7ba0" stroke-width="3"/>
+<g stroke="#d7ecff" stroke-width="7" stroke-linecap="round"><path d="M96 124L124 96"/><path d="M396 96L424 124"/><path d="M424 396L396 424"/><path d="M124 424L96 396"/></g>
+<text x="260" y="98" text-anchor="middle">74,948 km</text><text x="260" y="440" text-anchor="middle">light path</text><text x="128" y="136">viewing house</text></svg>
+<small>Planet, orbit and light path to scale. Mirrors enlarged about 30,000 times.</small></div>
+<div class="list" style="grid-template-columns:1fr;gap:16px">
+<div><h3>One lap, one second</h3><p>Each side is a quarter of a light-second. The mirrors sit 52,996 km from the planet's centre and orbit in 33.7 hours. If the planet's day is the same length, they stay fixed overhead.</p></div>
+<div><h3>Mirrors: 225 by 318 m</h3><p>Tilted 45° to the light, so each is an ellipse. The curve is only about 84 micrometres deep, roughly a hair's width. Allowing 20 kg per square metre (assumed), each weighs about 1,100 tonnes.</p></div>
+<div><h3>Aim where the next mirror will be</h3><p>While light crosses one side, the next mirror moves 686 m, three times the beam's width. Every beam has to lead its target.</p></div>
+<div><h3>Viewing house: beside a mirror</h3><p>Light going opposite ways bows about 480 m apart at the middle of a side, and meets at the mirrors. So the house orbits next to one of them, and needs no cable to the ground.</p></div></div></div>
+<div class="list" style="margin-top:28px">
+<div><h3>What gets easier</h3><p>No tunnels, no pumps, and plain silver keeps 92% of the light. Surfaces can be 30 times less accurate than the ring's: about 14 nanometres.</p></div>
+<div><h3>What gets harder</h3><p>Each dot of the picture is 3 billionths of a radian wide, so the mirrors must be pointed about that finely. And nothing near this size has been built in space.</p></div>
+<div><h3>Holding a second</h3><p>Close a shutter and the light keeps circling. With 99.999% mirrors, that one second fades to 1% after 32 hours, if the beam is corrected as it goes round.</p></div></div></section>
+
+<section><h2>The ring: each link is a giant periscope</h2>
+<div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="Cutaway: straight vacuum tubes meet at chambers holding two mirrors each, with the train tunnel separate">
+<path d="M0 62Q500 22 1000 62V360H0Z" fill="#1b1a24"/><path d="M0 62Q500 22 1000 62" fill="none" stroke="#777"/>
+<path d="M0 130Q500 90 1000 130" fill="none" stroke="#4b4b60" stroke-width="24"/><text x="20" y="98">OLAP train tunnel, curved</text>
+<g stroke="#07070b" stroke-width="42" fill="none"><path d="M0 262L250 236"/><path d="M250 290L750 290"/><path d="M750 236L1000 262"/></g>
+<g fill="#07070b" stroke="#77778c"><rect x="205" y="205" width="90" height="116" rx="8"/><rect x="705" y="205" width="90" height="116" rx="8"/></g>
+<path d="M0 262L250 236V290H750V236L1000 262" fill="none" stroke="#ee7ba0" stroke-width="4"/>
+<g stroke="#d7ecff" stroke-width="7" stroke-linecap="round"><path d="M232 219L268 253"/><path d="M232 272L268 308"/><path d="M732 308L768 272"/><path d="M732 253L768 219"/></g>
+<text x="365" y="268">straight vacuum tube, 20 km</text><text x="180" y="345">two mirrors</text><text x="680" y="345">two mirrors</text></svg></div>
+<small style="margin-top:8px">Not to scale: the curve and the bends are greatly exaggerated.</small>
+<div class="list" style="margin-top:28px">
+<div><h3>Two mirrors, not one</h3><p>One mirror bending the beam by a fraction of a degree would have to be hundreds of times longer than the beam is wide. A pair at about 45° does the same job compactly.</p></div>
+<div><h3>Gently curved</h3><p>They refocus the light at every chamber, so the picture doesn't spread away. Every fourth chamber restores the image the right way up, so chamber counts come in fours.</p></div>
+<div><h3>Straight tubes</h3><p>A 20 km straight line dips only 8 m below the Earth's curve, so the tube stays close to the ring's path without a wider bore.</p></div>
+<div><h3>Three pure colours</h3><p>The viewing room is lit by red, green and blue lasers, because the best coatings work only over narrow bands of colour.</p></div>
+<div><h3>A thin vacuum</h3><p>Below about 2 pascals, air scatters under 1% of green light per lap. The target is 0.01 Pa, to keep leftover air from blurring the view.</p></div>
+<div><h3>One viewer, one tube</h3><p>There is only enough light spread for a single eye at an eyepiece, not a wall-sized window. More people means more tubes.</p></div></div></section>
+
+<section><h2>How the ring fits OLAP</h2><div class="list">
+<div><h3>Rings: shared route</h3><p>Every ring passes 8 stations. With 2,000 chambers, the main rings have 250 between stations; the diagonal rings alternate between about 304 and 196.</p></div>
+<div><h3>Stations: viewing rooms</h3><p>All 26 get eyepieces. Where two, three or four rings cross, their tubes pass at different depths.</p></div>
+<div><h3>Trains: kept apart</h3><p>The steering trains push on their track with enormous force. The mirrors need nanometre calm, so they get their own tunnel and floating mounts. How far apart is still to be worked out.</p></div>
+<div><h3>Steering: a new instrument</h3><p>Light sent both ways round an equatorial ring returns 0.41 microseconds apart, because the Earth turns. That is about 230 million wavelengths of green light, so OLAP's published 0.1% shift would show as some 230,000.</p></div>
+<div><h3>Alignment: helps both</h3><p>OLAP plans neutrino beacons to track drifting continents. Those give the rough position; the light in the tubes gives the fine one.</p></div>
+<div><h3>Oceans: the same wait</h3><p>OLAP leaves its sea stations until later. A full lap needs a complete ring, so this waits with them. Shorter out-and-back views do not.</p></div></div></section>
+
+<section><h2>Build it in steps that each show something</h2><div class="list">
+<div><h3>A room, today</h3><p>Four flat mirrors in the corners of a 2 m square, each turned 45°. You see the back of your head, about 8 m away and not mirror-reversed.</p></div>
+<div><h3>One link, 20 km</h3><p>Two chambers and one tube. Proves the mirrors, the mounts and the vacuum.</p></div>
+<div><h3>The delay, folded up</h3><p>Bounce light 2,000 times along that same tube. A coarse picture, but you feel the full 0.13 seconds without leaving home.</p></div>
+<div><h3>Station to station</h3><p>About 5,000 km on land, out and back: 10,000 km and 0.033 seconds.</p></div>
+<div><h3>The first full ring</h3><p>The first person to see the back of their own head round the world, and the gyroscope switches on.</p></div>
+<div><h3>All nine rings, or the square</h3><p>Tubes are added until everyone can have a turn. Extra laps, each on its own path, turn it into a hall of ages: a row of yourselves, each older than the last.</p></div></div></section>
+
+<section><h2>What still stands in the way</h2><div class="list">
+<div><h3>Mirror accuracy</h3><p>On the ring, for a sharp image after 4,000 reflections, random errors must stay near 0.4 nanometres per mirror, about the width of a few atoms, on mirrors over 5 m long. Correcting the beam at each station would ease this.</p></div>
+<div><h3>Coatings at size</h3><p>Coatings this reflective are made for small mirrors and single colours. Three colours over several metres is unproven.</p></div>
+<div><h3>A moving planet</h3><p>Tides lift the ground by tens of centimetres a day and plates drift by centimetres a year. Every ring mirror must be steered constantly, to a few billionths of a radian.</p></div>
+<div><h3>Not costed</h3><p>Money, ocean crossings, earthquakes, debris in orbit, maintenance and energy use are not worked out here.</p></div></div></section>
+
+<footer><small>Every figure comes from mirror.js and is checked by check.mjs. Assumptions: mean Earth radius 6,371 km; green light at 550 nm; a 4 mm eye pupil; 8.2 billion people with one minute each, day and night; a bore 4 m wider than the beam, chambers not included; OLAP's cities at 6,600 km³ of rock (OLAP record, step 10). Picture width uses the diffraction limit with perfect optics. The Mirror Box uses a 39 m telescope for each path between ground and sky, clear dry air passing 80% each way, and 6 further mirrors. The viewing room is lit at 50,000 lux, like bright daylight, so the view stays comfortable down to about 1% of the light.</small></footer>
+<script src="mirror.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),ids=['design','sense','laps','dia','gap','ref','tubes','lap','wide'],M=window.MIRROR,TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f=(x,d=0)=>x.toLocaleString('en',{maximumFractionDigits:d});
+let S,heat=0,drop=-1e9;
+$('drop').addEventListener('click',()=>{drop=performance.now()});
+function calc(){
+  const v=Object.fromEntries(ids.map(i=>[i,$(i).value])),ring=v.design==='ring',box=v.design==='box',laps=+v.laps,ref=+v.ref;
+  $('g-ring').hidden=$('g-tubes').hidden=!ring;$('g-square').hidden=ring||box;$('g-sense').hidden=!box;heat=box?['5.5e-7','1.6e-6','1e-5'].indexOf(v.sense):0;
+  S=box?M.earth({laps,ref,lambda:+v.sense}):ring?M.ring({laps,D:+v.dia,gap:+v.gap,ref,tubes:+v.tubes}):M.square({laps,D:+v.wide,lap:+v.lap,ref});
+  $('o-laps').textContent=laps;$('o-dia').textContent=f(+v.dia,1)+' m';$('o-gap').textContent=v.gap+' km';$('o-tubes').textContent=v.tubes;
+  $('o-lap').textContent=f(+v.lap,1)+' s';$('o-wide').textContent=v.wide+' m';
+  const pc=S.light*100,lt=pc>99.5?'over 99.5%':pc>=.01?f(pc,pc<1?2:pc<10?1:0)+'%':pc>1e-9?'under 0.01%':'effectively none',deg=S.view*180/Math.PI;
+  const nums=[[f(S.delay,3)+' s','how far into your past you see'],
+   [f(S.dots)+' dots','across the picture'],
+   [lt,'of the light survives '+f((ring?S.mirrors:4)*laps+(box?6:0))+' reflections'],
+   [f(deg,1)+'° wide',`view; a head and shoulders fills it from ${f(.5/S.view,1)} m`]];if(box)nums[3]=[f(S.fall,1)+' m','a ball falls while the light is on its way'];
+  $('nums').innerHTML=nums.concat(box?[
+   [f(S.radius/1000)+' km',"from the Earth's centre, where mirrors hang still"],
+   ['200 by 283 m','each of the four mirrors'],
+   [f(S.mass/1000)+' tonnes','per mirror, at an assumed 20 kg per square metre'],
+   [f(S.boxes),'boxes served at once by one set of mirrors']
+  ]:ring?[
+   [f(S.chambers),'chambers per ring, two mirrors each'],
+   [f(S.dip,1)+' m','deepest dip of a straight tube below the curve'],
+   [f(S.years)+' years','for everyone alive to have one minute'],
+   [f(S.rock)+' km³',`of rock for all nine rings, ${f(S.rock/M.K.olapRock*100,1)}% of OLAP's cities`]
+  ]:[
+   [f(S.radius/1000)+' km',"from the planet's centre to each mirror"],
+   [f(S.day,1)+' hours','orbit, and the day length that keeps them overhead'],
+   [f(S.mass/1000)+' tonnes','per mirror, at an assumed 20 kg per square metre'],
+   [f(S.fade,1)+' hours','until held light fades to 1%']
+  ]).map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join('');
+  $('cap').textContent=S.light*5e4<.001?'Too dark to see: the mirrors have absorbed the light.':S.dots<60?'Barely a picture: a wider beam sharpens it.':`You, ${f(S.delay,2)} second${S.delay===1?'':'s'} ago`;
+}
+ids.forEach(i=>$(i).addEventListener('input',calc));
+
+const hist=[];let hand=null,last=-1e9;
+const eye=$('eye');
+eye.addEventListener('pointermove',e=>{const r=eye.getBoundingClientRect();hand=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];last=performance.now()});
+const small=document.createElement('canvas');
+function size(c){const w=Math.round(c.clientWidth*Math.min(devicePixelRatio||1,2));if(c.width!==w){c.width=w;c.height=w}return w}
+function figure(g,w,[hx,hy]){
+  g.setTransform(w,0,0,w,0,0);
+  const bg=g.createLinearGradient(0,0,0,1);bg.addColorStop(0,'#33506e');bg.addColorStop(1,'#8fa6b5');g.fillStyle=bg;g.fillRect(0,0,1,1);
+  g.fillStyle='#c9d9e2';g.fillRect(.08,.1,.2,.32);g.fillStyle='#6f8ea6';g.fillRect(.1,.12,.16,.28);
+  g.lineCap='round';g.lineJoin='round';
+  g.strokeStyle='#8c3355';g.lineWidth=.1;g.beginPath();g.moveTo(.7,.8);g.quadraticCurveTo(.88,.82,hx,hy+.07);g.stroke();
+  g.fillStyle='#c98f6b';g.beginPath();g.arc(hx,hy,.05,0,TAU);g.fill();
+  g.fillStyle='#a63d66';g.beginPath();g.moveTo(.14,1);g.bezierCurveTo(.16,.74,.34,.72,.5,.7);g.bezierCurveTo(.66,.72,.84,.74,.86,1);g.fill();
+  g.fillStyle='#b97f5d';g.fillRect(.435,.56,.13,.17);
+  g.beginPath();g.ellipse(.335,.46,.03,.05,0,0,TAU);g.ellipse(.665,.46,.03,.05,0,0,TAU);g.fill();
+  g.fillStyle='#35241d';g.beginPath();g.ellipse(.5,.42,.165,.205,0,0,TAU);g.fill();
+  g.strokeStyle='#5b4032';g.lineWidth=.008;for(let i=-3;i<4;i++){g.beginPath();g.moveTo(.5,.25);g.quadraticCurveTo(.5+i*.05,.36,.5+i*.034,.59);g.stroke()}
+}
+// The ball falls 1.5 m, from y .2 to .9 of the view, then rests. Filled: as seen. Outline: as it is now.
+function ball(g,t,seen){const s=(t-drop)/1000;if(s>3||(seen?s<-S.delay:s<0))return;
+  const y=.2+.7*Math.min(1,Math.max(0,s)**2*9.81/3);g.beginPath();g.arc(.2,y,.04,0,TAU);
+  if(seen){g.fillStyle='#f2c14e';g.fill()}else{g.strokeStyle='#fff';g.lineWidth=.007;g.stroke()}}
+function drawEye(t){
+  const auto=t-last>2500;
+  const now=auto||!hand?(still?[.86,.45]:[.84+.07*Math.sin(t/260),.42]):hand;
+  hist.push([t,now]);while(hist.length>2&&hist[1][0]<t-S.delay*1000)hist.shift();
+  const w=size(eye),g=eye.getContext('2d'),q=Math.max(2,Math.min(w,Math.round(S.dots)));
+  if(small.width!==q){small.width=small.height=q}
+  const sg=small.getContext('2d');figure(sg,q,hist[0][1]);ball(sg,t-S.delay*1000,true);
+  if(heat){sg.setTransform(1,0,0,1,0,0);const im=sg.getImageData(0,0,q,q),d=im.data;for(let i=0;i<d.length;i+=4){
+    const warm=d[i]-d[i+2],v=heat===2?Math.max(0,Math.min(1,(warm+60)/160)):(d[i]*.6+d[i+1]*.3+d[i+2]*.1)/255;
+    if(heat===2){d[i]=255*Math.min(1,v*1.8);d[i+1]=255*Math.max(0,v*1.7-.7);d[i+2]=90*(1-v)}else d[i]=d[i+1]=d[i+2]=255*v}
+    sg.putImageData(im,0,0)}
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,w,w);
+  g.globalAlpha=Math.min(1,S.light*100)**(1/2.2);g.imageSmoothingEnabled=true;g.drawImage(small,0,0,w,w);g.globalAlpha=1;
+  g.setTransform(w,0,0,w,0,0);ball(g,t,false);g.setTransform(1,0,0,1,0,0);
+  g.strokeStyle='#fff';g.lineWidth=w/150;g.beginPath();g.arc(now[0]*w,now[1]*w,w*.035,0,TAU);g.stroke();
+}
+
+const norm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const normals=[[0,0,1],[1,0,0],[0,1,0],[1,1,0],[1,-1,0],[1,0,1],[1,0,-1],[0,1,1],[0,1,-1]].map(norm);
+const rings=normals.map(n=>{const u=norm(cross(n,Math.abs(n[2])<.9?[0,0,1]:[1,0,0])),v=cross(n,u);return a=>u.map((x,i)=>x*Math.cos(a)+v[i]*Math.sin(a))});
+const nodes=[];for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++)if(x||y||z)nodes.push(norm([x,y,z]));
+function drawGlobe(t){
+  const c=$('globe'),w=size(c),g=c.getContext('2d'),r=w*.43,rot=still?.5:t/14000;
+  const P=([x,y,z])=>{const X=x*Math.cos(rot)-y*Math.sin(rot),Y=x*Math.sin(rot)+y*Math.cos(rot),k=.42;return[w/2+X*r,w/2-(z*Math.cos(k)+Y*Math.sin(k))*r,z*Math.sin(k)-Y*Math.cos(k)]};
+  g.clearRect(0,0,w,w);
+  const s=g.createRadialGradient(w*.36,w*.32,0,w/2,w/2,r);s.addColorStop(0,'#28577f');s.addColorStop(.6,'#163049');s.addColorStop(1,'#0c1622');
+  g.fillStyle=s;g.beginPath();g.arc(w/2,w/2,r,0,TAU);g.fill();
+  rings.forEach((R,i)=>{for(let k=0;k<120;k++){const a=P(R(k/120*TAU)),b=P(R((k+1)/120*TAU)),front=a[2]>0;
+    g.strokeStyle=i?'#8ec5f3':'#ee7ba0';g.globalAlpha=front?(i?.65:1):.14;g.lineWidth=w/(i?380:170);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}});
+  nodes.forEach(n=>{const p=P(n);g.globalAlpha=p[2]>0?1:.18;g.fillStyle='#fff';g.beginPath();g.arc(p[0],p[1],w/120,0,TAU);g.fill()});
+  const h=still?.8:t/6000*TAU;for(let k=0;k<26;k++){const p=P(rings[0](h-k*.022));g.globalAlpha=(1-k/26)*(p[2]>0?1:.25);g.fillStyle='#fff';g.beginPath();g.arc(p[0],p[1],w/65*(1-k/32),0,TAU);g.fill()}
+  g.globalAlpha=1;
+}
+function loop(t){drawEye(t);drawGlobe(t);requestAnimationFrame(loop)}
+calc();requestAnimationFrame(loop);
+}
+</script></body></html>

@@ -1,0 +1,338 @@
+# The Mirror: Ideas
+
+*A planet-sized set of mirrors that lets you see the back of your own head, by light that left you
+a moment ago. This file keeps the ideas, the design, what is settled and what is open. Like
+[OLAP.md](../space/OLAP.md), it is added to, and nothing earlier is deleted.*
+
+**Concept: Edward James Gordon.** The designs and figures were worked out with Claude,
+23 December 2026. The page is [`index.html`](index.html); every figure marked ✓ is re-checked by
+`node Pages/Mirror/check.mjs`.
+
+## Contents
+
+1. [The idea](#1-the-idea)
+2. [Two designs](#2-two-designs)
+3. [The ring, built with OLAP](#3-the-ring-built-with-olap)
+4. [The square, a planet built for it](#4-the-square-a-planet-built-for-it)
+5. [Holding light](#5-holding-light)
+6. [What it is like to look](#6-what-it-is-like-to-look)
+7. [Building it in steps](#7-building-it-in-steps)
+8. [Other ideas](#8-other-ideas)
+9. [A game, and a story](#9-a-game-and-a-story)
+10. [Corrections](#10-corrections)
+11. [Open questions](#11-open-questions)
+12. [The Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth)
+13. [The civilisation that builds it](#13-the-civilisation-that-builds-it)
+
+> **Chosen direction (23 December 2026): [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).**
+> Sections 2 to 6 are the designs it grew from.
+
+---
+
+## 1. The idea
+
+*(Edward)* How far could you see with mirrors, in theory? Round many corners, to the other side of
+the planet, or all the way round to the back of your own head? Build it so that everyone can
+experience it. Then: design a planet to the best specification for looking "back in time".
+
+What physics says:
+
+- **There is no limit in principle.** Lost light, spreading light, air and imperfect mirrors set
+  the limits in practice.
+- **You see the past.** Light takes 0.13 s to go round the Earth.
+- **You cannot see back to before the light was sent.** The mirrors show only what has been in
+  front of them since the path was opened. It is a delay, not a window onto all of history.
+
+## 2. Two designs
+
+| | The ring | The square |
+|---|---|---|
+| Where | underground, beside OLAP's rings | in orbit |
+| Reflections a lap | 4,000 ✓ | 4 |
+| Beam width | 3.7 m | 225 m |
+| Delay a lap | 0.134 s ✓ | 1 s |
+| Picture | about 1,000 dots across ✓ | about 1,000 dots across ✓ |
+| Surface error allowed per mirror | 0.44 nm ✓ | 14 nm ✓ |
+| Light left after a lap | 67% at 99.99% mirrors ✓ | 92% at 98% (silver) ✓ |
+| Hardest part | thousands of near-perfect mirrors | pointing, and building at that size in space |
+| Also useful for | measuring what OLAP's flywheels do | holding light |
+
+**Recommendation:** the ring for OLAP, because it shares the route and gives OLAP an instrument.
+The square for a planet whose purpose is the view.
+
+**The rule behind both:** the dots across the picture are *D² ÷ (1.22 λ L)*, for a beam *D* wide
+refocused every *L*. Twice the distance needs a beam 1.4 times wider. The same quantity sets how
+wide the view is, so both designs give one eye a view about 10° wide: your head and shoulders, as
+seen from about 3 m behind.
+
+## 3. The ring, built with OLAP
+
+**Path.** OLAP's nine rings are great circles, each passing 8 stations. The mirrors follow them.
+
+**Links.** 2,000 chambers a ring, about 20 km apart. The count is a multiple of four, because the
+picture comes back upright every fourth refocusing. Between stations that is 250 chambers on the
+three main rings, and about 304 and 196 in turn on the six diagonal ones.
+
+**Chambers.** Each holds two mirrors at about 45°, like a periscope. One mirror alone, turning the
+beam by 0.18°, would have to be hundreds of times longer than the beam is wide. Each mirror is
+about 5.2 m long, and the pair is very slightly curved to refocus the light.
+
+**Tubes.** Straight between chambers. A 20 km line dips 7.8 m ✓ below the Earth's curve. Vacuum:
+under 2 Pa ✓ keeps scattering below 1% a lap; the target is 0.01 Pa, to limit blurring.
+
+**Light.** The room is lit by red, green and blue lasers, as the best coatings cover only narrow
+bands. At 50,000 lux, a view with 1% of the light left is still comfortable.
+
+**Viewers.** One eye, one tube. The light a tube carries is too little for a wall-sized window.
+At 20 tubes a ring, everyone alive could have a minute each in about 87 years ✓. The digging is
+about 336 km³ ✓ (chambers not included), 5% of what OLAP's cities need.
+
+**What OLAP provides, and what it gets**
+
+- **Provides:** the route, the stations as viewing rooms, the tunnelling, and coarse alignment
+  from its neutrino beacons.
+- **Gets a gyroscope.** Light sent both ways round an equatorial ring returns 0.414 microseconds ✓
+  apart, because the Earth turns: 226 million wavelengths ✓ of green light. The published 0.1%
+  shift in spin would show as about 226,000. Rings in different planes measure the axis too.
+- **The condition:** a separate, vibration-isolated tunnel. The steering trains push on their
+  track with enormous force; the mirrors need nanometre calm.
+- **The sea:** a full lap needs a whole ring, so it waits for OLAP's sea stations.
+
+## 4. The square, a planet built for it
+
+Four mirrors at the corners of a square round the planet. The light turns 90° at each and passes
+well clear of the air.
+
+**The one-second planet** (a planet of the Earth's mass)
+
+| Part | Specification |
+|---|---|
+| Side of the square | 74,948 km ✓, a quarter of a light-second |
+| Mirrors' orbit | 52,996 km ✓ from the planet's centre |
+| Planet's day | 33.7 hours ✓, so the mirrors stay fixed in the sky |
+| Closest the light comes to the ground | about 31,100 km ✓ |
+| Beam width | 225 m |
+| Each mirror | an ellipse, 225 by 318 m ✓, about 56,000 m² ✓ |
+| Depth of its curve | about 84 micrometres ✓, roughly a hair's width |
+| Mass of each | about 1,100 tonnes ✓, **assuming** 20 kg/m² |
+
+**How each mirror is built.** Too large to launch whole: a stiff frame, assembled in orbit, carrying
+many small segments, each moved by its own actuators. The curve is so slight that the segments are
+nearly flat, but it is not the same in both directions, because the light arrives at 45°.
+
+**Pointing.** One dot of the picture is 3 billionths of a radian ✓. That is about how finely the
+mirrors must be held, and is the hardest number in this design.
+
+**Aim ahead.** While light crosses a side, the next mirror moves 686 m ✓, three times the beam's
+width. Each beam must be aimed at where the mirror will be.
+
+**Where you watch from.** Seen from the moving mirrors, the light bows about 242 m ✓ from a straight
+line, one way or the other depending on which way round it goes. At the middle of a side the two
+directions are about 480 m apart; at the mirrors they meet. So the viewing house orbits beside a
+mirror. It needs no cable to the ground, and you float while you look.
+
+**Keeping station.** Sunlight pressure, moons and the planet's uneven gravity push the mirrors
+about. Best for the planet to have no large moon. Each mirror needs a sunshade, thrusters or
+light-sails, and a laser link to its neighbours.
+
+**A smaller version round the Earth.** Sides of 14,000 km, mirrors about 97 m across the beam, a
+delay of 0.187 s ✓, and light passing about 630 km ✓ up. It circles in 2.7 hours, so it does not
+hang still, and it passes through the busiest orbits.
+
+**Why four?** Three would work, but an odd number leaves you mirror-reversed. Four gives the true
+view, and upright, with the simplest shape.
+
+## 5. Holding light
+
+Close a shutter behind the light and it keeps going round. In the one-second square, at 99.999%
+mirrors, one second of light fades to 1% after about 32 hours ✓, almost the planet's whole day. At
+99.99% it is about 3 hours. This assumes the beam is corrected as it goes round; otherwise errors
+build up and blur it long before.
+
+- One path holds one lap's worth: one second. Keeping an hour needs 3,600 paths.
+- Looking takes the light out. A held second can be seen once, or shared out dimly.
+
+## 6. What it is like to look
+
+- **You are always facing away.** Wave, and the figure waves a moment later.
+- **The Turn.** Spin round and look the other way. For one lap's delay you see your own face, from
+  before you turned; then only the back of your head. At 0.13 s nobody is fast enough. At one
+  second, everybody is: the reason to build the planet that size.
+- **The hall of ages.** Views from one lap, two laps, three: a row of yourselves, each older than
+  the last. Each needs its own path, or the images overlap.
+- **A duet with yourself,** once the delay is long enough.
+
+## 7. Building it in steps
+
+1. **A room, today.** Four flat mirrors in the corners of a 2 m square, each turned 45°. You see
+   the back of your head about 8 m away, not mirror-reversed. No delay you could notice, but the
+   whole geometry, for the price of four mirrors.
+2. **One link.** Two chambers and a 20 km vacuum tube.
+3. **The delay, folded up.** Light bounced 2,000 times along that tube: a coarse picture, with the
+   full 0.13 s.
+4. **Station to station.** About 5,000 km and back: 0.033 s.
+5. **Two mirrors in orbit,** to prove pointing and aiming ahead.
+6. **The first full ring,** or the small square round the Earth.
+7. **All nine rings; the one-second square.**
+
+## 8. Other ideas
+
+- **Longer delays.** To the Moon and back, 2.6 s; to the Sun's distance and back, 17 minutes. But
+  seeing detail gets hard: from a mirror half a light-hour out, picking out something 10 cm wide
+  would take optics thousands of kilometres across.
+- **Nature's version.** Close to a black hole, gravity bends light into a circle: hover there and
+  you could see the back of your own head with no mirror at all.
+- **Glass instead of mirrors.** Optical fibre already carries light round the world, but it carries
+  a coded signal, not the view itself. The point here is that it is the same light.
+- **Smaller worlds.** An airless moon needs no tunnels or vacuum: a ring of mirrors on towers.
+- **With Potentia.** A mirror keeps a moment by keeping it moving, and it fades. Sieve keeps it by
+  writing it down exactly, and it does not. The two would sit well side by side in the Museum.
+
+## 9. A game, and a story
+
+*(Edward: the focus is the construction; the design comes first, and a story or game is built
+round it.)*
+
+**The game: build the loop.** You start with four mirrors in a room and end with a planet. The
+goal at every scale is the same: see the back of your own head.
+
+- **The numbers are the rules.** Four quantities pull against each other, all from `mirror.js`:
+  light left, sharpness, view and delay. Wider beams cost mass; closer mirrors cost reflections.
+- **Levels follow section 7:** room, link, folded tube, stations, orbit, ring, square.
+- **The reward is the view itself,** drawn as dim, blurred or sharp as your design makes it. The
+  page's eyepiece already does this.
+- **Trouble to solve:** quakes, tides, trains starting up next door, a mirror hit by debris, and
+  the first time a player forgets to aim ahead.
+- **Finale:** the Turn. Win by catching your own face.
+
+**The story:** told through the building of it, over generations, by the crews who will not all
+live to look through it. Each part ends with one stage's first view. A few rules keep it honest:
+nobody sees back to before the mirrors were lit, held light fades, and it can be looked at once.
+
+## 10. Corrections
+
+- **About 400 mirrors was too few.** That first estimate used one mirror every 50 km. A gentle bend
+  needs a pair, and a sharp picture needs them closer: about 4,000 a ring.
+- **Extra laps are not free.** The page first showed several laps in one tube. Their images would
+  overlap, so each lap needs its own path; the page now counts them.
+- **The viewing house** was first pictured at the middle of a side, on a cable. The light bows, so
+  beside a mirror is better.
+
+## 11. Open questions
+
+- How far must the ring's tunnel be from OLAP's trains?
+- Can coatings of 99.99% be made for three colours on mirrors metres wide?
+- Can the beam be corrected on every lap without losing much light?
+- Can mirrors 300 m long be pointed to a billionth of a radian, and kept there?
+- Is one minute the right turn for each person? Is one second the best delay?
+- **For Edward:** which comes first, the game or the story?
+- *Answered by Edward:* the planet is neither a new world nor a colony, but a version of Earth
+  (section 12).
+
+---
+
+## 12. The Mirror Box, on a version of Earth
+
+*(Edward, 23 December 2026)* A civilisation on a version of Earth builds one or more mirror boxes, on
+the scale of the planet. People set up any experiment behind themselves and observe it with different
+sensors; step in, and you see your own back. If only one can be built, one is built and used for
+experiments; if many can, they build many. The aim is to look into the past in a meaningful way, and to
+have fun with science.
+
+### The design
+
+- **The box** is a room on the ground: a stage behind you, sensors in front. A telescope sends the
+  stage's light up, and another brings it back down.
+- **The mirrors** hang still over the Equator, 42,164 km ✓ from the Earth's centre, where an orbit
+  takes one day. Four, a quarter-turn apart; each 200 by 283 m ✓, about 890 tonnes ✓ (**assuming**
+  20 kg/m²).
+- **The delay** is 1.03 s ✓: 0.796 s ✓ round the square, and 0.239 s ✓ going up and coming down.
+  The Earth's own size gives almost exactly the one second that section 6 asks for.
+- **The picture:** 325 dots across ✓ through 39 m telescopes, the size of the largest now being
+  built. With silver mirrors, about half the light arrives ✓ (**assuming** clear, dry air passing 80%
+  each way, and six more mirrors in the box's optics).
+- **Where:** high, dry ground near the Equator, such as the Andes. Cloud stops it.
+- **Aim ahead:** each mirror moves 612 m ✓ while light crosses a side.
+
+### One, or many?
+
+**Both.** The four mirrors are the part so big that only one set is built at first. Its picture is about
+1,000 dots across ✓, and a box uses about a third of that each way, so one set serves **9 boxes at
+once** ✓. More sets follow: 20 would serve 180 boxes, and everyone alive could have a minute within
+about 87 years ✓.
+
+### Sensors
+
+| Sensor | Loop's picture | One box | Shows |
+|---|---|---|---|
+| Colour camera, or your own eye | 1,000 dots ✓ | 325 ✓ | you, a second ago |
+| Near infrared (1.6 µm) | 344 | 112 | through haze and some materials |
+| Heat (10 µm) | 55 ✓ | 18 | the warmth of your back; needs cooled optics |
+| Very fast camera | as colour | as colour | about 4.7 million photons a dot each second ✓, so thousands of frames a second |
+| Laser on a surface | – | – | sound, read from its tremble: hear yourself a second ago |
+| Single-photon counter | – | – | quantum experiments |
+
+Radio waves are too long to focus with mirrors this size, and X-rays pass into them rather than bounce.
+
+### Experiments
+
+1. **The Turn.** Spin round and catch your own face.
+2. **The ball.** Dropped from 1.5 m it lands in 0.55 s ✓. You hear it land before you see it let go.
+   In the whole delay a ball would fall 5.2 m ✓.
+3. **The speed of light, with a stopwatch.** Clap a lamp on; time its return.
+4. **Choose after the fact.** Single photons pass two slits, then travel for a second while a person,
+   not a machine, decides how to measure them. This has been done in laboratories with fast
+   electronics; here a human choice has time to matter.
+5. **The Earth turning.** A flash sent both ways returns 11.5 microseconds apart ✓.
+6. **Gravitational waves.** Four mirrors 60,000 km apart, joined by lasers, resemble detectors now
+   being planned for space. *Not worked out.*
+7. **An open stage.** Anyone may propose an experiment.
+
+### The past, in a meaningful form
+
+- **The near past, exactly one second of it,** as live light and not a recording.
+- **The deep past, by turning a mirror outwards.** As a telescope each has over 1,200 times ✓ the area
+  of Webb's mirror, and could make out something 1.3 m ✓ wide on the Moon. Everything it sees in deep
+  space is history.
+- **Nature's own mirrors.** Dust clouds reflect old light to us. In 2008 astronomers studied light from
+  the supernova Tycho Brahe saw in 1572, arriving late by way of dust. That is a real event of
+  human history, seen again.
+- **What it cannot do:** show the Earth before the mirrors were lit, or change what it shows.
+
+## 13. The civilisation that builds it
+
+*Built on Edward's [Open Source World Order](../order.pdf), which gives every person an equal,
+non-transferable share of the Earth.*
+
+- **A single purpose.** Every person is born with a share of the planet, so every person has a share of
+  its light: one minute in the box, which cannot be sold or given away.
+- **How it is decided.** People vote on what interests them, after a short random test that shows they
+  have understood the proposal. So the vote on the mirrors teaches the world how the mirrors work.
+- **How it grows.** The digital ID starts with one person, live on a stream, verifying ten at a time,
+  then fans out. The box does the same: one viewer, then nine, then everyone.
+- **What goes on the stage** is voted on, one experiment at a time.
+
+### The story and game, by construction
+
+| Stage | What is built | First view | What the people must settle |
+|---|---|---|---|
+| 1 | Four mirrors in a room | your own back, 8 m off | is this worth a planet's effort? |
+| 2 | One 39 m telescope, one mirror overhead | a lamp, 0.24 s late | where it stands, and who pays |
+| 3 | Four mirrors, one box | the first Turn | who goes first |
+| 4 | Nine boxes | the open stage | which experiments, and who chooses |
+| 5 | More sets of mirrors | everyone's minute | build more, or turn one outwards? |
+| 6 | One mirror turned to the sky | the deep past | what to look for |
+
+**The tension:** a mirror turned to the sky is a mirror not showing people themselves. Look back at
+ourselves, or out at everything before us?
+
+**In the game,** you play the civilisation: choose the site, build within the light, mass and sharpness
+you have, win votes by explaining the design well, and design experiments for the stage. The page's
+eyepiece, sensors and falling ball are its first working pieces.
+
+### New open questions
+
+- Can several boxes share one set of mirrors without their pictures leaking into each other?
+- Can the air's shimmer be corrected going up as well as coming down?
+- How do the mirrors share their orbit with the satellites already there?
+- **For Edward:** is this Earth ours in the future, or one whose history went differently?

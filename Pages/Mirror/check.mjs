@@ -1,0 +1,34 @@
+// Checks the figures quoted in IDEAS.md and on the page:  node Pages/Mirror/check.mjs
+import "./mirror.js";
+const M = globalThis.MIRROR, r = M.ring(), s = M.square(), low = M.square({ lap: 1.4e7 * 4 / M.K.c, D: 97 }), g = M.gyro();
+const best = M.square({ ref: 0.99999 });
+let bad = 0;
+const t = (what, got, want, tol = 0.02) => {
+  const ok = Math.abs(got - want) <= Math.abs(want) * tol; if (!ok) bad++;
+  console.log(`${ok ? "ok  " : "FAIL"} ${what}: ${+got.toPrecision(4)} (quoted ${want})`);
+};
+t("ring: chambers", r.chambers, 2000, 0); t("ring: delay, s", r.delay, 0.134);
+t("ring: light left", r.light, 0.67); t("ring: dots", r.dots, 1020); t("ring: view, degrees", r.view * 180 / Math.PI, 9.8);
+t("ring: dip of a tube, m", r.dip, 7.8); t("ring: surface error, nm", r.surface * 1e9, 0.44);
+t("ring: rock, km^3", r.rock, 336); t("ring: years for everyone", r.years, 87);
+t("ring: gyroscope, microseconds", g.t * 1e6, 0.414); t("ring: gyroscope, million waves", g.waves / 1e6, 226);
+t("ring: pressure for 1% loss, Pa", M.air(), 2.15);
+t("square: side, km", s.side / 1e3, 74948); t("square: mirror orbit radius, km", s.radius / 1e3, 52996);
+t("square: orbit, hours", s.day, 33.7); t("square: clearance over the ground, km", s.clear / 1e3, 31100);
+t("square: dots", s.dots, 1007); t("square: mirror length, m", s.long, 318); t("square: mirror area, m^2", s.area, 56230);
+t("square: mirror mass, tonnes", s.mass / 1e3, 1125); t("square: hollow of the curve, micrometres", s.hollow * 1e6, 84);
+t("square: one dot, nanoradians", s.dot * 1e9, 3); t("square: lead, m", s.lead, 686); t("square: bow, m", s.bow, 242);
+t("square: surface error, nm", s.surface * 1e9, 14); t("square: silver, light left", M.square({ ref: 0.98 }).light, 0.92);
+t("square: held light to 1%, hours", best.fade, 32);
+t("low square: delay, s", low.delay, 0.187); t("low square: dots", low.dots, 1000); t("low square: clearance, km", low.clear / 1e3, 629);
+const e = M.earth(), L = l => M.earth({ lambda: l });
+t("box: mirror orbit radius, km", e.radius / 1e3, 42164); t("box: side, km", e.side / 1e3, 59629);
+t("box: lap, s", e.lap, 0.796); t("box: up and down, s", e.leg, 0.239); t("box: whole delay, s", e.delay, 1.03);
+t("box: loop picture, dots", e.loopDots, 1000); t("box: one box, dots", e.dots, 325); t("box: boxes per loop", e.boxes, 9, 0);
+t("box: light left (silver)", e.light, 0.52); t("box: mirror length, m", e.long, 283); t("box: each mirror, tonnes", e.mass / 1e3, 889);
+t("box: lead, m", e.lead, 611); t("box: gyroscope, microseconds", e.gyro * 1e6, 11.5); t("box: a ball falls, m", e.fall, 5.2);
+t("box: 1.5 m drop takes, s", Math.sqrt(3 / 9.81), 0.553); t("box: loop dots at 2 um", L(2e-6).loopDots, 275);
+t("box: loop dots at 10 um", L(1e-5).loopDots, 55); t("box: photons a dot a second, millions", M.photons(50000, e.light) / 1e6, 4.7, 0.05);
+t("box: years, 20 loops, a minute each", M.K.people * 60 / (20 * e.boxes) / M.K.year, 87);
+t("box: one dot at the Moon, m", 1.22 * M.K.lambda / 200 * 3.844e8, 1.3); t("box: area against Webb", Math.PI * 1e4 / 25.4, 1240);
+console.log(bad ? `${bad} FAILED` : "All figures hold."); process.exit(bad ? 1 : 0);

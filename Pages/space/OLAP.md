@@ -280,6 +280,22 @@ The Galactic Centre leg and the Moon were left open, so both stay in the page as
   checked against their sources.
 - **Presets, a downloadable report, a timeline table, and a test script** (`tools/test.mjs`).
 
+### Step 11 — The Mirror (Edward and Claude, 23 December 2026)
+
+*Edward: a planet-wide structure of mirrors for seeing the back of your own head, compatible with
+OLAP if possible.*
+
+- **It fits the nine rings.** A line of mirrors in vacuum tubes beside each ring: 2,000 chambers,
+  about 20 km apart, and a view of yourself 0.134 s ago. — *open*
+- **It needs its own tunnel,** isolated from the trains; how far apart is not worked out.
+- **It gives the steering an instrument.** Light sent both ways round an equatorial ring returns
+  0.414 microseconds apart, 226 million wavelengths; the published 0.1% shift would show as about
+  226,000. Rings in different planes measure the axis as well. — *open*
+- **A planet built only for the view** would use four mirrors in orbit instead.
+- **Chosen direction for the Mirror itself (Edward):** the Mirror Box, on a version of Earth: rooms on
+  the ground sharing four mirrors in orbit. The ring stays as the OLAP version.
+- The designs, figures and open questions are in [`Pages/Mirror/IDEAS.md`](../Mirror/IDEAS.md).
+
 ---
 
 ## 4. Where each idea stands
@@ -308,6 +324,7 @@ The Galactic Centre leg and the Moon were left open, so both stay in the page as
 | Everyone underground before the surface freezes | Step 10 | current | about 270,000 years into the push; a billion years to prepare |
 | Move the whole solar system (Shkadov thruster) | Step 10 | measured: too slow for the drop | ~10 km/s per billion years |
 | Fusion powers everyone for the journey | Step 10 | holds if food is grown efficiently | fails at 50 kW a person |
+| Mirrors beside the rings; light as the steering's gyroscope | Step 11 | open | fits the great circles; needs an isolated tunnel and mirrors not yet possible |
 
 ## 5. Findings, with numbers
 
