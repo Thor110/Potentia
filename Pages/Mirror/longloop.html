@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potentia // The Mirror: The Long Loop</title><style>
+:root{color-scheme:dark;--bg:#0a0a0f;--line:#2f2f42;--ink:#e8e5e0;--soft:#b5b1aa;--blue:#6db4f2;--rose:#ee7ba0;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Courier New',Courier,monospace;padding:22px max(4vw,16px)}
+main{max-width:1180px;margin:auto}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:0 0 10px}p{margin:0 0 12px;max-width:75ch}small{color:var(--soft);font-size:14px;display:block}a{color:var(--blue)}canvas{display:block;width:100%}
+button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);border:1px solid #66667a;font:16px 'Courier New',monospace;cursor:pointer}button:hover{background:#1a1a26}button[aria-pressed=true]{background:var(--gold);color:#0a0a0f;border-color:var(--gold);font-weight:bold}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}input[type=range]{width:100%;height:44px;accent-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}label{display:flex;justify-content:space-between;gap:12px}output{color:var(--gold);text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}#globe{aspect-ratio:1;touch-action:pan-y;cursor:grab}
+.big{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:bold;color:var(--gold);display:block}.n{border-top:1px solid var(--line);padding:10px 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>The long loop</h1>
+<p>Hundreds of quirky little loops go up all over the planet. Then they are taken apart and spliced together, two by two, until one loop covers the whole world. Then it starts again, on top of itself.</p>
+<div class="two"><canvas id="globe" role="img" aria-label="A globe covered in small loops that join into one"></canvas><div>
+<p id="era" role="status" style="min-height:4.8em"></p>
+<div class="n"><span class="big" id="back"></span>the longest loop could hold</div>
+<div class="n"><span class="big" id="count" style="color:var(--blue)"></span>separate loops</div>
+<label for="step" style="margin-top:12px">Progress<output id="o-step"></output></label><input id="step" type="range" min="0" value="0">
+<div class="row"><button id="play" aria-pressed="true">Build</button><button id="rev" aria-pressed="false">Unbuild</button><button id="new">Another planet</button></div>
+<small>Gold: the longest loop, with light running round it. Blue: all the others. Drag to turn the planet.</small></div></div>
+<p style="margin-top:22px">The picture has 294 little loops and three layers. The hours are for the real thing: lanes 50 m apart over the whole planet, 9.5 hours of light a layer. Holding light that long needs it renewed on the way, or mirrors thousands of times better than today's.</p>
+<p><b>The race.</b> To keep the very first moment in view for ever, the loop must grow by a light-second every second: 299,792 km of new tube. Any slower, and the beginning slips away.</p>
+<p><a href="control.html">The control room</a> · <a href="plan.html">The worldwide plan</a> · <a href="index.html">The Mirror</a> · <a href="IDEAS.md">All the ideas</a></p>
+</main><script src="mirror.js"></script><script src="loop.js"></script><script>
+{
+const $=i=>document.getElementById(i),LL=window.LONGLOOP,TAU=Math.PI*2,LAYER=window.MIRROR.layer(50),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=1,B,pts,at=0,dir=1,now,shown=-1,rot=.5,tilt=.4,drag=null,last=0;
+const make=()=>{B=LL.build({seed});pts=Array.from({length:B.nodes},(_,i)=>{const p=B.place(i),r=1+p.L*.13;return p.v.map(x=>x*r)});$('step').max=B.steps.length;at=0;shown=-1};
+const time=s=>s<90?Math.round(s)+' seconds':s<5400?Math.round(s/60)+' minutes':(s/3600).toFixed(1)+' hours';
+function refresh(){const k=Math.floor(at);if(k===shown)return;shown=k;now=LL.loops(B,k).sort((a,b)=>b.length-a.length);
+  const top=now[0]?now[0].length:0,N=B.N,L=B.steps[Math.min(k,B.steps.length-1)].L,s=B.steps[Math.min(k,B.steps.length-1)];
+  $('back').textContent=time(top/4/N*LAYER);$('count').textContent=now.length;$('o-step').textContent=Math.round(k/B.steps.length*100)+'%';$('step').value=k;
+  $('era').textContent=k===0?'Bare ground. Nobody has agreed to anything yet.':k>=B.steps.length?'One loop, three layers deep. There is no surface left, and nobody lives here now. It is still building.':s.kind==='loop'?(L?`Layer ${L+1}. The ground is used up, so the next loops go on top.`:'Little loops everywhere: one for every town with an idea and a stage.'):(L?`Layer ${L+1} is spliced together, then joined to the layer below.`:'The splicing. Each town gives up its loop to lengthen its neighbour\'s.')}
+function draw(n){const c=$('globe'),d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d);if(c.width!==w)c.width=c.height=w;const g=c.getContext('2d'),r=w*.36,ca=Math.cos(rot),sa=Math.sin(rot),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const q=pts.map(([x,y,z])=>{const X=x*ca-y*sa,Y=x*sa+y*ca;return[w/2+X*r,w/2-(z*ct+Y*st)*r,z*st-Y*ct]});
+  g.clearRect(0,0,w,w);const s=g.createRadialGradient(w*.4,w*.36,0,w/2,w/2,r);s.addColorStop(0,'#1d3a55');s.addColorStop(1,'#0c1622');g.fillStyle=s;g.beginPath();g.arc(w/2,w/2,r*.985,0,TAU);g.fill();
+  const lines=(loop,col,wd)=>{for(const front of[0,1]){g.strokeStyle=col;g.globalAlpha=front?1:.1;g.lineWidth=wd;g.beginPath();loop.forEach((a,i)=>{const b=loop[(i+1)%loop.length];if((q[a][2]+q[b][2]>0)===!!front){g.moveTo(q[a][0],q[a][1]);g.lineTo(q[b][0],q[b][1])}});g.stroke()}g.globalAlpha=1};
+  if(now){for(let i=now.length-1;i>0;i--)lines(now[i],'#6db4f2',w/620);if(now[0]){lines(now[0],'#f2c14e',w/420);const l=now[0],m=Math.min(60,l.length),h=Math.floor(n/14);for(let i=0;i<m;i++){const p=q[l[(h-i+l.length*999999)%l.length]];if(p[2]<0)continue;g.globalAlpha=1-i/m;g.fillStyle='#fff';g.beginPath();g.arc(p[0],p[1],w/170*(1-i/m*.6),0,TAU);g.fill()}g.globalAlpha=1}}}
+const press=()=>{$('play').setAttribute('aria-pressed',dir>0);$('rev').setAttribute('aria-pressed',dir<0)};
+$('play').onclick=()=>{dir=dir>0?0:1;if(dir&&at>=B.steps.length)at=0;press()};$('rev').onclick=()=>{dir=dir<0?0:-1;press()};$('new').onclick=()=>{seed++;make();dir=1;press()};$('step').oninput=()=>{dir=0;press();at=+$('step').value};
+const c=$('globe');c.onpointerdown=e=>{drag=[e.clientX,rot];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag)rot=drag[1]+(e.clientX-drag[0])/160};c.onpointerup=c.onpointercancel=()=>drag=null;
+function frame(n){const dt=Math.min(100,n-last);last=n;at=Math.max(0,Math.min(B.steps.length,at+dir*dt*.03));if(!drag&&!still)rot+=dt/9000;refresh();draw(still?0:n);requestAnimationFrame(frame)}
+make();if(still){at=B.steps.length;dir=0;press()}requestAnimationFrame(frame);
+}
+</script></body></html>

@@ -1,6 +1,7 @@
 // Checks the figures quoted in IDEAS.md and on the page:  node Pages/Mirror/check.mjs
 import "./mirror.js";
 import "./level.js";
+import "./loop.js";
 const M = globalThis.MIRROR, r = M.ring(), s = M.square(), low = M.square({ lap: 1.4e7 * 4 / M.K.c, D: 97 }), g = M.gyro();
 const best = M.square({ ref: 0.99999 });
 let bad = 0;
@@ -38,6 +39,23 @@ t("plan: sets, Great Box, an hour", pl.use.great, 503); t("plan: Great Box, ligh
 t("plan: sets, 1 dot, a day", M.need(1, 86400), 0.98); t("plan: sets spare", pl.left, 41, 0.03); t("plan: live windows", pl.live, 34500, 0.03);
 t("plan: telescope, 32 dots, m", M.scope(32), 3.8); t("plan: telescope, 1 dot, cm", M.scope(1) * 100, 12); t("plan: million tonnes", pl.mass / 1e9, 3.2);
 t("plan: photons a dot a second after a day", M.photons() * M.kept(86400), 116000); t("model: 10 km pair holds, s", M.reach(0.99999, 1e4), 15.4); t("model: its mirrors for 32 dots, m", M.beamFor(32, 1e4), 0.46);
+const sun = M.sun(), Y = M.K.year, ly = M.K.c * Y;
+t("chain: 900 sets, Great Box, hours", M.room(900, 325) / 3600, 1.8); t("chain: 66,231 sets, Great Box, days", M.room(66231, 325) / 86400, 5.5);
+t("chain: 900 sets, 32 dots, days", M.room(900, 32) / 86400, 7); t("chain: 66,231 sets, 32 dots, years", M.room(66231, 32) / Y, 1.4);
+t("chain: 900 sets, one spot, years", M.room(900, 1) / Y, 2.5); t("chain: 66,231 sets, one spot, years", M.room(66231, 1) / Y, 185);
+t("chain: mirror's sight of the ground, cm", 1.22 * M.K.lambda * e.up / 200 * 100, 12); t("chain: peak to peak at Everest's height, km", 2 * M.horizon(8849) / 1e3, 672);
+t("sun: lap, minutes", sun.lap / 60, 47); t("sun: reach, years", sun.reach / Y, 10.3); t("sun: silver reach, days", M.sun(0.98).reach / 86400, 1.85);
+t("sun: beam, 1,000 dots, km", sun.beam(1000) / 1e3, 11.9); t("sun: beam, 1 dot, m", sun.beam(1), 377); t("sun: 32-dot windows hold, days", 841 * sun.lap / 86400, 27.5);
+t("sun: lead, km", sun.lead / 1e3, 21000); t("star: light-year mirrors for 1 dot, km", M.beamFor(1, ly) / 1e3, 80); t("star: for 32 dots, km", M.beamFor(32, ly) / 1e3, 450);
+t("lift: 1 set, years", M.lift(1), 3.1); t("lift: 900 sets, years", M.lift(900), 60); t("lift: 12,067 sets, years", M.lift(12067), 87); t("lift: 66,231 sets, years", M.lift(66231), 105);
+const LL = globalThis.LONGLOOP, B = LL.build(), whole = LL.loops(B);
+t("loop: small loops on the planet", B.N, 294, 0); t("loop: after the first layer, loops left", LL.loops(B, 2 * B.N - 1).length, 1, 0);
+t("loop: with all layers, loops left", whole.length, 1, 0); t("loop: every tube end is in it", whole[0].length, B.nodes, 0);
+t("loop: a day, layers' height, km", M.height(86400) / 1e3, 0.127); t("loop: a year, km", M.height(Y) / 1e3, 46); t("loop: a century, km", M.height(100 * Y) / 1e3, 3000);
+t("loop: crust made into tube, years", M.holds(2.77e22) / Y, 2930); t("loop: whole Earth, years", M.holds(5.972e24) / Y, 631000);
+t("loop: one layer against all human-made mass", M.layer(50) * M.K.c * 1000 / 1.1e15, 9.3); t("loop: reflections in one layer, billions", M.layer(50) * M.K.c / 1e4 / 1e9, 1.02);
+t("sail: 10% of light, 100 years, sees back", M.sail(0.1, 100).back, 18.2); t("sail: speed of the past", M.sail(0.1, 100).rate, 0.82); t("sail: 90%, after 100 years", M.sail(0.9, 100).back, 94.7);
+t("long shot: Gaia BH1, billions of years a photon", 1 / M.retro(1560, 9.6) / Y / 1e9, 47);
 const day = M.tie(12067), sky = e.side, G = globalThis.MIRRORLEVEL, V = G.LEVELS[0];
 t("tie: sky reach, 99.999%, hours", M.reach(0.99999, sky) / 3600, 25.4); t("tie: sky reach, 99.99%, hours", M.reach(0.9999, sky) / 3600, 2.5);
 t("tie: sky reach, silver, s", M.reach(0.98, sky), 45); t("tie: 20 km tubes reach, s", M.reach(0.99999, 1e4), 15.4);

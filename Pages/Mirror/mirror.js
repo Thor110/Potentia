@@ -83,6 +83,28 @@
     const left = sets - use.great - use.picture - use.spot;
     return { use, left, live: Math.max(0, Math.floor(left * M.windows(32))), mirrors: 4 * sets, mass: 4 * sets * M.earth().mass };
   };
+  // Chains with cameras: a camera and screen renew the light, so only room limits how far back. Seconds.
+  M.room = (sets, dots) => sets * M.windows(dots) * M.earth().lap;
+  // Four mirrors round the Sun, on the Earth's orbit.
+  M.sun = (ref = 0.99999) => {
+    const au = 1.495978707e11, side = au * Math.SQRT2;
+    return { side, lap: 4 * side / K.c, reach: M.reach(ref, side), beam: d => M.beamFor(d, side), lead: 29780 * side / K.c };
+  };
+  // Years to lift a number of sets, if lifting starts at `start` tonnes a year and grows by `grow` a year.
+  M.lift = (sets, start = 1000, grow = 0.1) => Math.log(1 + sets * 4 * M.earth().mass / 1000 * Math.log(1 + grow) / start) / Math.log(1 + grow);
+  M.horizon = h => Math.sqrt(2 * K.R * h);                                  // m, from a height h
+  // The Long Loop: one path covering the planet in lanes `lane` metres apart, in layers as far apart.
+  M.height = (past, lane = 50) => Math.cbrt(K.R ** 3 + 3 * past * K.c * lane * lane / 4 / Math.PI) - K.R; // m of layers to hold `past` s
+  M.holds = (kg, perMetre = 1000) => kg / perMetre / K.c;   // s of light, if `kg` is made into tube (1 t/m ASSUMED)
+  // A mirror sailing away at a fraction b of light speed: how much of your past it shows after t years,
+  // and how fast that past seems to run.
+  M.sail = (b, t) => { const rate = (1 - b) / (1 + b); return { rate, back: t * (1 - rate) }; };
+  // Our own old light, turned round by a black hole of `suns` solar masses `ly` light-years away, collected by
+  // a mirror as wide as the Earth. Photons a second, generously (one impact parameter squared per steradian).
+  M.retro = (ly, suns) => {
+    const d = ly * K.c * K.year, b = 3 * Math.sqrt(3) * 1476.6 * suns, watts = 0.3 * 1361 * Math.PI * K.R ** 2 / Math.PI;
+    return watts / d ** 2 * b ** 2 / d ** 2 * Math.PI * K.R ** 2 / (6.626e-34 * K.c / K.lambda);
+  };
   // Light on one dot of the picture, in photons a second, from a scene lit at `lux` (half reflected).
   M.photons = (lux = 50000, light = 1) =>
     lux * 0.5 / Math.PI / 683 * (1.22 * K.lambda) ** 2 * (Math.PI / 4) ** 2 * light / (6.626e-34 * K.c / K.lambda);

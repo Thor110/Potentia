@@ -4,7 +4,7 @@
 a moment ago. This file keeps the ideas, the design, what is settled and what is open. Like
 [OLAP.md](../space/OLAP.md), it is added to, and nothing earlier is deleted.*
 
-**Concept: Edward James Gordon.** The designs and figures were worked out with Claude,
+**Concept: Edward James Gordon,** whose own words are kept in [WORDS.md](WORDS.md). The designs and figures were worked out with Claude,
 23 December 2026. The page is [`index.html`](index.html); every figure marked ✓ is re-checked by
 `node Pages/Mirror/check.mjs`.
 
@@ -26,6 +26,11 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 14. [How many, how far, and how far back](#14-how-many-how-far-and-how-far-back)
 15. [Level 1, and an idea for Sieve](#15-level-1-and-an-idea-for-sieve)
 16. [The worldwide plan](#16-the-worldwide-plan)
+17. [Cameras, chains, and the far future](#17-cameras-chains-and-the-far-future)
+18. [The control room](#18-the-control-room)
+19. [The long loop: a planet that builds itself](#19-the-long-loop-a-planet-that-builds-itself)
+20. [Before switch-on: the long shots](#20-before-switch-on-the-long-shots)
+21. [The trilogy](#21-the-trilogy)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -44,7 +49,8 @@ What physics says:
 - **There is no limit in principle.** Lost light, spreading light, air and imperfect mirrors set
   the limits in practice.
 - **You see the past.** Light takes 0.13 s to go round the Earth.
-- **You cannot see back to before the light was sent.** The mirrors show only what has been in
+- **Our own mirrors cannot see back to before the light was sent** (for the long shots, see section 20).
+  They show only what has been in
   front of them since the path was opened. It is a delay, not a window onto all of history.
 
 ## 2. Two designs
@@ -527,3 +533,202 @@ The rules are the same at every size: the delay follows the path, and the sharpn
 - The first light held for a day is one dot: a candle, a heartbeat, a voice read from a pane of glass.
 - Every year the picture grows. The world watches one dot become a shape, then a person, then themselves.
 - The choice never ends: a longer look for one box, or a window for every town.
+
+---
+
+## 17. Cameras, chains, and the far future
+
+*(Edward, 23 December 2026: chain mirrors and cameras round corners and across the planet; cameras for the
+present, mirrors shown on a screen for the past; views from mountain tops, down into the past; a future and
+a far future series to the book. Would it really work?)*
+
+### Would it really work?
+
+- **The physics: yes.** Light bounced between mirrors does arrive late, showing what happened when it left.
+- **It has been done, very small.** Physicists in Paris trapped single microwave photons between two
+  super-cold mirrors under 3 cm apart. They survived about 0.13 s and travelled some 39,000 km: about once
+  round the Earth. That was microwaves, not a picture.
+- **The 25 hours: not yet.** It is what the best coatings allow if nothing else goes wrong. Keeping a picture
+  clean through 434,000 reflections has never been done.
+- **The past only starts at switch-on.** Every view, however long the chain, begins when its light was first
+  sent.
+
+### Mirrors for the past, cameras for the present
+
+| | Mirror chain | Camera chain |
+|---|---|---|
+| What you see | the light that was really there | a copy, redrawn on a screen |
+| Round corners, across the planet | yes, a pair of mirrors a corner | yes, easily, by fibre |
+| Limit | light lost at each mirror | none: the signal can be renewed for ever |
+| Best for | the past | the present, from anywhere |
+
+**The honest point about cameras:** a recording already lets you see the past, for as long as you keep it.
+The mirrors are not needed for that. What they offer is different: the *same light*, never stored or
+copied, so there is no file for anyone to alter. In the story, that is why people trust it.
+
+**Mirror to screen:** a camera at the *end* of a mirror chain changes nothing about the past it shows, and
+lets everyone watch instead of one eye. This is the best use of both.
+
+### Chains with relays
+
+Put a camera and a screen inside the loop and each pass starts fresh, so lost light stops mattering. Only
+room is left as a limit. It is then a copy, but the chain reaches much further:
+
+| Sets in orbit | Great Box | 32-dot picture | One spot |
+|---|---|---|---|
+| 900 | 1.8 hours ✓ | 7 days ✓ | 2.5 years ✓ |
+| 66,231 (the most that fit) | 5.5 days ✓ | 1.4 years ✓ | 185 years ✓ |
+
+### Seeing all over the planet
+
+- **From above:** the orbiting mirrors can also look down. A 200 m mirror could make out something 12 cm wide
+  ✓ on the ground, through clear air. Any sunlit place in view can be sent round the loops, so the past is
+  not only inside a box: a mountain, a market, a tide coming in.
+- **From mountains:** two peaks as high as Everest could see each other 670 km apart ✓, less the bending and
+  haze of the air. Chains of peaks make good camera lines, and good places for ground telescopes.
+- **Round corners:** two mirrors a corner, in vacuum pipes. A city could be threaded with them.
+- **What that means:** something that sees people from the sky, and yesterday as well as today, is also the
+  most powerful surveillance ever built. Who may look, and at whom, has to be the first law of this
+  civilisation. It is a natural question for the shared vote in [order.pdf](../order.pdf).
+
+### If building started now
+
+*An illustration, not a forecast. It assumes 1,000 tonnes lifted to the high orbit in the first year, the
+whole world's effort, growing 10% every year.*
+
+| Sets | Finished after | What it gives |
+|---|---|---|
+| 1 | about 3 years ✓ | your back a second ago; one spot, a day ago |
+| 900 | about 60 years ✓ | the worldwide plan |
+| 12,067 | about 87 years ✓ | your back, yesterday |
+| 66,231 | about 105 years ✓ | the orbit is full |
+
+The first set is the hard one, because the mirrors have to be invented. After that it is growth.
+
+### Beyond 25 hours: a longer way round
+
+The limit is light lost per reflection, so the answer is more distance between reflections.
+
+- **Four mirrors round the Sun,** on the Earth's own orbit, with the station beside one of them. One lap takes
+  **47 minutes** ✓. With the best coatings the light would last about **10 years** ✓. The price is size: 12 km
+  mirrors ✓ for a full picture, 377 m ✓ for a single spot, each beam aimed 21,000 km ✓ ahead. One loop of 12 km
+  mirrors has room for 27 days ✓ of a 32-dot picture.
+- **One mirror a light-year away** would show a view two years old with a single reflection. Both ends would
+  need mirrors 80 km across ✓ for one dot, 450 km ✓ for 32. And it must first be carried there, which at a
+  hundredth of the speed of light takes a century.
+- **The free one:** the sky. Every telescope already looks into the past, up to 13 billion years of it. It is
+  just never *our* past, except where a dust cloud sends some of our old view back.
+
+### The books
+
+*(Edward's future and far future series; the outline is a suggestion. **Replaced by the trilogy in section 21**;
+kept here as the first version.)*
+
+1. **Now to one lifetime: the first set.** Four mirrors in a room, then four in the sky. One dot of yesterday.
+2. **The future, about a century on: the full sky.** Your own back, yesterday. Cameras show the present
+   everywhere, mirrors the past, and the law on who may look is tested.
+3. **The far future: round the Sun.** Laps of 47 minutes, light kept for years. People watch their younger
+   selves. Someone born after switch-on is the first who can see their whole childhood, if it was sent.
+4. **The furthest: the mirror sent to the stars.** Launched by people who will never see it work, and opened
+   by people who look back at the world just after its light was sent.
+
+---
+
+## 18. The control room
+
+*(Edward, 23 December 2026)* One place from which to see every room and place that has a camera or a mirror,
+all at once, switch between them, and toggle each between the past and the present. This is the heart of the
+civilisation: everything else is built to feed it. **[Try it](control.html).**
+
+- **The wall:** every place at once. Pick one to fill the main screen, or let it tour them all.
+- **The toggle:** *present* is a camera, sharp, from anywhere. *Past* is mirrors, in the light itself, as far
+  back and as sharp as that station can manage: 325 dots and an hour for the Great Box, 32 dots and a day for a
+  picture station, one dot and a day for a spot station.
+- **The slider** looks back from one second to a day. Half the world is in darkness, so looking back half a day
+  turns night into day.
+- **As the loops grow, the slider gets longer.** That is how the people of this world feel progress.
+- **Who sits here, and what may they look at?** The question from section 17, given a room and a chair.
+
+## 19. The long loop: a planet that builds itself
+
+*(Edward, 23 December 2026)* Get the mirrors right, then keep building for ever: many quirky loops, put up as
+temporary structures and dismantled to lengthen one loop that spans the whole planet. When the surface is used
+up, build back on itself, far into the future, after humanity has left. It builds itself, and unbuilds itself.
+**[Watch it](longloop.html).**
+
+### It really can be one loop
+
+Two neighbouring loops become one by a **splice**: take out the tube each has along the side they share, and put
+two across the gap. Nothing is wasted: two tubes out, two in. Do this along any branching path that joins every
+loop once, and a single loop is left that covers the whole planet. The same splice joins one layer to the next.
+
+- Checked in `check.mjs`: 294 loops ✓ become 1 ✓, through three layers, with every tube in it ✓.
+- It never has to stop working to grow: at every step each loop is whole.
+- It runs backwards just as well. Unbuilding is the same moves in reverse.
+
+### How long, and how far back
+
+With lanes 50 m apart and layers 50 m apart:
+
+| Built | Holds |
+|---|---|
+| One layer over the whole planet, land and sea | 9.5 hours ✓ |
+| Layers 127 m high ✓ | a day |
+| Layers 46 km high ✓ | a year |
+| Layers 3,000 km high ✓ | a century |
+| All the Earth's crust, made into tube | about 2,900 years ✓ |
+| **The entire Earth, made into tube** | **about 630,000 years** ✓ |
+
+The last two **assume** a tonne of material for each metre. At that weight the first layer alone needs about nine
+times ✓ everything humanity has ever made. Nothing that tall could hold itself up; that is part of the joke.
+
+**The catch:** one trip through a single layer is about a billion ✓ reflections from 20 km links. Today's best
+mirrors for visible light manage a few hundred thousand. So the light must be renewed on the way, as a copy, or the
+mirrors must become thousands of times better. The microwave mirrors in section 17 did manage about a billion.
+
+### The race against the beginning
+
+To keep the *first* moment in view, the loop must lengthen by a light-second every second: 299,792 km of new tube.
+Build slower, and the oldest light runs off the end. So the civilisation's great goal, to keep the day it all
+began, is a race it can only lose a little more slowly. Two ways round it:
+
+- **Cheat:** keep the first second in its own little loop, going round for ever, renewed. The one quirky loop
+  nobody is allowed to dismantle.
+- **Sail away:** put the last mirror on a ship that never stops. The path then grows by itself, with nothing
+  built. At a tenth of light speed, after 100 years, home sees 18 years back ✓, and the past plays at 82% of its
+  speed ✓. At nine-tenths, 95 years back ✓. The nearer to the speed of light, the nearer the past comes to
+  standing still.
+
+## 20. Before switch-on: the long shots
+
+*(Edward: "always consider potential".)* Our own mirrors cannot show a time before they were lit. But light from
+our past is still out there, and something could send it back.
+
+| Long shot | What it would show | How likely |
+|---|---|---|
+| **Dust and gas** reflecting old light | real events, long after | has happened: the supernova of 1572, studied again in 2008 |
+| **A black hole** bending our light right round | the Earth of about 3,100 years ago, from the nearest one known, 1,560 light-years off | the light is really coming back, but so thinly that a mirror as wide as the Earth would wait some 47 billion years ✓ for one speck of it |
+| **Someone else's mirror,** already out there | twice its distance in years: 1,000 light-years away shows 2,000 years ago | needs someone else. We could use our Sun's own gravity as a giant lens to look for it, a real proposal for seeing distant planets |
+| **Something crossing the path** at the right time | whatever its surface last caught | tiny, and never zero |
+
+With cameras good enough, none of these is forbidden. The third is the best story: **the first mirror was not
+ours.** Who put it there, and what have they been watching?
+
+## 21. The trilogy
+
+*(Edward: "a trilogy essentially." The titles and outlines are suggestions.)*
+
+**One: The First Second** *(the near future)*. Four mirrors in a room, then four in the sky. A world agrees to do
+one ridiculous thing together. One dot of yesterday. Ends with the first Turn, and the first second put away in its
+own little loop.
+
+**Two: The Splicing** *(the future)*. Loops everywhere, each town proud of its own. The control room opens, and with
+it the question of who may look. Then the long loop needs more tube, and one by one the towns are asked to give
+theirs up. Funny, and then not. Ends with one loop, the whole way round, and no ground left to stand on.
+
+**Three: The Long Loop** *(the far future)*. Humanity has left. The structure goes on building itself, layer on
+layer, for an audience that is gone, still losing its race with the first second. Far away, the last mirror ship
+sails on, showing home its own past, slower and slower. Then light arrives that nobody sent: it is older than the
+mirrors.
+
+**The joke that runs through all three:** it is all for science, and nobody can quite remember which.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potentia // The Mirror: Control Room</title><style>
+:root{color-scheme:dark;--bg:#0a0a0f;--line:#2f2f42;--ink:#e8e5e0;--soft:#b5b1aa;--blue:#6db4f2;--rose:#ee7ba0;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Courier New',Courier,monospace;padding:22px max(4vw,16px)}
+main{max-width:1180px;margin:auto}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:0 0 10px}p{margin:0 0 12px;max-width:75ch}small{color:var(--soft);font-size:14px;display:block}a{color:var(--blue)}canvas{display:block;width:100%}
+button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);border:1px solid #66667a;font:16px 'Courier New',monospace;cursor:pointer}button:hover{background:#1a1a26}button[aria-pressed=true]{background:var(--gold);color:#0a0a0f;border-color:var(--gold);font-weight:bold}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}input[type=range]{width:100%;height:44px;accent-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}label{display:flex;justify-content:space-between;gap:12px}output{color:var(--gold);text-align:right}
+.desk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}#big{aspect-ratio:4/3;border:2px solid var(--line)}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,160px),1fr));gap:10px;margin-top:20px}#wall button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;border-width:2px;text-align:left;font-size:14px;line-height:1.3}#wall canvas{aspect-ratio:4/3}#wall span{display:block;padding:6px 8px}
+#wall button[aria-pressed=true]{background:#1a1a26;color:var(--ink)}h2{font-size:24px;margin:0 0 6px}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>The control room</h1>
+<p>Every room and place with a camera or a mirror, on one wall. Pick any of them, and switch between now and then.</p>
+<div class="desk"><canvas id="big" role="img" aria-label="The chosen view"></canvas><div>
+<h2 id="name"></h2><p id="info" role="status"></p>
+<div class="row"><button id="now">Present: camera</button><button id="then">Past: mirrors</button></div>
+<label for="back">Look back<output id="o-back"></output></label><input id="back" type="range" min="0" max="1000" value="820">
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="tour" aria-pressed="false">Tour them all</button></div></div></div>
+<div id="wall"></div>
+<small style="margin-top:18px">A simulation: the places are drawn, not filmed. Day and night are worked out for each place from the real time, so look back half a day and the Sun moves. The past is drawn at the sharpness each station would really have: 325 dots for the Great Box, 32 for picture stations, one for spot stations.</small>
+<p style="margin-top:14px"><a href="plan.html">The worldwide plan</a> · <a href="longloop.html">The long loop</a> · <a href="index.html">The Mirror</a> · <a href="IDEAS.md">All the ideas</a></p>
+</main><script src="mirror.js"></script><script>
+{
+const $=i=>document.getElementById(i),TAU=Math.PI*2,H=3600,sin=Math.sin,mix=(a,b,k)=>`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*k)).join()})`;
+const P=[['Great Box, Atacama','back',-24.6,-70.2,325],['Mount Kenya','peak',-.15,37.3,32],['Ecuador, the Andes','peak',-1.5,-78.8,32],['A harbour, La Palma','sea',28.7,-17.8,32],['Pendulum room, Ladakh','swing',32.8,79,32],['A city, Singapore','city',1.35,103.8,32],
+ ['A city, London','city',51.5,-.1,32],['Launch site, French Guiana','rocket',5.2,-52.8,32],['A reef, New Guinea','sea',-4.1,137.2,32],['A candle, Nairobi','candle',-1.3,36.8,1],['A window, Quito','window',-.2,-78.5,1],['A street lamp, Lagos','lamp',6.5,3.4,1]]
+ .map(([name,kind,lat,lon,dots])=>({name,kind,lat,lon,dots,max:dots===325?H:86400}));
+let pick=0,past=true,tour=0;
+const lapse=p=>{const lo=1.034,v=+$('back').value/1000;return Math.min(p.max,lo*(86400/lo)**v)};
+const sun=(p,t)=>{const d=new Date(t*1000),day=(d-Date.UTC(d.getUTCFullYear(),0,1))/864e5,dec=-.4091*Math.cos(TAU*(day+10)/365.24),h=((t/86400)%1-.5)*TAU+p.lon*Math.PI/180,l=p.lat*Math.PI/180;return sin(l)*sin(dec)+Math.cos(l)*Math.cos(dec)*Math.cos(h)};
+// Every scene is a function of the place and the moment alone, on a 4 x 3 stage.
+function scene(g,p,t){
+  const e=sun(p,t),day=Math.max(0,Math.min(1,(e+.12)/.35)),glow=Math.max(0,1-Math.abs(e)/.22),sky=g.createLinearGradient(0,0,0,3),hr=((t/H+p.lon/15)%24+24)%24;
+  const C=(a,n)=>mix(n,a,day);sky.addColorStop(0,C([70,140,205],[6,8,24]));sky.addColorStop(1,glow>.05?mix([20,24,50],[240,140,90],glow*.9):C([190,220,235],[14,18,42]));
+  g.fillStyle=sky;g.fillRect(0,0,4,3);
+  const disc=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()},poly=(c,...q)=>{g.fillStyle=c;g.beginPath();q.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x,y));g.fill()};
+  if(e>-.05&&!['back','swing','candle'].includes(p.kind))disc(.4+3.2*((hr-5.5)/13),2-1.7*Math.max(0,e),.16,'#ffe9a8');
+  if(e<0)for(let i=0;i<26;i++)disc((i*1.37+hr*.17)%4,(i*.71)%1.7,.012,'#fff');
+  if(p.kind==='peak'){poly(C([92,100,122],[16,18,32]),[0,3],[0,2.2],[1.1,1.3],[2.1,.6],[3,1.5],[4,1.9],[4,3]);poly(C([244,248,255],[70,78,110]),[1.62,.94],[2.1,.6],[2.5,1],[2.3,1.12],[2.1,.95],[1.9,1.13]);for(let i=0;i<3;i++){g.fillStyle=`rgba(255,255,255,${.15+.5*day})`;g.beginPath();g.ellipse(((i*1.7+t/40)%5.5)-.7,1.35+i*.33,.55,.1,0,0,TAU);g.fill()}}
+  if(p.kind==='sea'){const tide=.35*sin(TAU*t/44712),y=2+tide*-1;poly(C([200,180,130],[34,32,40]),[0,3],[0,2.5],[4,2.2],[4,3]);g.fillStyle=C([36,112,140],[8,24,48]);g.fillRect(0,y,4,.75);for(let i=0;i<9;i++)disc((i*.5+t*.12)%4.2-.1,y+.05+.03*sin(t*1.5+i),.05,C([220,240,245],[60,80,110]));const b=1.2+sin(t/90),q=y+.03*sin(t*1.3);poly('#a63d66',[b,q-.1],[b+.8,q-.1],[b+.62,q+.12],[b+.15,q+.12]);poly('#e8e5e0',[b+.38,q-.95],[b+.38,q-.15],[b+.8,q-.15])}
+  if(p.kind==='city'){for(let i=0;i<9;i++){const h=.8+((i*37)%11)/8,x=i*.46-.05;g.fillStyle=C([84,96,116],[18,20,32]);g.fillRect(x,2.7-h,.4,h);for(let a=0;a<3;a++)for(let b=0;b<Math.floor(h/.2);b++){const lit=day<.5&&((i*7+a*13+b*5+Math.floor(t/1800))%4)>(hr>0&&hr<5?2:0);g.fillStyle=lit?'#f2c14e':C([150,180,200],[30,32,46]);g.fillRect(x+.05+a*.12,2.76-h+b*.2,.07,.1)}}g.fillStyle=C([60,62,70],[12,12,18]);g.fillRect(0,2.7,4,.3);for(let i=0;i<4;i++)disc((i*1.1+t*.5)%4.3-.1,2.84,.05,day<.5?'#ffe9a8':'#a63d66')}
+  if(p.kind==='rocket'){g.fillStyle=C([90,130,84],[14,24,18]);g.fillRect(0,2.6,4,.4);const u=((t%5400)+5400)%5400,h=u<40?.0032*u*u:9,on=u<40||u>1800;if(on){const y=2.6-(u<40?h:0);if(u<40){poly('#f2c14e',[1.9,y],[2.1,y],[2,y+.5+.1*sin(t*20)]);for(let i=0;i<5;i++)disc(2+(i-2)*.2,2.55,.16,'rgba(230,230,230,.6)')}g.fillStyle='#e8e5e0';g.fillRect(1.9,y-1.1,.2,1.1);poly('#a63d66',[1.9,y-1.1],[2.1,y-1.1],[2,y-1.4])}g.fillStyle='#77778c';g.fillRect(2.3,1.1,.08,1.5)}
+  if(p.kind==='swing'){g.fillStyle='#2a2a3c';g.fillRect(0,0,4,3);g.fillStyle='#3c3c52';g.fillRect(0,2.6,4,.4);const a=.45*sin(TAU*t/3.2),x=2+2*sin(a),y=.2+2*Math.cos(a);g.strokeStyle='#d7ecff';g.lineWidth=.03;g.beginPath();g.moveTo(2,.2);g.lineTo(x,y);g.stroke();disc(x,y,.2,'#f2c14e')}
+  if(p.kind==='candle'){const k=.8+.12*sin(t*9)+.08*sin(t*23);g.fillStyle=`rgb(${60*k},${34*k},${14*k})`;g.fillRect(0,0,4,3);g.fillStyle='#efe6d2';g.fillRect(1.8,1.7,.4,1.3);g.fillStyle=`rgb(255,${190*k},${70*k})`;g.beginPath();g.ellipse(2,1.4,.16,.34*k,0,0,TAU);g.fill()}
+  if(p.kind==='window'||p.kind==='lamp'){const lit=day<.4&&(p.kind==='lamp'||hr>18||hr<1);g.fillStyle=C([190,170,140],[28,26,34]);g.fillRect(.6,.4,2.8,2.6);g.fillStyle=lit?'#ffd879':C([140,190,215],[20,24,40]);g.fillRect(1.3,.9,1.4,1.4)}
+  if(p.kind==='back'){g.fillStyle='#3d566e';g.fillRect(0,0,4,3);disc(.75,.75,.42,'#e8e5e0');g.strokeStyle='#14141d';g.lineWidth=.035;for(const [r,l] of [[t/60%60/60,.33],[(hr%12)/12,.22]]){g.beginPath();g.moveTo(.75,.75);g.lineTo(.75+l*sin(r*TAU),.75-l*Math.cos(r*TAU));g.stroke()}
+    const w=.25*sin(t*2.2);g.lineCap='round';g.strokeStyle='#8c3355';g.lineWidth=.3;g.beginPath();g.moveTo(2.75,2.4);g.quadraticCurveTo(3.4,2.4,3.3+w,1.4);g.stroke();disc(3.3+w,1.25,.17,'#c98f6b');g.fillStyle='#a63d66';g.beginPath();g.ellipse(2,3.1,1.05,.95,0,0,TAU);g.fill();g.fillStyle='#b97f5d';g.fillRect(1.82,1.8,.36,.5);g.fillStyle='#35241d';g.beginPath();g.ellipse(2,1.4,.47,.58,0,0,TAU);g.fill()}
+}
+const low=document.createElement('canvas');
+function draw(c,p,t,old){const d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(w*.75);if(!w)return;if(c.width!==w){c.width=w;c.height=h}const g=c.getContext('2d');
+  if(!old){g.setTransform(w/4,0,0,w/4,0,0);scene(g,p,t);g.setTransform(1,0,0,1,0,0);return}
+  const n=p.dots===1?24:Math.min(p.dots,w),q=low.getContext('2d',{willReadFrequently:true});low.width=n;low.height=Math.round(n*.75);q.setTransform(n/4,0,0,n/4,0,0);scene(q,p,t);
+  g.imageSmoothingEnabled=p.dots>100;
+  if(p.dots===1){const a=q.getImageData(0,0,n,low.height).data;let r=0,b=0,e=0,k=a.length/4;for(let i=0;i<a.length;i+=4){r+=a[i];e+=a[i+1];b+=a[i+2]}g.fillStyle='#050508';g.fillRect(0,0,w,h);g.fillStyle=`rgb(${r/k},${e/k},${b/k})`;g.beginPath();g.arc(w/2,h/2,h*.3,0,TAU);g.fill()}
+  else g.drawImage(low,0,0,w,h)}
+$('wall').innerHTML=P.map((p,i)=>`<button data-i="${i}"><canvas></canvas><span>${p.name}</span></button>`).join('');
+const tiles=[...document.querySelectorAll('#wall canvas')],ago=s=>s<90?s.toFixed(1)+' seconds':s<5400?Math.round(s/60)+' minutes':(s/H).toFixed(1)+' hours';
+const clock=(p,t)=>{const h=((t/H+p.lon/15)%24+24)%24;return String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor(h%1*60)).padStart(2,'0')};
+function label(){const p=P[pick],b=lapse(p),t=Date.now()/1000-(past?b:0);$('name').textContent=p.name;$('o-back').textContent=ago(b);$('back').disabled=!past;
+  $('now').setAttribute('aria-pressed',!past);$('then').setAttribute('aria-pressed',past);
+  $('info').textContent=past?`${ago(b)} ago, about ${clock(p,t)} by the Sun there. Seen in the light itself, by ${p.dots===325?'the Great Box: 325 dots across, up to an hour back':p.dots===1?'a spot station: one dot, up to a day back':'a picture station: 32 dots across, up to a day back'}.`:`Now, about ${clock(p,t)} by the Sun there. Seen by camera, as sharp as you like.`;
+  document.querySelectorAll('#wall button').forEach((x,i)=>x.setAttribute('aria-pressed',i===pick))}
+const go=i=>{pick=(i+P.length)%P.length;label()};
+$('wall').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('now').onclick=()=>{past=false;label()};$('then').onclick=()=>{past=true;label()};$('back').oninput=label;$('prev').onclick=()=>go(pick-1);$('next').onclick=()=>go(pick+1);
+$('tour').onclick=()=>{tour=tour?0:performance.now();$('tour').setAttribute('aria-pressed',!!tour)};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let lw=-1e9,ll=-1e9;
+function frame(n){const t=Date.now()/1000;draw($('big'),P[pick],t-(past?lapse(P[pick]):0),past);
+  if(n-lw>200){lw=n;tiles.forEach((c,i)=>draw(c,P[i],t-(past?lapse(P[i]):0),past))}if(n-ll>1000){ll=n;label()}if(tour&&n-tour>4000){tour=n;go(pick+1)}
+  still?setTimeout(()=>frame(performance.now()),1000):requestAnimationFrame(frame)}
+label();frame(performance.now());
+}
+</script></body></html>
