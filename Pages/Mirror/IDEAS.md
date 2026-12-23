@@ -47,6 +47,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 34. [Is building around the Sun necessary, and possible?](#34-is-building-around-the-sun-necessary-and-possible)
 35. [Room below, and stories without end](#35-room-below-and-stories-without-end)
 36. [Who may look, and walking in](#36-who-may-look-and-walking-in)
+37. [The last lift](#37-the-last-lift)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1176,7 +1177,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2350 | Everyone's loop | a mayor who says no | planned |
 | 2400 | Room below | a family who can't agree, and all who follow | **draft, plays on the map; branches, 49 endings** |
 | 2412 | The last gap | the crew that closes it | planned |
-| 2501 | The last lift | a lift operator | planned |
+| 2501 | The last lift | a lift operator, and whoever comes after | **draft, plays on the map; branches, 32 endings** |
 | 2502 | The signal | everyone who left | planned |
 | | **Book three: The Long Loop** | | |
 | 2552 | Standing up | the Mirror, learning | planned |
@@ -1353,3 +1354,40 @@ while it plays. Clicking the picture during a story walks off its trail, as befo
 A tale with `"page": "walk"` plays in the tunnel, and its moments can have a `stage`: `at` (where to stand, in metres),
 `look` and `up` (which way), `door`, `laps`, `wave`, and `moment` with `called` (how many seconds before you arrived the
 goggles show, and what the story calls it). Older tales are unchanged.
+
+---
+
+## 37. The last lift
+
+*(Edward, 23 December 2026: "Draft The last lift".)* **[Play it](map.html#play-the-last-lift)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+It is 2501. A lift operator has taken people up from the Earth for twenty-nine years, and this is the last trip. There
+are thirty seats, nineteen people on the platform, and a list of eleven names who said they would come and haven't. You
+are supposed to read the list three times and then shut the door. The operator has read it twice.
+
+You read it again, or go and look for them, or shut the door. By the end the operator has gone up, stayed behind, or
+kept the lift running, and later generations live with that. There are 32 endings ✓ and twelve later moments ✓, and it
+can always go on.
+
+**Where it joins the others.** One of the eleven is up a ladder with a cloth, cleaning the glass of an eye. That could be
+*The one who stayed*, seen from the platform. And in the next chapter, *The signal*, the queue from this one is among
+the things that the Mirror sends out.
+
+### The sums behind it
+
+| In the story | In the design |
+|---|---|
+| A week to the top | 35,800 km at about 210 km/h ✓ |
+| You weigh half by the first night | At that speed, after about twelve and a half hours ✓ |
+| You weigh nothing at the top | The top is where things orbit once a day, so everything floats |
+| Twenty-nine years is a third of the way to the Sun | About 750 trips up and down, so 54 million km of 150 million ✓ |
+| Twenty years of passing the other lift comes to four minutes | About a quarter of a second, once a week ✓ |
+
+**Assumed:** the speed. A slower lift would take longer, and a faster one is possible. A week was chosen because it is
+long enough to get to know somebody.
+
+**Not said in the story:** thirty people at a time would never empty the Earth. There have to be a great many lifts on
+the eight elevators, most of them far bigger, and this is one small one, at the end.
