@@ -51,6 +51,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 38. [The signal](#38-the-signal)
 39. [How far the signal reaches](#39-how-far-the-signal-reaches)
 40. [The last gap](#40-the-last-gap)
+41. [Everyone's loop](#41-everyones-loop)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1177,7 +1178,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2140 | Who may look | two sisters | **draft, plays in the tunnel; branches, 26 endings** |
 | 2320 | The deep end | a fishing crew | planned |
 | | **Book two: No Ground Left** | | |
-| 2350 | Everyone's loop | a mayor who says no | planned |
+| 2350 | Everyone's loop | the mayor of a small town, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2400 | Room below | a family who can't agree, and all who follow | **draft, plays on the map; branches, 49 endings** |
 | 2412 | The last gap | the crew that closes it, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2501 | The last lift | a lift operator, and whoever comes after | **draft, plays on the map; branches, 32 endings** |
@@ -1438,7 +1439,7 @@ the nine days came first, and the records were sent after them.
 from 3200, something may come back that is nobody's street that we know, which leads to *Somebody else's light*.
 
 **Book two now has an ending:** *Room below*, *The last lift* and *The signal* can be played one after another. In the
-middle of it, *Everyone's loop* still has to be written. (*The last gap* is now in section 40.)
+middle of it, *Everyone's loop* and *The last gap* came later: they are in sections 41 and 40.
 
 ---
 
@@ -1540,3 +1541,46 @@ to stand on them.
 **A thought for the design:** the loop makes a perfect referee, and a very slow one. Anything that happens beside a window
 can be seen again exactly one lap later, for as long as the light lasts. In 2412 that is tea time. By 2706 it is 29
 years ✓.
+
+---
+
+## 41. Everyone's loop
+
+*(Edward, 23 December 2026: "Draft Everyone's loop".)* **[Play it](map.html#play-everyones-loop)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+A small town has a loop of its own, and it shows you the back of your own head, one second ago. Then a letter comes.
+The big loop has reached the valley, and it is over an hour long. Would they like to join?
+
+There is just one thing, and it is on the page that got turned over. **When two loops join, the light swaps over.** You
+don't see yourself. You see the town next door, from behind, and they see you. And these two towns have not spoken since
+the business with the goose.
+
+The outline had a mayor who says no. Now you are the mayor. You can say no, and the Mirror goes round you; say yes; or
+walk over and talk to the other mayor, who was just coming to see you. There are 26 endings ✓ and ten later moments ✓,
+and it can always go on.
+
+### Why this one matters
+
+It is the oldest finding about the design, from *Splicing two towns* in section 23: joining gives everyone a longer past,
+and the price is whose past it is. To see your own back in the long loop, somebody else has to shut their window. The
+story is that rule, and nothing else.
+
+| In the story | In the design |
+|---|---|
+| The town's loop shows one second | 3,000 km of tube under 150 square km, with the light going round it 100 times ✓ |
+| The big loop is over an hour | 66 minutes in 2350 ✓, when it is under about 12% of the ground ✓ |
+| Joining makes no flicker | The new piece slides in beside the old, and at worst 99.66% of the light gets through (section 23) |
+| Only one window can have the full hour | Each window's light can serve one box at the full distance |
+
+**The two ways of building, squared.** The map now grows from a single point (section 30), and the older idea was loops
+everywhere, spliced together (section 19). This chapter has both: one big loop, growing from Canada, that meets the small
+ones on its way. A town that says no is left as a small island in it. The map does not draw the towns' own loops yet.
+
+### Book two is complete, as a draft
+
+*Everyone's loop* (2350), *Room below* (2400), *The last gap* (2412), *The last lift* (2501) and *The signal* (2502) can
+all be played, in that order. Together they have 161 endings ✓. Next would be to read them through from start to finish as
+one book, before writing any more.

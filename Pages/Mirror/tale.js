@@ -20,7 +20,7 @@
   function show(T, st, knot, text) {
     const A = root.MAP, P = A && A.plan({ mirror: st.share / 1000 }), t = st.year - 2026, who = people(T, st.number, st.gen), full = P && Math.min(P.surface, 1e9);
     const more = { year: String(st.year), light: P && st.share ? span(P.light(t)) : "nothing", homes: P ? String(Math.round(P.homes(Math.min(t, isFinite(full) ? full : t)) * 100)) : "", oldest: P && st.share ? String(Math.round(2026 + P.oldest(t))) : "" };
-    const fill = s => { const o = s.replace(/\{(\w+)\}/g, (m, k) => has(who, k) ? who[k] : has(more, k) ? more[k] : m); return o.replace(/(^|[.?!] |\.["”] |(?<!, )["“])([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
+    const fill = s => { const o = s.replace(/\{(\w+)\}/g, (m, k) => has(who, k) ? who[k] : has(more, k) ? more[k] : m); return o.replace(/(^["“]?|[.?!] ["“]?|\.["”] ["“]?|[?!]["”] ["“]|: ["“])([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
     const say = fill(text), choose = (st.ways || []).map(w => ({ say: fill(w.say) }));
     return { say, stay: Math.max(6, Math.min(16, 3 + say.length / 17)), choose, end: st.end ? fill(st.end) : null, year: st.year, share: st.share, gen: st.gen, where: st.where, stage: st.stage, knot, map: A ? String(A.number2({ share: st.share, moment: Math.max(0, Math.min(10000, Math.round(P.where(Math.min(t, P.last)) * 10000))) })) : null };
   }

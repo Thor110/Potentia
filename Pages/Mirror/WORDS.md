@@ -223,3 +223,7 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 ### The last gap
 
 > Draft The last gap
+
+### Everyone's loop
+
+> Draft Everyone's loop
