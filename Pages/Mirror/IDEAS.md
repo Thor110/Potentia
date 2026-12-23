@@ -4,7 +4,8 @@
 a moment ago. This file keeps the ideas, the design, what is settled and what is open. Like
 [OLAP.md](../space/OLAP.md), it is added to, and nothing earlier is deleted.*
 
-**Concept: Edward James Gordon,** whose own words are kept in [WORDS.md](WORDS.md). The designs and figures were worked out with Claude,
+**Concept: Edward James Gordon,** whose own words are kept in
+[WORDS.md](WORDS.md); ideas from others are in [INSPIRATION.md](INSPIRATION.md). The designs and figures were worked out with Claude,
 23 December 2026. The page is [`index.html`](index.html); every figure marked ✓ is re-checked by
 `node Pages/Mirror/check.mjs`.
 
@@ -31,6 +32,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 19. [The long loop: a planet that builds itself](#19-the-long-loop-a-planet-that-builds-itself)
 20. [Before switch-on: the long shots](#20-before-switch-on-the-long-shots)
 21. [The trilogy](#21-the-trilogy)
+22. [What comes first, and how it is shared](#22-what-comes-first-and-how-it-is-shared)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -732,3 +734,22 @@ sails on, showing home its own past, slower and slower. Then light arrives that 
 mirrors.
 
 **The joke that runs through all three:** it is all for science, and nobody can quite remember which.
+
+---
+
+## 22. What comes first, and how it is shared
+
+*(Edward, 23 December 2026)*
+
+1. **The design and the architecture come first:** how it is built, and what it does with time. That is the fun of
+   the challenge, and everything else serves it.
+2. **The website** presents it: the [design](index.html), the [worldwide plan](plan.html), the
+   [control room](control.html), the [long loop](longloop.html) and [level 1](level1.html), under one menu.
+3. **A book, perhaps.** Written entirely by AI, and read by Edward first to make sure it is good. It may be sold,
+   and the PDF may be free as well, as Sieve itself is. It should say plainly how it was written, as Potentia's
+   pages already do.
+
+**Story ideas from Gemini** are in [INSPIRATION.md](INSPIRATION.md). Its broadcast desk is now in the control room.
+
+**Next for the design** *(Claude's suggestions)*: how one 20 km link is built and replaced while light is in it; the
+machines that splice loops without a break; and what a town looks like with a loop running through it.

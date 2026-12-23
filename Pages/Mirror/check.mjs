@@ -56,6 +56,8 @@ t("loop: crust made into tube, years", M.holds(2.77e22) / Y, 2930); t("loop: who
 t("loop: one layer against all human-made mass", M.layer(50) * M.K.c * 1000 / 1.1e15, 9.3); t("loop: reflections in one layer, billions", M.layer(50) * M.K.c / 1e4 / 1e9, 1.02);
 t("sail: 10% of light, 100 years, sees back", M.sail(0.1, 100).back, 18.2); t("sail: speed of the past", M.sail(0.1, 100).rate, 0.82); t("sail: 90%, after 100 years", M.sail(0.9, 100).back, 94.7);
 t("long shot: Gaia BH1, billions of years a photon", 1 / M.retro(1560, 9.6) / Y / 1e9, 47);
+t("gag: a millisecond, km of tube", M.tube(0.001) / 1e3, 300); t("gag: 400 ms, km", M.tube(0.4) / 1e3, 120000); t("gag: half a second, times round the Earth", M.tube(0.5) / (2 * Math.PI * M.K.R), 3.74);
+t("gag: 1890, seen in 2026, light-years away", (2026 - 1890) / 2, 68, 0);
 const day = M.tie(12067), sky = e.side, G = globalThis.MIRRORLEVEL, V = G.LEVELS[0];
 t("tie: sky reach, 99.999%, hours", M.reach(0.99999, sky) / 3600, 25.4); t("tie: sky reach, 99.99%, hours", M.reach(0.9999, sky) / 3600, 2.5);
 t("tie: sky reach, silver, s", M.reach(0.98, sky), 45); t("tie: 20 km tubes reach, s", M.reach(0.99999, 1e4), 15.4);

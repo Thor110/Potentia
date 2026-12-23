@@ -111,3 +111,9 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 > and it builds itself type thing.
 
 > a trilogy essentially.
+
+### What matters most
+
+> we will focus on the design and time factor and present it as a website as well, then maybe we can sell a book. Purely AI written, though I will actually be reading it first to make sure it is good and to be honest my focus isn't even the book it is the design side and architecture side of this fun challenge.
+>
+> I might even give the pdf away for free as well, like Sieve itself does.

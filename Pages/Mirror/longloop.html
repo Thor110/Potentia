@@ -8,7 +8,8 @@ button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}#globe{aspect-ratio:1;touch-action:pan-y;cursor:grab}
 .big{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:bold;color:var(--gold);display:block}.n{border-top:1px solid var(--line);padding:10px 0}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-</style></head><body><main>
+</style></head><body><div style="margin:-22px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Long loop</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
+</div><main>
 <h1>The long loop</h1>
 <p>Hundreds of quirky little loops go up all over the planet. Then they are taken apart and spliced together, two by two, until one loop covers the whole world. Then it starts again, on top of itself.</p>
 <div class="two"><canvas id="globe" role="img" aria-label="A globe covered in small loops that join into one"></canvas><div>
@@ -19,7 +20,7 @@ button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);
 <div class="row"><button id="play" aria-pressed="true">Build</button><button id="rev" aria-pressed="false">Unbuild</button><button id="new">Another planet</button></div>
 <small>Gold: the longest loop, with light running round it. Blue: all the others. Drag to turn the planet.</small></div></div>
 <p style="margin-top:22px">The picture has 294 little loops and three layers. The hours are for the real thing: lanes 50 m apart over the whole planet, 9.5 hours of light a layer. Holding light that long needs it renewed on the way, or mirrors thousands of times better than today's.</p>
-<p><b>The race.</b> To keep the very first moment in view for ever, the loop must grow by a light-second every second: 299,792 km of new tube. Any slower, and the beginning slips away.</p>
+<p><b>The race.</b> To keep the very first moment in view for ever, the loop must grow by a light-second every second: 299,792 km of new tube. Any slower, and the beginning slips away. Even one more millisecond of the past costs 300 km.</p>
 <p><a href="control.html">The control room</a> · <a href="plan.html">The worldwide plan</a> · <a href="index.html">The Mirror</a> · <a href="IDEAS.md">All the ideas</a></p>
 </main><script src="mirror.js"></script><script src="loop.js"></script><script>
 {

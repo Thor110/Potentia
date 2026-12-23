@@ -105,6 +105,7 @@
     const d = ly * K.c * K.year, b = 3 * Math.sqrt(3) * 1476.6 * suns, watts = 0.3 * 1361 * Math.PI * K.R ** 2 / Math.PI;
     return watts / d ** 2 * b ** 2 / d ** 2 * Math.PI * K.R ** 2 / (6.626e-34 * K.c / K.lambda);
   };
+  M.tube = past => past * K.c;            // metres of path to hold `past` seconds
   // Light on one dot of the picture, in photons a second, from a scene lit at `lux` (half reflected).
   M.photons = (lux = 50000, light = 1) =>
     lux * 0.5 / Math.PI / 683 * (1.22 * K.lambda) ** 2 * (Math.PI / 4) ** 2 * light / (6.626e-34 * K.c / K.lambda);

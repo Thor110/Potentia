@@ -7,9 +7,10 @@ button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}input[type=range]{width:100%;height:44px;accent-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}label{display:flex;justify-content:space-between;gap:12px}output{color:var(--gold);text-align:right}
 .desk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}#big{aspect-ratio:4/3;border:2px solid var(--line)}
 #wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,160px),1fr));gap:10px;margin-top:20px}#wall button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;border-width:2px;text-align:left;font-size:14px;line-height:1.3}#wall canvas{aspect-ratio:4/3}#wall span{display:block;padding:6px 8px}
-#wall button[aria-pressed=true]{background:#1a1a26;color:var(--ink)}h2{font-size:24px;margin:0 0 6px}
+#wall i{font-style:normal;color:var(--gold)}#wall button[aria-pressed=true]{background:#1a1a26;color:var(--ink)}h2{font-size:24px;margin:0 0 6px}
 @media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}}
-</style></head><body><main>
+</style></head><body><div style="margin:-22px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="control.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
+</div><main>
 <h1>The control room</h1>
 <p>Every room and place with a camera or a mirror, on one wall. Pick any of them, and switch between now and then.</p>
 <div class="desk"><canvas id="big" role="img" aria-label="The chosen view"></canvas><div>
@@ -18,7 +19,7 @@ button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);
 <label for="back">Look back<output id="o-back"></output></label><input id="back" type="range" min="0" max="1000" value="820">
 <div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="tour" aria-pressed="false">Tour them all</button></div></div></div>
 <div id="wall"></div>
-<small style="margin-top:18px">A simulation: the places are drawn, not filmed. Day and night are worked out for each place from the real time, so look back half a day and the Sun moves. The past is drawn at the sharpness each station would really have: 325 dots for the Great Box, 32 for picture stations, one for spot stations.</small>
+<small style="margin-top:18px">A simulation: the places are drawn, not filmed. Day and night are worked out for each place from the real time, so look back half a day and the Sun moves. The past is drawn at the sharpness each station would really have: 325 dots for the Great Box, 32 for picture stations, one for spot stations. STAR_BOUNCE is a joke with real physics behind it: see the long shots in the ideas. The broadcast desk is Gemini's idea.</small>
 <p style="margin-top:14px"><a href="plan.html">The worldwide plan</a> · <a href="longloop.html">The long loop</a> · <a href="index.html">The Mirror</a> · <a href="IDEAS.md">All the ideas</a></p>
 </main><script src="mirror.js"></script><script>
 {
@@ -26,6 +27,9 @@ const $=i=>document.getElementById(i),TAU=Math.PI*2,H=3600,sin=Math.sin,mix=(a,b
 const P=[['Great Box, Atacama','back',-24.6,-70.2,325],['Mount Kenya','peak',-.15,37.3,32],['Ecuador, the Andes','peak',-1.5,-78.8,32],['A harbour, La Palma','sea',28.7,-17.8,32],['Pendulum room, Ladakh','swing',32.8,79,32],['A city, Singapore','city',1.35,103.8,32],
  ['A city, London','city',51.5,-.1,32],['Launch site, French Guiana','rocket',5.2,-52.8,32],['A reef, New Guinea','sea',-4.1,137.2,32],['A candle, Nairobi','candle',-1.3,36.8,1],['A window, Quito','window',-.2,-78.5,1],['A street lamp, Lagos','lamp',6.5,3.4,1]]
  .map(([name,kind,lat,lon,dots])=>({name,kind,lat,lon,dots,max:dots===325?H:86400}));
+['BOX_01','RIDGE_12','RIDGE_07','HARBOUR_03','ROOM_04','CITY_65','CITY_44','PAD_01','REEF_09','SPOT_21','SPOT_22','SPOT_23'].forEach((c,i)=>P[i].code=c);
+P.push({name:'Something, from somewhere',code:'STAR_BOUNCE',kind:'star',lat:0,lon:0,dots:32,max:H});
+const tag=p=>{if(p.kind==='star')return '[MAYBE_1890]';if(!past)return '[LIVE]';const b=lapse(p);return b<90?`[-${b.toFixed(1)}s]`:b<5400?`[-${Math.round(b/60)}min]`:`[-${(b/H).toFixed(1)}h]`};
 let pick=0,past=true,tour=0;
 const lapse=p=>{const lo=1.034,v=+$('back').value/1000;return Math.min(p.max,lo*(86400/lo)**v)};
 const sun=(p,t)=>{const d=new Date(t*1000),day=(d-Date.UTC(d.getUTCFullYear(),0,1))/864e5,dec=-.4091*Math.cos(TAU*(day+10)/365.24),h=((t/86400)%1-.5)*TAU+p.lon*Math.PI/180,l=p.lat*Math.PI/180;return sin(l)*sin(dec)+Math.cos(l)*Math.cos(dec)*Math.cos(h)};
@@ -48,18 +52,22 @@ function scene(g,p,t){
     const w=.25*sin(t*2.2);g.lineCap='round';g.strokeStyle='#8c3355';g.lineWidth=.3;g.beginPath();g.moveTo(2.75,2.4);g.quadraticCurveTo(3.4,2.4,3.3+w,1.4);g.stroke();disc(3.3+w,1.25,.17,'#c98f6b');g.fillStyle='#a63d66';g.beginPath();g.ellipse(2,3.1,1.05,.95,0,0,TAU);g.fill();g.fillStyle='#b97f5d';g.fillRect(1.82,1.8,.36,.5);g.fillStyle='#35241d';g.beginPath();g.ellipse(2,1.4,.47,.58,0,0,TAU);g.fill()}
 }
 const low=document.createElement('canvas');
-function draw(c,p,t,old){const d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(w*.75);if(!w)return;if(c.width!==w){c.width=w;c.height=h}const g=c.getContext('2d');
+// Nobody knows what this is. Mostly noise, and perhaps a street with a horse and cart.
+function bounce(g,w,h){const n=32,m=24,a=w/n,k=performance.now();for(let y=0;y<m;y++)for(let x=0;x<n;x++){let v=10+Math.random()*46;
+  const cart=x>9&&x<17&&y>12&&y<17,horse=x>17&&x<23&&y>13&&y<16||x>21&&x<24&&y>10&&y<14,legs=y>=16&&y<19&&[11,15,18,22].includes(x),roof=y<11-Math.abs(x%11-5)*.6&&y>5;
+  if(cart||horse||legs)v+=26+14*sin(k/900);else if(roof)v+=12;if(y>19)v+=8;g.fillStyle=`rgb(${v*1.15},${v},${v*.75})`;g.fillRect(x*a,y*h/m,a+1,h/m+1)}}
+function draw(c,p,t,old){const d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(w*.75);if(!w)return;if(c.width!==w){c.width=w;c.height=h}const g=c.getContext('2d');if(p.kind==='star'){g.setTransform(1,0,0,1,0,0);bounce(g,w,h);return}
   if(!old){g.setTransform(w/4,0,0,w/4,0,0);scene(g,p,t);g.setTransform(1,0,0,1,0,0);return}
   const n=p.dots===1?24:Math.min(p.dots,w),q=low.getContext('2d',{willReadFrequently:true});low.width=n;low.height=Math.round(n*.75);q.setTransform(n/4,0,0,n/4,0,0);scene(q,p,t);
   g.imageSmoothingEnabled=p.dots>100;
   if(p.dots===1){const a=q.getImageData(0,0,n,low.height).data;let r=0,b=0,e=0,k=a.length/4;for(let i=0;i<a.length;i+=4){r+=a[i];e+=a[i+1];b+=a[i+2]}g.fillStyle='#050508';g.fillRect(0,0,w,h);g.fillStyle=`rgb(${r/k},${e/k},${b/k})`;g.beginPath();g.arc(w/2,h/2,h*.3,0,TAU);g.fill()}
   else g.drawImage(low,0,0,w,h)}
-$('wall').innerHTML=P.map((p,i)=>`<button data-i="${i}"><canvas></canvas><span>${p.name}</span></button>`).join('');
+$('wall').innerHTML=P.map((p,i)=>`<button data-i="${i}"><canvas></canvas><span><b>${p.code}</b> <i></i><br>${p.name}</span></button>`).join('');
 const tiles=[...document.querySelectorAll('#wall canvas')],ago=s=>s<90?s.toFixed(1)+' seconds':s<5400?Math.round(s/60)+' minutes':(s/H).toFixed(1)+' hours';
 const clock=(p,t)=>{const h=((t/H+p.lon/15)%24+24)%24;return String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor(h%1*60)).padStart(2,'0')};
-function label(){const p=P[pick],b=lapse(p),t=Date.now()/1000-(past?b:0);$('name').textContent=p.name;$('o-back').textContent=ago(b);$('back').disabled=!past;
+function label(){const p=P[pick],b=lapse(p),t=Date.now()/1000-(past?b:0);$('name').textContent=`${p.code} ${tag(p)}`;document.querySelectorAll('#wall i').forEach((x,i)=>x.textContent=tag(P[i]));$('o-back').textContent=ago(b);$('back').disabled=!past||p.kind==='star';
   $('now').setAttribute('aria-pressed',!past);$('then').setAttribute('aria-pressed',past);
-  $('info').textContent=past?`${ago(b)} ago, about ${clock(p,t)} by the Sun there. Seen in the light itself, by ${p.dots===325?'the Great Box: 325 dots across, up to an hour back':p.dots===1?'a spot station: one dot, up to a day back':'a picture station: 32 dots across, up to a day back'}.`:`Now, about ${clock(p,t)} by the Sun there. Seen by camera, as sharp as you like.`;
+  $('info').textContent=p.kind==='star'?'Possibly a street, possibly 1890. If it is ours, this light turned round 68 light-years away. The committee is divided on whether it is evidence.':p.name+'. '+(past?`${ago(b)} ago, about ${clock(p,t)} by the Sun there. Seen in the light itself, by ${p.dots===325?'the Great Box: 325 dots across, up to an hour back':p.dots===1?'a spot station: one dot, up to a day back':'a picture station: 32 dots across, up to a day back'}.`:`Now, about ${clock(p,t)} by the Sun there. Seen by camera, as sharp as you like.`);
   document.querySelectorAll('#wall button').forEach((x,i)=>x.setAttribute('aria-pressed',i===pick))}
 const go=i=>{pick=(i+P.length)%P.length;label()};
 $('wall').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
