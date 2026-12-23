@@ -197,3 +197,7 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 ### Lay out the chapters
 
 > lay out chapters next and building around the sun can be a future chapter presuming it is necessary and possible
+
+### Room below, and infinite stories
+
+> draft Room below next with the two endings, or various endings, make it open ended and infinitely scalable, IE : can be given infinite stories

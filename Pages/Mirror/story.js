@@ -1,5 +1,5 @@
-// The story: books, chapters, and the shelf that remembers them. A chapter with stops can be played; one without is
-// planned. On the map a stop is a map's number, how long to stay, and the words. In the tunnel (page "walk") it is a
+// The story: books, chapters, and the shelf that remembers them. A chapter with stops can be played, and so can
+// one with a tale, which branches (tale.js, tales.js). One with neither is planned. On the map a stop is a map's number, how long to stay, and the words. In the tunnel (page "walk") it is a
 // place to stand ("at", "look", "up"), and what to do there: roll the mirrors ("pull"), open the "door", splice the
 // loops ("joined"), "wave", how many "laps" the light goes, and how long "ago" the goggles show.
 // The map, the tunnel, Sieve or a printed book can all use the same list. Never reuse an id: readers' places hang on it.
@@ -50,7 +50,7 @@
     ]},
     {"id":"two","title":"Book two: No Ground Left","years":"2330 to 2502","about":"The loop comes past everybody's house. It ends as people leave, and the Earth sends out a signal.","chapters":[
       {"id":"everyones-loop","title":"Everyone's loop","who":"A mayor","year":2350,"map":"2509","about":"Every town that built a loop of its own is asked to join it to the big one. One mayor says no. The Mirror goes round."},
-      {"id":"room-below","title":"Room below","who":"A family who can't agree","year":2400,"map":"12744722","about":"The vote: a little of the digging for OLAP, and everybody can stay, or all of it for the Mirror. The first chapter with two endings. The slider on the map is the vote."},
+      {"id":"room-below","title":"Room below","who":"A family who can't agree, and everyone who comes after them","year":2400,"map":"12744722","about":"A draft by Claude, and the first story that branches. One vote each, and you cast the last one: how much of the digging goes to the Mirror, and how much to room for people. Then somebody has to live in it. It has 49 endings, and none of them is the end.","tale":(root.TALES || []).find(t => t.id === "room-below")},
       {"id":"the-last-gap","title":"The last gap","who":"The crew that closes it","year":2412,"map":"2989","about":"The last piece of open ground on Earth is a football pitch. They play one more match on it."},
       {"id":"the-last-lift","title":"The last lift","who":"A lift operator","year":2501,"map":"3678","about":"Up and down for a lifetime, taking people away. On the last trip there are empty seats, and a list of the people who never came for them."},
       {"id":"the-signal","title":"The signal","who":"Everyone who left","year":2502,"map":"3686","about":"The loop opens, and everything it holds plays out into space. From far away, people watch their own lives leave the Earth, and wonder who else is watching."}
@@ -65,21 +65,45 @@
       {"id":"somebody-elses-light","title":"Somebody else's light","who":"Whoever is out there","year":3200,"map":"7574","about":"An answer to the signal. It is a picture: the back of someone's head."}
     ]}
   ] };
-  STORY.all = STORY.books.flatMap(b => b.chapters); STORY.chapters = STORY.all.filter(c => c.stops);
+  // Stories somebody added in this browser. Each is checked before it is let in.
+  const ADDED = "mirror-tales-v1", good = t => root.TALE && !root.TALE.wrong(t), stored = () => { try { const l = JSON.parse(localStorage.getItem(ADDED)); return Array.isArray(l) ? l.filter(good) : []; } catch { return []; } };
+  const listed = () => {
+    STORY.books = STORY.books.filter(b => b.id !== "added"); const own = STORY.books.flatMap(b => b.chapters), l = stored().filter(t => !own.some(c => c.id === t.id));
+    if (l.length) STORY.books.push({ id: "added", title: "Added stories", years: "kept in this browser", about: "Stories opened from a file.", chapters: l.map(t => ({ id: t.id, title: t.title, who: t.who, about: t.about, year: t.year || 2026, added: true, tale: t })) });
+    STORY.all = STORY.books.flatMap(b => b.chapters); STORY.chapters = STORY.all.filter(c => c.stops || c.tale);
+  };
+  // Add a story from its text, or take one away. Returns what is wrong, or null.
+  STORY.add = text => {
+    if (text.length > 1e6) return "That file is too big."; let t; try { t = JSON.parse(text); } catch { return "That isn't a story file: it could not be read as JSON."; }
+    const w = root.TALE.wrong(t); if (w) return w; if (STORY.all.some(c => c.id === t.id && !c.added)) return `There is already a story here with the id "${t.id}". Give yours another.`;
+    try { localStorage.setItem(ADDED, JSON.stringify([...stored().filter(x => x.id !== t.id), t])); } catch { return "This browser would not keep it."; } listed(); return null;
+  };
+  STORY.remove = id => { try { localStorage.setItem(ADDED, JSON.stringify(stored().filter(x => x.id !== id))); } catch {} listed(); };
+  listed();
   STORY.page = c => c.page === "walk" ? "walk.html" : "map.html";
-  STORY.link = c => STORY.page(c) + "#play-" + c.id; STORY.asked = h => STORY.chapters.find(c => "#play-" + c.id === h) || null;
+  // A link plays a chapter; for a branching one it can carry the address of one telling: edition-number-way.
+  STORY.link = (c, a) => STORY.page(c) + "#play-" + c.id + (a ? `@${a.edition}-${a.number}-${a.path}` : "");
+  STORY.asked = h => STORY.chapters.find(c => "#play-" + c.id === h.split("@")[0]) || null;
+  STORY.address = h => { const m = /@(\d{1,6})-(\d{1,60})-([0-9a-z]*)$/.exec(h); return m ? { edition: +m[1], number: m[2], path: m[3] } : null; };
+  const real = (c, a) => a && typeof a.path === "string" && a.path.length < 1e5 && Number.isInteger(a.edition) && /^\d{1,60}$/.test(a.number) && root.TALE?.at(c.tale, a) ? { edition: a.edition, number: String(a.number), path: a.path } : null;
   // The shelf: which chapters are finished, and where each one was left. `keep` is called with plain data to save.
   function shelf(saved, keep = () => {}) {
-    const has = id => STORY.chapters.find(c => c.id === id), at = {}, done = {}; let last = null;
-    for (const c of STORY.chapters) { const n = saved?.at?.[c.id]; if (Number.isInteger(n) && n >= 0 && n < c.stops.length) at[c.id] = n; if (saved?.done?.[c.id]) done[c.id] = String(saved.done[c.id]); }
+    const has = id => STORY.chapters.find(c => c.id === id), at = {}, done = {}, ends = {}; let last = null;
+    for (const c of STORY.chapters) {
+      const n = saved?.at?.[c.id]; if (c.tale) { const a = real(c, n); if (a) at[c.id] = a; ends[c.id] = {}; const all = root.TALE.endings(c.tale); for (const [k, e] of Object.entries(saved?.ends?.[c.id] || {})) { const a = real(c, e); if (a && all.includes(k)) ends[c.id][k] = { ...a, when: String(e.when || "") }; } }
+      else if (Number.isInteger(n) && n >= 0 && n < c.stops.length) at[c.id] = n; if (saved?.done?.[c.id]) done[c.id] = String(saved.done[c.id]);
+    }
     if (has(saved?.last)) last = saved.last;
-    const S = { at, done, get last() { return last; }, data: () => ({ at: { ...at }, done: { ...done }, last }) }, save = () => keep(S.data());
+    const S = { at, done, ends, get last() { return last; }, data: () => JSON.parse(JSON.stringify({ at, done, ends, last })) }, save = () => keep(S.data());
     S.reach = (id, stop) => { at[id] = stop; last = id; save(); };                       // the reader is at this stop now
     S.finish = (id, when = "") => { delete at[id]; done[id] = done[id] || when || "yes"; last = id; save(); };
-    S.where = id => id in at ? at[id] : null;                                            // the stop it was left at, or null
+    S.found = (id, end, a, when = "") => { (ends[id] ||= {})[end] ||= { ...a, when }; S.finish(id, when); };    // an ending, and the way to it
+    S.where = id => id in at ? at[id] : null;                                            // where it was left, or null
+    S.from = c => id_(c) ?? (c.tale ? { edition: c.tale.edition, number: "0", path: "" } : 0); const id_ = c => S.where(c.id);
     // What to play next: the chapter left on pause, or the first not finished, or null when all are. `page` keeps to one page.
-    S.next = page => { const ok = c => !page || STORY.page(c) === page, p = last && last in at && ok(has(last)) ? last : Object.keys(at).find(i => ok(has(i))); return p || STORY.chapters.find(c => ok(c) && !done[c.id])?.id || null; };
-    S.says = c => { const w = S.where(c.id); return w !== null ? `Paused at stop ${w + 1} of ${c.stops.length}` + (done[c.id] ? ", finished before" : "") : done[c.id] ? "Finished" : "Not started"; };
+    S.next = page => { const ok = c => !page || STORY.page(c) === page, p = last && last in at && ok(has(last)) ? last : Object.keys(at).find(i => has(i) && ok(has(i))); return p || STORY.chapters.find(c => ok(c) && !done[c.id])?.id || null; };
+    S.place = c => { const w = S.where(c.id); return c.tale ? `step ${(w?.path.length || 0) + 1}` : `stop ${(w || 0) + 1}`; };
+    S.says = c => (S.where(c.id) !== null ? `Paused at ${S.place(c)}` + (c.tale ? "" : ` of ${c.stops.length}`) + (done[c.id] && !c.tale ? ", finished before" : "") : c.tale && done[c.id] ? "" : done[c.id] ? "Finished" : "Not started") + (c.tale && done[c.id] ? `${S.where(c.id) !== null ? ", " : ""}${Object.keys(ends[c.id]).length} of ${root.TALE.endings(c.tale).length} endings found` : "");
     return S;
   }
   // The same, kept in this browser. Nothing is sent anywhere.

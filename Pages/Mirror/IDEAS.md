@@ -45,6 +45,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 32. [Chapters: a story you can walk off](#32-chapters-a-story-you-can-walk-off)
 33. [The three books, laid out](#33-the-three-books-laid-out)
 34. [Is building around the Sun necessary, and possible?](#34-is-building-around-the-sun-necessary-and-possible)
+35. [Room below, and stories without end](#35-room-below-and-stories-without-end)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1172,7 +1173,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2320 | The deep end | a fishing crew | planned |
 | | **Book two: No Ground Left** | | |
 | 2350 | Everyone's loop | a mayor who says no | planned |
-| 2400 | Room below | a family who can't agree | planned; two endings |
+| 2400 | Room below | a family who can't agree, and all who follow | **draft, plays on the map; branches, 49 endings** |
 | 2412 | The last gap | the crew that closes it | planned |
 | 2501 | The last lift | a lift operator | planned |
 | 2502 | The signal | everyone who left | planned |
@@ -1232,3 +1233,74 @@ swarm of separate panels, each in its own orbit, because a solid shell round the
 **The odds:** nothing in physics forbids it, and small steps, a few panels sending power down, may come this century. The
 whole of it is as unlikely as eating the planet, and no more so. So it stays in the book as a future chapter, and only
 matters if the Mirror wants the quick ending.
+
+---
+
+## 35. Room below, and stories without end
+
+*(Edward, 23 December 2026: "make it open ended and infinitely scalable, IE : can be given infinite stories".)*
+**[Play it](map.html#play-room-below)**, or find it on the [Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+A leaflet comes with the pizza menus, in 2031. One vote each: how much of the digging goes to the Mirror, and how much
+to room for people below? The whole world is level, and your street is last. You choose. Then the story moves to the
+people who have to live in it, nearly four hundred years later.
+
+**The five votes really are different worlds.** The map changes to the one you voted for, and its sums decide what
+happens:
+
+| Your vote | What the map says | What the family finds |
+|---|---|---|
+| All for the Mirror | The ground is full in 2412 | Lifts, and a seat each |
+| One part in 200 for people | Too little: room for about 35 in every hundred ✓ | An envelope |
+| One part in 50 | Enough, with a few years to spare ✓ | A blue door, number 4,011 |
+| Half each | Room for everyone long before 2400 ✓ | A Mirror that has to stop one day |
+| None for the Mirror | No Mirror | Eleven bathroom mirrors in a corridor |
+
+There are 49 endings ✓. **None of them is the end:** after each one the story can go on, years later, with the child from
+the last part telling it. Where they live, and what year it is, decides what can happen to them. Somebody can go up,
+come back, stay behind, or let the Mirror rebuild them, and tell it for ever after.
+
+### How it can hold infinite stories
+
+1. **One story, endless tellings.** The number picks the family: 106,542,032,486,400 ✓ of them. The way you take is a list
+   of digits, and it can always be made longer: it was still going after 1,500 steps ✓. So every telling has an address
+   (`mirror-tale-v1`: edition, number, way), the same address always gives the same words ✓, and any of them can be
+   shared as a link. That makes the story a state space in Sieve's sense.
+2. **New moments.** Add one to `tales.js` marked `later`, and every telling from then on can meet it. The tale has an
+   *edition*, so an old address keeps its old words.
+3. **New stories.** A tale is one plain file. The Story page saves *Room below* as a starting point, and opens any file
+   made the same way, by a person or an AI. It is checked before it is let in, treated as words and never as code, and
+   kept in that browser only.
+
+**What is not infinite, honestly:** the words. There are 18 moments for the later generations so far, so after a few
+generations in one place they come round again, with different people in them. More moments fix that, and each one
+written by hand is worth more than a million made by shuffling names.
+
+### If nobody answers
+
+At a choice the story waits. After most of a minute with no answer, it decides for itself. When the map is playing to
+an empty room, as a main menu would, it chooses straight away. So the same chapter is a book, a game and a menu.
+
+### How a tale is made
+
+```json
+{ "format": "mirror-tale-v1", "id": "my-story", "edition": 1, "title": "…", "who": "…", "about": "…", "year": 2031,
+  "slots": { "kid": ["Wren", "Ada"], "place": ["in Leeds", "in Osaka"] },
+  "start": "first",
+  "knots": {
+    "first":  { "say": "{kid} looked up.", "choose": [
+                { "say": "Wave", "then": "Somebody waved back.", "end": "Somebody waved" },
+                { "say": "Go in", "set": { "where": "below" }, "to": "inside" } ] },
+    "inside": { "say": "It was warm.", "end": "It was warm" },
+    "l-one":  { "later": true, "when": { "where": ["below"] }, "say": "Years went by, {place}.", "end": "Years went by" },
+    "l-any":  { "later": true, "say": "It was {year}. {kid} was born.", "end": "Born" } } }
+```
+
+`say` is the words, `choose` the ways on, `to` the next moment, `then` a result straight away, and `end` an ending's
+name. `set` can change the Mirror's `share` (0 to 1,000), the `year`, and `where` people are. `when` limits a later moment
+to a place, to years (`from`, `to`), or to worlds with a Mirror or without. `{year}`, `{light}` (how much light the loop
+holds) and `{homes}` (room below, in every hundred) are worked out from the map.
+
+**Next:** the other planned chapters can be written as tales too, so that a family from one can walk into another.
