@@ -193,3 +193,7 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 > that way we can plan the book or story or game around chapters, when you finish a chapter it can get catalogued for potential achievements or whatever in the future, plus a chapter viewer, plus future chapters, a system for all of this, it would walk you through the chapter of the book explaining someones life living through the planet going through these changes, maybe even some people stay behind, who knows, or you become a robot, or both, or infinite stories really as stories are state spaces.
 >
 > and you can just walk off of the trail or story and the chapter gets left on pause, you can resume from where you were or just wander off.
+
+### Lay out the chapters
+
+> lay out chapters next and building around the sun can be a future chapter presuming it is necessary and possible

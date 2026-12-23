@@ -56,6 +56,15 @@
     // Walls are solid now, even if the goggles show a moment when a door stood open.
     W.free = (t, x, z) => Object.entries(ROOMS).some(([k, r]) => inside(r, x, z) && (k !== "jointdoor" || W.doors.some(e => e <= t)));
     W.step = (t, p, dx, dz) => { const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .05)); for (let i = 0; i < n; i++) { if (W.free(t, p.x + dx / n, p.z)) p.x += dx / n; if (W.free(t, p.x, p.z + dz / n)) p.z += dz / n; } return p; };
+    // A way from here to there that keeps off the walls, as a short list of corners; null if a door is shut.
+    W.route = (t, p, to) => {
+      const G = .25, w = 60, h = 244, id = (x, z) => Math.round((z + 41) / G) * w + Math.round(x / G), X = i => i % w * G, Z = i => Math.floor(i / w) * G - 41, clear = (ax, az, bx, bz) => { const n = Math.ceil(Math.hypot(bx - ax, bz - az) / .05); for (let i = 0; i <= n; i++) if (!W.free(t, ax + (bx - ax) * i / (n || 1), az + (bz - az) * i / (n || 1))) return false; return true; };
+      if (clear(p.x, p.z, ...to)) return [to];
+      const from = new Map(), q = [], pick = (x, z) => { let b = -1, d = 1.2; for (let i = 0; i < w * h; i++) { const e = Math.hypot(X(i) - x, Z(i) - z); if (e < d && W.free(t, X(i), Z(i)) && clear(x, z, X(i), Z(i))) { d = e; b = i; } } return b; }, a = pick(p.x, p.z), b = pick(...to); if (a < 0 || b < 0) return null;
+      q.push(a); from.set(a, -1); for (let k = 0; k < q.length && !from.has(b); k++) for (const s of [1, -1, w, -w]) { const c = q[k] + s; if (c >= 0 && c < w * h && !from.has(c) && W.free(t, X(c), Z(c)) && clear(X(q[k]), Z(q[k]), X(c), Z(c))) { from.set(c, q[k]); q.push(c); } }
+      if (!from.has(b)) return null; const l = [to]; for (let c = b; c >= 0; c = from.get(c)) l.unshift([X(c), Z(c)]);
+      const out = []; let at = [p.x, p.z]; for (let i = 0; i < l.length;) { let k = i; for (let j = l.length - 1; j > i; j--) if (clear(...at, ...l[j])) { k = j; break; } out.push(l[k]); at = l[k]; i = k + 1; } return out;
+    };
     W.inBox = p => inside([10.5, 14.1, 3.3, 10.6], p.x, p.z);
     // Jobs, ticked off as they are done. `then` is the moment the goggles show.
     const facing = (p, x, z) => { const a = Math.atan2(x - p.x, z - p.z) - p.yaw; return Math.cos(a) > .8; };

@@ -43,6 +43,8 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 30. [Book three: from one point, out into space](#30-book-three-from-one-point-out-into-space)
 31. [The real Earth](#31-the-real-earth)
 32. [Chapters: a story you can walk off](#32-chapters-a-story-you-can-walk-off)
+33. [The three books, laid out](#33-the-three-books-laid-out)
+34. [Is building around the Sun necessary, and possible?](#34-is-building-around-the-sun-necessary-and-possible)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -730,7 +732,8 @@ ours.** Who put it there, and what have they been watching?
 
 ## 21. The trilogy
 
-*(Edward: "a trilogy essentially." The titles and outlines are suggestions. Section 26 has his ending for book two.)*
+*(Edward: "a trilogy essentially." The titles and outlines are suggestions. Section 26 has his ending for book two, and
+section 33 lays out the chapters.)*
 
 **One: The First Second** *(the near future)*. Four mirrors in a room, then four in the sky. A world agrees to do
 one ridiculous thing together. One dot of yesterday. Ends with the first Turn, and the first second put away in its
@@ -981,7 +984,7 @@ small game of the games dimension. The web page stays the main way in. **Nothing
 - **It fills the menu too.** Leave the main menu alone and it picks a part of the book at random and plays it. Move the
   mouse or press a key, and it stops and fades back to the menu.
 
-*(Section 32 has since replaced `tour.js` with chapters, in `story.js`.)*
+*(Chapters are now in `story.js`, section 32. `tour.js` is kept, and plays as the chapter "The first tour".)*
 
 **Begun:** a tour is a plain list (`tour.js`, `mirror-tour-v1`). Each stop is a map's number, how long to stay, and the
 words. The map's *Walk me through it* plays one of eight stops, with subtitles and the browser's voice if wanted, and
@@ -1137,3 +1140,95 @@ every book is in Sieve. Almost none would be worth reading. Choosing the good on
 
 **Next:** stops inside the walkable link, so a chapter can lead you through a door and not only round a globe; branches,
 where walking off in the right place finds another chapter; and achievements for places as well as chapters.
+
+---
+
+## 33. The three books, laid out
+
+*(Edward, 23 December 2026: "lay out chapters next".)* The **[Story page](story.html)** is the chapter viewer: every
+chapter with its year, whose story it is, an outline, its state, its words, and the place on the map where it happens.
+The titles and outlines are Claude's, for Edward to keep, change or throw away. Years come from the map ✓.
+
+**What holds it together**
+
+- **Each book asks one question.** One: *why would anyone build it?* Two: *what do we give up for it?* Three: *what does
+  it do when nobody is telling it?*
+- **Each chapter is one person's life** as the planet changes round them, and most of them never meet.
+- **One of them stays behind,** and turns up in all three: first as a child looking in, then as the minder of an eye,
+  then as part of the Mirror.
+- **Three things keep coming back:** a stranger's back, the first second, and the empty seat.
+
+| Year | Chapter | Whose | State |
+|---|---|---|---|
+| | **Across all three** | | |
+| 2026 | The long building | the Earth | plays on the map |
+| 2440 | The one who stayed | a child, an eye-minder, part of the Mirror | draft, plays on the map |
+| 2026 | The first tour | the Earth, as first designed | plays on the map |
+| | **Book one: The First Second** | | |
+| 2027 | The easiest ground | a geologist | planned |
+| 2062 | Behind you | a new worker below | **draft, plays in the tunnel** |
+| 2075 | The second they kept | the keeper of a very small loop | planned |
+| 2140 | Who may look | two sisters | planned |
+| 2320 | The deep end | a fishing crew | planned |
+| | **Book two: No Ground Left** | | |
+| 2350 | Everyone's loop | a mayor who says no | planned |
+| 2400 | Room below | a family who can't agree | planned; two endings |
+| 2412 | The last gap | the crew that closes it | planned |
+| 2501 | The last lift | a lift operator | planned |
+| 2502 | The signal | everyone who left | planned |
+| | **Book three: The Long Loop** | | |
+| 2552 | Standing up | the Mirror, learning | planned |
+| 2631 | Black at noon | the one who stayed, and a robot who used to be someone | planned |
+| 2662 | Around the Sun | the builders who went ahead | **future** |
+| 2706 | Nothing falls off the end | the Mirror | planned |
+| 2882 | Past the elevators | visitors | planned |
+| 2994 | All of it | the one who stayed | planned |
+| 3200 | Somebody else's light | whoever is out there | planned |
+
+**A chapter in the tunnel.** *Behind you* walks you through the [walkable link](walk.html): it follows the light, changes
+the mirrors, looks at its own back, puts the goggles on, joins two loops, and finds somebody else's back in the window.
+Touch anything and you are walking by yourself. When you go back to it, it finds its way to the next stop from
+wherever you are, and puts the doors and the loops as the story needs them. It is set in 2062 ✓, the year the loop is as
+long as the Earth is round. All of that length is folded up under one small piece of Canada.
+
+**A stop in the tunnel** is a place to stand, which way to look, what to do there, how many laps the light goes, and how
+long ago the goggles show. So a chapter can now move between the globe and the tunnel's page; one chapter that uses both
+is the next step.
+
+**Every version is kept.** The first tour and the first kind of map (`mirror-map-v1`) still play and still open, beside
+the new ones.
+
+## 34. Is building around the Sun necessary, and possible?
+
+*(Edward: a future chapter, "presuming it is necessary and possible".)*
+
+**Necessary? Only if the Mirror is in a hurry.** Lifting the whole Earth into the stack takes 2.15 × 10³² joules ✓.
+
+| Where the power comes from | Enough? |
+|---|---|
+| Sunlight that falls on the Mirror | Yes, in about 230,000 years ✓ |
+| Fusing all the heavy hydrogen in the sea | No: about 8% ✓ of it |
+| Fusing all the ordinary hydrogen in the sea | Yes, 470 times over ✓. Only stars can do it so far |
+| Panels around the Sun | Yes, and in time for 2994 |
+
+From 2662 ✓ the dates on the map need more than all the sunlight on Earth. So without the Sun, or ordinary hydrogen, the
+map slows down after that, and the end is not 2994 but hundreds of thousands of years away. That is a good reason for a
+chapter: **why is it in a hurry?** Perhaps because light already on its way out can only be caught if the loop grows
+fast enough.
+
+**Possible? Yes, by every law we know.** At its busiest the Mirror needs 0.035% ✓ of what the Sun gives out. Panels a
+fifth of the Earth's distance from the Sun, turning a fifth of the light into power, would have to cover about 19.5
+million million square kilometres ✓. At a kilogram a square metre, that is 0.006% ✓ of the planet Mercury. They would be a
+swarm of separate panels, each in its own orbit, because a solid shell round the Sun would not stay in place.
+
+**What stands in the way**
+
+- **Building it.** It has to copy itself, as the Mirror does, for a century or two before 2662. Nobody has built a
+  machine that does.
+- **Sending the power** across space, and catching it.
+- **Heat.** If even a tenth of that power is wasted in the Mirror, at the busiest time it glows at about 800°C ✓. It
+  would be a red light in the sky. Mirrors do not like that, so either it slows down or it wastes far less.
+
+**The odds:** nothing in physics forbids it, and small steps, a few panels sending power down, may come this century. The
+whole of it is as unlikely as eating the planet, and no more so. So it stays in the book as a future chapter, and only
+matters if the Mirror wants the quick ending.

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potentia // The Mirror: The Story</title><style>
+:root{color-scheme:dark;--bg:#0a0a0f;--line:#2f2f42;--ink:#e8e5e0;--soft:#b5b1aa;--blue:#6db4f2;--gold:#f2c14e;--green:#8ee6b0}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Courier New',Courier,monospace;padding:22px max(4vw,16px)}
+main{max-width:900px;margin:auto}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:0 0 10px}h2{font-size:24px;line-height:1.2;margin:44px 0 4px}h3{font-size:18px;margin:0}p{margin:0 0 12px;max-width:75ch}small{color:var(--soft);font-size:14px;display:block}a{color:var(--blue)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--gold);color:var(--gold);text-decoration:none}.go:hover{background:#1a1a26}#next{background:var(--gold);color:#0a0a0f;font-weight:bold}
+article{display:grid;grid-template-columns:5.5ch minmax(0,1fr);gap:0 16px;border-top:1px solid var(--line);padding:16px 0}article>b{color:var(--gold);font-size:18px;line-height:1.5}article.later>b,article.later h3{color:var(--soft)}
+.who{color:var(--soft);font-size:14px;margin:0 0 6px}.state{color:var(--green);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}summary{cursor:pointer;color:var(--blue);min-height:44px;display:flex;align-items:center}ol{margin:0;padding-left:3ch}li{margin:0 0 8px}
+@media(max-width:560px){article{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div style="margin:-22px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="map.html" style="padding:8px 0;">Map</a><a href="story.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Story</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="link.html" style="padding:8px 0;">One link</a><a href="walk.html" style="padding:8px 0;">Walk it</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
+</div><main>
+<h1>The story</h1>
+<p>Three books, and a few chapters that run through all of them. A finished chapter plays by itself. Touch anything and you have walked off into the world; the chapter waits where you left it.</p>
+<div class="row"><a class="go" id="next" href="map.html">Watch the story</a><span id="sum" class="state" role="status"></span></div>
+<div id="books"></div>
+<small style="margin-top:30px">The titles, outlines and drafts are by Claude, from Edward's ideas, for Edward to keep, change or throw away. The years come from the map, if the digging doubles every 20 years. Your place is kept in this browser and sent nowhere.</small>
+</main><script src="tour.js"></script><script src="story.js"></script><script>
+{
+const $=i=>document.getElementById(i),ST=window.STORY,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function draw(){const S=window.SHELF.here(),n=S.next(),c=ST.chapters.find(c=>c.id===n)||ST.chapters[0],w=S.where(c.id);$('next').href=ST.link(c);$('next').textContent=n===null?'Watch it again':w!==null?`Carry on: ${c.title}, stop ${w+1}`:`Watch: ${c.title}`;
+  $('sum').textContent=`${ST.chapters.filter(c=>S.done[c.id]).length} of ${ST.chapters.length} finished. ${ST.all.length-ST.chapters.length} still to be written.`;
+  const open=new Set([...document.querySelectorAll('details[open]')].map(d=>d.dataset.id));
+  $('books').innerHTML=ST.books.map(b=>`<section><h2>${esc(b.title)}</h2><small>${esc(b.years)}</small><p style="margin-top:8px">${esc(b.about)}</p>${b.chapters.map(c=>{const see=`<a href="map.html#v2-${c.map}">See ${c.year} on the map</a>`;return `<article id="${c.id}" class="${c.stops?'':'later'}"><b>${c.year}</b><div><h3>${esc(c.title)}</h3><p class="who">${esc(c.who)}</p><p>${esc(c.about)}</p><div class="row">${c.stops?`<a class="go" href="${ST.link(c)}">${S.where(c.id)!==null?'Carry on':S.done[c.id]?'Play again':'Play'}</a><span class="state">${S.says(c)}${S.done[c.id]&&/^\d{4}-/.test(S.done[c.id])?', '+S.done[c.id]:''}</span>`:`<span class="who" style="margin:0">${c.future?'Future chapter':'Planned'}</span>`}${see}</div>${c.stops?`<details data-id="${c.id}"${open.has(c.id)?' open':''}><summary>Read the words</summary><ol>${c.stops.map(s=>`<li>${esc(s.say)}</li>`).join('')}</ol></details>`:''}</div></article>`}).join('')}</section>`).join('')}
+draw();addEventListener('pageshow',draw);addEventListener('storage',draw);if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script></body></html>

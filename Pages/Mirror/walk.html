@@ -11,14 +11,15 @@ button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);
 #act{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--gold);border-color:var(--gold);color:#0a0a0f;font-weight:bold;max-width:60%}#lock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;background:#14141d;padding:8px;border:1px solid var(--gold)}
 #lock input{width:7ch;font:20px 'Courier New',monospace;background:#0a0a0f;color:var(--ink);border:1px solid #66667a;padding:6px;text-align:center}
 #pad{position:absolute;left:14px;bottom:14px;width:112px;height:112px;border:2px solid #e8e5e088;border-radius:50%;touch-action:none;background:#0a0a0f55}#pad i{position:absolute;left:36px;top:36px;width:36px;height:36px;border-radius:50%;background:#e8e5e0aa}@media(hover:hover) and (pointer:fine){#pad{display:none}}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px 40px}ul{list-style:none;padding:0;margin:0}li{padding:7px 0;border-top:1px solid var(--line)}li.ok{color:var(--gold)}h2{font-size:20px;margin:0 0 8px}
+#stage.told #act,#stage.told #lock,#stage.told #pad{display:none}#sub{position:absolute;left:4%;right:4%;bottom:12px;margin:0 auto;padding:10px 14px;background:#0a0a0fe6;border:1px solid var(--line);text-align:center;max-width:80ch}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px 40px}ul{list-style:none;padding:0;margin:0}li{padding:7px 0;border-top:1px solid var(--line)}li.ok{color:var(--gold)}h2{font-size:20px;margin:0 0 8px}
 @media(max-width:760px){#act{bottom:136px}#lock{bottom:136px}}
-</style></head><body><div style="margin:-22px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="map.html" style="padding:8px 0;">Map</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="link.html" style="padding:8px 0;">One link</a><a href="walk.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Walk it</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
+</style></head><body><div style="margin:-22px calc(-1*max(4vw,16px)) 20px"><nav aria-label="The Mirror" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(4vw,16px);border-bottom:1px solid #2f2f42;font-size:15px;background:#0a0a0f"><a href="index.html" style="padding:8px 0;">Design</a><a href="map.html" style="padding:8px 0;">Map</a><a href="story.html" style="padding:8px 0;">Story</a><a href="plan.html" style="padding:8px 0;">Worldwide plan</a><a href="link.html" style="padding:8px 0;">One link</a><a href="walk.html" style="padding:8px 0;color:#f2c14e" aria-current="page">Walk it</a><a href="control.html" style="padding:8px 0;">Control room</a><a href="longloop.html" style="padding:8px 0;">Long loop</a><a href="level1.html" style="padding:8px 0;">Play level 1</a></nav>
 </div><main>
 <h1>Walk the link</h1>
 <p>A place on <a href="map.html">the map</a>: one mirror chamber, a stretch of the tunnel and one Box, at full size. Put on the goggles, and walk about in any moment since the cameras were switched on.</p>
 <div id="stage"><canvas id="view" tabindex="0" role="application" aria-label="First-person view. W A S D to walk, arrow keys to turn, brackets to move in time."></canvas><div id="when"></div><p id="say" role="status"></p>
-<button id="act" hidden></button><form id="lock" hidden><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Door number"><button>Open</button></form><div id="pad" aria-hidden="true"><i></i></div></div>
+<button id="act" hidden></button><form id="lock" hidden><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Door number"><button>Open</button></form><div id="pad" aria-hidden="true"><i></i></div><p id="sub" role="status" hidden></p></div>
+<div class="row"><button id="tale" aria-pressed="false">Watch the story</button><button id="voice" aria-pressed="false">Read aloud</button><a href="story.html">All chapters</a><small id="mark" role="status"></small></div>
 <label for="time" style="margin-top:12px">Goggles show<output id="o-time"></output></label><input id="time" type="range" min="0" max="1000" value="1000" aria-label="Moment shown, from switch-on to now">
 <div class="row"><button id="now">Back to now</button><button id="hold" aria-pressed="false">Freeze the moment</button><button id="wave" aria-pressed="false">Raise right hand</button><button id="lamp">Leave a lantern</button></div>
 <div class="row" id="laps"><span>In the Box, light goes round</span></div>
@@ -27,7 +28,7 @@ button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);
 <p>You are always walking in the real place, now. The goggles only change <b>when</b> you see. So doors that are shut stay shut, and nothing can be left in the past.</p>
 <p>The goggles use cameras, so you can walk round your earlier self. The Box uses mirrors: old light itself, from one fixed spot.</p></div></div>
 <small style="margin-top:16px">The past is recorded for real: everything you do here is kept until you close the page. Drawn differently from life: the beam, which nobody could see from the side in a vacuum; its pulses, slowed millions of times; the mirror carriage, which should take an hour; and the picture in the Box, widened and made brighter. Its delay is the ring's true one, 0.13 seconds a lap, with mirrors that keep 99.999% of the light. The cameras hold nothing from before switch-on. For older light, see the <a href="https://github.com/Thor110/Potentia/blob/main/Pages/Mirror/IDEAS.md#20-before-switch-on-the-long-shots">long shots</a>.</small>
-</main><script src="mirror.js"></script><script src="link.js"></script><script src="walk.js"></script><script src="walk3d.js"></script><script>
+</main><script src="mirror.js"></script><script src="link.js"></script><script src="walk.js"></script><script src="walk3d.js"></script><script src="tour.js"></script><script src="story.js"></script><script>
 {
 const $=i=>document.getElementById(i),A=window.WALK,W=A.create(),V=window.WALK3D($('view'),W),me={x:2.2,z:-19,yaw:.08,pitch:.02,arm:0,far:0},keys={},pad=[0,0];
 let lag=0,held=null,laps=8,t0=performance.now(),now=0,last=0,said='',until=0,typed=false;
@@ -60,11 +61,29 @@ function hud(then){const near=W.near(me.x,me.z),s=near&&ACT[near]?ACT[near]():''
   if(!m&&now<14&&me.far<2)m='Walk towards the light at the end of the tunnel.';if($('say').textContent!==m)$('say').textContent=m;
   const D=W.check(now,then,me,laps);let n=0;for(const[k,j]of JOBS){if(D[k])n++;const l=$('j-'+k);if(D[k]&&!l.className){l.className='ok';l.textContent='● '+j;if(n)tell('Done: '+j.split(/[:.]/)[0]+'.',4)}}
   if(n===JOBS.length&&!typed){typed=true;tell('All six done. It was for science.',12)}}
+// The story walks you about, and lets go at the first touch of anything. The chapter waits where it was left.
+const ST=window.STORY,shelf=window.SHELF.here(),HERE='walk.html',still=matchMedia('(prefers-reduced-motion: reduce)').matches;let tale=null,stop=-1,way=null,since=-1,aloud=false,touched=performance.now(),mine=false;
+const speak=s=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();if(aloud&&s){const w=new SpeechSynthesisUtterance(s);w.lang='en-GB';w.rate=.95;speechSynthesis.speak(w)}};if(!window.speechSynthesis)$('voice').hidden=true;
+const show=()=>{const n=shelf.next(HERE),c=ST.chapters.find(c=>c.id===(stop>=0?tale.id:n));$('tale').setAttribute('aria-pressed',stop>=0);$('tale').textContent=stop>=0?'Walk off':n===null?'Watch it again':shelf.where(n)!==null?`Back to the story, stop ${shelf.where(n)+1}`:'Watch the story';$('mark').textContent=c?`${c.title}: ${stop>=0?`stop ${stop+1} of ${tale.stops.length}`:shelf.says(c).toLowerCase()}`:'Every chapter here is finished.';$('stage').classList.toggle('told',stop>=0);$('sub').hidden=stop<0};
+// What the chapter needs to be true at a stop, whatever you did while you were away.
+const need=(k,i)=>{let v;for(let j=0;j<=i;j++)if(k in tale.stops[j])v=tale.stops[j][k];return v};
+const visit=i=>{stop=i;const s=tale.stops[i];shelf.reach(tale.id,i);if(need('door',i))W.unlock(now,W.code);setLag(0);way=W.route(now,me,s.at);if(!way){me.x=s.at[0];me.z=s.at[1];way=[]}since=-1;$('sub').textContent=s.say;speak(s.say);show()};
+const arrive=s=>{since=now;if(!!need('joined',stop)!==W.joined(now))W.join(now);if(W.closed(now))W.call(now);if(s.pull)W.pull(now);laps=need('laps',stop)||8;press();if(!!s.wave!==!!me.arm)wave();if(s.ago)setLag(s.ago)};
+const leave=()=>{if(stop<0)return;stop=-1;if(me.arm)wave();speak('');show()};
+const tell2=id=>{tale=ST.chapters.find(c=>c.id===id);visit(shelf.where(id)||0)},begin=()=>{const l=ST.chapters.filter(c=>ST.page(c)===HERE);tell2(shelf.next(HERE)||l[Math.floor(Math.random()*l.length)].id)};
+$('tale').onclick=()=>{if(stop>=0)return leave();if(mine){mine=false;return}begin()};$('voice').onclick=()=>{aloud=!aloud;$('voice').setAttribute('aria-pressed',aloud);if(stop>=0)speak(aloud?tale.stops[stop].say:'')};
+for(const k of['pointerdown','keydown','pointermove','wheel'])addEventListener(k,e=>{touched=performance.now();if(k==='pointerdown')mine=false;if(stop<0||k==='pointermove'||k==='wheel'||e.target.id==='voice'||['Shift','Control','Alt','Meta','Tab'].includes(e.key))return;if(e.target.id==='tale'&&k==='pointerdown')mine=true;leave();if(e.target.id==='tale'&&k==='keydown')e.preventDefault()},{capture:true,passive:k!=='keydown'});
+const near=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+function lead(dt){const s=tale.stops[stop];if(way.length){let go=2*dt;while(way.length&&go>0){const [x,z]=way[0],dx=x-me.x,dz=z-me.z,d=Math.hypot(dx,dz),k=Math.min(d,go);if(d>1e-6){me.x+=dx/d*k;me.z+=dz/d*k;me.far+=k;if(d>.1)me.yaw+=near(me.yaw,Math.atan2(dx,dz))*Math.min(1,dt*4)}go-=k;if(d-k<1e-6)way.shift();else break}me.pitch*=Math.exp(-dt*3);return}
+  if(since<0)arrive(s);me.yaw+=near(me.yaw,s.look)*Math.min(1,dt*3);me.pitch+=((s.up||0)-me.pitch)*Math.min(1,dt*3);
+  if(now-since>s.stay&&!(aloud&&window.speechSynthesis?.speaking&&now-since<s.stay+15)){if(stop+1<tale.stops.length)visit(stop+1);else{shelf.finish(tale.id,window.SHELF.today());leave()}}}
+const asked=()=>{const c=ST.asked(location.hash);if(c&&ST.page(c)===HERE)tell2(c.id)};addEventListener('hashchange',asked);show();
 function frame(p){const dt=Math.min(.1,(p-last)/1000);last=p;now=(p-t0)/1000;if(held!==null)lag=now-held;
+  if(stop>=0)lead(dt);else if(!still&&!document.hidden&&p-touched>60000&&!/INPUT/.test(document.activeElement?.tagName)&&$('stage').getBoundingClientRect().bottom>200)begin();
   const f=(keys.w?1:0)-(keys.s?1:0)+(keys.arrowup?1:0)-(keys.arrowdown?1:0)+pad[1],r=(keys.d?1:0)-(keys.a?1:0)+pad[0],l=Math.max(1,Math.hypot(f,r)),go=3.2*dt/l,c=Math.cos(me.yaw),s=Math.sin(me.yaw);me.yaw-=((keys.arrowright?1:0)-(keys.arrowleft?1:0))*1.9*dt;
   if(f||r){const x=me.x,z=me.z;W.step(now,me,(s*f-c*r)*go,(c*f+s*r)*go);me.far+=Math.hypot(me.x-x,me.z-z)}
   W.record(now,me);const then=now-lag;hud(then);if(V)V.draw(me,now,then,laps,p/1000);requestAnimationFrame(frame)}
-window.walk={W,me,go:s=>setLag(s),laps:n=>{laps=n;press()},get now(){return now}};
-requestAnimationFrame(p=>{t0=last=p;requestAnimationFrame(frame)});
+window.walk={W,me,go:s=>setLag(s),laps:n=>{laps=n;press()},get now(){return now},get stop(){return stop},get way(){return way}};
+requestAnimationFrame(p=>{t0=last=p;asked();requestAnimationFrame(frame)});
 }
 </script></body></html>
