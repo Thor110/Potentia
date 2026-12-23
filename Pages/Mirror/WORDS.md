@@ -201,3 +201,11 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 ### Room below, and infinite stories
 
 > draft Room below next with the two endings, or various endings, make it open ended and infinitely scalable, IE : can be given infinite stories
+
+### Who may look, and walking in
+
+> repo updated, let me take a moment to play it then we can continue, what can I expect so far and what do you make of the idea as a whole
+
+> draft Who may look next, overall beautiful work, also make it so that you can click in to the walk about mode and press escape to get out of it.
+>
+> fun to watch and look at

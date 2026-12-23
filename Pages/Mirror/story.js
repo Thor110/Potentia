@@ -45,7 +45,7 @@
         {"at":[12.3,6.3],"look":0,"laps":8,"joined":1,"wave":1,"stay":9,"say":"I waved. It seemed rude not to. Somewhere a long way off, somebody in Blueton is looking at me from behind, and wondering who I am."}
       ]},
       {"id":"the-second-they-kept","title":"The second they kept","who":"The keeper of a very small loop","year":2075,"map":"379","about":"The first second of light ever caught is put in a loop of its own, so it can never be lost. Someone has to look after it. Nothing ever happens in it. That is the job."},
-      {"id":"who-may-look","title":"Who may look","who":"Two sisters","year":2140,"map":"883","about":"The control room opens, and anyone can look at any moment since switch-on. One sister wants to see their mother again. The other wants the cameras off."},
+      {"id":"who-may-look","title":"Who may look","who":"Two sisters, and everyone who asks after them","year":2140,"map":"883","about":"A draft by Claude, told in the tunnel. The cameras are opened to everyone. One sister wants to see their mother again, at work, on an ordinary morning. The other wants them switched off tonight. It branches, and it can always go on.","page":"walk","tale":(root.TALES || []).find(t => t.id === "who-may-look")},
       {"id":"the-deep-end","title":"The deep end","who":"A fishing crew","year":2320,"map":"2277","about":"The easy ground runs out, and the loop goes into the sea. A crew that has lost its fishing ground is hired to guard what took it."}
     ]},
     {"id":"two","title":"Book two: No Ground Left","years":"2330 to 2502","about":"The loop comes past everybody's house. It ends as people leave, and the Earth sends out a signal.","chapters":[
@@ -69,7 +69,7 @@
   const ADDED = "mirror-tales-v1", good = t => root.TALE && !root.TALE.wrong(t), stored = () => { try { const l = JSON.parse(localStorage.getItem(ADDED)); return Array.isArray(l) ? l.filter(good) : []; } catch { return []; } };
   const listed = () => {
     STORY.books = STORY.books.filter(b => b.id !== "added"); const own = STORY.books.flatMap(b => b.chapters), l = stored().filter(t => !own.some(c => c.id === t.id));
-    if (l.length) STORY.books.push({ id: "added", title: "Added stories", years: "kept in this browser", about: "Stories opened from a file.", chapters: l.map(t => ({ id: t.id, title: t.title, who: t.who, about: t.about, year: t.year || 2026, added: true, tale: t })) });
+    if (l.length) STORY.books.push({ id: "added", title: "Added stories", years: "kept in this browser", about: "Stories opened from a file.", chapters: l.map(t => ({ id: t.id, title: t.title, who: t.who, about: t.about, year: t.year || 2026, added: true, page: t.page, tale: t })) });
     STORY.all = STORY.books.flatMap(b => b.chapters); STORY.chapters = STORY.all.filter(c => c.stops || c.tale);
   };
   // Add a story from its text, or take one away. Returns what is wrong, or null.

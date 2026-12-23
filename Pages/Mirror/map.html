@@ -16,7 +16,7 @@ button{min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);
 <div class="two"><div style="position:relative"><canvas id="globe" role="img" aria-label="The Earth, with the Mirror and OLAP being built on it, and out into space, over time"></canvas><div id="sub" hidden><p id="line" role="status"></p><div id="ways"></div></div></div>
 <div><div id="year" role="status"></div><p id="era"></p><div class="facts" id="facts"></div></div></div>
 <label for="time" style="margin-top:8px">Time<output id="o-time"></output></label><input id="time" type="range" min="0" max="10000" value="0">
-<div class="row"><button id="play" aria-pressed="true">Play</button><button id="tour" aria-pressed="false">Watch the story</button><button id="voice" aria-pressed="false">Read aloud</button><button data-zoom="auto" aria-pressed="true">Best view</button><button data-zoom="near" aria-pressed="false">Close</button><button data-zoom="far" aria-pressed="false">From far away</button></div>
+<div class="row"><button id="play" aria-pressed="true">Play</button><button id="inside">Go inside</button><button id="tour" aria-pressed="false">Watch the story</button><button id="voice" aria-pressed="false">Read aloud</button><button data-zoom="auto" aria-pressed="true">Best view</button><button data-zoom="near" aria-pressed="false">Close</button><button data-zoom="far" aria-pressed="false">From far away</button></div>
 <div id="marks"></div>
 <h2>The story</h2>
 <p>Each chapter walks you through the map. Touch anything and you have walked off: the chapter waits where you left it. Leave the map alone for a minute and the story carries on by itself. <a href="story.html">All the books and chapters</a>, with those still to come.</p>
@@ -136,6 +136,7 @@ const leave=()=>{if(stop<0)return;stop=-1;$('sub').hidden=true;speak('');list()}
 const begin=()=>{const l=ST.chapters.filter(c=>ST.page(c)===HERE);tell2(shelf.next(HERE)||l[Math.floor(Math.random()*l.length)].id)};
 $('tour').onclick=()=>{if(stop>=0)return leave();if($('tour').dataset.left){delete $('tour').dataset.left;return}begin()};
 $('chapters').onclick=e=>{const b=e.target.closest('button');if(b){const c=chapter(b.dataset.chapter);if(ST.page(c)!==HERE){location.href=ST.link(c);return}tell2(c.id);$('globe').scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}};
+$('inside').onclick=()=>location.href='walk.html#in';
 $('voice').onclick=()=>{aloud=!aloud;$('voice').setAttribute('aria-pressed',aloud);if(stop>=0)speak(aloud?cur.say:'')};if(!window.speechSynthesis)$('voice').hidden=true;
 for(const k of['pointerdown','keydown','pointermove','wheel'])addEventListener(k,e=>{touched=performance.now();if(stop>=0&&k==='keydown'&&/^[1-9]$/.test(e.key)&&addr){const b=$('ways').children[e.key-1];if(b){e.preventDefault();b.click()}return}if(stop<0||k==='pointermove'||k==='wheel'||e.target.id==='voice'||e.target.closest?.('#chapters,#ways')||['Shift','Control','Alt','Meta','Tab'].includes(e.key))return;if(e.target.id==='tour'&&k==='pointerdown')e.target.dataset.left=1;leave();if(e.target.id==='tour'&&k==='keydown')e.preventDefault()},{capture:true,passive:k!=='keydown'});
 // Tap the Earth to ask about a place.

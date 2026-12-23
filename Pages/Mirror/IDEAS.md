@@ -46,6 +46,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 33. [The three books, laid out](#33-the-three-books-laid-out)
 34. [Is building around the Sun necessary, and possible?](#34-is-building-around-the-sun-necessary-and-possible)
 35. [Room below, and stories without end](#35-room-below-and-stories-without-end)
+36. [Who may look, and walking in](#36-who-may-look-and-walking-in)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1169,7 +1170,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2027 | The easiest ground | a geologist | planned |
 | 2062 | Behind you | a new worker below | **draft, plays in the tunnel** |
 | 2075 | The second they kept | the keeper of a very small loop | planned |
-| 2140 | Who may look | two sisters | planned |
+| 2140 | Who may look | two sisters | **draft, plays in the tunnel; branches, 26 endings** |
 | 2320 | The deep end | a fishing crew | planned |
 | | **Book two: No Ground Left** | | |
 | 2350 | Everyone's loop | a mayor who says no | planned |
@@ -1304,3 +1305,51 @@ to a place, to years (`from`, `to`), or to worlds with a Mirror or without. `{ye
 holds) and `{homes}` (room below, in every hundred) are worked out from the map.
 
 **Next:** the other planned chapters can be written as tales too, so that a family from one can walk into another.
+
+---
+
+## 36. Who may look, and walking in
+
+*(Edward, 23 December 2026: "draft Who may look next … also make it so that you can click in to the walk about mode and
+press escape to get out of it".)* **[Play it](walk.html#play-who-may-look)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+It is 2140, and the cameras have been opened to everyone. Two sisters come to the room where their mother worked. One
+puts on the goggles to see an ordinary morning, nineteen years ago. The other won't look: "She didn't know we'd be here."
+Then they vote.
+
+| The vote | What it costs |
+|---|---|
+| Open to everyone | You find out who else has been looking |
+| All off | You start to forget the small things |
+| Ask first | You have to ask your sister, and say please |
+| Only yourself | You may see the hand that is holding yours, and no more |
+
+Nobody is right. Each answer gives something and takes something, and later generations live with it, and vote again.
+There are 26 endings ✓ and ten later moments, two of which can come round whatever was decided.
+
+**It is told with the goggles.** The mother is the worker who was already in the tunnel. She writes the door number on
+the board, wipes it off, goes through and picks up the phone ✓. The story takes you to those moments, so you really are
+watching somebody who does not know that you are there.
+
+### What it asks of the design
+
+The control room (§18) can record every room for ever. This is the first chapter to ask if it should. The four votes are
+four settings that a real Mirror would need: open, off, ask first, and only yourself. Worth keeping when the control
+room is designed further. One thing no vote can switch off is the Box, which is only mirrors: the light in it goes round
+whether or not anybody is allowed to look.
+
+### Walking in
+
+Click the picture on [Walk it](walk.html), or press **Go inside** on the map, and it fills the window. The mouse looks
+around, a click uses what is in front of you, and the wheel moves the goggles through time. **Escape comes out**, to
+where you were. On a phone, the button in the corner does the same. A story can be watched this way too: press *Walk in*
+while it plays. Clicking the picture during a story walks off its trail, as before.
+
+### Added to the tale format
+
+A tale with `"page": "walk"` plays in the tunnel, and its moments can have a `stage`: `at` (where to stand, in metres),
+`look` and `up` (which way), `door`, `laps`, `wave`, and `moment` with `called` (how many seconds before you arrived the
+goggles show, and what the story calls it). Older tales are unchanged.

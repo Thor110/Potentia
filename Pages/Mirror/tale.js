@@ -20,28 +20,31 @@
   function show(T, st, knot, text) {
     const A = root.MAP, P = A && A.plan({ mirror: st.share / 1000 }), t = st.year - 2026, who = people(T, st.number, st.gen), full = P && Math.min(P.surface, 1e9);
     const more = { year: String(st.year), light: P && st.share ? span(P.light(t)) : "nothing", homes: P ? String(Math.round(P.homes(Math.min(t, isFinite(full) ? full : t)) * 100)) : "", oldest: P && st.share ? String(Math.round(2026 + P.oldest(t))) : "" };
-    const fill = s => { const o = s.replace(/\{(\w+)\}/g, (m, k) => has(who, k) ? who[k] : has(more, k) ? more[k] : m); return o.replace(/(^|[.?!]["”]? |["“])([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
+    const fill = s => { const o = s.replace(/\{(\w+)\}/g, (m, k) => has(who, k) ? who[k] : has(more, k) ? more[k] : m); return o.replace(/(^|[.?!] |\.["”] |["“])([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
     const say = fill(text), choose = (st.ways || []).map(w => ({ say: fill(w.say) }));
-    return { say, stay: Math.max(6, Math.min(16, 3 + say.length / 17)), choose, end: st.end ? fill(st.end) : null, year: st.year, share: st.share, gen: st.gen, where: st.where, knot, map: A ? String(A.number2({ share: st.share, moment: Math.max(0, Math.min(10000, Math.round(P.where(Math.min(t, P.last)) * 10000))) })) : null };
+    return { say, stay: Math.max(6, Math.min(16, 3 + say.length / 17)), choose, end: st.end ? fill(st.end) : null, year: st.year, share: st.share, gen: st.gen, where: st.where, stage: st.stage, knot, map: A ? String(A.number2({ share: st.share, moment: Math.max(0, Math.min(10000, Math.round(P.where(Math.min(t, P.last)) * 10000))) })) : null };
   }
   const fits = (k, st) => { const w = k.when || {}; return (!w.where || w.where.includes(st.where)) && (w.mirror === undefined || w.mirror === st.share > 0) && (w.from === undefined || st.year >= w.from) && (w.to === undefined || st.year < w.to); };
   // Walk an address from the start. Returns the moment it leads to, or null if there is no such way.
   function at(T, { number = 0, edition = T.edition, path = "" } = {}, trail) {
     const n = BigInt(number); if (n < 0n || n >= count(T)) return null;
-    const st = { number: String(n), gen: 0, year: T.year || 2026, share: 1000, where: "home", ways: [], end: null }, used = {}; let name, text;
+    const st = { number: String(n), gen: 0, year: T.year || 2026, share: 1000, where: "home", ways: [], end: null, stage: null }, used = {}; let name, text;
     const put = s => { for (const k of ["share", "where", "year"]) if (s && has(s, k)) st[k] = s[k]; };
+    // In the tunnel: where to stand and look, and how doors and loops are, last until they change. The goggles come off
+    // when a new place is given, and stay as they are when it is not.
+    const stand = s => { if (!s && !st.stage) return; const o = {}; for (const k of ["at", "look", ...(s?.at ? [] : ["up"]), "door", "joined", "laps"]) if (st.stage && has(st.stage, k)) o[k] = st.stage[k]; st.stage = s ? { ...o, ...s } : { ...o, keep: 1 }; };
     const enter = id => {
       if (id === "@later") {                                               // the next to tell it: older, elsewhere, or somebody new
         st.gen++; st.year += st.where === "mirror" ? 100 : 20 + mix(st.number, st.gen, "gap") % 21;
         const l = Object.keys(T.knots).filter(k => T.knots[k].later && (T.knots[k].edition || 1) <= edition && fits(T.knots[k], st)), least = Math.min(...l.map(k => used[k] || 0)), f = l.filter(k => (used[k] || 0) === least);
         if (!f.length) return false; id = f[mix(st.number, st.gen, "pick") % f.length];
       }
-      const k = T.knots[id]; if (!k) return false; used[id] = (used[id] || 0) + 1; name = id; if (k.next) st.gen++; put(k); text = k.say; st.end = k.end || null; st.ways = k.end ? [{ say: k.on || T.on || "Go on: years later", to: "@later" }] : k.choose || [{ say: "", to: k.to }]; return true;
+      const k = T.knots[id]; if (!k) return false; used[id] = (used[id] || 0) + 1; name = id; if (k.next) st.gen++; put(k); stand(k.stage); text = k.say; st.end = k.end || null; st.ways = k.end ? [{ say: k.on || T.on || "Go on: years later", to: "@later" }] : k.choose || [{ say: "", to: k.to }]; return true;
     };
     if (!enter(T.start)) return null; const see = () => { const m = show(T, st, name, text); if (st.ways.length === 1 && !st.end) m.choose = []; return m; }; if (trail) trail.push(see());
     for (const d of path) {
       const w = st.ways[parseInt(d, 36)]; if (!w) return null; put(w.set);
-      if (w.then) { text = w.then; st.end = w.end || null; st.ways = w.end ? [{ say: w.on || T.on || "Go on: years later", to: "@later" }] : [{ say: "", to: w.to }]; } else if (!enter(w.to)) return null;
+      if (w.then) { stand(w.stage); text = w.then; st.end = w.end || null; st.ways = w.end ? [{ say: w.on || T.on || "Go on: years later", to: "@later" }] : [{ say: "", to: w.to }]; } else if (!enter(w.to)) return null;
       if (trail) trail.push(see());
     }
     return see();
@@ -56,10 +59,12 @@
     if (!T.slots || typeof T.slots !== "object" || Array.isArray(T.slots)) return "It needs slots, even if empty: {}."; for (const [k, l] of Object.entries(T.slots)) if (!/^\w+$/.test(k) || !Array.isArray(l) || !l.length || !l.every(s => text(s, 200))) return `The slot "${k}" must be a list of words.`;
     if (!T.knots || typeof T.knots !== "object" || !has(T.knots, T.start)) return "Its start must be one of its knots.";
     const later = Object.values(T.knots).some(k => k?.later), set = (s, w) => { if (!s) return; if (has(s, "share") && !(Number.isInteger(s.share) && s.share >= 0 && s.share <= 1000)) bad.push(`${w}: share must be 0 to 1000.`); if (has(s, "year") && !(Number.isInteger(s.year) && s.year >= 2026 && s.year < 1e6)) bad.push(`${w}: the year must be from 2026.`); if (has(s, "where") && !text(s.where, 40)) bad.push(`${w}: "where" must be a word.`); };
+    const num = (v, a, b) => typeof v === "number" && v >= a && v <= b, stage = (s, w) => { if (s === undefined) return; if (!s || typeof s !== "object" || (has(s, "at") && !(Array.isArray(s.at) && s.at.length === 2 && num(s.at[0], 0, 15) && num(s.at[1], -40, 20))) || (has(s, "look") && !num(s.look, -7, 7)) || (has(s, "up") && !num(s.up, -1.3, 1.3)) || (has(s, "moment") && !num(s.moment, -60, 0)) || (has(s, "ago") && !num(s.ago, 0, 60)) || (has(s, "laps") && !(Number.isInteger(s.laps) && num(s.laps, 1, 110))) || (has(s, "called") && !text(s.called, 60))) bad.push(`${w}: something in its stage is out of range.`); };
+    if (T.page !== undefined && T.page !== "walk") return 'A page can only be "walk".';
     const to = (x, w) => { if (x === "@later" ? !later : !has(T.knots, x ?? "")) bad.push(`${w} leads to "${x}", which isn't there.`); };
     for (const [id, k] of Object.entries(T.knots)) {
-      if (!k || !text(k.say)) { bad.push(`"${id}" has no words.`); continue; } set(k, `"${id}"`);
-      if (k.end) { if (!text(k.end, 120)) bad.push(`"${id}": an ending needs a title.`); if (!later) bad.push(`"${id}" ends, but no knot is marked "later" to go on to.`); } else if (k.choose) { if (!Array.isArray(k.choose) || !k.choose.length || k.choose.length > 9) { bad.push(`"${id}" needs 1 to 9 choices.`); continue; } for (const c of k.choose) { if (!text(c?.say, 200)) bad.push(`"${id}" has a choice with no words.`); set(c?.set, `"${id}"`); if (c?.then) { if (!text(c.then)) bad.push(`"${id}" has a result with no words.`); if (!c.end) to(c.to, `"${id}"`); else if (!later) bad.push(`"${id}" ends, but nothing is marked "later".`); } else to(c?.to, `"${id}"`); } } else to(k.to, `"${id}"`);
+      if (!k || !text(k.say)) { bad.push(`"${id}" has no words.`); continue; } set(k, `"${id}"`); stage(k.stage, `"${id}"`); if (T.page && id === T.start && !k.stage?.at) bad.push("A story in the tunnel must start with a place to stand.");
+      if (k.end) { if (!text(k.end, 120)) bad.push(`"${id}": an ending needs a title.`); if (!later) bad.push(`"${id}" ends, but no knot is marked "later" to go on to.`); } else if (k.choose) { if (!Array.isArray(k.choose) || !k.choose.length || k.choose.length > 9) { bad.push(`"${id}" needs 1 to 9 choices.`); continue; } for (const c of k.choose) { if (!text(c?.say, 200)) bad.push(`"${id}" has a choice with no words.`); set(c?.set, `"${id}"`); stage(c?.stage, `"${id}"`); if (c?.then) { if (!text(c.then)) bad.push(`"${id}" has a result with no words.`); if (!c.end) to(c.to, `"${id}"`); else if (!later) bad.push(`"${id}" ends, but nothing is marked "later".`); } else to(c?.to, `"${id}"`); } } else to(k.to, `"${id}"`);
     }
     return bad[0] || null;
   }
