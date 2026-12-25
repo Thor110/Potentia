@@ -245,3 +245,7 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 ### Around the Sun
 
 > Draft Around the Sun
+
+### Black at noon
+
+> Draft Black at noon

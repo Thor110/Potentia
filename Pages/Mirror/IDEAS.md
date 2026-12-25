@@ -55,6 +55,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 42. [Book two, read through](#42-book-two-read-through)
 43. [Standing up, and what it costs](#43-standing-up-and-what-it-costs)
 44. [Around the Sun](#44-around-the-sun)
+45. [Black at noon](#45-black-at-noon)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1189,7 +1190,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | | **Book three: The Long Loop** | | |
 | 2552 | Standing up | the Mirror, learning, and whoever comes by | **draft, plays on the map; branches, 28 endings** |
 | 2572 | Around the Sun (was 2662) | the builders who went ahead, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
-| 2631 | Black at noon | the one who stayed, and a robot who used to be someone | planned |
+| 2631 | Black at noon | the one who stayed, and a robot who used to be someone | **draft, plays on the map; branches, 25 endings** |
 | 2706 | Nothing falls off the end | the Mirror | planned |
 | 2882 | Past the elevators | visitors | planned |
 | 2994 | All of it | the one who stayed | planned |
@@ -1725,3 +1726,35 @@ endings ✓ and nine later moments ✓, and it can always go on.
 - **Doubling every year.** Nothing forbids it. Nobody has built a machine that copies itself even once from raw rock.
 - **What the Mirror does with it.** Light that arrives has to turn into spinning rings, and any that is wasted becomes heat.
   See section 34.
+
+---
+
+## 45. Black at noon
+
+*(Edward, 25 December 2026: "Draft Black at noon".)* **[Play it](map.html#play-black-at-noon)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+The one who stayed still minds an eye, in a robot now. There is a friend on the other side of the world: another robot, who
+used to be somebody, and has lost the bit with the name on. They have never met, and never heard each other, because the
+Mirror brings the light round and not the sound. So for 159 years they have held things up. A cup is good morning. An
+umbrella is a question, because of the handle.
+
+When it is noon for one, it is midnight for the other. Today the sky went black at noon. The friend's sky is black anyway,
+so the friend does not know yet, and will not until the morning. Do you tell them, let them have the night, or go round
+there? There are 25 endings ✓ and nine later moments ✓, and it can always go on.
+
+### What is real in it
+
+| In the story | The sum |
+|---|---|
+| The air is all underneath | At 100 km ✓, three parts in ten million ✓ of the air are still above |
+| Stars at noon | The daytime sky is then darker than a moonlit night ✓, so the stars show, if you cover the Sun |
+| It has been getting darker for years | At 43 km, in 2606, the noon sky is still over a thousand times ✓ brighter than a moonlit one. So 2631 is about the right year |
+| Half-way round on a ring | 30 minutes ✓. They really are not for riding on: they go at 11 km a second |
+| The friend is not seen late | Light goes half-way round the world in a fifteenth of a second ✓, by a short way straight between the eyes |
+| A knock makes no sound, but touching heads does | Sound needs something to travel through. Metal does very well |
+
+**Assumed:** that the air fills the gaps between the tubes as the Mirror rises. If the Mirror pushed the air up on top of
+itself instead, there would be a sky, and a wind, for as long as it liked. That is a choice nobody has made yet.
