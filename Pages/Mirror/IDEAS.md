@@ -56,6 +56,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 43. [Standing up, and what it costs](#43-standing-up-and-what-it-costs)
 44. [Around the Sun](#44-around-the-sun)
 45. [Black at noon](#45-black-at-noon)
+46. [Nothing falls off the end](#46-nothing-falls-off-the-end)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1191,7 +1192,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2552 | Standing up | the Mirror, learning, and whoever comes by | **draft, plays on the map; branches, 28 endings** |
 | 2572 | Around the Sun (was 2662) | the builders who went ahead, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2631 | Black at noon | the one who stayed, and a robot who used to be someone | **draft, plays on the map; branches, 25 endings** |
-| 2706 | Nothing falls off the end | the Mirror | planned |
+| 2706 | Nothing falls off the end | the Mirror, its minder, and whoever wants to look something up | **draft, plays on the map; branches, 25 endings** |
 | 2882 | Past the elevators | visitors | planned |
 | 2994 | All of it | the one who stayed | planned |
 | 3200 | Somebody else's light | whoever is out there | planned |
@@ -1758,3 +1759,45 @@ there? There are 25 endings ✓ and nine later moments ✓, and it can always go
 
 **Assumed:** that the air fills the gaps between the tubes as the Mirror rises. If the Mirror pushed the air up on top of
 itself instead, there would be a sky, and a wind, for as long as it liked. That is a choice nobody has made yet.
+
+---
+
+## 46. Nothing falls off the end
+
+*(Edward, 25 December 2026: "Draft the next chapter".)* **[Play it](map.html#play-nothing-falls-off)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+Things have always gone all the way round the Mirror, and then off the end. It never minded. It made room. But today the
+last thing on the edge, its minder cleaning the glass 29 years ago, does not go over. The Mirror has started to grow faster
+than light can catch it up. From now on it keeps everybody, and everything they do, and it has never thought about where to
+put it.
+
+You can help it sort things out, show the minder the oldest thing it has, or go and look over the end, where everybody else
+went. There are 25 endings ✓ and nine later moments ✓, and it can always go on.
+
+The oldest thing is the same one as in *The one who stayed*. So the whole record of the world, for ever after, starts with
+somebody cleaning the window.
+
+### What is real in it
+
+| In the story | The sum |
+|---|---|
+| 29 years to come round | The time for light to go once round the loop in 2706 ✓ |
+| The end gets away from the light | Nothing breaks the speed of light. The end is not one thing moving: new tube is being added in millions of places at once |
+| "Not for 630,000 years" | When the building stops in 2994, the light from 2677 starts to catch up. It gets to the end about 631,000 years after 2706 ✓ |
+| It gets further away at first | In 2800 the light from 2677 is 623 light-years ✓ from the end, and the Mirror is growing at 26 times the speed of light ✓ |
+| It keeps light, and not sound | So nobody can ever hear what was said by the gate |
+
+### What is not settled
+
+**Keeping the light bright.** Every mirror loses a little. Light that has gone on for 29 years, let alone 630,000, would
+have faded away long before, with any mirror we can make. The story needs one of these:
+
+1. **Refreshing it on the way.** Amplifiers already do this for light in glass fibres. It adds a little noise each time, so
+   very old pictures would slowly turn to speckle.
+2. **Reading it, and sending it again as a perfect copy.** That could last for ever, and it is the likeliest. But then what
+   you see is a copy, and no longer the same light that touched your back.
+3. **The long shot:** mirrors that lose nothing at all. No law forbids getting closer and closer to it, but nobody knows how
+   to reach it.
