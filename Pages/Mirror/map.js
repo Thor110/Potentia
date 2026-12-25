@@ -42,6 +42,13 @@
     return of(Math.min(ME, km * 1e6)) - of(0);
   }
   const power = (P, t) => (lifted(P.tube(t + .5)) - lifted(P.tube(Math.max(0, t - .5)))) / K.year, SUNLIGHT = 1361 * Math.PI * K.R ** 2;   // watts, and all the sunlight on the Earth
+  // Energy in the rings that hold the stack up, in joules, if each ring is as heavy as what it carries. Lighter, faster
+  // rings could do it for half as much, and no less.
+  function rings(km) {
+    const m = Math.min(ME, km * 1e6), s = stack(km), r = s.core * K.R, V = (s.top * K.R) ** 3 - r ** 3, n = 200; let e = 0;
+    for (let i = 0; i < n; i++) { const f = (i + .5) / n; e += G * (ME - m + m * f) / Math.cbrt(r ** 3 + V * f) * m / n; } return e;
+  }
+  const holding = (P, t) => (rings(P.tube(t + .5)) - rings(P.tube(Math.max(0, t - .5)))) / K.year;                       // watts to start new rings, less what the old ones give back
   const until = (P, test) => { let a = 0, b = P.end; if (!test(b)) return Infinity; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; test(m) ? b = m : a = m; } return b; };   // the first year something is true
   // OLAP's grid as UCBID lays it: 13 of the 26 stations on land (its first station at 20.2034 S, 75.0782 E, rolled 21.4339).
   const lay = v => { const D = Math.PI / 180, z = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a), p[2]], y = (p, a) => [p[0] * Math.cos(a) + p[2] * Math.sin(a), p[1], p[2] * Math.cos(a) - p[0] * Math.sin(a)]; return z(y(z(v, 21.4339 * D), 110.2034 * D), 75.0782 * D); };
@@ -78,5 +85,5 @@
     return out.join("\n") + "\n";
   }
   const sharp = (across, ly) => 1.22 * K.lambda / across * ly * K.c * K.year;                                    // metres of detail
-  root.MAP = { NOW, START, LAYER, CITY, KMY, WHOLE, STATIONS, RINGS, GEO: 42164000 / K.R, plan, ground, sharp, NAME, COUNT, number, read, world, stack, lifted, power, SUNLIGHT, until, lay, NAME2, COUNT2, FIRST, number2, read2 };
+  root.MAP = { NOW, START, LAYER, CITY, KMY, WHOLE, STATIONS, RINGS, GEO: 42164000 / K.R, plan, ground, sharp, NAME, COUNT, number, read, world, stack, lifted, power, rings, holding, SUNLIGHT, until, lay, NAME2, COUNT2, FIRST, number2, read2 };
 })(typeof window !== "undefined" ? window : globalThis);

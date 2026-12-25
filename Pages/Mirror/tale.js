@@ -27,6 +27,7 @@
   const fits = (k, st) => { const w = k.when || {}; return (!w.where || w.where.includes(st.where)) && (w.mirror === undefined || w.mirror === st.share > 0) && (w.from === undefined || st.year >= w.from) && (w.to === undefined || st.year < w.to); };
   // Walk an address from the start. Returns the moment it leads to, or null if there is no such way.
   function at(T, { number = 0, edition = T.edition, path = "" } = {}, trail) {
+    const first = (root.DRAFTS || []).find(d => d.id === T.id && edition <= d.edition && d.edition < T.edition); if (first) T = first;   // an older edition keeps its own words
     const n = BigInt(number); if (n < 0n || n >= count(T)) return null;
     const st = { number: String(n), gen: 0, year: T.year || 2026, share: 1000, where: "home", ways: [], end: null, stage: null }, used = {}; let name, text;
     const put = s => { for (const k of ["share", "where", "year"]) if (s && has(s, k)) st[k] = s[k]; };

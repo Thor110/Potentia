@@ -52,6 +52,8 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 39. [How far the signal reaches](#39-how-far-the-signal-reaches)
 40. [The last gap](#40-the-last-gap)
 41. [Everyone's loop](#41-everyones-loop)
+42. [Book two, read through](#42-book-two-read-through)
+43. [Standing up, and what it costs](#43-standing-up-and-what-it-costs)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1058,8 +1060,8 @@ doubles every 20 years:
 |---|---|
 | 2412 ✓ | The surface is full |
 | 2552 ✓ | 6.5 km tall: about as high as plain steel could stand |
+| 2572 ✓ | Lifting it, and starting the rings that hold it up, takes as much power as all the sunlight that falls on the Earth. (This said 2662 until 25 December 2026, which was for lifting alone ✓: section 43) |
 | 2631 ✓ | **It reaches space, 100 km up** |
-| 2662 ✓ | Lifting it takes as much power as all the sunlight that falls on the Earth |
 | 2706 ✓ | It grows by more than a light-second every second |
 | 2882 ✓ | **It grows past the tops of its own elevators,** 36,000 km up |
 | 2994 ✓ | The Earth is used up. The Mirror is 24 times ✓ as wide as the Earth was |
@@ -1179,14 +1181,14 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2320 | The deep end | a fishing crew | planned |
 | | **Book two: No Ground Left** | | |
 | 2350 | Everyone's loop | the mayor of a small town, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
-| 2400 | Room below | a family who can't agree, and all who follow | **draft, plays on the map; branches, 49 endings** |
+| 2400 | Room below | a family who can't agree, and all who follow | **draft, plays on the map; branches, 51 endings** |
 | 2412 | The last gap | the crew that closes it, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2501 | The last lift | a lift operator, and whoever comes after | **draft, plays on the map; branches, 32 endings** |
 | 2502 | The signal | everyone who left, in front of one wall | **draft, plays on the map; branches, 28 endings** |
 | | **Book three: The Long Loop** | | |
-| 2552 | Standing up | the Mirror, learning | planned |
+| 2552 | Standing up | the Mirror, learning, and whoever comes by | **draft, plays on the map; branches, 28 endings** |
+| 2572 | Around the Sun (was 2662) | the builders who went ahead | **future** |
 | 2631 | Black at noon | the one who stayed, and a robot who used to be someone | planned |
-| 2662 | Around the Sun | the builders who went ahead | **future** |
 | 2706 | Nothing falls off the end | the Mirror | planned |
 | 2882 | Past the elevators | visitors | planned |
 | 2994 | All of it | the one who stayed | planned |
@@ -1218,7 +1220,8 @@ the new ones.
 | Fusing all the ordinary hydrogen in the sea | Yes, 470 times over ✓. Only stars can do it so far |
 | Panels around the Sun | Yes, and in time for 2994 |
 
-From 2662 ✓ the dates on the map need more than all the sunlight on Earth. So without the Sun, or ordinary hydrogen, the
+From 2572 ✓ the dates on the map need more than all the sunlight on Earth. (First worked out as 2662, for lifting alone:
+section 43.) So without the Sun, or ordinary hydrogen, the
 map slows down after that, and the end is not 2994 but hundreds of thousands of years away. That is a good reason for a
 chapter: **why is it in a hurry?** Perhaps because light already on its way out can only be caught if the loop grows
 fast enough.
@@ -1230,7 +1233,7 @@ swarm of separate panels, each in its own orbit, because a solid shell round the
 
 **What stands in the way**
 
-- **Building it.** It has to copy itself, as the Mirror does, for a century or two before 2662. Nobody has built a
+- **Building it.** It has to copy itself, as the Mirror does, for some decades before 2572. Nobody has built a
   machine that does.
 - **Sending the power** across space, and catching it.
 - **Heat.** If even a tenth of that power is wasted in the Mirror, at the busiest time it glows at about 800°C ✓. It
@@ -1264,7 +1267,7 @@ happens:
 | Half each | Room for everyone long before 2400 ✓ | A Mirror that has to stop one day |
 | None for the Mirror | No Mirror | Eleven bathroom mirrors in a corridor |
 
-There are 49 endings ✓. **None of them is the end:** after each one the story can go on, years later, with the child from
+There are 51 endings ✓ (49 in the first draft). **None of them is the end:** after each one the story can go on, years later, with the child from
 the last part telling it. Where they live, and what year it is, decides what can happen to them. Somebody can go up,
 come back, stay behind, or let the Mirror rebuild them, and tell it for ever after.
 
@@ -1582,5 +1585,105 @@ ones on its way. A town that says no is left as a small island in it. The map do
 ### Book two is complete, as a draft
 
 *Everyone's loop* (2350), *Room below* (2400), *The last gap* (2412), *The last lift* (2501) and *The signal* (2502) can
-all be played, in that order. Together they have 161 endings ✓. Next would be to read them through from start to finish as
-one book, before writing any more.
+all be played, in that order. Together they had 161 endings when this was written. They have since been read through as
+one book: see section 42.
+
+---
+
+## 42. Book two, read through
+
+*(Edward, 23 December 2026: "Read book two through".)* Claude read all five chapters of *No Ground Left* in order, every
+branch, and corrected what did not agree. Edward has not read them through yet. The endings now number 163 ✓.
+
+### What was wrong
+
+| Where | What was wrong | Now |
+|---|---|---|
+| Room below | A family left the Earth in 2415, but the first lifts are not finished until 2472 | They live on top of the Mirror first, and the lifts come in 2474. Nobody leaves before there are lifts ✓ |
+| Room below | Other families went "up in the lifts" around 2400 | They move to the top of the Mirror |
+| Room below | The signal was "everybody it ever saw" | The last nine days, as in *The signal* |
+| Room below | A moment set far from Earth, seeing light older than the teller, could come too early | From 2800 only |
+| Room below | The Mirror offered to build somebody a new body before it was building itself | From 2472 only |
+| Room below | Lonely moments on top could come while everybody still lived there | From 2502 only |
+| Three chapters | "Everybody looked at me", at the moment of choosing, three times in a row | Kept in *Room below*, where it began. The other two have their own |
+
+**The missing years.** From 2412 to 2502 everybody who is not below lives on top of the Mirror. No chapter showed it, though
+*The signal* depends on it: those are the streets in the rain. *Room below* now has a moment about it, with two endings.
+
+**Threads between chapters.** The person with the ladder and the cloth, the jar of mud from the last gap, and a goose, each
+turn up again in a later chapter.
+
+### New on the pages
+
+- **Next chapter.** Each ending now offers the next chapter, so a whole book can be played in order.
+- **First draft.** The first drafts are kept word for word in `drafts.js` ✓, and the Story page links to each. Links and
+  saved places made with a first draft still play it.
+
+---
+
+## 43. Standing up, and what it costs
+
+*(Edward, 23 December 2026: "Draft Standing up".)* **[Play it](map.html#play-standing-up)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read. It opens book three.
+
+### The story
+
+The Mirror tells this one itself. It has been lying down for five hundred years, one layer on top of another, and now
+something at the bottom goes creak. To go any higher it has to stand up, and there is hardly anybody left to ask. So it asks
+its minder: the one who stayed, from the chapter of that name. Its minder can't remember how it's done. "I was about one."
+
+You can try it, ask for a hand, or say that you're quite happy lying down. There are 28 endings ✓ and ten later moments ✓,
+and it can always go on.
+
+### How it stands
+
+Put a ring inside a layer, all the way round the world, and spin it. Slower than an orbit, it is only more weight. Faster
+than an orbit, it pulls outwards, and carries what is on top of it. Such rings have been worked out on paper, and nobody has
+built one.
+
+| For a ring as heavy as the tube it holds up | |
+|---|---|
+| Speed | 11.2 km a second ✓ |
+| Once round the Earth | 60 minutes ✓ |
+| Energy to start it, for each kilogram held | 63 million joules ✓ |
+| The least that could ever be, with a light, very fast ring | 31 million joules ✓ |
+
+In 2552 the Mirror is 128 layers ✓ deep, and holds 50 days ✓ of light.
+
+### What this changes: a correction
+
+Section 30 says that lifting the Mirror takes all the sunlight that falls on the Earth in 2662. That is still right for
+**lifting**. But it left out **starting the rings**, and that costs far more:
+
+- In 2552, starting enough new rings for each day's growth takes **half of all the sunlight on Earth** ✓.
+- By **2572** ✓ it takes all of it. That is 90 years sooner than 2662.
+
+The energy is not used up. It stays in the rings, and could be had back by slowing them. But it has to come from somewhere
+first. There was a choice to make:
+
+1. **Go to the Sun sooner.** *Around the Sun* would move from 2662 to about 2572. The simplest, and it gives that chapter a
+   better reason: the Mirror needs the light to stay standing.
+2. **Grow more slowly** from 2572 until the power is there. Every later date would move.
+3. **Stand on something stronger than steel.** Diamond or carbon fibre could, on paper, be piled several times higher
+   before it needs rings. That puts the bill off; it does not remove it.
+4. **The long shots.** Fusion, using the sea's hydrogen, could pay for a while. Rings that are never slowed only have to be
+   paid for once. Both need things that nobody can build yet, but neither breaks a law of physics.
+
+Claude would choose the first.
+
+### Decided: *Around the Sun* is in 2572
+
+*(Edward, 25 December 2026: "Move it to 2572".)* The chapter now comes straight after *Standing up*. No other date has
+moved, and the map now counts the rings in the power it shows.
+
+- **It is needed 90 years sooner, but it starts small.** Panels a fifth of the Earth's distance from the Sun would have to
+  cover 25.5 million square km ✓ to match all the sunlight on Earth: a bit less than Africa. At a kilogram a square metre,
+  that is about 26 billion tonnes.
+- **They can get there in time.** From 1,000 tonnes, doubling every year (**assumed**, and very fast), it takes about 25
+  years ✓. So somebody has to set off by about 2547, before the Mirror has even begun to creak.
+- **Then it must keep growing:** 8 times ✓ the Earth's sunlight in 2631, and 108 times ✓ in 2706.
+- **The end is the same.** Holding costs more than lifting until 2776 ✓. After that, lifting is the bigger bill, and the old
+  rings start to give power back, because the Mirror gets lighter as it spreads. The most it ever needs is still 0.035% ✓
+  of what the Sun gives out.
+- **A better question for the chapter.** It was "why is the Mirror in a hurry?" Now it is: who went, 25 years early, for
+  something that nobody knew they would need?

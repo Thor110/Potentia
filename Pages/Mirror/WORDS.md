@@ -227,3 +227,17 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 ### Everyone's loop
 
 > Draft Everyone's loop
+
+### Book two, read through
+
+> Read book two through
+
+### Standing up
+
+> Draft Standing up
+
+### When to go to the Sun
+
+*(25 December 2026. Claude had asked whether to move "Around the Sun" from 2662 to about 2572.)*
+
+> Move it to 2572
