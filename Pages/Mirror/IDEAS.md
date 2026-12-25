@@ -73,6 +73,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 60. [One ring of mirrors](#60-one-ring-of-mirrors)
 61. [Six hundred little squares](#61-six-hundred-little-squares)
 62. [The first real result, and corners in pipes](#62-the-first-real-result-and-corners-in-pipes)
+63. [The pencil](#63-the-pencil)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2462,6 +2463,9 @@ degrees is, near enough, and the last bit is done by eye:
 - **Then they are all the same,** and they push together. Nothing has to be lined up across a table.
 - **This is the street viewer's node** (section 58), made small: pipes and corners that you can re-arrange.
 
+*(Corrected by Edward the same day: "having a pipe doesn't solve that problem realistically as gluing it inside the pipe accurately is still an
+issue". The pipe holds things steady, and that is all. Section 63 has a better way.)*
+
 ### How many corners?
 
 | Corners | What you see | Light left ✓ | Writing |
@@ -2478,3 +2482,23 @@ degrees ✓, four times easier than single squares at 15 cm. **Smaller is easier
 
 **Watch for:** light bouncing off the shiny inside of the pipe. Black paper inside stops it. And a microscope that will not focus that
 far: 16 cm is about the least it has to manage.
+
+---
+
+## 63. The pencil
+
+*(Edward's test rig, 25 December 2026: "the pipe setup and a pencil with 4 mirror squares around on it, that way I can rotate them and see how
+well things work manually".)*
+
+**This is better than gluing.** The mirror is inside the pipe, but the thing that sets it is outside, where a hand can reach.
+
+- **Turning** the pencil moves the view one way, by twice as much as it turns. **Tipping** it moves the view the other way. Those are the only two
+  angles that matter.
+- **A stick across the end makes it finer.** With 10 cm of stick, 1 mm at its end is 0.6 degrees ✓. The hand-sized ring needs 0.4 (section 62), so
+  0.6 mm on the stick ✓.
+- **Four mirrors round it make it a switch.** Turn it a quarter, and the next mirror comes round. That is the turning ball of
+  section 58, in its simplest form: one stick, four faces.
+- **What to look for:** do all four show the same thing in the same place, a quarter turn apart? The amount that they differ is
+  how accurately they are stuck on. That is the number to beat.
+
+**What does not go away:** each face still has to be stuck on straight along the pencil, and the pencil has to turn without wobbling.

@@ -404,3 +404,16 @@ all of it to Mars.)*
 >
 > For now I am thinking I will test just a few individual squares and see if I can look back at myself around a few corners using the
 > microscope.
+
+### The pencil
+
+*(Claude had said that the pipe solves the problem of exact angles.)*
+
+> having a pipe doesn't solve that problem realistically
+>
+> as gluing it inside the pipe accurately is still an issue
+>
+> For now though I am just going to run some small scale local tests and think about things
+>
+> for now I have the pipe setup and a pencil with 4 mirror squares around on it, that way I can rotate them and see how well things
+> work manually
