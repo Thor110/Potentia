@@ -257,3 +257,10 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 ### Past the elevators
 
 > Draft the next chapter
+
+### All of it
+
+*(25 December 2026. Claude had asked whether, when the last of the Earth is used, the old street should be kept, used up, or left for
+the player to choose.)*
+
+> Let the player choose

@@ -58,6 +58,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 45. [Black at noon](#45-black-at-noon)
 46. [Nothing falls off the end](#46-nothing-falls-off-the-end)
 47. [Past the elevators](#47-past-the-elevators)
+48. [All of it](#48-all-of-it)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1195,7 +1196,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2631 | Black at noon | the one who stayed, and a robot who used to be someone | **draft, plays on the map; branches, 25 endings** |
 | 2706 | Nothing falls off the end | the Mirror, its minder, and whoever wants to look something up | **draft, plays on the map; branches, 25 endings** |
 | 2882 | Past the elevators | visitors, with a key | **draft, plays on the map; branches, 27 endings** |
-| 2994 | All of it | the one who stayed | planned |
+| 2994 | All of it | the one who stayed, and whoever is left | **draft, plays on the map; branches, 25 endings** |
 | 3200 | Somebody else's light | whoever is out there | planned |
 
 **A chapter in the tunnel.** *Behind you* walks you through the [walkable link](walk.html): it follows the light, changes
@@ -1836,4 +1837,38 @@ moments ✓, and it can always go on.
 In one later moment somebody takes a stone home from the Earth, and the Mirror says that it has allowed for it. So in *All
 of it*, when the last of the Earth is used, there can be one stone missing.
 
-**A choice to make:** is the old street kept to the end, or used with everything else in 2994? The story has not said.
+**A choice to make:** is the old street kept to the end, or used with everything else in 2994? *(Decided: Edward, 25
+December 2026: "Let the player choose". See section 48.)*
+
+---
+
+## 48. All of it
+
+*(Edward, 25 December 2026: "Let the player choose".)* **[Play it](map.html#play-all-of-it)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+It is 2994. The Mirror has used the whole of the Earth, and it stops, for the first time in 968 years. There is only the
+street: the one with forty front doors, from *Past the elevators*. It would make the loop a ten-thousandth of a second
+longer. "It isn't that," says the Mirror. "It's only that I said I'd do all of it." But it will not touch the street unless
+the one who stayed says so.
+
+**The player chooses:** keep the street, let the Mirror have it, or ask whose street it is. What comes later depends on it:
+if the street was kept, there is still somewhere to come home to, and if it was used, there is still one stone. There are 25
+endings ✓ and nine later moments ✓, and it can always go on.
+
+It also says who has been cleaning the steps. And it ends where the whole idea began: "And you can see your own back in it."
+
+### What is real in it
+
+| In the story | The sum |
+|---|---|
+| Twenty-four times as wide as the world was | 24 ✓ |
+| The loop is 631,000 years long | All of the Earth, at a tonne a metre ✓ |
+| What the street would add | Forty houses and a road, about 30,000 tonnes (**assumed**), make 30 km ✓ of tube: a ten-thousandth of a second ✓ |
+| One day takes nearly two years | 1.9 years ✓. So a child of four is two days old ✓ |
+| A light that isn't a star | The one in the last stop of *The one who stayed*. It leads to *Somebody else's light* |
+
+**Not shown:** the map always draws the Earth as all used in 2994, whichever way you choose. One street is far too small to
+see from there.
