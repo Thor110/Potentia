@@ -19,6 +19,14 @@
     const P = { mirror: s, twice, housed, surface, stay, cap, end, rate, wins, kept, tube, last: s > 0 ? Math.max(end + 1, cap / KMY + (wins ? kept : end)) : 1e4 };
     P.light = t => tube(t) / KMY;                                          // years of light it could hold
     P.oldest = t => s > 0 ? Math.max(0, wins && t > rate ? Math.max(kept, t - cap / KMY) : t - tube(t) / KMY) : null;     // the oldest moment still inside it
+    // With `n` colours, light that comes to the end is sent round again in the next colour, up to n times round. So the oldest is
+    // found by going back a lap at a time. Once laps are short against the years, the rest is a sum with an exact answer.
+    P.oldestOf = (t, n = 1) => {
+      let x = P.oldest(t), i = 1; if (x === null) return null;
+      for (; i < n && x > 0; i++) { if (tube(x) / KMY < .02 && x < end) { const y = Math.log1p(-Math.exp(-k * x)) - (n - i) * s * START / KMY; return Math.max(0, -Math.log(-Math.expm1(y)) / k); } x = P.oldest(x); }
+      return x;
+    };
+    P.coloursFor = t0 => wins ? 1 + (Math.log1p(-Math.exp(-k * kept)) - Math.log1p(-Math.exp(-k * t0))) * KMY / START / s : null;   // about how many keep the year t0 for good
     P.layers = t => s > 0 ? tube(t) / (LAYER * s) : 0;
     P.homes = t => Math.min(1, Math.max(0, o * dug(t) - 9 * RING) / (CITY - 9 * RING)); P.rings = t => Math.min(9, o * dug(t) / RING);
     P.drawn = t => { const f = P.layers(t); return f <= 1 ? Math.pow(f, .3) : 1 + 2 * Math.log(f) / Math.log(Math.max(1.01, cap / (LAYER * s))); };   // early loops drawn larger than life, later layers squeezed into three

@@ -295,3 +295,7 @@ the player to choose.)*
 all of it to Mars.)*
 
 > Share it out
+
+### Colours of light
+
+> Add colours to the map

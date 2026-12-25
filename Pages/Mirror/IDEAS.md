@@ -65,6 +65,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 52. [The deep end](#52-the-deep-end)
 53. [Books one and three, read through](#53-books-one-and-three-read-through)
 54. [Where the sea goes](#54-where-the-sea-goes)
+55. [Colours of light](#55-colours-of-light)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1989,7 +1990,8 @@ The outline said "the first second of light ever caught" and "a very small loop"
 
 **An idea for the design:** the same trick would work for the big loop. A hundred colours would hold a hundred times as long:
 23 seconds in 2075, instead of a quarter of one. The catch is that each moment is then seen in one colour only, and every mirror
-has to be nearly perfect in all hundred. It is not in the map's figures.
+has to be nearly perfect in all hundred. *(It is a switch on the map since: section 55. It works
+better another way round, and it does not see a hundred times as far back.)*
 
 ---
 
@@ -2115,3 +2117,57 @@ The shares are a **choice**, made by Claude and easy to change: they are one lin
 *The deep end* has two new later moments, with four endings ✓. In one, the sea goes up past the family's door in the big pipe, and
 the fish go first. In the other, Mars writes to ask if anybody in the family knows how to look after a sea. Its first draft is
 kept in `drafts.js` ✓.
+
+---
+
+## 55. Colours of light
+
+*(Edward, 25 December 2026: "Add colours to the map".)* **[Try it on the map](map.html):** from one colour to a hundred billion.
+This is about the first goal, seeing as far back as possible.
+
+### How it works
+
+Light comes to the end of the loop, and falls off. Instead, turn it into the next colour, and send it round again. The colours
+do not mix, so one tube can carry them all at once. **The newest light is red, and the oldest is violet:** the colour tells you
+how old it is. This is better than cutting a second into a hundred pieces, as the little loop does in *The second they kept*,
+because nothing has to be cut.
+
+### What it does
+
+| Colours | It holds, at the end | The oldest moment it keeps for good |
+|---|---|---|
+| 1 | 631,000 years | 2677 |
+| 100 | 63 million years ✓ | 2572 ✓ |
+| 1,200 ✓ | 757 million years | 2502: **the last people to leave** |
+| 2,000 | 1.3 billion years | 2487 ✓ |
+| 27,000 ✓ | | 2412: the last open ground |
+| 32 billion ✓ | | 2031: **the first second** |
+| 100 billion | | 2026 ✓: nearly everything |
+
+**It holds a hundred times as much, but it does not see a hundred times as far back.** The Mirror doubles every 20 years, so going
+back in time the laps get short very fast, and a hundred of them only reach back to 2572. That still saves a hundred years that
+would have been lost. And every ten times as many colours reach back about another 66 years.
+
+**How it is worked out:** going back one lap at a time, and then, when laps are short, with an exact sum. Both ways agree ✓.
+
+### Could it be done?
+
+- **A hundred: yes.** Glass fibres carry about that many now.
+- **Thousands: likely.** Lasers can already make more than 100,000 separate colours at once. Nobody has sent pictures round a loop
+  with them.
+- **A hundred billion: the long shot.** Each colour would be 3,200 hertz ✓ wide, which is still enough for a moving picture. No law
+  forbids it. Nobody can sort light that finely, and every mirror would have to be nearly perfect in all of them.
+
+**The catches:** you see each moment in one colour only, unless three are used for each lap, and then it is a third as good. Each time
+round it is made again, so it is a copy (section 46). And the colours have to be there from the start: light that has already fallen
+off the end cannot be got back.
+
+### Also put right
+
+Moving the balance on the map all the way to OLAP used to stop the page with an error, because there was no ground left for the
+Mirror's eyes. It now shows OLAP by itself.
+
+### What it means for the book
+
+The stories are told in one colour, and nothing in them has changed. But in *Nothing falls off the end* the Mirror looks over the
+edge at everybody it let go, and says "I'd have held on". With 1,200 colours it would have. **Something to decide one day.**

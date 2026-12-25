@@ -23,6 +23,7 @@
   const cellAt = (n, v) => { const a = v.map(Math.abs), ax = a[0] >= a[1] && a[0] >= a[2] ? 0 : a[1] >= a[2] ? 1 : 2, f = k => Math.max(0, Math.min(n - 1, Math.floor((Math.atan(v[(ax + k) % 3] / a[ax]) / (Math.PI / 4) + 1) / 2 * n))); return ((ax * 2 + (v[ax] > 0 ? 1 : 0)) * n + f(1)) * n + f(2); };
   // Eyes: cells spread as evenly as they will go, the start first, so nowhere is far from one.
   function eyes(G, count, start, skip) {
+    if (skip?.has(start)) return { list: [], furthest: Math.PI };                                 // no ground at all for the Mirror
     const mid = Array.from({ length: G.N }, (_, i) => G.middle(i)), far = new Float64Array(G.N).fill(9), out = []; let c = start;
     while (out.length < count) { out.push(c); const m = mid[c]; let b = -1; for (let i = 0; i < G.N; i++) { const d = (mid[i][0] - m[0]) ** 2 + (mid[i][1] - m[1]) ** 2 + (mid[i][2] - m[2]) ** 2; if (d < far[i]) far[i] = d; if (!skip?.has(i) && (b < 0 || far[i] > far[b])) b = i; } c = b; }
     return { list: out, furthest: 2 * Math.asin(Math.sqrt(Math.max(...far)) / 2) };                // in radians
