@@ -70,6 +70,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 57. [The mirror ball](#57-the-mirror-ball)
 58. [The street viewer: would it work?](#58-the-street-viewer-would-it-work)
 59. [The test bench, and a loop in a room](#59-the-test-bench-and-a-loop-in-a-room)
+60. [One ring of mirrors](#60-one-ring-of-mirrors)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2365,3 +2366,55 @@ changed.** Edward: "the way it is designed now works for showcasing it I think."
 
 **For the bench, not yet.** Three marbles and a magnet pulling the ball down on them will hold it far stiller than anything floating
 that can be made at home. Then a floating one can be compared with it.
+
+---
+
+## 60. One ring of mirrors
+
+*(Edward's own first test, 25 December 2026: "I was actually planning (at first) to just make a single ring of mirrors.")*
+
+**Start here.** It is the whole Mirror on a table, and it needs nothing but the mirror squares, putty and a phone. The
+[test bench](bench.html) works out any ring and prints a plan of it to stand the mirrors on. **Not built yet, so no results.**
+
+### The first one: four mirrors, 15 cm apart
+
+With squares 20 mm wide ✓:
+
+| | 4 mirrors | 8 mirrors, 15 cm apart |
+|---|---|---|
+| Once round | 60 cm, in 2 billionths of a second | 1.2 m, in 4 |
+| Light left, if each mirror keeps 90% | 66% | 43% |
+| Width of what you can see | 14 mm | 8 mm |
+| How exactly each must be set | 0.4 degrees | 0.1 degrees |
+
+**So fewer mirrors is better, and easier.** More mirrors make it rounder, but the light meets each one at a steeper slant, so each looks narrower.
+And every extra one is one more to line up. Use an even number, or the picture comes back reversed.
+
+### The trick: the phone looks at itself
+
+Stand a phone in the ring with its back camera looking one way round. Put it on its long edge, with the
+camera at the bottom corner and the rest of it outside the ring. The light that comes in at the camera left the *front* of the
+phone, so the phone sees its own screen. The screen is its own lamp, and it is showing what the camera sees. So there may be a
+picture inside the picture. It is "see your own back", without needing a very small head.
+
+### Lining it up
+
+**Go round in order.** Set mirror 1 until mirror 2 is in the middle of it, then mirror 2 until mirror 3 is, and so on. The last one brings in
+the phone. To nudge one finely: a block on two screws and a marble, with a magnet to pull it down.
+
+### The lamp top
+
+Edward has no shiny ball, but has the shiny domed top of a lamp, with some holes in it. That is a shop mirror already. A dome is a slice
+of a bigger ball, and bigger is better: one 20 cm across and 6 cm tall acts like a ball 23 cm wide ✓. **Nothing has to move it:** the dome stays
+where it is, and the microscope moves. Only the ball used as a switch needs a rig, and that can wait.
+
+### The way up, in small steps
+
+1. Four mirrors on a sheet of A4.
+2. Six, then eight. Then wider apart. Look for a second lap.
+3. The lamp dome and the microscope, across the room.
+4. A cardboard pipe between the two, with a corner in it.
+5. Lenses in the pipe, then fibre in place of the pipe.
+6. The turning ball, on three marbles. Then a floating one.
+
+**The map and the book stay as they are** while this goes on (Edward).

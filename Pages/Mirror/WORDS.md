@@ -365,3 +365,24 @@ all of it to Mars.)*
 > So I can actually test things a lot better than this.
 >
 > There are many unknowns yes.
+
+### One ring of mirrors
+
+> I was actually planning (at first) to just make a single ring of mirrors.
+>
+> But I will consider testing your ideas afterwards.
+>
+> For the shiny ball, the problem comes manipulating it into place, that is going to require a specialised rig built just for it,
+> which isn't something I can do right this second.
+>
+> Precisely, I was surprised you even wanted to check that, the planet covered in fibre optic cables versus massive tunnels of light
+> is obviously going to be better.
+>
+> Yes, leave the map and the book alone for now and we will look at engineering a real world small scale example of how it might
+> work, its true scale can change as we go.
+>
+> I don't think I have any shiny balls lying around unfortunately.
+>
+> I do have a shiny dome with some holes in it that is the top of a lamp.
+>
+> I don't have any pipes, tubes or enclosures for everything yet though, but I will see if I can figure something out.
