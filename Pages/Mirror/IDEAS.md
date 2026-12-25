@@ -60,6 +60,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 47. [Past the elevators](#47-past-the-elevators)
 48. [All of it](#48-all-of-it)
 49. [Somebody else's light](#49-somebody-elses-light)
+50. [The easiest ground](#50-the-easiest-ground)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1180,7 +1181,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2440 | The one who stayed | a child, an eye-minder, part of the Mirror | draft, plays on the map |
 | 2026 | The first tour | the Earth, as first designed | plays on the map |
 | | **Book one: The First Second** | | |
-| 2027 | The easiest ground | a geologist | planned |
+| 2026 | The easiest ground (was 2027) | a geologist, two hundred people, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2062 | Behind you | a new worker below | **draft, plays in the tunnel** |
 | 2075 | The second they kept | the keeper of a very small loop | planned |
 | 2140 | Who may look | two sisters | **draft, plays in the tunnel; branches, 26 endings** |
@@ -1911,3 +1912,37 @@ of them has been shown to have life. Nothing says that they haven't.
 Book three has seven chapters ✓, all playable, with 179 endings ✓. Book two has five, with 163 ✓. Still to write, all in book
 one: *The easiest ground* (2027), *The second they kept* (2075) and *The deep end* (2320). Book three has not yet been read
 through as one book, as book two was in section 42.
+
+---
+
+## 50. The easiest ground
+
+*(Edward, 25 December 2026: "Draft The easiest ground".)* **[Play it](map.html#play-the-easiest-ground)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read. It opens book one, and so the whole trilogy.
+
+### The story
+
+A geologist looks for the easiest ground on Earth, and puts a pin in the middle of Canada. A listening box spends the winter
+there. It hears nothing, and nothing, and nothing, and then, every Friday at eight o'clock, a thump. It is the dance. It is
+the quietest rock in the world, and two hundred people live on it.
+
+It is their ground, so they have to say yes. And mirrors have to keep still, so there is the matter of Fridays. **You choose:**
+ask them to stop the dance, ask what they would like, or move the pin. There are 26 endings ✓ and ten later moments ✓, and it
+can always go on.
+
+It answers book one's question, *why would anyone build it?*, with the plainest reason there is: so you could see your own
+back. It is also where "go round things" comes from. That is the whole of the Mirror's advice in *Somebody else's light*.
+
+**A date moved:** this was 2027, but the map starts digging in 2026 ✓, and it cannot dig before anybody has chosen where.
+
+### What is real in it
+
+| In the story | What is known |
+|---|---|
+| The easiest ground is in the middle of Canada | The map's own answer, from the real rock, height and plate edges ✓ (section 30) |
+| Rock over two and a half thousand million years old | The Superior craton, one of the oldest pieces of any continent. From general knowledge, not one of the checked sums |
+| A dance could spoil the picture | In the 20 km link, one end of a mirror may move by no more than 0.75 billionths of a metre ✓. A hall full of feet, near enough, moves the ground by more than that (**an estimate**). Real detectors of this kind do pick up traffic and footsteps |
+| Socks would do it | No. That one is a joke |
+
+**Worth doing before it is sold:** the real 53° N, 94° W is not empty. It is the home of First Nations. The story's town is made
+up, and it does not say whose it is. Somebody from there should read this chapter first, and be asked what is missing.

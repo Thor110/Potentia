@@ -268,3 +268,7 @@ the player to choose.)*
 ### Somebody else's light
 
 > Draft the last chapter
+
+### The easiest ground
+
+> Draft The easiest ground
