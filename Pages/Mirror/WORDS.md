@@ -317,3 +317,23 @@ all of it to Mars.)*
 > looked from the right angle you could see anywhere the mirrors take light in from
 >
 > But bigger makes more sense.
+
+### The street viewer
+
+*(Claude had offered to build the mirror ball as a room to walk round.)*
+
+> that is how I envisioned it at first, sort of, but the actual functionality of that I viewed as being done through fibre optic
+> cables and mirror balls or something of that sort.
+>
+> such that I could say, for example, turn on the display ( a simple analog display with an on / off shutter or magnetic cover like
+> an etch a sketch ) so that the display isn't always "on" even if its receiving light
+>
+> Then I could pick a series of connections and nodes to move, re-arrange, shift or use such that I could focus a microscope on a
+> tiny point on the mirror ball and see lets say, two streets across, through a series of pipes
+>
+> Similar in essence to how the old bus and shop domed mirrors work to help people keep an eye on people in the stores.
+>
+> But lets not be hasty and make sure this way might work
+>
+> For example, you ran with the initial concept, but in my head I was forming how it could be made practical, useful and well
+> engineered.

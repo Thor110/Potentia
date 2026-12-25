@@ -68,6 +68,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 55. [Colours of light](#55-colours-of-light)
 56. [Colours from the first day](#56-colours-from-the-first-day)
 57. [The mirror ball](#57-the-mirror-ball)
+58. [The street viewer: would it work?](#58-the-street-viewer-would-it-work)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2213,6 +2214,9 @@ Two of the older stories each had one line changed. They used to say:
 *(Edward's own first picture of the Mirror, 25 December 2026: tiny mirror balls, one after another round a loop or a grid of loops,
 so that from the right angle you could see anywhere that the mirrors take light in from. "But bigger makes more sense.")*
 
+*(This section was Claude's version of it. Edward's own is smaller and more practical, with pipes, fibres, a microscope and a display:
+section 58.)*
+
 ### Why bigger does make more sense
 
 - **A smooth ball shows you everything, but tiny.** One 30 cm across and 10 m away makes things look 133 times smaller ✓. To the eye
@@ -2235,3 +2239,78 @@ the size of a house. It would need its own tubes to the eyes, or one of the hund
 anywhere, and the whole Earth is one room with a disco ball in the middle.
 
 **Not worked out:** how wide a view each mirror gives, how bright it is, and how many people could stand round it.
+
+---
+
+## 58. The street viewer: would it work?
+
+*(Edward, 25 December 2026, in full in WORDS.md. Nothing is built yet: "lets not be hasty and make sure this way might work".)*
+
+**The idea:** a display with a shutter, nodes and connections that you re-arrange by hand, and a microscope on one tiny point of a
+mirror ball, to see two streets away through a series of pipes. Like the domed mirrors in shops and on buses. No computer.
+
+**The answer: yes, on paper, with one change.** Balls cannot pass a picture from one to the next through the open air. They need a
+pipe or a fibre between them. Every other part exists today. The figures are for daylight, and for good parts, well lined up.
+
+### Part by part
+
+| Part | Does it work? |
+|---|---|
+| **Microscope on a mirror ball** | **Yes.** A ball 20 cm across, with a 10 mm microscope 10 cm away, shows 2 cm detail at 100 m ✓. A person there is 0.85 mm tall on the ball and 84 dots tall in the microscope ✓. Your own eye, standing where the ball is, would see about 3 cm ✓. So a ball puts your eye where the ball is |
+| **Ball to ball, through the air** | **No.** Look at that ball, and in it at a 1 m dome 50 m off, and the smallest thing you can make out 50 m further on is 2 m ✓. Each ball only passes on a patch as wide as a hair, or less |
+| **A pipe with lenses in it** | **Yes, and it is the best way.** This is a submarine's periscope, made longer. 5 cm wide with a lens every 10 m passes a picture about 450 dots across ✓. 200 m with three corners keeps about 77% of the light ✓, if each lens loses 1% and each corner 2% |
+| **Fibre optic cable** | **Yes for short bendy parts; for 200 m, probably.** Threads 1.5 mm thick with 100,000 dots are sold today, and one with fewer dots has been used at 17 m. Good clear glass would pass between 25% and 66% over 200 m ✓. The trouble is light leaking between dots that close together, and nobody quotes a length for that |
+| **Nodes you re-arrange** | **Yes, with mirrors.** Turning a flat mirror sends a pipe somewhere else and loses about 2%. Plugging one bundle of fibres into another is worse: if the threads do not line up, a plain joint can pass as little as 16% ✓ |
+| **A display with a shutter** | **Yes, but a screen is dim.** See rule 2, below |
+
+### The two rules that decide it
+
+1. **A microscope cannot find what was not caught at the street end.** The pipe sets how many dots there are. Twice as wide a pipe
+   gives four times as many dots across: 10 cm gives about 1,800 ✓.
+2. **An eyepiece is bright, and a screen is dark.** Looking straight in, the street looks nearly as bright as it is. Spread the same
+   light over a 10 cm screen, and what the microscope takes from the ball gives 0.006 lux ✓, dimmer than moonlight. A 10 cm lens at the street
+   end gives 5 lux ✓ before losses: fine in a dim room. The other way is an image intensifier, the tube in old night-vision goggles.
+   It makes light tens of thousands of times brighter, with a battery and no computer.
+
+### The mirror ball's real job
+
+At the street end, a smooth dome is the finder: it sees everything, coarsely. **At your end, a ball with flat faces is the switch.** The
+pipes come in from all round it and point at it. Turn the ball, and one face sends the pipe you want into your microscope. So the
+ball is the node, and re-arranging is turning it.
+
+**street → dome or lens → pipe → turning ball → microscope → shutter → your eye, or the screen**
+
+### The shutter
+
+It takes no power, and the light simply waits behind it. An etch a sketch hides its glass with a fine powder on the inside. A magnetic
+drawing board does the same with iron powder, and a magnet pulls it on or off, so that is the one to copy. A sliding cover is simpler.
+
+**Light goes both ways.** If you can see the street, somebody at the street end can see you when your room is lit. So the shutter
+is for your privacy as well. And people in the street ought to be told, as they are about cameras.
+
+### Try it tonight, for nothing
+
+**A shiny Christmas bauble.** Hang one 8 cm across in a window, put a phone or a magnifying glass about 5 cm from it, and look for somebody
+across the street. At 20 m they are 1.7 mm tall on the bauble, and it should show 1.6 cm detail ✓. Then hang a second one across the
+room and look for the street in both. The first should work. The second should fail. That tests the most important part of all this.
+
+**After that:** one 5 m pipe with two lenses and a corner mirror; then a ball with a few flat faces and two pipes; then the street.
+
+### Long shots
+
+- **A whole picture down one hair-thin fibre.** Likely one day. The fibre scrambles it, and a computer has unscrambled it over about 1.5 m in a
+  laboratory. Bending the fibre changes the scramble, and it would not be analog.
+- **Each dot in its own colour,** down one fibre, as in section 55. Works for a line of dots, and a moving mirror can make the rest.
+- **A whole town of them,** with an exchange in the middle, like an old telephone exchange with pictures instead of voices.
+
+### Not worked out
+
+Blur adding up through 20 lenses, which is the biggest risk in the pipe. Dirt, damp and heat moving things. How far picture fibres go
+before the dots leak. The cost.
+
+**Where the figures come from:** worked out here and marked ✓, except: picture fibres from
+[Fujikura](https://www.optic-product.fujikura.com/optical-fibers/en/products/image/) and
+[a 2015 study](https://link.springer.com/article/10.3758/s13428-015-0605-0) that used 17 m; glass loss, below 30 dB a km in green, from
+[a maker's data sheet](https://www.newport.com/medias/sys_master/images/images/h95/h18/8797262643230/SM-SC-Datasheet.pdf), with 9 as
+the best that glass allows; the 1.5 m fibre from [Resisi and others](https://arxiv.org/abs/2011.05144); the gain of night-vision
+tubes from [a patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6288839).
