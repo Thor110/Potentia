@@ -54,6 +54,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 41. [Everyone's loop](#41-everyones-loop)
 42. [Book two, read through](#42-book-two-read-through)
 43. [Standing up, and what it costs](#43-standing-up-and-what-it-costs)
+44. [Around the Sun](#44-around-the-sun)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1187,7 +1188,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2502 | The signal | everyone who left, in front of one wall | **draft, plays on the map; branches, 28 endings** |
 | | **Book three: The Long Loop** | | |
 | 2552 | Standing up | the Mirror, learning, and whoever comes by | **draft, plays on the map; branches, 28 endings** |
-| 2572 | Around the Sun (was 2662) | the builders who went ahead | **future** |
+| 2572 | Around the Sun (was 2662) | the builders who went ahead, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2631 | Black at noon | the one who stayed, and a robot who used to be someone | planned |
 | 2706 | Nothing falls off the end | the Mirror | planned |
 | 2882 | Past the elevators | visitors | planned |
@@ -1687,3 +1688,40 @@ moved, and the map now counts the rings in the power it shows.
   of what the Sun gives out.
 - **A better question for the chapter.** It was "why is the Mirror in a hurry?" Now it is: who went, 25 years early, for
   something that nobody knew they would need?
+
+---
+
+## 44. Around the Sun
+
+*(Edward, 25 December 2026: "Draft Around the Sun".)* **[Play it](map.html#play-around-the-sun)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+Nine people went to the Sun twenty-five years early. They were not brave. One of them has never gone anywhere without
+taking a spare. They made one panel, then two, then four, and now it is all there: more than the size of Africa, with enough
+light to hold up a world, and nothing plugged in. "Shall we go home?" Then the radio goes, for the first time ever. It is the
+Mirror, and it is very sorry to bother them.
+
+It answers the question from section 43: who would go 25 years early, for something nobody knew they would need? There are 26
+endings ✓ and nine later moments ✓, and it can always go on.
+
+### What is real in it
+
+| In the story | The sum |
+|---|---|
+| One panel a kilometre across, then double every year | 33.5 million square km in 25 years ✓. Africa is about 30 million |
+| There is a spare | It is 1.3 times ✓ what the Mirror needs in 2572 |
+| They always make one more than everything ever made | 1 + 2 + 4 is 7, and the next is 8. It is always so |
+| A "year" is 33 days | A fifth of the Earth's distance from the Sun, once round takes 32.7 days ✓ |
+| Eight minutes there, and eight back | About 8.5 ✓. It changes from 6.7 to 10 as both go round |
+| Aim one whole Earth further along | In that time the Earth moves 1.2 times ✓ its own width |
+| A hole in Mercury the size of a mountain | A block of rock 2.2 km ✓ across, at a kilogram for each square metre of panel |
+
+### What is not settled
+
+- **Sending the power.** Light spreads as it travels, so the panels have to work together as one enormous lens to keep it
+  narrow. That is known physics, and it has only been done across short distances.
+- **Doubling every year.** Nothing forbids it. Nobody has built a machine that copies itself even once from raw rock.
+- **What the Mirror does with it.** Light that arrives has to turn into spinning rings, and any that is wasted becomes heat.
+  See section 34.

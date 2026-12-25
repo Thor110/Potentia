@@ -241,3 +241,7 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 *(25 December 2026. Claude had asked whether to move "Around the Sun" from 2662 to about 2572.)*
 
 > Move it to 2572
+
+### Around the Sun
+
+> Draft Around the Sun
