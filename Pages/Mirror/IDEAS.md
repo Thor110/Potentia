@@ -69,6 +69,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 56. [Colours from the first day](#56-colours-from-the-first-day)
 57. [The mirror ball](#57-the-mirror-ball)
 58. [The street viewer: would it work?](#58-the-street-viewer-would-it-work)
+59. [The test bench, and a loop in a room](#59-the-test-bench-and-a-loop-in-a-room)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2314,3 +2315,53 @@ before the dots leak. The cost.
 [a maker's data sheet](https://www.newport.com/medias/sys_master/images/images/h95/h18/8797262643230/SM-SC-Datasheet.pdf), with 9 as
 the best that glass allows; the 1.5 m fibre from [Resisi and others](https://arxiv.org/abs/2011.05144); the gain of night-vision
 tubes from [a patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6288839).
+
+---
+
+## 59. The test bench, and a loop in a room
+
+*(Edward, 25 December 2026, in WORDS.md: "So I can actually test things a lot better than this.")*
+
+**[The test bench](bench.html)** has seven tests for one room, a digital microscope, a pile of little mirror squares, a shiny ball and some
+magnets. Each says what you ought to see first. It has a chart to print, and somewhere to write down what happened. **No results yet.**
+
+### "See further back", without using up the Earth
+
+**Edward is right, and by a very long way.** The Mirror's tubes are 50 m apart and weigh a tonne a metre. Ordinary telephone fibre is a
+quarter of a millimetre across. Light is also slower in glass, so each kilometre holds about 47% more time ✓.
+
+| | The Mirror's tubes | Glass fibre, wound up |
+|---|---|---|
+| One second of light | 299,792 km of tube, 300 million tonnes | 204,000 km ✓ of fibre, 5.5 tonnes ✓, 13 cubic metres ✓: **about a van load** |
+| With a hundred colours | 100 seconds | 100 seconds, in the same van |
+| A year, in one colour | 9.5 million million km of tube | 0.4 cubic km ✓: a block 740 m each way ✓ |
+| With a hundred colours | 100 years | **100 years, in the same block** |
+
+So the whole of the Mirror's memory could be a hill, and not the planet.
+
+**The catches, and they are real ones:**
+
+- **It is not a picture any more, it is a stream.** One fibre carries one dot at a time, so the picture is sent dot by dot, very fast,
+  like an old television. Sending every dot side by side would take about 100,000 fibres: 1.3 million cubic metres ✓ for one second,
+  a block 108 m each way ✓. Still far smaller than the tubes.
+- **It has to be made bright again about every 80 km.** That is some 2,500 times for one second. Undersea cables do it already,
+  over thousands of kilometres. For a year it would be about 80 thousand million times ✓, which is the long shot.
+- **It works in infrared,** not in colours that you can see. The picture has to be changed at each end.
+- **You cannot walk down it.** The big tubes can be looked into, walked along, and pointed at the sky.
+
+**What it means for the story:** the Mirror does not have to eat the Earth quickly in order to remember. It can have the slow, grand
+building for looking out, and the thread for looking back. That leaves room for more story. **Nothing on the map or in the book has
+changed.** Edward: "the way it is designed now works for showcasing it I think."
+
+### Balls that float
+
+**In the finished thing, yes:** nothing wears, no dust, no shaking from the floor, and it can turn any way. Machines already run like this.
+
+- **Magnets by themselves will not do it.** No arrangement of fixed magnets can hold another one still in the air. That is a proven rule
+  (Earnshaw's). It needs electromagnets that watch the ball and correct it all the time, or a very cold superconductor.
+- **It must float very steadily.** To keep a picture steady to one dot in a 5 cm pipe, the edge of a 20 cm ball can move by about
+  **half a thousandth of a millimetre** ✓.
+- **It should lock when it is not turning.** Float to turn, then sit down on three points.
+
+**For the bench, not yet.** Three marbles and a magnet pulling the ball down on them will hold it far stiller than anything floating
+that can be made at home. Then a floating one can be compared with it.

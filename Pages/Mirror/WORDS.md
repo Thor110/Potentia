@@ -337,3 +337,31 @@ all of it to Mars.)*
 >
 > For example, you ran with the initial concept, but in my head I was forming how it could be made practical, useful and well
 > engineered.
+
+### Real tests
+
+*(Claude had asked if the street viewer in section 58 of IDEAS.md was the machine he had in mind.)*
+
+> You know what, I have a digital microscope here as well as a lot of little mirror squares that I bought for an arts and crafts
+> project that never arrived.
+>
+> So I could actually run some real tests here on this concept.
+>
+> I also have all sorts of tools, cables, bread boards, batteries, charging circuits, soldering iron, heat gun, countless odds and
+> ends that I could maybe make use of, a large amount of magnets.
+>
+> Yes of course, a pipe or fibre optic cable would be required to do this properly.
+>
+> This way it could not only cover more distance, but see further back because of it, it also wouldn't have to consume the entire
+> Earths surface so rapidly!
+>
+> Leaving more room for the story.
+>
+> However from a first person walk around perspective plus the grandiose nature of things and the potential to aim it at the sky
+> eventually, the way it is designed now works for showcasing it I think.
+>
+> I suppose this also means each mirror ball would be best off being magnetically levitated and rotated within its housing as well.
+>
+> So I can actually test things a lot better than this.
+>
+> There are many unknowns yes.
