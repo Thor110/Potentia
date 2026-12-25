@@ -14,7 +14,7 @@
         {"map":"2989","stay":10,"say":"It covers the Earth. But it must not shut itself in, so some of the ground is left open. Those are its eyes. They look out, in, and at each other."},
         {"map":"3454","stay":10,"say":"There is no ground left to live on. Elevators go up, and most of the people go with them."},
         {"map":"4685","stay":10,"say":"The Mirror builds upwards, on top of itself. This is the year it reaches space."},
-        {"map":"5266","stay":11,"say":"It now grows by more than a light-second every second. From here on it forgets nothing. The oldest thing it can show you is from 2677, for good."},
+        {"map":"5266","stay":11,"say":"It now grows by more than a light-second every second. From here on it forgets nothing. Everything is recorded, but the oldest light still going round is from 2572, and it will be for good."},
         {"map":"6629","stay":10,"say":"It has grown past the tops of its own elevators."},
         {"map":"7496","stay":11,"say":"There is no Earth left to build with. The Mirror is twenty-four times as wide as the world it was made from, and lighter than air."},
         {"map":"91013212","stay":11,"say":"It could go another way. Give OLAP a tenth of the digging, and there is room below for everyone. Nobody has to leave."}
@@ -26,7 +26,7 @@
         {"map":"3454","stay":11,"say":"Our street's lift left on a Tuesday. There was a seat with my name on it. I told them somebody should stay and mind the eye."},
         {"map":"3671","stay":11,"say":"I got old. The Mirror asked if I would like to carry on. It had been building itself for years by then, and it said building me would be no trouble."},
         {"map":"4685","stay":10,"say":"The sky went black at noon this year. We are so high now that there is no air over my eye. I don't miss breathing. I do miss wind."},
-        {"map":"5266","stay":11,"say":"Nothing falls off the end any more. I asked for the oldest thing it had kept. It was me, twenty-nine years ago, cleaning the glass."},
+        {"map":"5266","stay":11,"say":"Nothing falls off the end any more. I asked for the oldest light it had. It was me, a hundred and thirty-four years ago, cleaning the glass."},
         {"map":"7496","stay":12,"say":"The Earth is all used up, and I am still at my eye. Tonight there is a light out there that is not a star. It is signalling. I think they want to see their own backs."}
       ]},
       {"id":"the-first-tour","title":"The first tour","who":"The Earth","year":2026,"map":"0","about":"The first version of the design, kept: loops everywhere, spliced two by two until there is one. Eight stops.","space":"mirror-map-v1","stops":root.TOUR?.stops}
@@ -87,6 +87,8 @@
   STORY.after = c => { const l = STORY.chapters.filter(x => !x.added), i = l.indexOf(c); return i < 0 ? null : l[i + 1] || null; };
   // The first draft of a chapter, if it has been rewritten since.
   STORY.first = c => c.tale && (root.DRAFTS || []).some(d => d.id === c.id) ? STORY.link(c, { edition: 1, number: "0", path: "" }) : null;
+  // Every earlier draft, oldest first.
+  STORY.drafts = c => c.tale ? (root.DRAFTS || []).filter(d => d.id === c.id).sort((a, b) => a.edition - b.edition).map(d => STORY.link(c, { edition: d.edition, number: "0", path: "" })) : [];
   STORY.asked = h => STORY.chapters.find(c => "#play-" + c.id === h.split("@")[0]) || null;
   STORY.address = h => { const m = /@(\d{1,6})-(\d{1,60})-([0-9a-z]*)$/.exec(h); return m ? { edition: +m[1], number: m[2], path: m[3] } : null; };
   const real = (c, a) => a && typeof a.path === "string" && a.path.length < 1e5 && Number.isInteger(a.edition) && /^\d{1,60}$/.test(a.number) && root.TALE?.at(c.tale, a) ? { edition: a.edition, number: String(a.number), path: a.path } : null;

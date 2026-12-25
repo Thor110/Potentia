@@ -8,6 +8,7 @@
   const LAYER = M.layer(50) * K.c / 1000, CRUST = 2930 * KMY, WHOLE = M.holds(5.972e24) * K.c / 1000;          // km of path
   const RING = 2 * Math.PI * K.R / 1000, CITY = 9 * RING + K.olapRock / BORE;                                // OLAP's nine rings, then room for everyone
   const STATIONS = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) { const l = Math.hypot(x, y, z); STATIONS.push([x / l, y / l, z / l]); }
+  const COLOURS = 100;                                                       // the Mirror has these from the first day: glass fibres carry about as many now
   const RINGS = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, -1, 0], [1, 0, 1], [1, 0, -1], [0, 1, 1], [0, 1, -1]];
   // `mirror` is the Mirror's share of the digging and of the ground, 0 to 1; `twice` is years for the digging to double.
   function plan({ mirror = 1, twice = 20 } = {}) {
@@ -97,5 +98,5 @@
   const SEA = { volume: 1.335e9, mass: 1.38e21, tanks: 2412, start: 2472, end: 2800, parts: [["the first homes", .001], ["the Moon", .01], ["Mars", .15], ["homes in space", .836], ["kept, for the fish", .003]] };
   const sea = year => { const up = 1 - SEA.parts[4][1], gone = year < SEA.start ? 0 : Math.min(up, up * 2 ** ((year - SEA.end) / 20)); let sum = 0, to = null; for (const [n, s] of SEA.parts.slice(0, 4)) { sum += s; if (!to && gone < sum - 1e-9) to = n; } return { gone, to: year < SEA.start ? null : to, done: year >= SEA.end }; };
   const sharp = (across, ly) => 1.22 * K.lambda / across * ly * K.c * K.year;                                    // metres of detail
-  root.MAP = { NOW, START, LAYER, CITY, KMY, WHOLE, STATIONS, RINGS, GEO: 42164000 / K.R, plan, ground, sharp, NAME, COUNT, number, read, world, stack, lifted, power, rings, holding, SUNLIGHT, until, lay, NAME2, COUNT2, FIRST, number2, read2, SEA, sea };
+  root.MAP = { NOW, START, LAYER, CITY, KMY, WHOLE, STATIONS, RINGS, GEO: 42164000 / K.R, plan, ground, sharp, NAME, COUNT, number, read, world, stack, lifted, power, rings, holding, SUNLIGHT, until, lay, NAME2, COUNT2, FIRST, number2, read2, COLOURS, SEA, sea };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -66,6 +66,8 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 53. [Books one and three, read through](#53-books-one-and-three-read-through)
 54. [Where the sea goes](#54-where-the-sea-goes)
 55. [Colours of light](#55-colours-of-light)
+56. [Colours from the first day](#56-colours-from-the-first-day)
+57. [The mirror ball](#57-the-mirror-ball)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2171,3 +2173,65 @@ Mirror's eyes. It now shows OLAP by itself.
 
 The stories are told in one colour, and nothing in them has changed. But in *Nothing falls off the end* the Mirror looks over the
 edge at everybody it let go, and says "I'd have held on". With 1,200 colours it would have. **Something to decide one day.**
+*(Decided the same day: it has them from the start. Section 56.)*
+
+---
+
+## 56. Colours from the first day
+
+*(Edward, 25 December 2026: "Realistically it should be there from the beginning." His reasons are in WORDS.md.)*
+
+**The Mirror has a hundred colours from 2026**, because that is what glass fibres can carry today. It can be given more on the map.
+**And everything is recorded as well, so nothing is ever lost.** What the colours decide is only how far back the light itself goes.
+
+| | One colour | A hundred |
+|---|---|---|
+| The oldest light still going round, from 2706 on | 2677 | 2572 ✓ |
+| How long before the light of the last lift runs out | 9 days | 2 and a half years ✓ |
+| Light in it as it stands up, in 2552 | 50 days | 11 years ✓ |
+
+### What changed in the book
+
+2706 is still the year when light stops falling off the end: more colours do not move it. Seven chapters are now in their third
+edition: *Room below*, *The last lift*, *The signal*, *The last gap*, *Standing up*, *Nothing falls off the end* and *Past the
+elevators*. The drafts before them still play, from the Story page, with one colour.
+
+*Nothing falls off the end* needed the most. The Mirror used to say "I'd let every one of them go". Now it has the recordings, and
+says: "There's nobody going by in a recording. It's only me, being them." So the chapter is about the difference between having
+somebody's picture and having them go past the window. **The light is a copy too** (section 46), so that difference is a feeling
+and not physics. That is Edward's point, and the minder more or less says so.
+
+Two of the older stories each had one line changed. They used to say:
+
+- *The long building:* "The oldest thing it can show you is from 2677, for good."
+- *The one who stayed:* "I asked for the oldest thing it had kept. It was me, twenty-nine years ago, cleaning the glass."
+
+---
+
+## 57. The mirror ball
+
+*(Edward's own first picture of the Mirror, 25 December 2026: tiny mirror balls, one after another round a loop or a grid of loops,
+so that from the right angle you could see anywhere that the mirrors take light in from. "But bigger makes more sense.")*
+
+### Why bigger does make more sense
+
+- **A smooth ball shows you everything, but tiny.** One 30 cm across and 10 m away makes things look 133 times smaller ✓. To the eye
+  the whole view is about 100 dots across ✓. The next ball along, seen in that one, is less than one dot ✓. So you can see one ball
+  deep.
+- **A disco ball is better, because its little mirrors are flat.** Flat mirrors do not shrink anything. But light spreads out from a
+  small mirror. One 1 cm wide carries a beam about 180 m ✓. One 1 m wide carries it 1,800 km ✓. **Ten times as wide goes a hundred
+  times as far.** To cross the whole Earth in one go would take about 2.6 m ✓.
+
+### Where it belongs
+
+**At the crossings.** The loop on its own shows you one thing: your own back. A big disco ball where the tubes meet, with one flat
+mirror facing each eye, gives you a choice. Stand in front of it, move your head, and you are looking out of a different eye. That is
+the second goal, many places to look from, in one object with no moving parts.
+
+With 46 mirrors, one for each eye, each as big as the mirrors in a 20 km link, the ball is **about 15 m across** ✓: a mirror ball
+the size of a house. It would need its own tubes to the eyes, or one of the hundred colours for each.
+
+**The long shot:** a ball at every crossing, each with a mirror facing every other. Then there is a straight way from anywhere to
+anywhere, and the whole Earth is one room with a disco ball in the middle.
+
+**Not worked out:** how wide a view each mirror gives, how bright it is, and how many people could stand round it.

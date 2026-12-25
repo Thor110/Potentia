@@ -299,3 +299,21 @@ all of it to Mars.)*
 ### Colours of light
 
 > Add colours to the map
+
+### Colours from the first day, and the mirror balls
+
+*(Claude had asked whether the Mirror in the book should keep its one colour, or learn the trick too late.)*
+
+> as all previous moments would also be digitally recorded, so seeing things live under odd circumstances isn't a big issue I think
+>
+> given that we have already thought of this, there is no reason it wouldn't have nor that it would get this far built without being
+> accounted for
+>
+> So realistically it should be there from the beginning.
+>
+> I was also looking at the whole idea/concept a little differently to you I think.
+>
+> I was imagining tiny mirror balls ( disco balls ) sequentially placed around a loop or grid of loops, in such a way that if you
+> looked from the right angle you could see anywhere the mirrors take light in from
+>
+> But bigger makes more sense.
