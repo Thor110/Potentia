@@ -63,6 +63,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 50. [The easiest ground](#50-the-easiest-ground)
 51. [The second they kept](#51-the-second-they-kept)
 52. [The deep end](#52-the-deep-end)
+53. [Books one and three, read through](#53-books-one-and-three-read-through)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1186,7 +1187,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2026 | The easiest ground (was 2027) | a geologist, two hundred people, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2062 | Behind you | a new worker below | **draft, plays in the tunnel** |
 | 2075 | The second they kept | the keeper of a very small loop, and every keeper after | **draft, plays on the map; branches, 24 endings** |
-| 2140 | Who may look | two sisters | **draft, plays in the tunnel; branches, 26 endings** |
+| 2140 | Who may look | two sisters | **draft, plays in the tunnel; branches, 28 endings** |
 | 2320 | The deep end | a fishing crew, and whoever comes after | **draft, plays on the map; branches, 27 endings** |
 | | **Book two: No Ground Left** | | |
 | 2350 | Everyone's loop | the mayor of a small town, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
@@ -1199,7 +1200,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2572 | Around the Sun (was 2662) | the builders who went ahead, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2631 | Black at noon | the one who stayed, and a robot who used to be someone | **draft, plays on the map; branches, 25 endings** |
 | 2706 | Nothing falls off the end | the Mirror, its minder, and whoever wants to look something up | **draft, plays on the map; branches, 25 endings** |
-| 2882 | Past the elevators | visitors, with a key | **draft, plays on the map; branches, 27 endings** |
+| 2882 | Past the elevators | visitors, with a key | **draft, plays on the map; branches, 29 endings** |
 | 2994 | All of it | the one who stayed, and whoever is left | **draft, plays on the map; branches, 25 endings** |
 | 3200 | Somebody else's light | whoever is out there | **draft, plays on the map; branches, 23 endings** |
 
@@ -1345,7 +1346,7 @@ Then they vote.
 | Only yourself | You may see the hand that is holding yours, and no more |
 
 Nobody is right. Each answer gives something and takes something, and later generations live with it, and vote again.
-There are 26 endings ✓ and ten later moments, two of which can come round whatever was decided.
+There are 28 endings ✓ and eleven later moments, two of which can come round whatever was decided.
 
 **It is told with the goggles.** The mother is the worker who was already in the tunnel. She writes the door number on
 the board, wipes it off, goes through and picks up the phone ✓. The story takes you to those moments, so you really are
@@ -1822,7 +1823,7 @@ were always told that they had only popped out. The Mirror has now grown right p
 the Earth you land on a roof, ask at a desk, and go down for a week in the lift. At the bottom there is a street, with forty
 front doors. Which one is theirs?
 
-You can try the key in every one, ask the Mirror, or sit down for a minute first. There are 27 endings ✓ and ten later
+You can try the key in every one, ask the Mirror, or sit down for a minute first. There are 29 endings ✓ and eleven later
 moments ✓, and it can always go on.
 
 ### What is real in it
@@ -1911,10 +1912,10 @@ of them has been shown to have life. Nothing says that they haven't.
 
 ### Books two and three are complete, as drafts
 
-Book three has seven chapters ✓, all playable, with 179 endings ✓. Book two has five, with 163 ✓. Still to write, all in book
+Book three has seven chapters ✓, all playable, with 181 endings ✓. Book two has five, with 163 ✓. Still to write, all in book
 one: *The easiest ground* (2027), *The second they kept* (2075) and *The deep end* (2320). *(All three are drafted since: sections 50,
-51 and 52.)* Book three has not yet been read
-through as one book, as book two was in section 42.
+51 and 52.)* Book three has since been
+read through as one book: section 53.
 
 ---
 
@@ -2025,5 +2026,42 @@ about it". The design has never said. It is 1.3 billion cubic kilometres of wate
 
 ### Every chapter now has a draft
 
-All 445 ✓ endings, in every chapter that branches, can be played. Book two has been read through as one book. **Books one and
-three have not.** That is the next useful thing to do for the book, because reading book two found mistakes that no sum could.
+All 449 ✓ endings, in every chapter that branches, can be played. All three books have now been
+read through as books by Claude (sections 42 and 53).
+
+---
+
+## 53. Books one and three, read through
+
+*(Edward, 25 December 2026: "Read both books through".)* Claude read all twelve chapters in order, every branch, and corrected
+what did not agree. Edward has not read them through yet.
+
+### What was wrong
+
+| Where | What was wrong | Now |
+|---|---|---|
+| All of it, and Somebody else's light | A light answers in 2994, but the letter from 347 light-years away cannot arrive before 3200. So the two cannot be the same people | They are not. The ones in 2994 live nearer in, within 246 light-years ✓, "and only ever say hello". The letter now mentions them |
+| Standing up | The Mirror stops building, so as not to startle a baby. But in *All of it* the one who stayed has "never heard it stop" before 2994 | It holds its rings steady. It does not stop |
+| All of it | "Nobody's ever asked me about anything bigger than a window". But the Mirror had asked its minder how to stand up, and what to make of everybody | "It's asked me a good many things, in its time. They've mostly been about glass" |
+| All of it | The glass was only done on Wednesdays. In every other chapter it is done every day | It has been done once already that day |
+| Nothing falls off the end | The Mirror talks in capitals when other people tell the story, and not when it does. One line had them by mistake | Ordinary letters |
+| Past the elevators | Moments in the old street could come after 2994, when the player may have let the street go | They stop at 2990. There is a new moment for afterwards: the desk on the roof is shut |
+| Who may look | A garden, and a goat, on ground that has been built over | Before 2430 only |
+
+### Checked, and right
+
+The one who stayed is 74 ✓ when their seat is offered in 2472, and has been holding up cups for 159 years by 2631. There are 46
+eyes in every chapter that counts them. The oldest thing kept is the same person cleaning the same window, in both chapters that
+say so. The builders at the Sun were there before the first creak. After a hundred and ten laps in the tunnel about
+a tenth of the light is left, so *Behind you* is right that "there isn't much". No two chapters share the name of an ending.
+
+### Threads between chapters
+
+- **New:** somebody comes from *The second they kept* to *Who may look*, to ask where the hand was going.
+- **There already:** "go round things", from the first chapter to the last; the half plate; the steps; the stone in the pocket;
+  and a stranger's back, nearly everywhere.
+
+### Kept
+
+The six chapters that changed have a second edition. Their first drafts are word for word in `drafts.js` ✓, with book two's, and
+the Story page links to each. Links and saved places made with a first draft still play it.

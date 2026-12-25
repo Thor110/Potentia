@@ -280,3 +280,7 @@ the player to choose.)*
 ### The deep end
 
 > Draft The deep end
+
+### Books one and three, read through
+
+> Read both books through
