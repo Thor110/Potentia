@@ -264,3 +264,7 @@ worked out from them is in [IDEAS.md](IDEAS.md).*
 the player to choose.)*
 
 > Let the player choose
+
+### Somebody else's light
+
+> Draft the last chapter

@@ -59,6 +59,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 46. [Nothing falls off the end](#46-nothing-falls-off-the-end)
 47. [Past the elevators](#47-past-the-elevators)
 48. [All of it](#48-all-of-it)
+49. [Somebody else's light](#49-somebody-elses-light)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1197,7 +1198,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2706 | Nothing falls off the end | the Mirror, its minder, and whoever wants to look something up | **draft, plays on the map; branches, 25 endings** |
 | 2882 | Past the elevators | visitors, with a key | **draft, plays on the map; branches, 27 endings** |
 | 2994 | All of it | the one who stayed, and whoever is left | **draft, plays on the map; branches, 25 endings** |
-| 3200 | Somebody else's light | whoever is out there | planned |
+| 3200 | Somebody else's light | whoever is out there | **draft, plays on the map; branches, 23 endings** |
 
 **A chapter in the tunnel.** *Behind you* walks you through the [walkable link](walk.html): it follows the light, changes
 the mirrors, looks at its own back, puts the goggles on, joins two loops, and finds somebody else's back in the window.
@@ -1872,3 +1873,41 @@ It also says who has been cleaning the steps. And it ends where the whole idea b
 
 **Not shown:** the map always draws the Earth as all used in 2994, whichever way you choose. One street is far too small to
 see from there.
+
+---
+
+## 49. Somebody else's light
+
+*(Edward, 25 December 2026: "Draft the last chapter".)* **[Play it](map.html#play-somebody-elses-light)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read. It closes book three, and the trilogy.
+
+### The story
+
+It is a letter, from 347 years away. They had our nine days of light, and everybody in it was going by, nearly all from
+behind. So they thought it must be how we say hello, and that it was a very trusting thing to do. They wanted to do the
+same. And that was when it came out that not one of them knew they had a back. They had each seen everybody else's, and
+nobody had ever liked to mention it.
+
+Somebody has to go first. You can take the picture, let them see it for themselves, or find out how we did it. There are 23
+endings ✓ and eight later moments ✓, and it can always go on.
+
+One way leads to another hole, in some quiet ground, under somebody else's star. So the story ends where it began, with
+somebody who would like to see their own back.
+
+### What is real in it
+
+| In the story | The sum |
+|---|---|
+| The answer comes in 3200 | Light left in 2502, took 347 years, they talked for 4, and it took 347 back ✓ |
+| Six hundred and ninety-four years, there and back | Nothing can make it shorter |
+| They could see people going by | For the same picture, with the same power, they need a dish 82 times ✓ as wide as at the nearest star. Section 39 has the sums |
+| The Mirror sees a gold line on their world | Its eyes could make out something 7.2 km ✓ across from there. So it could see the work, but not a person. For that, they have to send a picture |
+
+**The odds that anybody is there:** nobody knows. There are tens of thousands of stars within 347 light-years, and not one
+of them has been shown to have life. Nothing says that they haven't.
+
+### Books two and three are complete, as drafts
+
+Book three has seven chapters ✓, all playable, with 179 endings ✓. Book two has five, with 163 ✓. Still to write, all in book
+one: *The easiest ground* (2027), *The second they kept* (2075) and *The deep end* (2320). Book three has not yet been read
+through as one book, as book two was in section 42.
