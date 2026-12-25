@@ -72,6 +72,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 59. [The test bench, and a loop in a room](#59-the-test-bench-and-a-loop-in-a-room)
 60. [One ring of mirrors](#60-one-ring-of-mirrors)
 61. [Six hundred little squares](#61-six-hundred-little-squares)
+62. [The first real result, and corners in pipes](#62-the-first-real-result-and-corners-in-pipes)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2442,3 +2443,38 @@ the difference behind. The [test bench](bench.html) says how, and how to check o
 picture came through.
 
 **For later:** the squares are just right for the ball. Singly, each carries a beam about 45 m ✓ before it spreads.
+
+---
+
+## 62. The first real result, and corners in pipes
+
+**Result 1.** *(Edward, by 25 December 2026.)* One 5 mm mirror square, a small bit of copper pipe and a pipe corner that he found in the street. By eye,
+round the corner: "a fairly detailed second of my monitor screen quite well". **So one small square in a pipe does carry a useful
+picture round a corner.** Not measured yet: how far away the screen was, and the smallest writing that could be read.
+
+### What it suggests
+
+The two hard things are space and exact angles. **Edward's pipe helps with both.** A pipe corner is a holder that already knows where 90
+degrees is, near enough, and the last bit is done by eye:
+
+- **Set each corner by itself.** Mirror on a 45 degree slope of card, a short pipe on each end, a bright dot at the far end. Nudge it until the dot is
+  in the middle, and glue it.
+- **Then they are all the same,** and they push together. Nothing has to be lined up across a table.
+- **This is the street viewer's node** (section 58), made small: pipes and corners that you can re-arrange.
+
+### How many corners?
+
+| Corners | What you see | Light left ✓ | Writing |
+|---|---|---|---|
+| 1 | round the corner. **Done** | 90% | back to front |
+| 2 | back the way you came: yourself | 81% | right way round |
+| 3 | your own side | 73% | back to front |
+| 4 | a closed ring: your own back | 66% | right way round |
+
+**The writing is a free check** that you are seeing what you think you are.
+
+With 5 mm squares and corners 4 cm apart, the ring is **16 cm once round** ✓, and could sit in one hand. Each mirror must be right to about 0.4
+degrees ✓, four times easier than single squares at 15 cm. **Smaller is easier.** You see a strip 3.5 mm wide ✓.
+
+**Watch for:** light bouncing off the shiny inside of the pipe. Black paper inside stops it. And a microscope that will not focus that
+far: 16 cm is about the least it has to manage.

@@ -392,3 +392,15 @@ all of it to Mars.)*
 > The mirror squares I have are 5mm square
 >
 > 20x30 = 600 of them in total
+
+### The first real test
+
+> Not sure I actually have enough space to get this all done right this second but I can plan for it.
+>
+> For now I tested one single square by eye and can see a fairly detailed second of my monitor screen quite well around a corner
+> using a small bit of copper pipe and corner pipe I found in the street.
+>
+> placing things at exact angles and with high precision is going to require a lot of careful planning.
+>
+> For now I am thinking I will test just a few individual squares and see if I can look back at myself around a few corners using the
+> microscope.

@@ -16,6 +16,6 @@
   // A mirror made of little squares, `k` by `k`: how many a ring takes, and how far one that leans moves its piece of the picture.
   const TILE = 5, TILES = 600, block = (k, n) => ({ size: k * TILE, each: k * k, all: k * k * n, rings: Math.floor(TILES / (k * k * n)) }), lean = (degrees, far) => 2 * degrees * Math.PI / 180 * far;
   const dome = (across, tall) => (across / 2) ** 2 / tall + tall;             // a dome is a slice of this wide a ball
-  const BARS = [.5, 1, 1.5, 2, 3, 5, 8, 12, 20], TESTS = ["ring", "scope", "flat", "tunnel", "ball", "two", "corner", "switch"];
+  const BARS = [.5, 1, 1.5, 2, 3, 5, 8, 12, 20], TESTS = ["corners", "ring", "scope", "flat", "tunnel", "ball", "two", "corner", "switch"];
   const B = { TILE, TILES, block, lean, ring, dome, ball, twice, bounces, coil, BARS, TESTS }; root.BENCH = B; if (typeof module !== "undefined") module.exports = B;
 })(typeof window !== "undefined" ? window : globalThis);
