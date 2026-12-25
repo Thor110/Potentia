@@ -57,6 +57,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 44. [Around the Sun](#44-around-the-sun)
 45. [Black at noon](#45-black-at-noon)
 46. [Nothing falls off the end](#46-nothing-falls-off-the-end)
+47. [Past the elevators](#47-past-the-elevators)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1193,7 +1194,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2572 | Around the Sun (was 2662) | the builders who went ahead, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2631 | Black at noon | the one who stayed, and a robot who used to be someone | **draft, plays on the map; branches, 25 endings** |
 | 2706 | Nothing falls off the end | the Mirror, its minder, and whoever wants to look something up | **draft, plays on the map; branches, 25 endings** |
-| 2882 | Past the elevators | visitors | planned |
+| 2882 | Past the elevators | visitors, with a key | **draft, plays on the map; branches, 27 endings** |
 | 2994 | All of it | the one who stayed | planned |
 | 3200 | Somebody else's light | whoever is out there | planned |
 
@@ -1801,3 +1802,38 @@ have faded away long before, with any mirror we can make. The story needs one of
    you see is a copy, and no longer the same light that touched your back.
 3. **The long shot:** mirrors that lose nothing at all. No law forbids getting closer and closer to it, but nobody knows how
    to reach it.
+
+---
+
+## 47. Past the elevators
+
+*(Edward, 25 December 2026: "Draft the next chapter".)* **[Play it](map.html#play-past-the-elevators)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+There is a front door key that one family has handed down for 380 years. Nobody can say what the door was like, but they
+were always told that they had only popped out. The Mirror has now grown right past the tops of its own lifts. So to visit
+the Earth you land on a roof, ask at a desk, and go down for a week in the lift. At the bottom there is a street, with forty
+front doors. Which one is theirs?
+
+You can try the key in every one, ask the Mirror, or sit down for a minute first. There are 27 endings ✓ and ten later
+moments ✓, and it can always go on.
+
+### What is real in it
+
+| In the story | The sum |
+|---|---|
+| The Mirror is as tall as the lifts | 35,786 km up, during 2882 ✓ |
+| A week in the lift | 7 days at 213 km an hour ✓, the same as in *The last lift* |
+| Heavier every day | At the top you weigh 1/44 ✓ of what you would at the bottom |
+| The Earth is still there | Only 2.1% ✓ of it has been used so far. It goes from 2% to all of it in the next 112 years |
+| The street | The one they left from, on top of the Mirror in 2501, about 1.1 km ✓ above the old ground. Everything since is above it |
+| It is still turning | Slowly: a day is about 50 hours ✓ long, because the Mirror has spread so far |
+
+### Something for the next chapter
+
+In one later moment somebody takes a stone home from the Earth, and the Mirror says that it has allowed for it. So in *All
+of it*, when the last of the Earth is used, there can be one stone missing.
+
+**A choice to make:** is the old street kept to the end, or used with everything else in 2994? The story has not said.
