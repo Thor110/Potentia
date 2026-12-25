@@ -272,3 +272,7 @@ the player to choose.)*
 ### The easiest ground
 
 > Draft The easiest ground
+
+### The second they kept
+
+> Draft the next chapter

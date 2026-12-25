@@ -61,6 +61,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 48. [All of it](#48-all-of-it)
 49. [Somebody else's light](#49-somebody-elses-light)
 50. [The easiest ground](#50-the-easiest-ground)
+51. [The second they kept](#51-the-second-they-kept)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1183,7 +1184,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | | **Book one: The First Second** | | |
 | 2026 | The easiest ground (was 2027) | a geologist, two hundred people, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2062 | Behind you | a new worker below | **draft, plays in the tunnel** |
-| 2075 | The second they kept | the keeper of a very small loop | planned |
+| 2075 | The second they kept | the keeper of a very small loop, and every keeper after | **draft, plays on the map; branches, 24 endings** |
 | 2140 | Who may look | two sisters | **draft, plays in the tunnel; branches, 26 endings** |
 | 2320 | The deep end | a fishing crew | planned |
 | | **Book two: No Ground Left** | | |
@@ -1910,7 +1911,8 @@ of them has been shown to have life. Nothing says that they haven't.
 ### Books two and three are complete, as drafts
 
 Book three has seven chapters ✓, all playable, with 179 endings ✓. Book two has five, with 163 ✓. Still to write, all in book
-one: *The easiest ground* (2027), *The second they kept* (2075) and *The deep end* (2320). Book three has not yet been read
+one: *The easiest ground* (2027), *The second they kept* (2075) and *The deep end* (2320). *(The first two are drafted since: sections 50
+and 51.)* Book three has not yet been read
 through as one book, as book two was in section 42.
 
 ---
@@ -1946,3 +1948,42 @@ back. It is also where "go round things" comes from. That is the whole of the Mi
 
 **Worth doing before it is sold:** the real 53° N, 94° W is not empty. It is the home of First Nations. The story's town is made
 up, and it does not say whose it is. Somebody from there should read this chapter first, and be asked what is missing.
+
+---
+
+## 51. The second they kept
+
+*(Edward, 25 December 2026: "Draft the next chapter".)* **[Play it](map.html#play-the-second-they-kept)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read.
+
+### The story
+
+The first second ever caught has a loop of its own, and a keeper. It is somebody's back, in a room, with one hand on its way
+up. It never gets there. Everybody who comes wants to know where the hand was going, and the keeper is not allowed an
+opinion. Then somebody comes in with a stick, sits in front of it for an hour, and gets up to go. The keeper knows that back.
+
+**You choose:** ask them where the hand was going, ask them to finish it, or offer it back. What is under the hill from then on
+depends on it: the one second, a row of them, or a card that says *Resting*. There are 24 endings ✓ and nine later moments ✓,
+and it can always go on. The endings do not agree about the hand, and they are not meant to.
+
+### What the sums changed
+
+The outline said "the first second of light ever caught" and "a very small loop". Those two do not fit. A second of light is
+299,792 km long, and the big loop itself cannot hold a whole one until 2112 ✓. So the story uses a trick:
+
+- **A hundred colours.** In 2031 there were 2,991 km ✓ of tube, which holds a hundredth of a second. Cut the second into a
+  hundred pieces, put each one into light of a different colour, and send them all round together. **Glass fibres already carry
+  about a hundred colours at once.** That is why the second starts red and ends violet.
+- **"Small" is a joke.** In 2075 it is about a twenty-fifth of all the tube there is.
+
+| In the story | The sum |
+|---|---|
+| Made bright again every time round | With mirrors that keep 99.999% and 20 km links, only 1% is left after 31 seconds ✓ |
+| Half a minute, when the power goes | The same sum |
+| None of the first light is left | True of any loop that has to be topped up this often. It is a copy, as section 46 says |
+| Fourteen hundred million seconds in the gap | Forty-four years ✓ |
+| The big one has more than thirty years in it | From 2740 or so ✓ |
+
+**An idea for the design:** the same trick would work for the big loop. A hundred colours would hold a hundred times as long:
+23 seconds in 2075, instead of a quarter of one. The catch is that each moment is then seen in one colour only, and every mirror
+has to be nearly perfect in all hundred. It is not in the map's figures.
