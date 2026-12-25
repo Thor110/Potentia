@@ -71,6 +71,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 58. [The street viewer: would it work?](#58-the-street-viewer-would-it-work)
 59. [The test bench, and a loop in a room](#59-the-test-bench-and-a-loop-in-a-room)
 60. [One ring of mirrors](#60-one-ring-of-mirrors)
+61. [Six hundred little squares](#61-six-hundred-little-squares)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2418,3 +2419,26 @@ where it is, and the microscope moves. Only the ball used as a switch needs a ri
 6. The turning ball, on three marbles. Then a floating one.
 
 **The map and the book stay as they are** while this goes on (Edward).
+
+---
+
+## 61. Six hundred little squares
+
+*(Edward's mirrors, 25 December 2026: "5mm square", "20x30 = 600 of them in total".)*
+
+**One square by itself is a poor mirror for the ring.** In a ring of four it shows you a strip 3.5 mm wide ✓, no wider than the
+phone's own lens. At 15 cm apart it must be set to 0.1 degrees ✓.
+
+**So make bigger mirrors out of them.** A block of 4 by 4 is 20 mm wide, and fits the plan that is already drawn. A ring of four takes 64 ✓,
+and 600 is enough for nine rings ✓. Or all 600 make four mirrors of 50 by 75 mm.
+
+**The catch is that every square must point the same way.** One that leans by 0.1 degrees moves its piece of the picture by 1.8 mm ✓. One
+that leans by half a degree moves it 9 mm ✓, and the picture falls to pieces, like a disco ball.
+
+**The trick is to build the block face down on a sheet of glass.** The glass makes all the faces level, and the glue takes up
+the difference behind. The [test bench](bench.html) says how, and how to check one by looking at a door frame in it.
+
+**The gaps** between the squares will show as a faint grid, out of focus. That is normal, and it is a sign of which square each piece of the
+picture came through.
+
+**For later:** the squares are just right for the ball. Singly, each carries a beam about 45 m ✓ before it spreads.

@@ -386,3 +386,9 @@ all of it to Mars.)*
 > I do have a shiny dome with some holes in it that is the top of a lamp.
 >
 > I don't have any pipes, tubes or enclosures for everything yet though, but I will see if I can figure something out.
+
+*(Claude had asked how wide the mirror squares are.)*
+
+> The mirror squares I have are 5mm square
+>
+> 20x30 = 600 of them in total
