@@ -62,6 +62,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 49. [Somebody else's light](#49-somebody-elses-light)
 50. [The easiest ground](#50-the-easiest-ground)
 51. [The second they kept](#51-the-second-they-kept)
+52. [The deep end](#52-the-deep-end)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1186,7 +1187,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2062 | Behind you | a new worker below | **draft, plays in the tunnel** |
 | 2075 | The second they kept | the keeper of a very small loop, and every keeper after | **draft, plays on the map; branches, 24 endings** |
 | 2140 | Who may look | two sisters | **draft, plays in the tunnel; branches, 26 endings** |
-| 2320 | The deep end | a fishing crew | planned |
+| 2320 | The deep end | a fishing crew, and whoever comes after | **draft, plays on the map; branches, 27 endings** |
 | | **Book two: No Ground Left** | | |
 | 2350 | Everyone's loop | the mayor of a small town, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2400 | Room below | a family who can't agree, and all who follow | **draft, plays on the map; branches, 51 endings** |
@@ -1911,8 +1912,8 @@ of them has been shown to have life. Nothing says that they haven't.
 ### Books two and three are complete, as drafts
 
 Book three has seven chapters ✓, all playable, with 179 endings ✓. Book two has five, with 163 ✓. Still to write, all in book
-one: *The easiest ground* (2027), *The second they kept* (2075) and *The deep end* (2320). *(The first two are drafted since: sections 50
-and 51.)* Book three has not yet been read
+one: *The easiest ground* (2027), *The second they kept* (2075) and *The deep end* (2320). *(All three are drafted since: sections 50,
+51 and 52.)* Book three has not yet been read
 through as one book, as book two was in section 42.
 
 ---
@@ -1987,3 +1988,42 @@ The outline said "the first second of light ever caught" and "a very small loop"
 **An idea for the design:** the same trick would work for the big loop. A hundred colours would hold a hundred times as long:
 23 seconds in 2075, instead of a quarter of one. The catch is that each moment is then seen in one colour only, and every mirror
 has to be nearly perfect in all hundred. It is not in the map's figures.
+
+---
+
+## 52. The deep end
+
+*(Edward, 25 December 2026: "Draft The deep end".)* **[Play it](map.html#play-the-deep-end)**, or find it on the
+[Story page](story.html). A draft by Claude, for Edward to read. It was the last chapter missing.
+
+### The story
+
+The loop goes into the sea, and lies down on top of the best fishing there is. The crew who had fished it for eight hundred
+years are given a job, and a hat each that says GUARD. They are to go out to where they always went, and see that nobody
+fishes. Nothing happens for fifteen years. Then one night somebody looks over the side, and the fish have come back.
+
+**You choose:** take the hats off, count them, or tell somebody. There are 27 endings ✓ and ten later moments ✓, and it can
+always go on. The builders "had made the biggest thing there's ever been, for seeing things with, and not one of them had ever
+looked over the side".
+
+### What is real in it
+
+| In the story | What is known |
+|---|---|
+| Where the fishing ground is | The map chose it. The loop first goes under the sea in 2300 ✓. By 2306 ✓ it has covered 46° N, 51° W ✓. **That is the Grand Banks, off Newfoundland:** the most famous lost fishing ground there is. The story does not name it |
+| Eight hundred years of fishing | Boats from Europe have gone there since about 1500 |
+| No fish like it for three hundred years | The cod there collapsed, and the fishing was closed in 1992 |
+| The fish come back when nobody may fish | It happens. Places closed to fishing fill up again, often within ten or twenty years. The cod on the Banks have been very slow about it |
+| It isn't the deep end | That square averages 225 m ✓, and the Banks themselves are shallower. By 2320 the loop has covered 18 ✓ squares of sea out of 2,128 ✓ |
+| A strip left for ninety years | The last gap closes in 2412 |
+
+**Made up:** nobody knows if a warm pipe with lamps on it would please a fish.
+
+**Still to settle: where the sea goes.** The story says that after 2412 it is "all in tanks, until somebody's decided what to do
+about it". The design has never said. It is 1.3 billion cubic kilometres of water, and one of the best stores of fuel there is
+(section 34), so this deserves a proper answer.
+
+### Every chapter now has a draft
+
+All 445 ✓ endings, in every chapter that branches, can be played. Book two has been read through as one book. **Books one and
+three have not.** That is the next useful thing to do for the book, because reading book two found mistakes that no sum could.
