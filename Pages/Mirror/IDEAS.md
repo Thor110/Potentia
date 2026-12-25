@@ -64,6 +64,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 51. [The second they kept](#51-the-second-they-kept)
 52. [The deep end](#52-the-deep-end)
 53. [Books one and three, read through](#53-books-one-and-three-read-through)
+54. [Where the sea goes](#54-where-the-sea-goes)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -1188,7 +1189,7 @@ The titles and outlines are Claude's, for Edward to keep, change or throw away. 
 | 2062 | Behind you | a new worker below | **draft, plays in the tunnel** |
 | 2075 | The second they kept | the keeper of a very small loop, and every keeper after | **draft, plays on the map; branches, 24 endings** |
 | 2140 | Who may look | two sisters | **draft, plays in the tunnel; branches, 28 endings** |
-| 2320 | The deep end | a fishing crew, and whoever comes after | **draft, plays on the map; branches, 27 endings** |
+| 2320 | The deep end | a fishing crew, and whoever comes after | **draft, plays on the map; branches, 31 endings** |
 | | **Book two: No Ground Left** | | |
 | 2350 | Everyone's loop | the mayor of a small town, and whoever comes after | **draft, plays on the map; branches, 26 endings** |
 | 2400 | Room below | a family who can't agree, and all who follow | **draft, plays on the map; branches, 51 endings** |
@@ -2003,7 +2004,7 @@ The loop goes into the sea, and lies down on top of the best fishing there is. T
 years are given a job, and a hat each that says GUARD. They are to go out to where they always went, and see that nobody
 fishes. Nothing happens for fifteen years. Then one night somebody looks over the side, and the fish have come back.
 
-**You choose:** take the hats off, count them, or tell somebody. There are 27 endings ✓ and ten later moments ✓, and it can
+**You choose:** take the hats off, count them, or tell somebody. There are 31 endings ✓ and twelve later moments ✓, and it can
 always go on. The builders "had made the biggest thing there's ever been, for seeing things with, and not one of them had ever
 looked over the side".
 
@@ -2020,13 +2021,13 @@ looked over the side".
 
 **Made up:** nobody knows if a warm pipe with lamps on it would please a fish.
 
-**Still to settle: where the sea goes.** The story says that after 2412 it is "all in tanks, until somebody's decided what to do
+**Where the sea goes** *(settled since: section 54)*. The story says that after 2412 it is "all in tanks, until somebody's decided what to do
 about it". The design has never said. It is 1.3 billion cubic kilometres of water, and one of the best stores of fuel there is
 (section 34), so this deserves a proper answer.
 
 ### Every chapter now has a draft
 
-All 449 ✓ endings, in every chapter that branches, can be played. All three books have now been
+All 453 ✓ endings, in every chapter that branches, can be played. All three books have now been
 read through as books by Claude (sections 42 and 53).
 
 ---
@@ -2065,3 +2066,52 @@ a tenth of the light is left, so *Behind you* is right that "there isn't much". 
 
 The six chapters that changed have a second edition. Their first drafts are word for word in `drafts.js` ✓, with book two's, and
 the Story page links to each. Links and saved places made with a first draft still play it.
+
+---
+
+## 54. Where the sea goes
+
+*(Edward, 25 December 2026: "I was thinking it would get sent to the moon and mars." Then, of sharing it between them, homes in
+space, and the fish: "Share it out".)* It is on the [Worldwide plan](plan.html), and the [map](map.html) shows it as it goes.
+
+The Mirror covers the last of the sea floor in 2412, and it wants the water's place too. There are 1.335 billion cubic
+kilometres. The Moon and Mars are the right places, but it is far too much for either: 9.2 km ✓ deep on Mars, 35 km ✓ on the Moon.
+
+| In the order it goes | Share | Done by | What it makes |
+|---|---|---|---|
+| The first homes in space | 0.1% | 2601 ✓ | Water is one of the best shields against radiation. In walls 5 m thick, this shelters half as much ground as the Earth has ✓ |
+| The Moon | 1% | 2670 ✓ | A few deep lakes. Spread evenly, 350 m ✓ |
+| Mars | 15% | 2747 ✓ | A sea 1.4 km ✓ deep on average, with land left over. Mars probably had one once |
+| The rest of the homes | 83.6% | 2800 | Walls for 438 ✓ times the surface of the Earth |
+| Kept in the Mirror | 0.3% | stays | One small sea, about as big as the Mediterranean ✓, for the fish |
+
+The shares are a **choice**, made by Claude and easy to change: they are one line in `map.js`.
+
+### How it goes
+
+- **2412 to 2472: in tanks.** They are the old sea beds, with walls and a lid. The Mirror is only a few hundred metres tall then,
+  so the tanks stand higher than it does. It is as tall as the sea is deep in 2535 ✓.
+- **From 2472: up.** Slowly at first, then twice as fast every 20 years, like everything else here. Most of it leaves in the last
+  forty years. By then the Mirror is lifting far more than water, and the pipes go up with it.
+- **The power.** Lifting it takes 8.6 × 10²⁸ joules ✓: all the sunlight on Earth for 15,800 years ✓. That is about a fifth ✓ on top
+  of what the Mirror uses for itself until 2800. The builders in *Around the Sun* always make 1.3 times what is needed.
+- **The sea could pay its own fare.** Fusing its heavy hydrogen would give 200 times ✓ as much. Nobody can do that on any
+  such scale yet. No law forbids it.
+- **What it costs the Mirror:** 146 years ✓ of light, out of 631,000. The map does not take this off, because it would not show.
+
+### What has to be solved
+
+1. **Let it down, don't drop it.** Dropped on Mars over 80 years, its fall alone would heat the planet 49 times ✓ as much as the
+   Sun does. Lowered on an elevator, there is no such heat, and it gives back a fifth ✓ of the power that lifted it.
+2. **Keep it from freezing.** Mars is so cold that the ice would be about 7 km ✓ thick before the bottom melted, and the sea is
+   not that deep. It needs more light. Making Mars as sunny as the Earth takes 16% ✓ of the light the Earth gets, which is very
+   little for the panels round the Sun.
+3. **Air.** Open water boils away in air as thin as that of Mars. It needs an ice lid, a roof, or a great deal more air. **Not worked out.**
+4. **The Moon can't hold it for ever.** Its pull is too weak to keep water vapour. A roof fixes that.
+5. **The long run.** Mars loses air and water to space as well, but over many millions of years.
+
+### In the story
+
+*The deep end* has two new later moments, with four endings ✓. In one, the sea goes up past the family's door in the big pipe, and
+the fish go first. In the other, Mars writes to ask if anybody in the family knows how to look after a sea. Its first draft is
+kept in `drafts.js` ✓.

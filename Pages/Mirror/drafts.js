@@ -1,5 +1,5 @@
 // The first drafts, word for word, from before each book was read through (book two, 23 December 2026; books one and three, 25
-// December 2026). An address that begins with edition 1 still plays these. The Story page has a link to each. Nothing here changes again.
+// December 2026) or changed since. An address that begins with edition 1 still plays these. The Story page has a link to each. Nothing here changes again.
 (typeof window !== "undefined" ? window : globalThis).DRAFTS = [
 {
  "format": "mirror-tale-v1",
@@ -4773,6 +4773,388 @@
      "say": "“Turn round and see”",
      "then": "{kid} turned round, very fast. “It's moved,” said {kid}. We kept at it until it was too dark to tell. It's very quick. But {kid} thinks that we nearly had it, once.",
      "end": "We nearly had it, once"
+    }
+   ]
+  }
+ }
+},
+{
+ "format": "mirror-tale-v1",
+ "id": "the-deep-end",
+ "edition": 1,
+ "title": "The deep end",
+ "who": "A fishing crew, with nothing to do but look, and whoever comes after",
+ "about": "The loop goes into the sea, and lies down on top of the best fishing there is. Then it gives the crew a job, guarding it.",
+ "year": 2320,
+ "start": "ground",
+ "on": "Go on: years later",
+ "slots": {
+  "kid": [
+   "Wren",
+   "Ada",
+   "Tomas",
+   "Noor",
+   "Ivo",
+   "Pim",
+   "Sunniva",
+   "Kofi",
+   "Mei",
+   "Alba",
+   "Rafi",
+   "Juno",
+   "Oskar",
+   "Lien",
+   "Teo",
+   "Zadie",
+   "Bram",
+   "Isolde",
+   "Milo",
+   "Anouk",
+   "Dev",
+   "Saoirse",
+   "Hana",
+   "Lars"
+  ],
+  "old": [
+   "my mother",
+   "my father",
+   "Gran",
+   "Grandad",
+   "my aunt",
+   "my uncle"
+  ],
+  "mate": [
+   "Dario",
+   "Greta",
+   "Osman",
+   "Nell",
+   "Jin",
+   "Marta",
+   "Leif",
+   "Sefa",
+   "Farid",
+   "Ines",
+   "Mateus",
+   "Bea"
+  ],
+  "boat": [
+   "Patience",
+   "Second Helping",
+   "Not Today",
+   "Better Late"
+  ],
+  "where": [
+   "at the end of our corridor",
+   "in the hall at the school",
+   "round the back of the laundry",
+   "between two lifts"
+  ]
+ },
+ "knots": {
+  "ground": {
+   "say": "We'd fished the same bit of sea for eight hundred years, my lot. Then the big loop came down the beach and in at the water, and it lay down right on top of it. And that was that. You couldn't put a net out. You might have caught it on something.",
+   "to": "hats"
+  },
+  "hats": {
+   "say": "They were very decent about it. They gave us a job. We were to go out to where we'd always gone, and sit there, and see that nobody fished. We'd still got the boat. She's called the {boat}. They gave us a hat each. It said GUARD.",
+   "to": "deep"
+  },
+  "deep": {
+   "say": "They called it the deep end. It isn't. You could stand a cathedral on the bottom there, and tie up to the top of it. The real deep end was still to come. But they'd only ever done rock before, and you could see that they were being brave about it.",
+   "to": "years"
+  },
+  "years": {
+   "say": "Nothing happened for fifteen years. If you're not fishing, there's not a lot to do on a boat but look at the water. And then one night {mate} was leaning over the side, with a cup of tea. “You'd better come and see this,” said {mate}.",
+   "to": "back"
+  },
+  "back": {
+   "say": "They'd come back. There's a lamp down there every mile, for the divers, and they were all along it, nose to tail, going by in the gold, as far as you could see. There hadn't been fish like it for three hundred years. And we'd all got the hats on.",
+   "choose": [
+    {
+     "say": "Take the hats off",
+     "to": "line"
+    },
+    {
+     "say": "Count them",
+     "to": "count"
+    },
+    {
+     "say": "Tell somebody",
+     "to": "tell"
+    }
+   ]
+  },
+  "line": {
+   "say": "“Only the one,” said {mate}, “to see that they're all right.” So we put the hats in a drawer, and we put one line over the side. It was the first in fifteen years. It hadn't been down a minute.",
+   "choose": [
+    {
+     "say": "Pull it up",
+     "set": {
+      "where": "guard"
+     },
+     "then": "It was as long as {kid}. It lay there and looked at us, and we stood there and looked at it. We'd got the pan hot, and everything. “We can't,” said {mate}, in the end. “We're supposed to be guarding you.” And it got a telling-off, and went back.",
+     "end": "We're supposed to be guarding you"
+    },
+    {
+     "say": "Have your supper",
+     "set": {
+      "where": "line"
+     },
+     "then": "I've never had anything like it. Nobody spoke. Then we got the hats out again, and we wrote it up in the log, because you have to. “One boat seen fishing,” I put. “Spoke to them severely. They gave us some.”",
+     "end": "They gave us some"
+    },
+    {
+     "say": "“That's no fish”",
+     "set": {
+      "where": "line"
+     },
+     "then": "It was, though. It was as big as a door, and it took us round and round the bay until six in the morning, with the kettle going from one side to the other. We never even saw its face. In the log I put: “Pursued a suspect.”",
+     "end": "Pursued a suspect"
+    }
+   ]
+  },
+  "count": {
+   "say": "It was us that had emptied it, the last time, and nobody had been counting then. So it seemed like the thing to do. We took a side each. We'd got to four thousand and six when {mate} sneezed.",
+   "choose": [
+    {
+     "say": "Start again",
+     "set": {
+      "where": "guard"
+     },
+     "then": "We do it every night now. There's a chart. You get to know them. There's one with a bent fin, who comes up at about two, and has a good look at each of us, and goes away again. We think that we're being counted.",
+     "end": "We think that we're being counted"
+    },
+    {
+     "say": "Send the number in",
+     "set": {
+      "where": "share"
+     },
+     "then": "They wrote back to ask if we were sure about the noughts. Then there was a chart in the post, with a red line down the middle of the sea. We can fish on this side of it. We're not to on that one. It's very fair. Nobody's told the fish.",
+     "end": "Nobody's told the fish"
+    }
+   ]
+  },
+  "tell": {
+   "say": "So the people who'd built it came out to have a look, in their good shoes. They'd made the biggest thing there's ever been, for seeing things with, and not one of them had ever looked over the side. They held on to the rail, and looked.",
+   "choose": [
+    {
+     "say": "“Could you leave them a bit?”",
+     "set": {
+      "where": "share"
+     },
+     "then": "They got the plans out, and held them down with our mugs. They'd want all of it in the end, they said. But if they went round, they could leave a strip down the middle for ninety years. “Ninety,” said {mate}. “We can do ninety.”",
+     "end": "We can do ninety"
+    },
+    {
+     "say": "Let them look",
+     "set": {
+      "where": "guard"
+     },
+     "then": "One of them asked if they could stay up. We found them a jumper. In the morning they'd all gone home, and they'd left the plans behind on the table. There's a bit put in, in pencil. It says “Fish”, and there's an arrow.",
+     "end": "It says Fish, and there's an arrow"
+    }
+   ]
+  },
+  "g-nobody": {
+   "later": true,
+   "when": {
+    "where": [
+     "guard"
+    ],
+    "to": 2405
+   },
+   "say": "We've been guarding it all this time, and nobody's ever come. There hasn't been one boat. So they've sent somebody out, to ask us what it is that we're guarding it from.",
+   "choose": [
+    {
+     "say": "“Us”",
+     "then": "They thought about that. “And have you had any trouble?” they said. I said that there'd been one or two bad nights. But we're very good at it, I said. We've never once got past.",
+     "end": "We've never once got past"
+    },
+    {
+     "say": "“Pirates”",
+     "then": "They wrote it down. A month later there was a flag in the post, and a bell, and a very big telescope. It seemed a shame not to. So on Saturdays {kid} goes out in the little boat, with a saucepan on, and we ring the bell.",
+     "end": "It seemed a shame not to"
+    }
+   ]
+  },
+  "g-leak": {
+   "later": true,
+   "when": {
+    "where": [
+     "guard"
+    ],
+    "to": 2405
+   },
+   "say": "They've stopped. They've been going along that pipe every night since before I was born, and tonight they've all stopped at the same place, and they're looking at it.",
+   "choose": [
+    {
+     "say": "Ring it in",
+     "then": "There was a crack, as thin as a hair. The whole sea would have been in there by the morning. They gave us a medal. We know whose it is, though. We let it down on a string, on Sundays, so that they can all have a look.",
+     "end": "We know whose it is"
+    },
+    {
+     "say": "Go down and see",
+     "then": "I got into the suit. There was a crack, and there was a crab sitting on it. I don't say that it knew. But I told it that there was somebody coming with some glue, and it stayed where it was until they'd come.",
+     "end": "I don't say that it knew"
+    }
+   ]
+  },
+  "l-log": {
+   "later": true,
+   "when": {
+    "where": [
+     "line"
+    ],
+    "to": 2405
+   },
+   "say": "There's an inspector come to read the log. It goes back years. “It says that there's a boat fishing here every Friday,” said the inspector, “and you've never once caught it.”",
+   "choose": [
+    {
+     "say": "“They're very quick”",
+     "then": "“What does it look like?” said the inspector. I said that it was a lot like this one. The inspector looked at the pan, and at the clock, and it was a Friday. “Then I expect I'd better wait for it,” said the inspector, and sat down.",
+     "end": "I expect I'd better wait for it"
+    },
+    {
+     "say": "Own up",
+     "then": "I told the inspector the whole thing. It all got written down. Then the inspector wanted to know what we had with it. I said bread and butter, and a bit of vinegar. That's gone in the report as well. It's under “Evidence.”",
+     "end": "It's under Evidence"
+    }
+   ]
+  },
+  "l-heavy": {
+   "later": true,
+   "when": {
+    "where": [
+     "line"
+    ],
+    "to": 2405
+   },
+   "say": "We've got something on the line. It's ever so heavy, and it isn't pulling, and there's a sort of a hum coming up. {mate} put an ear to it. “I think that we've caught the Mirror,” said {mate}.",
+   "choose": [
+    {
+     "say": "Let it down gently",
+     "then": "We did it an inch at a time. Next day, all round the world, every picture that it took was a bit on the slant. There was a great fuss. They had boats out everywhere, looking for what had done it. We went and helped them look.",
+     "end": "We went and helped them look"
+    },
+    {
+     "say": "Ring them up",
+     "then": "“Which bit have you got?” they said. There's a number on it, so I read it out. I could hear a lot of paper being turned over. “Oh, that bit,” they said. “Could you hold it there for ten minutes? We've been meaning to do underneath.”",
+     "end": "We've been meaning to do underneath"
+    }
+   ]
+  },
+  "s-six": {
+   "later": true,
+   "when": {
+    "where": [
+     "share"
+    ],
+    "to": 2405
+   },
+   "say": "There's their half of the sea, and there's our half. It's all on the chart. And every evening, at six o'clock, the whole lot of them come over to our side.",
+   "choose": [
+    {
+     "say": "Put a net out",
+     "then": "It's allowed. We looked it up. We only ever have what we need, and they seem to know what that is. When we've got it, {mate} blows a whistle, and they all go home.",
+     "end": "They all go home"
+    },
+    {
+     "say": "See them back",
+     "then": "We went along the line with a broom. It was very slow. It was getting light by the time we'd got the last one over, and we were pleased with that, and we turned round to go home. They were all behind us.",
+     "end": "They were all behind us"
+    }
+   ]
+  },
+  "s-strip": {
+   "later": true,
+   "when": {
+    "where": [
+     "share"
+    ],
+    "from": 2370,
+    "to": 2405
+   },
+   "say": "There's a letter come about the strip in the middle. They're very sorry, but they'll be needing it. It's nearly the last bit left on this side of the world.",
+   "choose": [
+    {
+     "say": "Ask for a bit longer",
+     "then": "“How much longer?” they said. I looked over the side. They were all there, in the light, going along, with their mouths open. “They were in the middle of something,” I said. So we've gone down to the bottom of the list.",
+     "end": "They were in the middle of something"
+    },
+    {
+     "say": "Show them the way out",
+     "then": "We hung a lamp on the back of the boat, and we went out slowly, to where it's really deep. I didn't like to look round. {mate} did. “All of them,” said {mate}. “Every one.” And then, after a bit, “They've brought the crab.”",
+     "end": "They've brought the crab"
+    }
+   ]
+  },
+  "n-boat": {
+   "later": true,
+   "when": {
+    "from": 2413
+   },
+   "say": "There isn't any sea now. It's all been put away, in tanks, until somebody's decided what to do about it. But we've still got the boat. She's {where}, and you have to breathe in to get past.",
+   "choose": [
+    {
+     "say": "Look after her",
+     "then": "We paint her every spring. “When's she going out?” said {kid}. I said that it would be when the tide came in. So {kid}'s drawn a line on the wall, just up from the floor, and goes and has a look at it before school.",
+     "end": "When the tide came in"
+    },
+    {
+     "say": "Let people sleep in her",
+     "then": "There's a list. You put your name down, and you get one night. Nobody sleeps any better in there, they say. But you wake up, and you feel as if you've been somewhere.",
+     "end": "You feel as if you've been somewhere"
+    }
+   ]
+  },
+  "n-hat": {
+   "later": true,
+   "say": "I've got the hat. It says GUARD, and it's come all the way down to me. It's been mended so many times that there's a good deal more mend than hat. And nobody can tell me what we were guarding.",
+   "choose": [
+    {
+     "say": "Put it on",
+     "then": "You've only got to stand somewhere. People come up, and they ask if it's all right to go by. “Go on, then,” I say, and they're ever so grateful. I was in front of a cupboard all this morning.",
+     "end": "I was in front of a cupboard"
+    },
+    {
+     "say": "Look inside it",
+     "then": "There's a label, with all our names on it, one under another. You can hardly make out the top ones. And at the very bottom, somebody's put: “If found, please give back to the fish.”",
+     "end": "Please give back to the fish"
+    }
+   ]
+  },
+  "n-big": {
+   "later": true,
+   "say": "{old} always tells the one about the fish that got away. It was somebody's grandmother's, and it was this big. I've been watching the hands. It's a bit longer every time.",
+   "choose": [
+    {
+     "say": "Say so",
+     "then": "“Well, of course it is,” said {old}. “You were smaller than that, once. Nobody goes on at you about it.”",
+     "end": "Nobody goes on at you about it"
+    },
+    {
+     "say": "Tell it to {kid}",
+     "then": "I told it last night, and I did the hands. I'd got them out as far as they'd go, and it still wasn't right. I'd run out of arm. So {kid} came round and held the other end.",
+     "end": "I'd run out of arm"
+    }
+   ]
+  },
+  "n-fish": {
+   "later": true,
+   "when": {
+    "from": 2413
+   },
+   "say": "{kid}'s never seen a fish. “What do they do?” said {kid}. I said that I'd only been told about it. But I understood that they mostly went along.",
+   "choose": [
+    {
+     "say": "Find a picture",
+     "then": "There's an old one, taken over the side of a boat, at night. They're all in the gold, hundreds and hundreds, nose to tail. {kid} looked at it for a long time. “Where are they all going?” said {kid}. “Round,” I said.",
+     "end": "Round, I said"
+    },
+    {
+     "say": "Go and see one",
+     "then": "There's a tank, and you have to queue. It was just the one, and it had a bent fin. It came up to the glass, and had a good look at {kid}, and then at me, and then it went away. “It was counting us,” said {kid}.",
+     "end": "It was counting us"
     }
    ]
   }

@@ -84,6 +84,10 @@
     if (skip && homes > 0) for (const q of [...skip].sort((a, b) => a - b).slice(0, Math.ceil(Math.min(skip.size, 60) * homes))) { const [x, z] = X(q); out.push(`place bookcase ${x * 10 + 5} 0 ${z * 10 + 5} 0 0 0 physics`); }
     return out.join("\n") + "\n";
   }
+  // Where the sea goes, for a world that is all Mirror. It is held in tanks from when the last sea floor is covered, and goes up from
+  // when the elevators are ready, twice as fast every 20 years, like everything else. `share` is of the whole sea, in the order it goes.
+  const SEA = { volume: 1.335e9, mass: 1.38e21, tanks: 2412, start: 2472, end: 2800, parts: [["the first homes", .001], ["the Moon", .01], ["Mars", .15], ["homes in space", .836], ["kept, for the fish", .003]] };
+  const sea = year => { const up = 1 - SEA.parts[4][1], gone = year < SEA.start ? 0 : Math.min(up, up * 2 ** ((year - SEA.end) / 20)); let sum = 0, to = null; for (const [n, s] of SEA.parts.slice(0, 4)) { sum += s; if (!to && gone < sum - 1e-9) to = n; } return { gone, to: year < SEA.start ? null : to, done: year >= SEA.end }; };
   const sharp = (across, ly) => 1.22 * K.lambda / across * ly * K.c * K.year;                                    // metres of detail
-  root.MAP = { NOW, START, LAYER, CITY, KMY, WHOLE, STATIONS, RINGS, GEO: 42164000 / K.R, plan, ground, sharp, NAME, COUNT, number, read, world, stack, lifted, power, rings, holding, SUNLIGHT, until, lay, NAME2, COUNT2, FIRST, number2, read2 };
+  root.MAP = { NOW, START, LAYER, CITY, KMY, WHOLE, STATIONS, RINGS, GEO: 42164000 / K.R, plan, ground, sharp, NAME, COUNT, number, read, world, stack, lifted, power, rings, holding, SUNLIGHT, until, lay, NAME2, COUNT2, FIRST, number2, read2, SEA, sea };
 })(typeof window !== "undefined" ? window : globalThis);

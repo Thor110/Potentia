@@ -284,3 +284,14 @@ the player to choose.)*
 ### Books one and three, read through
 
 > Read both books through
+
+### Where the sea goes
+
+*(25 December 2026. Claude had asked whether to work out where the sea goes.)*
+
+> Lets discuss first, where would you put it? I was thinking it would get sent to the moon and mars.
+
+*(Claude suggested about 15% to Mars, 1% to the Moon, most of the rest to homes in space, and a little kept for the fish, or else
+all of it to Mars.)*
+
+> Share it out
