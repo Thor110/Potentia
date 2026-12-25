@@ -417,3 +417,16 @@ all of it to Mars.)*
 >
 > for now I have the pipe setup and a pencil with 4 mirror squares around on it, that way I can rotate them and see how well things
 > work manually
+
+### How he would have designed it
+
+> I also need to flip the image along the way as well which can be done a number of different ways.
+>
+> now you understand how I would have designed it though.
+>
+> using tiny super polished mirrors and fibre optic cables
+>
+> depending on the restrictions and limitations that exist
+>
+> for example, it would be tempting to set up a simple periscope that allows me to see from my computer to and through the peephole
+> of my front door.

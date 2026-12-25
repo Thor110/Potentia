@@ -74,6 +74,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 61. [Six hundred little squares](#61-six-hundred-little-squares)
 62. [The first real result, and corners in pipes](#62-the-first-real-result-and-corners-in-pipes)
 63. [The pencil](#63-the-pencil)
+64. [Flipping the picture, and the front door](#64-flipping-the-picture-and-the-front-door)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2502,3 +2503,51 @@ well things work manually".)*
   how accurately they are stuck on. That is the number to beat.
 
 **What does not go away:** each face still has to be stuck on straight along the pencil, and the pencil has to turn without wobbling.
+
+---
+
+## 64. Flipping the picture, and the front door
+
+*(Edward, 25 December 2026, in WORDS.md. This is how he would have designed it: "using tiny super polished mirrors and fibre optic cables".
+And the first useful thing to build: seeing out of the peephole of his front door from his computer.)*
+
+### Two different kinds of wrong way round
+
+- **Back to front,** like writing in a mirror. Every flat mirror does this once. Turning the picture round never puts it right.
+- **Upside down,** which is only turned. A lens that makes a real picture does this. So does a run of mirrors that goes up as well as along.
+
+| Way to put it right | Mends | Good for |
+|---|---|---|
+| **Use an even number of mirrors** | back to front | the simplest. Add one more anywhere |
+| **A roof:** two mirrors meeting at exactly 90 degrees, in place of one | back to front | a corner that does not flip. The 90 degrees must be very exact, or you see double |
+| **One more lens** | upside down | pipes with lenses. An even number of them comes out upright |
+| **Turn the eyepiece, or twist the fibre bundle half a turn** | upside down | fibre. It costs nothing |
+| **Flip it on the computer** | both | the digital microscope, today, for nothing. Not analog |
+
+### Who does what
+
+A tiny mirror cannot carry a wide picture a long way by itself: 5 mm wide and 4 m off, you see through it a slot of 0.07 degrees ✓. So:
+**the fibre or the lenses carry the picture, and the tiny mirrors turn it, flip it and choose it,** right beside a lens or the end of a bundle,
+where the picture is small. That is Edward's design, and it is the right way round.
+
+### The front door
+
+*(Guesses, until it is measured: 4 m from the door to the desk, a peephole 10 mm wide, that squeezes the view about 4 times.)*
+
+**With plain mirrors only, no.** A peephole works because your eye is right against it. From 4 m away, all you can see through it is a patch
+about 1 cm wide of somebody standing 1 m outside ✓. A telescope at the desk only makes the patch bigger. **Something has to catch the whole
+picture at the door.**
+
+| Way | Would it work? |
+|---|---|
+| **The digital microscope at the peephole,** on a long USB cable | **Yes, and there is nothing to buy** but perhaps the cable. It does the job of an eye. Not analog, but it shows what the peephole gives, which everything else depends on |
+| **A flexible fibrescope** at the peephole: a lens, a picture fibre and an eyepiece, with no electronics | **Yes. This is Edward's design, and it exists.** Doctors and engineers used them before small cameras. The length is the question: it must reach the desk |
+| **A pipe with lenses:** one at the peephole to catch the picture, then one every 2 m | **Yes, on paper.** Lenses 25 mm wide would carry a picture about 570 dots across ✓. Mirrors at the corners, and an even number of flips |
+| **Mirrors only** | No |
+
+**Shutter:** light goes both ways, so somebody outside could see a lit room through it. Cover it when it is not in use, as Edward wanted anyway.
+
+**Leave the door alone.** Many front doors are fire doors, so nothing should be drilled or screwed to it, and nothing should be in the way of getting out. If it
+looks onto a shared hall, keep it to your own doorway.
+
+**To find out:** how far it is from the door to the desk, how many corners, and what the microscope sees when it is held to the peephole.
