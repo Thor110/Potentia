@@ -562,3 +562,13 @@ all of it to Mars.)*
 > in and out to the universe and capture light in a loop to be observed for as long as it exists.
 >
 > Thoughts?
+
+## 26 December 2026
+
+### The walk
+
+> I was hoping to make the story one of those daunting games where you just walk through a massive planet sized structure while the narrator talks.
+>
+> as I envisioned and explained in the first place I think
+>
+> a procedurally generated piece of architecture that consumes the planet over time

@@ -83,6 +83,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 70. [Lining the chamber, and the dark half dome](#70-lining-the-chamber-and-the-dark-half-dome)
 71. [Twenty-six, and the sums](#71-twenty-six-and-the-sums)
 72. [Where the idea divides](#72-where-the-idea-divides)
+73. [The walk: a plan](#73-the-walk-a-plan)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2987,3 +2988,87 @@ not:** the mirrors themselves, and anything that turns.
 ### Keeping them apart
 
 Everything stays in one folder for now. The Scope is sections 57 to 71, the test bench and the chamber page. The rest is the Mirror. If the Scope is ever really built, it should have a page of its own.
+
+---
+
+## 73. The walk: a plan
+
+*(Edward, 26 December 2026: "one of those daunting games where you just walk through a massive planet sized structure while the narrator talks … a procedurally generated piece of architecture that
+consumes the planet over time".)* A plan only. Nothing has been built, and every choice marked *Edward's* is open.
+
+**In one line:** you walk, a voice talks, and the thing you are walking through eats the Earth around you.
+
+### What is there already
+
+| Piece | Where | State |
+|---|---|---|
+| The structure at every year, 2026 to 2994, growing from one point | the map | works, seen from outside |
+| One chamber, 40 m of tunnel, a Box, the joint room, at true size | the walkable link | can be walked |
+| The voice, subtitles, and wandering off and coming back | the chapters | works |
+| The story, 2026 to 3200 | the Story page | drafted |
+| **The structure from inside, anywhere, at any year** | | **missing: this is the walk** |
+
+### Why it would feel daunting
+
+The sizes are already in the design. They only have to be seen from the floor.
+
+- **It is mostly empty.** Tubes 4.7 m across, 50 m apart (**assumed**, section 30). Once it stacks up, that is an open lattice: a tube every 50 m to the left, to the right, above and below, until the air hides them.
+- **The floor bends away.** A floor that follows the Earth has its horizon 4.5 km off, for eyes 1.6 m up. In a hall 50 m high you would see the far ceiling sink behind the floor about 29 km away. No wall ends the view.
+  The planet does.
+- **It gets ahead of you.** If all the building were at one end, a steady walker could keep up with it until 2153 ✓. After that it grows faster than anyone can walk.
+- **It is too big to finish.** Once round the Earth is 334 days of walking, without sleep. Nobody has to be told that. A sign with a distance on it is enough.
+
+### What you walk through
+
+| Years | What is round you |
+|---|---|
+| 2026 | open ground in Canada, one hole, one lamp |
+| to 2300 | a single tunnel, folded back beside itself. Doors, workers, weather up the shafts |
+| 2300 to 2412 | tunnels side by side, and the last fields between them. In 2412 ✓, no fields |
+| 2501 | 22 layers ✓, 1.1 km ✓ tall. The first big drop to look over |
+| 2552 | 128 layers ✓, 6.4 km ✓ tall. Thin air at the top. It has to stand up on spinning rings |
+| 2631 | 97 km ✓ tall. The top is in space |
+| 2882 | past the tops of the elevators. Black sky, and you weigh much less |
+| 2994 | no Earth left. Only this |
+
+These are the map's own years and heights, with everything given to the Mirror and no eyes left open.
+
+### How it is made as you go
+
+- **One rule, not one model.** The same place in the same year of the same map always comes out the same, so nothing has to be stored, and two people can meet at an address.
+- **Only what is near you exists.** Pieces are made ahead of you and dropped behind. Far away it is only lines and haze, which is also what makes it look big.
+- **A small box of parts:** tube, chamber, shaft, eye, bridge, stair, lift, dead end, and room for people. Which part goes where depends on the year, the ground on the map, and how much of the digging went to people.
+- **Old parts stay old.** Every piece remembers the year it was built. Walk towards the middle and things get older, down to the first chamber.
+- **People thin out.** Lamps, chairs and signs early on. Later, only what it builds for itself, and then the odd thing with no use at all, because it half remembers us.
+
+### What moves time? *(Edward's to choose)*
+
+1. **Walking does** *(Claude's suggestion)*. Every step forward is a little later. Stop, and it stops. Nobody has to find a slider, and you feel that you are doing it. An hour and a half of walking would be about eleven years a
+   minute.
+2. **Standing still does.** Walk and it is an ordinary place; stop, and it grows round you. Stranger, and more frightening.
+3. **The voice does.** Each chapter happens in its own year, and the doors between chapters are the jumps.
+
+The slider can stay for anyone who wants it.
+
+### The voice
+
+- **It never waits, and never tells you what to do.** Go the wrong way and it carries on, or has something to say about it.
+- **One chapter for each stretch,** when the year arrives. Between them, long silence. The silence does as much as the words.
+- **The chapters' choices become places:** two doors, not two buttons. Ignore both and the story takes its own way.
+- **Who is it?** *(Edward's to choose.)* The one who stayed turns up in all three books: a child, then the minder of an eye, then part of the Mirror. If the voice is theirs, it can start as a person and end as the building.
+
+### In what order
+
+1. **The feeling test.** One lattice, one year, no story: walk, look up, look down. If it isn't daunting with nothing said, words won't mend it.
+2. **The same place through the years,** with time moving in whichever way is chosen.
+3. **One chapter in it,** with the voice.
+4. **Join it to the map:** tap a spot, go in there.
+5. **All of them, from the first hole to the last.** Then Sieve.
+
+### What could go wrong
+
+- **Endless can be dull.** The same tube for ever is only big for a minute. It needs landmarks, seen from far off and slowly reached.
+- **True distances are too long.** Lifts, trains and doors have to do most of the miles.
+- **A browser can only draw so much.** Haze and simple far shapes should be enough, and the first step will show it.
+
+**The long shot:** truly the whole planet, at true size, walkable without a break. The rule allows it, since nothing is stored. The likely trouble is not the size but making enough of it worth walking to.
