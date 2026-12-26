@@ -81,6 +81,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 68. [The chamber and the lumpy ball](#68-the-chamber-and-the-lumpy-ball)
 69. [How many ways in and out?](#69-how-many-ways-in-and-out)
 70. [Lining the chamber, and the dark half dome](#70-lining-the-chamber-and-the-dark-half-dome)
+71. [Twenty-six, and the sums](#71-twenty-six-and-the-sums)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2867,3 +2868,63 @@ view moves by 2.** So it is true that the middle has to be turned to find a plac
 2. **Few bounces.** Each keeps about 90%.
 3. **Black wherever there is no mirror.**
 4. **Then more choices,** by adding chambers and not by crowding one.
+
+---
+
+## 71. Twenty-six, and the sums
+
+*(Edward, 26 December 2026, in WORDS.md: "we might settle on 26", because 13 of its pairs go straight across, and 13 is his number, chosen "in defiance": "I don't believe in
+luck", "only chance exists".)* **26 is the choice for now.** The others stay on the page.
+
+### It is a good number for other reasons
+
+**26 is every direction from one block to the blocks that touch it,** in a grid of cubes. So the net is simply a building divided into blocks, and OLAP's stations already use
+the same 26.
+
+- **Any node can see any other with 2 turns at most** ✓. Go corner to corner, then edge to edge, then straight, until you are there. So 81% of the light is left after the mirrors,
+  however big the net is ✓. *(The pipe and its lenses still cost some.)*
+- **Take the mirror out, and all 13 pairs are joined at once.**
+- **The price: the gentlest bends.** To bend light by only 35 degrees, the mirror is nearly edge-on, and must be **3.3 times as wide as the light** ✓. 5 mm of light needs 17 mm
+  of mirror. With a single 5 mm square, the light can be 1.5 mm wide there ✓. 12 pipes need only twice the width ✓.
+- **117 ways for the mirror to face,** the nearest two 5.5 degrees apart ✓. That is easy to tell apart, if the mirror can be held to 1 degree ✓.
+
+### More mirrors on the ball
+
+*(Edward: "the ball at the centre could have more mirrors than is offered as a choice".)* **The page now goes from 12 to 200.** Tried on a 5 mm ball with 26 pipes, in 1,500 chance positions:
+
+| Mirrors on it | 12 | 26 | 50 | 100 | 200 |
+|---|---|---|---|---|---|
+| Pairs found ✓ | 94 | 42 | 5 | 0 | 0 |
+
+**More mirrors join fewer pipes.** The pipes all point at the middle, and the more faces a ball has, the rounder it is. A round ball sends light aimed at its middle straight
+back. The most it can turn light is about 229 / √(mirrors) degrees: 45 with 26 mirrors, 23 with 100, and the nearest pipe is 35 away.
+
+**As an eye it is the other way about.** There the light need not be aimed at the middle, and more mirrors do mean more places at once, each with less detail.
+
+### The sums
+
+*(Edward: "all of this can be boiled down to an algabreic formulae that determines exactly what is required and how much can be seen, thus it could be scaled through various forms
+procedurally".)* **Yes. It is a few short sums and not one,** and they are live on **[the chamber page](chamber.html)**.
+
+n = pipes, k = chambers in a row, w = width of the light, h = width of a hole, R = middle to wall, L = all the pipe end to end. *near* and *far* are the smallest and
+largest angles between two pipes that are not straight across.
+
+| What | Sum |
+|---|---|
+| Pairs | n(n − 1) / 2 |
+| Straight across | n / 2, when they are in opposite pairs |
+| **Ways out** | **(n − 1)^k** |
+| **Light left by the mirrors** | **0.9^k** |
+| **Dots across the picture** | **w² / (0.00055 L)**, in mm |
+| Mirror wide enough for every join | w / cos(far / 2) |
+| How exactly it must be turned | (h − w) / 4R, in radians |
+| Widest ball that can make every join | h / (2 sin(far / 2)) |
+| Smallest chamber | h / (2 sin(near / 2)) |
+
+**How much can be seen, in one line:** (n − 1)^k places, each of (w² / 0.00055 L)² dots, with 0.9^k of the light.
+
+**What it says to do.** Pipes and chambers only add *choice*. **Only w, the width of the light, adds detail, and it counts twice over.** 5 mm of light down 1 m of pipe is about
+45 dots across ✓. 20 mm is about 730 ✓.
+
+**What has no short sum:** the number of ways the mirror must face. It depends on where each pipe is, so a program has to count it. That is also what lets it
+grow by program: give it any set of directions, and it works out the rest.

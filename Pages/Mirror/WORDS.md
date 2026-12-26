@@ -537,3 +537,17 @@ all of it to Mars.)*
 > viewing angles is heavily constrained to a single figure.
 >
 > I don't know how much one needs, the idea would be to optimise for viewing in general.
+
+### Twenty-six, and a formula
+
+> I am thinking we might settle on 26 because
+>
+> "Of those, straight across, with no mirror" is 13 and that is my 'lucky' number, chosen because it is supposed to be unlucky, but I
+> don't believe in luck so I chose it in defiance, only chance exists.
+>
+> I was also thinking the ball at the centre could have more mirrors than is offered as a choice
+>
+> But realistically all of this can be boiled down to an algabreic formulae that determines exactly what is required and how much can be
+> seen, thus it could be scaled through various forms procedurally and programmatically as we are doing now.
+>
+> thoughts?
