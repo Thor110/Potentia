@@ -76,6 +76,8 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 63. [The pencil](#63-the-pencil)
 64. [Flipping the picture, and the front door](#64-flipping-the-picture-and-the-front-door)
 65. [How close to the peephole?](#65-how-close-to-the-peephole)
+66. [A name, and the control room with almost no power](#66-a-name-and-the-control-room-with-almost-no-power)
+67. [Triangles, hexagons and two webs](#67-triangles-hexagons-and-two-webs)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2586,6 +2588,9 @@ part, and you see 14 cm ✓ and not 40. A block of 4 by 4 would not get in the w
 Stay with the pencil and one eye. Start close, move your head slowly back, and watch how much of the view is left. By the sums, twice as far
 away shows half as much. If that is what happens, the rest of this section can be trusted.
 
+**Result 3.** *(Edward, 26 December 2026.)* Looked at again, by eye: "about right I think, though it is all hard to tell rough and by eye for now". So nothing
+disagrees with the sums yet, but it is not a measurement.
+
 ### The route, 10 m and 4 turns
 
 - **Use 2 or 4 turns, not 3.** An even number does not come out back to front. With 3, make one of them a roof (section 64).
@@ -2596,3 +2601,105 @@ away shows half as much. If that is what happens, the rest of this section can b
   at the end of a fibre.
 - **Fibre** goes round any number of corners by itself. The longest picture fibre found so far in a study was 17 m (section 58), so 10 m can be made.
 - **The microscope by cable:** an ordinary USB cable is good for about 5 m. Beyond that it needs one with a booster in it.
+
+---
+
+## 66. A name, and the control room with almost no power
+
+*(Edward, 26 December 2026, in WORDS.md. His notebook says "Light Scope" for now: "a most unflattering name".)*
+
+### Names
+
+**Codename, for now: Light Scope / Periplex** *(Edward, 26 December)*. The real name may come from its structure: section 67. The Mirror keeps its own name. This is for the small, real one.
+
+| Name | Why | Against |
+|---|---|---|
+| **Periplex** *(Claude's pick)* | *peri-*, around, as in periscope; *-plex*, woven, as in a network. So: a woven periscope. It works for one device and for the whole network | has to be explained once |
+| **The Exchange** | an old telephone exchange, with views in place of voices. Good for the room in the middle | too plain for the whole thing |
+| **Roundlook** | it looks round corners. Plain and friendly | sounds like a toy |
+| **Glimpse** | you open the shutter, you have a look, you close it | a common name for other things |
+| **Light Scope** | what is in the notebook | sounds like a light microscope |
+
+One quick search found nothing else called Periplex, only an Epiplex, which makes software. That is not a proper check: look at trade marks and web
+addresses before anything is sold.
+
+### Is it crazy?
+
+**No. The light does the travelling, and it brings its own power.** The pipes, the fibres, the turning mirrors and a magnetic shutter use none while they
+are still. All that needs any is turning a mirror, if a motor does it and not a hand.
+
+- **A hundred places in one cable.** Picture fibres 1.5 mm thick, a hundred together, make a bundle about 16 mm across ✓: as thick as a thumb.
+- **How far, without a boost:** in the best glass, 66% of the light is left at 200 m, 35% at 500 m and 13% at 1 km ✓. In ordinary good glass it is 25%, 3% and 0.1% ✓.
+  So: a building or a street, yes. A town, only with boosting, and that takes power. (The dots leaking into each other may stop it sooner: section 58.)
+- **A hundred cameras** at about 4 watts each, all day and night, would use some 3,500 units of electricity a year ✓.
+
+### What it would be good for
+
+Where cameras are a trouble: near anything that a spark could set off, beside strong magnets or high voltage, or where the power fails. **It cannot be broken
+into over a network,** as there isn't one, and it keeps no recording. It sees only while somebody looks.
+
+### What is against it
+
+- It only sees by the light that is there. In the dark, so is the picture.
+- Every place needs its own fibre all the way. A camera network shares one.
+- Picture fibre in long lengths is unusual, and nobody has given us a price.
+- **It must not become a way to spy.** Somebody at the far end cannot see that they are being looked at. Point it only at your own places, tell people, and
+  perhaps let the shutter show at both ends when it is open.
+
+### The smallest network
+
+Two places and one eyepiece: the front door, and one other. The pencil chooses between them. That is a node.
+
+---
+
+## 67. Triangles, hexagons and two webs
+
+*(Edward, 26 December 2026, in WORDS.md. The shape "would be fluid so I don't know what is best for now".)*
+
+### Which grid?
+
+**With pipes and mirrors: triangles.** The reason is that light goes straight on for nothing, and every turn costs a mirror.
+
+| | Hexagons | Squares | Triangles |
+|---|---|---|---|
+| Pipes at each node | 3 | 4 | 6 |
+| Pipe for the same area ✓ | 1 | 1.7 times | 3 times |
+| Can light go straight through a node? | **never** | yes | yes |
+| Turns to get anywhere | one at every node | 1 at most | **1 at most** ✓ |
+| Light left after 10 nodes, plain mirrors ✓ | 35% | 90% | 90% |
+| Pipes to cut before a place is lost | 3 | 4 | **6** |
+
+- **Hexagons use the least pipe and waste the most light.** They would suit fibre, which does not mind corners.
+- **Triangles are also what a geodesic dome is made of.** They are stiff, which is what mirrors need, and they can be bent round any shape: the triangles
+  only have to change size a little.
+- **To let light straight through, the mirror has to get out of the way.** A pencil turned edge-on does nearly that.
+- **It need not be tidy.** A real building decides where the nodes go. Triangles can join up any scatter of points, so the shape can stay fluid.
+
+**So: a loose net of triangles, straight pipes where it can, fibre where it must bend.**
+
+### Two webs in a shop
+
+*(Edward's first use for it. People in a shop already know that they are watched, so the privacy question in section 66 mostly answers itself, if the signs are
+up.)*
+
+**Two separate webs, woven through each other,** each seeing every place from another side. It is a good idea for reasons of its own:
+
+- **If one is misted, broken or blocked, the other still sees.**
+- **A view that goes dark or foggy is itself the alarm.** Edward: "as good a signal as any that someone needs to go take a look around". If the two webs do
+  not agree about a place, go and look there.
+- There is nothing electronic at the far end to jam or steal.
+
+It does not record, so it could not give evidence afterwards. A shop would want a camera at the eyepiece for that.
+
+### Who can you trust?
+
+*(Edward: "Just an off thought, not the core purpose anyway".)*
+
+The idea: see whether the guards let out where the eyes are, and how they work. **It has a known shape.** Tell each group something slightly different and
+harmless, and see which version gets out. To be double blind, the people judging the result must not know who was told what.
+
+- **What would spoil it:** a thief can find an eye just by looking. So a leak is not proof, and a few guards are too few to be sure of anything. Somebody honest
+  could be blamed.
+- **It would need care.** Testing staff in secret can break the law on work and privacy. Telling them that such tests happen, but not when, is fairer, and works nearly as well.
+- **The stronger answer is a net that does not need the secret.** Suppose that every thief has the plans. If two webs still catch the one who mists a
+  lens, it does not matter who talked.

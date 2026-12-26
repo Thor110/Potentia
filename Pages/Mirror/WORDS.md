@@ -445,3 +445,44 @@ all of it to Mars.)*
 
 > Just the pencil with the mirrors on it so I could hold it up to the peephole and rotate it while looking at it from the side to make
 > sure I could see properly. And my eye.
+
+### A name
+
+> I don't think I could give an accurate gauge for that but that sounds about right
+>
+> I also just looked and it is about right I think, though it is all hard to tell rough and by eye for now
+>
+> What should we name the project and or device?
+>
+> Because overall it might seem crazy, but it would be really quite interesting and or useful if it could be made into a node network
+> where from a single central control room you could view somewhere using almost no power.
+>
+> For now my notebook for the project has just "Light Scope" written on it.
+>
+> But it is a most unflattering name.
+
+### Structure, and two webs in a shop
+
+> Light Scope/Periplex can remain its codename for now.
+>
+> I was thinking something along the lines of its structure, think geodesic dome or structures/grids made from triangles or hexagons,
+> though its shape would be fluid so I don't know what is best for now.
+>
+> As for Privacy, my first thought was how it could be made and woven into two webs to replace a stores security cameras. So people
+> woul already know they were being watched
+>
+> Then a double blind like study could be conducted on the guards themselves, to see if they leak that information, where they are, how
+> they work etc
+>
+> If they did, before long thieves would know how to mist them and damage them or interfere
+>
+> But that is me over thinking things
+>
+> It is kind of a 'how you can tell who to trust' type study
+>
+> But that is just me thinking how it could be utilised to better society or how you could be sure thieves wouldn't easily learn how to
+> mist them, or damage them or do something.
+>
+> Though that would be as good a signal as any that someone needs to go take a look around
+>
+> Just an off thought, not the core purpose anyway
