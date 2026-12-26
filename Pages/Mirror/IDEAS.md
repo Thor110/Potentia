@@ -75,6 +75,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 62. [The first real result, and corners in pipes](#62-the-first-real-result-and-corners-in-pipes)
 63. [The pencil](#63-the-pencil)
 64. [Flipping the picture, and the front door](#64-flipping-the-picture-and-the-front-door)
+65. [How close to the peephole?](#65-how-close-to-the-peephole)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2534,7 +2535,7 @@ where the picture is small. That is Edward's design, and it is the right way rou
 
 *(Guesses, until it is measured: 4 m from the door to the desk, a peephole 10 mm wide, that squeezes the view about 4 times.)*
 
-**With plain mirrors only, no.** A peephole works because your eye is right against it. From 4 m away, all you can see through it is a patch
+**With plain mirrors only, not from 4 m.** *(From about 10 cm, yes: section 65.)* A peephole works because your eye is right against it. From 4 m away, all you can see through it is a patch
 about 1 cm wide of somebody standing 1 m outside ✓. A telescope at the desk only makes the patch bigger. **Something has to catch the whole
 picture at the door.**
 
@@ -2551,3 +2552,35 @@ picture at the door.**
 looks onto a shared hall, keep it to your own doorway.
 
 **To find out:** how far it is from the door to the desk, how many corners, and what the microscope sees when it is held to the peephole.
+
+---
+
+## 65. How close to the peephole?
+
+**Result 2.** *(Edward, by 25 December 2026: "Sure it would work. I just tested".)* Still to write down: what was held to the peephole, how far away, and
+what could be seen. **The route:** 5 to 10 m, with 2 to 4 turns, depending on how close to the peephole it has to be.
+
+**So how close?** *(For a peephole 10 mm wide that squeezes the view 4 times, and somebody 1 m outside.)*
+
+| From the peephole | A small mirror or your eye sees |
+|---|---|
+| 1 cm | everything |
+| 10 cm | 40 cm ✓: head and shoulders |
+| 20 cm | 20 cm ✓: a face, just |
+| 50 cm | 8 cm ✓ |
+| 1 m | 4 cm ✓ |
+
+**About 10 cm is near enough to see who it is.** A wide lens can stand further off than a small mirror, because each part of it looks in from a different
+side: one 50 mm wide, 10 cm away, catches about three quarters of the whole view ✓, dimmer at the edges. So the first turn can be beside the
+door, on a stand, with nothing fixed to the door.
+
+### The route, 10 m and 4 turns
+
+- **Use 2 or 4 turns, not 3.** An even number does not come out back to front. With 3, make one of them a roof (section 64).
+- **Lenses 50 mm wide need only be 5 m apart** and could still carry about 900 dots across ✓. So two or three would do for the whole way.
+  Cheap reading glasses are about that wide, and weak enough to throw a picture metres away. Their blur is not worked out.
+- **Light:** three plain lenses and four plain mirrors leave about half ✓.
+- **The mirrors at the turns must be as wide as the light there,** so 50 mm or more, and not 5 mm squares. The tiny ones belong beside the eyepiece, or
+  at the end of a fibre.
+- **Fibre** goes round any number of corners by itself. The longest picture fibre found so far in a study was 17 m (section 58), so 10 m can be made.
+- **The microscope by cable:** an ordinary USB cable is good for about 5 m. Beyond that it needs one with a booster in it.

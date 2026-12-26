@@ -430,3 +430,13 @@ all of it to Mars.)*
 >
 > for example, it would be tempting to set up a simple periscope that allows me to see from my computer to and through the peephole
 > of my front door.
+
+*(Claude had asked how far it is from the front door to the computer.)*
+
+> Sure it would work
+>
+> I just tested
+>
+> It is quite a distance, but it could be done with between 2 and 4 turns depending on how close to the peephole it actually has to be.
+>
+> 5-10 metres maybe.
