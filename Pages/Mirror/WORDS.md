@@ -572,3 +572,11 @@ all of it to Mars.)*
 > as I envisioned and explained in the first place I think
 >
 > a procedurally generated piece of architecture that consumes the planet over time
+
+### The walk, in cable
+
+> we should base it on the fibre optic cable version, that way it can consume the Earth in an almost dystopian way as a cable and cable boxes growing across the Earth, eventually becoming a sealed slums with cables overhead, people living undergound in weird ways and all sorts of oddities across time.
+>
+> if we can include google street view data we could make it truly grow into its shape and detailed 3D models across time through AI model diffusion
+>
+> I was thinking time can be paused with CAPS LOCK, then TAB can be like a tablet, mission viewer and architectural blueprint viewer

@@ -84,6 +84,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 71. [Twenty-six, and the sums](#71-twenty-six-and-the-sums)
 72. [Where the idea divides](#72-where-the-idea-divides)
 73. [The walk: a plan](#73-the-walk-a-plan)
+74. [The walk, in cable](#74-the-walk-in-cable)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3072,3 +3073,86 @@ The slider can stay for anyone who wants it.
 - **A browser can only draw so much.** Haze and simple far shapes should be enough, and the first step will show it.
 
 **The long shot:** truly the whole planet, at true size, walkable without a break. The rule allows it, since nothing is stored. The likely trouble is not the size but making enough of it worth walking to.
+
+---
+
+## 74. The walk, in cable
+
+*(Edward, 26 December 2026, in WORDS.md: base the walk on the fibre version, "a cable and cable boxes growing across the Earth, eventually becoming a sealed slums with cables overhead".)* Still a plan, with
+nothing built. Section 73, the walk through the great tubes, is kept as the other version. The map and the chapters still show the tubes, and have not been changed.
+
+### Why cable suits it better
+
+A tunnel has to be dug on purpose. **A cable only has to be let in.** It comes through a wall, then there is a box, then a second cable. Nobody ever decides to bury a town. And it starts at a size
+everybody knows: a grey box at the end of the street.
+
+### Would cable really bury the Earth?
+
+Section 59 says thread hardly takes any room: a year of light, in one colour, is a block 740 m each way. So the dread cannot come from one loop. It comes from **everybody wanting their own.**
+
+- **To bury all the land 3 m deep** in cable that is one part glass to nineteen parts jacket, tray and air, the loops would have to hold about 55,000 years of light ✓. That is one town of 55,000 people with a year each. For everybody
+  alive, a year each would be far more than the Earth's land could carry at that depth.
+- **To do it by 2412,** the tubes' own date for full ground, it would have to double about every nine years ✓, not every twenty.
+- **The boxes are the worse half.** The light needs making bright again every 80 km. One year of light needs about 80 thousand million ✓ boosts. Every box wants power, makes heat, and hums. So it is warm down there, and never quiet.
+
+### How a street goes under
+
+The years are Claude's first guess, for Edward to move.
+
+| Years | What you walk through |
+|---|---|
+| 2026 | An ordinary street. One new box on a wall. It hums |
+| 2060 | A box on every corner, and cables from roof to roof. People hang washing on them |
+| 2120 | The sky is stripes. Shops move downstairs, because the boxes have the pavement |
+| 2200 | Roofs go over the cables to keep the rain off, and the street is indoors for good. The lamps never go off |
+| 2300 | Sealed. Streets on top of streets. Rooms in old lift shafts, bakeries on the warm side of the boxes |
+| 2412 | No ground left anywhere. Children are told about weather |
+| 2502 | Most people have gone. The boxes put up new boxes, and some have doors that fit nobody |
+| later | Rooms it makes from memory: a kitchen with nine taps, stairs to a ceiling, a street sign with every name it ever had |
+
+**Not only grim.** People there are clever, funny and house-proud. They grow mushrooms by the boxes' warmth, tell the time by the hum, and argue about whose cable that is. The dread is the place. The warmth is them.
+
+**Oddities worth meeting:** a window that still looks out on the sky, by mirrors, with a queue. A lift that stops at a floor nobody built. A man who mends one cable and has never found either end. A birthday, seen through a peephole,
+a year late, every year.
+
+### The keys
+
+| Key | What it does |
+|---|---|
+| **Caps Lock** | **Stops time,** and starts it again. You can still walk about while it is stopped. The keyboard's own little light shows which it is |
+| **Tab** | **The tablet,** held in your hands: the mission, the blueprint of where you are, and how the same spot looked in other years |
+| Escape | lets the mouse go, as now |
+
+- So **time runs by itself** as you walk, and this settles section 73's question. How fast is still to be felt out.
+- **Things to test.** Caps Lock behaves differently on a Mac, and it stays on when you go back to typing. In a browser Tab normally jumps between buttons, so the game must only take it while you are inside. Both need a second key for anyone who
+  wants one, and buttons on a phone.
+- **The blueprint is not extra work.** The place is made by a rule, so its drawing comes from the same rule and always matches.
+- **The missions** can be small and human: find the other end of a cable, take a message down nine floors, get somebody to a window.
+
+### A real street, and AI models
+
+**Street View itself: no, on the terms as read on 26 December 2026.** Google's Maps Platform terms (3.2.3) say not to copy or keep its Street View pictures outside its own services, not to make content from its content, and not to use it to improve AI
+models. Its policy pages name 3D models as something not to build. Claude read only part of those long pages. Asking Google for permission is the long shot, and a slim one.
+
+**The same idea can be done with other pictures:**
+
+| Source | Gives | The catch |
+|---|---|---|
+| **Edward's own photographs** of a street or two | exactly the look, and his to use | leave out faces, number plates and house numbers |
+| Mapillary | street photographs from the public | shared as CC BY-SA: credit them, and what is made from them may have to be shared the same way. It has further terms for commercial use, not read |
+| OpenStreetMap | outlines of streets and buildings, some with heights | credit it, and building data made from it may have to be shared too |
+
+**Growing it through time with an AI picture model** is possible today in part:
+
+1. Start with a plain 3D street of the right size, made by the rule.
+2. Have the picture model paint it for each year, always over the same shape, so that the door stays where the door was.
+3. Turn the best into 3D parts: doors, boxes, stalls, stairs. **Do it once, beforehand,** and keep them. The rule puts them together as you walk.
+
+- **Parts made beforehand: likely to work.** They will need choosing and tidying by hand, and a strong graphics card or a paid service.
+- **One street that keeps its own face through 500 years: possible, with a lot of care.** These models forget what they drew last time. The plain shape underneath is what holds it still.
+- **The whole Earth, dreamed up live as you walk: the long shot.** Early versions exist in laboratories. They lose track of what was behind you, which is the very thing this story is about. That fault might even suit the last years, when it builds
+  from memory.
+
+### The first piece
+
+**One street corner, one box, and the years going by,** in plain grey shapes. Caps Lock stops them. No story, no AI, no real photographs. If watching the sky close over in silence is unsettling, everything else has something to stand on.
