@@ -80,6 +80,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 67. [Triangles, hexagons and two webs](#67-triangles-hexagons-and-two-webs)
 68. [The chamber and the lumpy ball](#68-the-chamber-and-the-lumpy-ball)
 69. [How many ways in and out?](#69-how-many-ways-in-and-out)
+70. [Lining the chamber, and the dark half dome](#70-lining-the-chamber-and-the-dark-half-dome)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2729,7 +2730,7 @@ view sideways past things in the way, and puts the writing the right way round. 
 ### Does the chamber double it?
 
 **Yes, that is right.** From each face you can go straight out, or by way of a wall mirror. One wall mirror gives a second way for each face, two give a third.
-**But do not line all of it.** In a room that is all mirrors every picture comes with a crowd of ghosts, and stray light washes them out. Black walls, with
+*(Tested in section 70: Edward is partly right about lining it.)* **But do not line all of it.** In a room that is all mirrors every picture comes with a crowd of ghosts, and stray light washes them out. Black walls, with
 a mirror only where one is wanted.
 
 ### The lumpy ball
@@ -2807,3 +2808,62 @@ lumpy one at the far end, for an eye.**
 
 In a round chamber with pipes that point at the middle, a mirrored wall sends most of the light straight back where it came from. So black walls first. A wall mirror
 has to be leaned on purpose to be of use.
+
+---
+
+## 70. Lining the chamber, and the dark half dome
+
+*(Edward, 26 December 2026, in WORDS.md. He asked whether a chamber lined all over could give "closer inspection of slight pieces of images", ghosts and all: "it should
+allow for more focus at the points where it can focus properly. No?")*
+
+### Partly yes
+
+Light was followed through 6,000 chance positions of the middle, with 12 pipes, once with black walls and once with mirrors all over ✓:
+
+| In the middle | Pairs found, black walls | Pairs found, lined | Light left, black | Light left, lined | Sent back where it came from, lined |
+|---|---|---|---|---|---|
+| **Small ball, 7 mm** | 24 | **44** | 90% | 71% | 14% |
+| Pencil, 7 mm | 24 | **42** | 94% | 71% | 8% |
+| Flat mirror | 60 | 60 | 94% | 94% | **95%** |
+
+- **So Edward is right for the ball and the pencil:** lining the walls nearly doubles the pairs, much as he first said (section 68). They are longer, dimmer ways.
+- **For the flat mirror it adds nothing,** and light sent back is glare on top of the picture.
+- The flat mirror still finds more than either. *(Chance positions miss a few: it can do all 66 when it is set on purpose.)*
+- These are middle rays only. Ghosts are not in the count.
+
+### Does it give a closer look?
+
+**Flat mirrors never do.** However many bounces, the picture is no bigger, and a little dimmer each time.
+
+**Hollow ones can, and the inside of a round chamber is a hollow mirror.** That is the part of the idea worth keeping. A wall 7.5 cm from the middle brings far-off
+light to a point 3.75 cm in front of it ✓, as a shaving mirror does. Light that starts at the middle comes back to the middle. Real instruments (the
+"White cell", 1942) use three hollow mirrors to send light to and fro many times without losing it. **So a few hollow patches, each aimed on purpose, and black between
+them.** That should give the focus without most of the ghosts.
+
+**A test:** a shaving mirror or the inside of a shiny spoon, and one small square held in front of it. Move the square nearer and further, and look for the place
+where the picture goes sharp.
+
+### Mirrors and 45 degrees
+
+A mirror sends light on at **any** angle: it leaves as steeply as it came. 45 degrees is only the one that makes a square corner. **Turn the mirror by 1 degree and the
+view moves by 2.** So it is true that the middle has to be turned to find a place, and small turns matter twice over.
+
+### The dark half dome, as an input
+
+**A good idea, and shops already use it:** a smoked dome hides which way the eye is looking. It is sold as letting through 30 to 50% of the light. Fine by day, poor at night.
+
+- **The dome does not have to focus anything.** It is a cover. The lens or the small mirror behind it chooses the view. It should be thin, clean and evenly curved, with the
+  eye at its middle, or the view bends.
+- **A lip need not cost much.** One 5 mm high round a dome 10 cm across still leaves 169 of the 180 degrees ✓.
+- **What does narrow it is the small hole behind.** That sees one spot at a time, perhaps 5 degrees wide. So Edward's "single figure" is right **for one moment**. But there are
+  about 800 such spots in a half dome ✓, and the lumpy pencil can go round them.
+- So the lip belongs **on the small hole inside**, as a hood against stray light, and not on the dome.
+
+### What to optimise for
+
+"Viewing in general", in this order:
+
+1. **The narrowest mirror or hole on the way.** It sets both the detail and the brightness. Widen this first.
+2. **Few bounces.** Each keeps about 90%.
+3. **Black wherever there is no mirror.**
+4. **Then more choices,** by adding chambers and not by crowding one.

@@ -523,3 +523,17 @@ all of it to Mars.)*
 > different chamber could be oriented to reflect more angles back.
 >
 > things like this
+
+### Lining the chamber, and the dark half dome
+
+> also, the thing about not lining the inside of the chamber, because a mirror only reflects light at 45 degree angles, that means you
+> have to rotate the central mirror ball to find the point you want, an entirely lined chamber could allow for closer inspection of slight
+> pieces of images, yes it would get a lot of ghost images too, but it should allow for more focus at the points where it can focus
+> properly. No?
+>
+> I was also thinking some could be half domed with transparent black material for viewing, that would be the input nodes.
+>
+> Though at that point, it needs a lip to the half dome to ensure it can focus light in the correct way and at that point the amount of
+> viewing angles is heavily constrained to a single figure.
+>
+> I don't know how much one needs, the idea would be to optimise for viewing in general.
