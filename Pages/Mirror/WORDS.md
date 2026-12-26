@@ -580,3 +580,17 @@ all of it to Mars.)*
 > if we can include google street view data we could make it truly grow into its shape and detailed 3D models across time through AI model diffusion
 >
 > I was thinking time can be paused with CAPS LOCK, then TAB can be like a tablet, mission viewer and architectural blueprint viewer
+
+> cables might eventually go over a valley in the far future I was thinking, who knows what will happen, could just block out space between buildings
+
+### Found, not forced, and across the whole Earth
+
+> yes but consider that this is not supposed to be forced and is just supposed to be found amongst the grown space
+
+> it is supposed to grow across the Earth remember
+
+> out into a mirror or rubber band ball of an Earth grown from cable that could crumble one day lol
+
+> the ball was more of a joke, wouldn't it be better than that? or would it end up like that?
+>
+> what would be most efficient? no reason we can't have variants though

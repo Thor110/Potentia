@@ -85,6 +85,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 72. [Where the idea divides](#72-where-the-idea-divides)
 73. [The walk: a plan](#73-the-walk-a-plan)
 74. [The walk, in cable](#74-the-walk-in-cable)
+75. [The Earth in cable, three ways](#75-the-earth-in-cable-three-ways)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3115,6 +3116,20 @@ The years are Claude's first guess, for Edward to move.
 **Oddities worth meeting:** a window that still looks out on the sky, by mirrors, with a queue. A lift that stops at a floor nobody built. A man who mends one cable and has never found either end. A birthday, seen through a peephole,
 a year late, every year.
 
+### Over a valley
+
+*(Edward, 26 December 2026: "cables might eventually go over a valley in the far future … could just block out space between buildings".)*
+
+**A valley is only a very wide street.** So one rule can do both, at two sizes:
+
+1. A gap gets one thin line across it.
+2. That line carries a thicker one. Hanging bridges are begun this way.
+3. The lines are tied to each other, and things start to rest on them: boxes, boards, a roof.
+4. The sky is gone, and whatever is underneath is indoors.
+
+Between buildings that takes a lifetime. Over a valley it takes centuries, and leaves the largest room in the story: a river, fields and perhaps a church, under a ceiling of cable, with a town hung from it. Nobody built the room. They
+only covered it. The gaps left till last are the wide ones, so the last sky anybody sees is over a valley or the sea.
+
 ### The keys
 
 | Key | What it does |
@@ -3156,3 +3171,54 @@ models. Its policy pages name 3D models as something not to build. Claude read o
 ### The first piece
 
 **One street corner, one box, and the years going by,** in plain grey shapes. Caps Lock stops them. No story, no AI, no real photographs. If watching the sky close over in silence is unsettling, everything else has something to stand on.
+
+---
+
+## 75. The Earth in cable, three ways
+
+*(Edward, 26 December 2026, in WORDS.md: "not supposed to be forced and is just supposed to be found amongst the grown space", "supposed to grow across the Earth remember", and then, of the rubber band ball, "wouldn't it be better than
+that? or would it end up like that? … no reason we can't have variants though".)* **[Go in](street.html).** The first piece of the walk. It took in more than the one street corner of section 74, because a corner by itself never grows across anything.
+
+### Found, not forced
+
+The street is grown by small rules, and none of them knows what an alley, a hall or a valley is:
+
+- A box sends a line straight out until it meets something. A new box goes on there.
+- Where lines already cross a gap, the next can be longer.
+- Where there is line and something to hold on to, somebody lays a board, and boards spread.
+- Rooms go up beside the boxes, for the warmth.
+- **People keep a way through.** Nothing on the ground may cut a street in two.
+
+What is left over is what there is to find. Four towns were grown and measured at their fullest: between 71% and 81% of the street was covered ✓, and hardly any of the street was cut off on foot ✓ (at worst 1.5%). Nothing in the game points at anything.
+
+### Would it end up as a ball? Which is the most efficient?
+
+**It depends on who is in charge.** All three can be chosen on the page. The figures are from this model, not a forecast.
+
+| | Shared routes | One plan | Nobody in charge |
+|---|---|---|---|
+| Looks like | the veins of a leaf | a ball of string | a ball of rubber bands |
+| Cable laid by 2412, in times round the Earth | 19 ✓ | 92 ✓ | 679 ✓ |
+| Land reached by 2412 | 96% ✓ | 99% ✓ | 100% ✓ |
+| Best at | joining every place with the least cable | holding the most light in the least room | nothing, but nobody has to agree |
+| Trouble | one cut route takes out everything beyond it | a thousand years of agreement | nobody can find the end of anything |
+
+- **For joining places up: shared routes, by far.** In this model about 35 times ✓ less than the tangle. Real sea cables do keep to the same few routes.
+- **For remembering: one plan.** Threads laid neatly side by side can fill up to 91% ✓ of the room they are in. Section 74 guessed 5% for a town's worth of jackets, trays and air.
+- **What would really happen** *(Claude's guess)*: both at once. Shared routes between towns, because digging is dear, and a tangle inside them, because the last hundred metres belongs to nobody. So the page opens on shared routes, and every street is a tangle.
+- **The rubber band ball** is what you get if nobody ever shares, and nobody ever takes an old one out. It was a joke, and it is kept.
+
+What the choice changes in the street: when the cable gets there, and how much sky is left above it. The growing inside the street is the same.
+
+### What works now
+
+The Earth, three ways, 2026 to 3300. Any spot on land, with its own streets, which are always the same for the same spot. Walking, climbing, being built over (you are moved aside). Caps Lock or P stops time. Tab opens the tablet, with a plan of where you have been and
+a slice through the street, in any year. From 3000 it all comes down, the top first, and the first town is still there underneath.
+
+### What is not there yet
+
+- **Hills and valleys.** The ground is flat, so the great room over a valley cannot happen yet. It needs only the ground: the rules would do the rest.
+- **The street is 96 m and then repeats.** Real endlessness is the next hard piece.
+- **Inside the rooms; people; the voice; missions on the tablet.** The missions ought to come from what has grown (the other end of *this* cable), and not be put there first.
+- **Real street shapes.** These are made up.
+- **Guessed:** every year and every speed of growth. They were set so that cable has got to nearly all the land by 2412.
