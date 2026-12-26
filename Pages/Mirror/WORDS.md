@@ -486,3 +486,40 @@ all of it to Mars.)*
 > Though that would be as good a signal as any that someone needs to go take a look around
 >
 > Just an off thought, not the core purpose anyway
+
+### The chamber, and a lumpy ball
+
+> I wonder if we could have a chamber that is lined with mirrors as well as a central magnetically levitated and oriented mirror ball to
+> allow people to see more possible configurations
+>
+> The amount of different directions you can see in or orient the ball to see in, gets confusing fast though
+>
+> My thinking was the fibre optic cables would just connect each mirror ball, so that would, for the most part, only go in straight
+> lines.
+>
+> But that isn't accounting for the long term scale just the short term building, development and testing cycle
+>
+> For example, in theory, two mirrors lined up just right can allow me to see in any direction at all.
+>
+> I wonder if a different shape might improve a design like this
+>
+> Such as a lumpy sphere or a hexagon etc
+>
+> Do you see where I am going with this? That way you would get twice the amount of possible viewing angles
+
+### Ways in and out
+
+> Most of this is going to be just thinking for a little while yet
+>
+> Yes make a small on screen version to look at
+>
+> That way we can think about things
+>
+> Such as, how many points of exit and entry are there going to be to that mirror chamber?
+>
+> what angles/directions do they go in?
+>
+> Because that is the actual limiting factor for how many directions the light can take, just an exit with a mirror ball that has a
+> different chamber could be oriented to reflect more angles back.
+>
+> things like this

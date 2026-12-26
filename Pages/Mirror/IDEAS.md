@@ -78,6 +78,8 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 65. [How close to the peephole?](#65-how-close-to-the-peephole)
 66. [A name, and the control room with almost no power](#66-a-name-and-the-control-room-with-almost-no-power)
 67. [Triangles, hexagons and two webs](#67-triangles-hexagons-and-two-webs)
+68. [The chamber and the lumpy ball](#68-the-chamber-and-the-lumpy-ball)
+69. [How many ways in and out?](#69-how-many-ways-in-and-out)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2703,3 +2705,105 @@ harmless, and see which version gets out. To be double blind, the people judging
 - **It would need care.** Testing staff in secret can break the law on work and privacy. Telling them that such tests happen, but not when, is fairer, and works nearly as well.
 - **The stronger answer is a net that does not need the secret.** Suppose that every thief has the plans. If two webs still catch the one who mists a
   lens, it does not matter who talked.
+
+---
+
+## 68. The chamber and the lumpy ball
+
+*(Edward, 26 December 2026, in WORDS.md: a chamber lined with mirrors, a floating ball in the middle that can be turned any way, and fibre in straight lines
+from one ball to the next. And: "I wonder if a different shape might improve a design like this. Such as a lumpy sphere or a hexagon etc".)*
+
+### "Two mirrors lined up just right can allow me to see in any direction at all"
+
+**True.** One flat mirror that can turn both ways can already send your view almost anywhere, except nearly straight on. The second one fills that gap, moves the
+view sideways past things in the way, and puts the writing the right way round. Two is the right number.
+
+### So what do more faces give you?
+
+- **On a ball that stands still, every face is one more choice.** No turning, only looking at a different face.
+- **On a ball that turns, one face can already reach everything.** More faces do not add directions. They add **people**: several can use the same
+  ball at once, each with a face of their own, as long as nobody turns it. And the ball has less far to turn to reach the next one.
+- **But more faces are smaller faces,** and half as wide carries a beam a quarter as far (section 57). All 600 of Edward's squares would cover a ball about
+  7 cm wide ✓.
+
+### Does the chamber double it?
+
+**Yes, that is right.** From each face you can go straight out, or by way of a wall mirror. One wall mirror gives a second way for each face, two give a third.
+**But do not line all of it.** In a room that is all mirrors every picture comes with a crowd of ghosts, and stray light washes them out. Black walls, with
+a mirror only where one is wanted.
+
+### The lumpy ball
+
+*(For looking out over an area. For joining pipes, flat is better: section 69.)* **This is the best idea in it.** Think of the pencil. If all its mirrors stand straight, turning it only ever sweeps the view round, at one height. **Lean each
+mirror by a different amount, and each one sweeps a different height.** So one simple turn, with no tipping, covers a whole area, line by line. Some laser
+scanners work like this.
+
+- **Six faces on a six-sided pencil, each leaning 5 degrees more than the one before:** the views are about 7 degrees apart, and 35 degrees from top to bottom ✓.
+- **To lean a 5 mm square by 5 degrees,** put a sliver of card 0.4 mm thick under one edge ✓.
+- **It needs one motor, or one hand, and not two,** and no floating. That makes it the one to build first.
+- **Dents could do more.** A face that is slightly hollow is a mirror and a lens in one. It could turn the light and pass the picture on. Turned at a
+  corner it blurs, so that is for later.
+
+### "Gets confusing fast"
+
+Give every setting an address, as the maps and the stories have. A click at each stop, and a number on it: **ball 7, wall 2**. Most settings point at nothing, so only
+the useful ones need a number. Nobody has to think in angles. You dial a place, like a telephone.
+
+### Fibre between the balls
+
+Straight lines are fine to begin with. **Each fibre needs a small lens at both ends.** Light comes out of a fibre in a wide cone, and it has to be
+made straight again before it meets the ball.
+
+### What to build, in order
+
+1. The pencil, with leaning mirrors. Mark what each face sees.
+2. The pencil in a black box with holes in it, and one wall mirror.
+3. A ball that clicks between stops, on three points.
+4. The floating ball, when the clicks are not fine enough.
+
+---
+
+## 69. How many ways in and out?
+
+*(Edward, 26 December 2026: "how many points of exit and entry are there going to be to that mirror chamber? what angles/directions do they go in? Because that is
+the actual limiting factor".)* **[Turn one on screen](chamber.html).**
+
+**He is right that this is the limit.** The mirror can face any way it likes, but light that does not leave through a hole is lost.
+
+| Pipes | Pairs | Straight across | Ways the mirror must face, for the rest | Most pairs at once |
+|---|---|---|---|---|
+| 4, flat | 6 | 2 | 2 | 2 |
+| 6, flat (a net of triangles) | 15 | 3 | 6 | 3 |
+| 6, all round (a cube) | 15 | 3 | 6 | 3 |
+| **12, all round** (triangles that fill space) | **66** | **6** | **21** | **6** |
+| 26, all round (as OLAP's stations are) | 325 | 13 | 117 | 12 |
+
+*(All ✓, by following the light for every pair.)*
+
+- **The pipes should come in opposite pairs.** Then light can go straight across with the mirror edge-on, which costs nothing.
+- **The stops are few.** With 6 pipes, 6 clicks of one flat mirror make every join there is. So "it gets confusing fast" has an answer: a dial with 6 numbers on it.
+- **12 looks like the best for a net that fills a building.** 26 needs 117 stops, some of them close together.
+
+### An exit with another chamber on it
+
+*(Edward: "just an exit with a mirror ball that has a different chamber could be oriented to reflect more angles back".)* **Yes, and this is the way to grow.** The ways
+out multiply, and each chamber costs one mirror. With 12 pipes: 11 ways out after one, **121** after two, **1,331** after three ✓, with 73% of the light
+left. That beats one enormous chamber. If each is turned a little from the last, the new directions fall between the old ones.
+
+### What the screen showed: not a ball
+
+**To join pipes, the thing in the middle should be flat, and not a ball.** *(This corrects sections 58 and 68.)* The pipes point at the exact middle. A ball's faces are out
+from the middle by half its width, so the light comes off to one side.
+
+- A ball 7 mm wide misses the middle of the next pipe by 3.5 to 6 mm ✓. That just goes through some of the holes, if they are 10 mm wide.
+- A ball 40 mm wide, in a chamber 15 cm across with 6 pipes, **joins nothing at all, however it is rolled** ✓.
+- **A flat mirror with two good sides,** turning about its own middle, has no such trouble, and both sides work at once. Two of Edward's squares, back to back,
+  is one.
+
+**The lumpy pencil and the ball are for looking out,** over a room or a street, where there are no holes to hit. So there are two parts, and not one: **a flat turner at every node, and a
+lumpy one at the far end, for an eye.**
+
+### Mirrors on the walls
+
+In a round chamber with pipes that point at the middle, a mirrored wall sends most of the light straight back where it came from. So black walls first. A wall mirror
+has to be leaned on purpose to be of use.
