@@ -604,3 +604,25 @@ all of it to Mars.)*
 > Lets also make a version that is the most efficient, longest cable and series of cables possible.
 >
 > As this ones messy, we can leave it as it is and make many interpretations or variants.
+
+### The multiverse, and a library of worlds
+
+> It all makes me wonder about a multiverse. I personally don't think there is one. But we can't know, it is unknowable.
+>
+> If it was possible though, I wonder how it would work?
+>
+> Personally I think there is only one universe, because if infinite nothing collapsed into infinite everything and then expanded into time and space, then infinite nothing no longer exists, just two finite portions of infinite.
+>
+> But I suppose the infinite nothingness must in theory be vaster so it could collapse into a grid or something.
+>
+> How do you suppose it would work? Would there be a simple ruleset? Complicate ruleset? Just different physics? Different biological life decisions? Imaginary characters are real? Combinations of the above? What do you suppose the most plausible reality is or would be as a multiverse?
+>
+> And what do you think in general, is there one or not? I do not believe there is myself as I just explained with the infinite.
+>
+> The reason I ask all that is that I was thinking of these different interpretations as different multiverses. Biological decision based because of the architectural decisions.
+>
+> So what is all that? Little boxes stacked of fibre optic cable loops?
+>
+> Where do we focus the light from? From everywhere via mirrors? From space? Both? Everywhere and anywhere?
+>
+> As for what next, great coil or lines meeting, we should make a library of multiversal interpretations of the architectural choices that automate how to coat the Earth in fibre optic cables. These can all be different versions and versions can cross over in ways etc

@@ -88,6 +88,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 75. [The Earth in cable, three ways](#75-the-earth-in-cable-three-ways)
 76. [Hills and valleys](#76-hills-and-valleys)
 77. [The longest line](#77-the-longest-line)
+78. [The library of worlds](#78-the-library-of-worlds)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3328,3 +3329,56 @@ The world was forecast to use 557 million km of fibre in 2024 (a forecast by CRU
 ### More kinds, for later
 
 The page has a list of kinds, and each is a file of its own. Some that would be quite different to walk in: **one great coil,** a round wall that winds to a middle; **a line that never goes straight,** so that you never see more than a few metres; **many lines,** each a different town's, meeting; **hung, not stacked,** with the cooling air underneath.
+
+---
+
+## 78. The library of worlds
+
+*(Edward, 26 December 2026: "we should make a library of multiversal interpretations of the architectural choices that automate how to coat the Earth in fibre optic cables. These can all be different versions and versions can cross over in ways etc". And: "Biological decision based because of the architectural decisions.")* **[The library](street.html#library).**
+
+### The one rule
+
+**Same Earth, same years, same light. Only a decision is different.** Each world is one answer to "how shall we cover it in fibre?", and everything else follows from that: the shape, then the streets, then how people live in them.
+
+| World | Who decides | Light on one piece of ground | What it does to people *(invented)* |
+|---|---|---|---|
+| **As it comes** | Nobody | little: it is mostly air | They live in the holes that are left. Nobody knows the way for more than a few streets |
+| **The longest line** | One plan: waste no room | 13.6 hours ✓ | They walk in single file. No square, no corner to meet on, and nobody is ever lost |
+| **One great coil** | One plan: everything has a middle | 8.2 hours ✓ | How far in you live says who you are |
+| **Many lines meeting** | Every town for itself | 7.6 hours ✓ in one test, different in each place | The streets are the borders. You live inside your own colour, and trade in between |
+| **Little boxes** | Everybody, about one box | 7.3 hours ✓ in one test | Everybody looks after one box. Things get moved, so the way home changes |
+
+**Any two can cross over.** A wandering edge runs through the ground with one world on each side. Along the edge nobody builds, so it is always a street. That makes 15 insides ✓, and with the three ways to get there 45 worlds ✓, each different in every place on Earth. All fifteen can be walked, and hardly any
+ground is ever cut off ✓ (less than half of 1%). "Any world, anywhere" picks for you.
+
+A new world is one new rule in `worlds.js`. It can then cross with all the others without anything more being written.
+
+### So what is all that? Little boxes stacked?
+
+*(His question.)* In the longest line, no: it is one thread, laid beside itself until it is a wall. **But little boxes is the better way to build it for real,** so it is now a world of its own. Each holds about ten seconds of light ✓ (9.8). If a single line breaks, everything after the break goes dark. If a box breaks, you lose ten seconds, and
+somebody changes the box.
+
+### Where does the light come from?
+
+*(His question: "From everywhere via mirrors? From space? Both? Everywhere and anywhere?")* **Everywhere. But there are two sorts of light, and they come in by different doors.**
+
+- **The pictures: from everywhere on the ground.** Every loop needs a beginning, and every beginning is an eye: a small mirror or lens, looking at one place. They go wherever there is something worth remembering. From space comes the other view, of the whole Earth at once, sent down by laser. Both, then.
+- **The power: from the Sun, but not down the threads.** A thread only takes light that arrives in one exact way, and sunlight arrives every way at once. However big the mirror, one thread can take about 0.64 millionths of a watt ✓ of sunshine (in the band that boosters work in). A laser puts in about a thousandth of a watt. So sunshine falls on
+  panels, the panels run the boosters, and the boosters keep the pictures alive.
+- **The surface:** so the outside of the finished Earth is eyes and panels, and the inside is what they saw. In deep streets, daylight could be brought down in *thick* pipes, which are not so fussy.
+
+### Is there really more than one?
+
+*(He thinks there is only one universe, and that it cannot be known: his words are in WORDS.md. What follows is Claude's opinion.)*
+
+- **"Infinite nothing" could still be there.** Infinity does not get smaller when some is taken out: take all the even numbers away and there is still no end of numbers. So the vast nothing could collapse in one place and still be there to do it again, which is his own second thought, the grid.
+- **The four sorts people take seriously:** the same space going on past what we can see (very likely, though it is not really "another" one); bubbles with other physics, which one theory of the beginning allows; every quantum event going every way, which adds no rule but nobody knows how to test; and every possible mathematics, which may not mean anything.
+- **If there is one, the simplest is the likeliest:** few rules, and very many ways for them to come out. Other lives and other choices would then come free. Imaginary people would be real only if nothing about them breaks the rules: a detective, perhaps, and no wizards.
+- **That is how the library works:** one set of rules, and a different decision each time.
+
+### What next
+
+- **Stories that cross:** the same person, in the same place and year, in two worlds. The edge is where they could meet.
+- **Crossing in time:** a world that begins as one thing and is taken over by another.
+- **More worlds:** hung and not stacked; rings of eyes facing the sky; one that only grows where nobody lives; one that grows round trees and leaves them.
+- **People.** The last column of the table is only words so far. Nothing in the walk lives yet.
