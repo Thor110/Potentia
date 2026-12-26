@@ -440,3 +440,8 @@ all of it to Mars.)*
 > It is quite a distance, but it could be done with between 2 and 4 turns depending on how close to the peephole it actually has to be.
 >
 > 5-10 metres maybe.
+
+*(Claude had asked what he used for the test.)*
+
+> Just the pencil with the mirrors on it so I could hold it up to the peephole and rotate it while looking at it from the side to make
+> sure I could see properly. And my eye.

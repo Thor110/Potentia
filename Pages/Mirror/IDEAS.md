@@ -2557,12 +2557,12 @@ looks onto a shared hall, keep it to your own doorway.
 
 ## 65. How close to the peephole?
 
-**Result 2.** *(Edward, by 25 December 2026: "Sure it would work. I just tested".)* Still to write down: what was held to the peephole, how far away, and
-what could be seen. **The route:** 5 to 10 m, with 2 to 4 turns, depending on how close to the peephole it has to be.
+**Result 2.** *(Edward, by 25 December 2026: "Sure it would work. I just tested".)* The pencil with the mirror squares on it, held up to the peephole and
+turned, with his eye looking in from the side. **He could see out properly round one corner.** Not measured: how far his eye was from the mirror. **The route:** 5 to 10 m, with 2 to 4 turns, depending on how close to the peephole it has to be.
 
 **So how close?** *(For a peephole 10 mm wide that squeezes the view 4 times, and somebody 1 m outside.)*
 
-| From the peephole | A small mirror or your eye sees |
+| From the peephole to your eye, along the light | You see |
 |---|---|
 | 1 cm | everything |
 | 10 cm | 40 cm ✓: head and shoulders |
@@ -2573,6 +2573,18 @@ what could be seen. **The route:** 5 to 10 m, with 2 to 4 turns, depending on ho
 **About 10 cm is near enough to see who it is.** A wide lens can stand further off than a small mirror, because each part of it looks in from a different
 side: one 50 mm wide, 10 cm away, catches about three quarters of the whole view ✓, dimmer at the edges. So the first turn can be beside the
 door, on a stand, with nothing fixed to the door.
+
+**It is the whole way to your eye that counts,** round the corners too, and not just the way to the first mirror. *(Corrected 26 December: this
+table first said "a small mirror or your eye".)* So a mirror alone cannot start a long route, wherever it is put. **A lens has to be there, at the
+first turn.** Before the lens, close is good. After it, the lens has the picture.
+
+**And a small mirror makes it narrower again.** With one 5 mm square right at the peephole and your eye 10 cm from it, the square is the narrowest
+part, and you see 14 cm ✓ and not 40. A block of 4 by 4 would not get in the way.
+
+### A test for the next time
+
+Stay with the pencil and one eye. Start close, move your head slowly back, and watch how much of the view is left. By the sums, twice as far
+away shows half as much. If that is what happens, the rest of this section can be trusted.
 
 ### The route, 10 m and 4 turns
 
