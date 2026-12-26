@@ -594,3 +594,7 @@ all of it to Mars.)*
 > the ball was more of a joke, wouldn't it be better than that? or would it end up like that?
 >
 > what would be most efficient? no reason we can't have variants though
+
+> Hills and valleys
+
+*(His answer, when asked what should come next in the cable walk.)*

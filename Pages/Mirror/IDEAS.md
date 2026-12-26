@@ -86,6 +86,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 73. [The walk: a plan](#73-the-walk-a-plan)
 74. [The walk, in cable](#74-the-walk-in-cable)
 75. [The Earth in cable, three ways](#75-the-earth-in-cable-three-ways)
+76. [Hills and valleys](#76-hills-and-valleys)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3189,7 +3190,7 @@ The street is grown by small rules, and none of them knows what an alley, a hall
 - Rooms go up beside the boxes, for the warmth.
 - **People keep a way through.** Nothing on the ground may cut a street in two.
 
-What is left over is what there is to find. Four towns were grown and measured at their fullest: between 71% and 81% of the street was covered ✓, and hardly any of the street was cut off on foot ✓ (at worst 1.5%). Nothing in the game points at anything.
+What is left over is what there is to find. Four towns were grown and measured at their fullest: in the first version, with flat ground, between 71% and 81% of the street was covered, and at worst 1.5% was cut off on foot. (Section 76 has the figures for now.) Nothing in the game points at anything.
 
 ### Would it end up as a ball? Which is the most efficient?
 
@@ -3217,8 +3218,51 @@ a slice through the street, in any year. From 3000 it all comes down, the top fi
 
 ### What is not there yet
 
-- **Hills and valleys.** The ground is flat, so the great room over a valley cannot happen yet. It needs only the ground: the rules would do the rest.
-- **The street is 96 m and then repeats.** Real endlessness is the next hard piece.
+- **Hills and valleys.** Done since: section 76.
+- **The street is 96 m (128 m since section 76) and then repeats.** Real endlessness is the next hard piece.
 - **Inside the rooms; people; the voice; missions on the tablet.** The missions ought to come from what has grown (the other end of *this* cable), and not be put there first.
 - **Real street shapes.** These are made up.
 - **Guessed:** every year and every speed of growth. They were set so that cable has got to nearly all the land by 2412.
+
+---
+
+## 76. Hills and valleys
+
+*(Edward, 26 December 2026: "Hills and valleys", after "cables might eventually go over a valley in the far future".)* The ground in [the cable walk](street.html) is no longer flat.
+
+### Where the hills are is real
+
+The map already knows how rough each piece of the Earth is (section 31). A rough place now gets hills and a flat place does not. The height is squeezed to fit a piece of ground 128 m across, so a mountain comes out as a steep valley.
+
+| Place | Rise and fall on the real map, m | From lowest to highest in the walk, m |
+|---|---|---|
+| Kansas | 60 | 3 ✓ |
+| London | 120 | 9 ✓ |
+| Wales | 180 | 14 ✓ |
+| The Lakes | 300 | 20 ✓ |
+| The Alps | 960 | 29 ✓ |
+
+**Made up:** the shape of each hill, and which way the valley runs. Steep ground is left without houses and is walked as terraces. The lowest ground has water in it, shallow enough to wade.
+
+### Does the cable go over?
+
+**Yes, and nothing tells it to.** With the old rules the valleys stayed open for good. No rule about valleys was added. Instead there is one about people, that holds everywhere: **they slowly get better at making long lines,** 10 m more every hundred years (**assumed**).
+
+| Town | Rise, m | Covered in 2300 | At the end | Roof 9 m up or more |
+|---|---|---|---|---|
+| 13 | 1 | 87% ✓ | 96% ✓ | 650 m² ✓ |
+| 2 | 20 | 70% ✓ | 88% ✓ | 1,600 m² ✓ |
+| 3 | 29 | 69% ✓ | 91% ✓ | 1,320 m² ✓ |
+| 7 | 29 | 40% ✓ | 53% ✓ | 880 m² ✓ |
+
+(These have the cable arriving in 2026. Somewhere it comes later, it is all later.)
+
+- **Hill country closes last,** and some of it never does.
+- **The big covered rooms are in the valleys,** as section 74 hoped: a high roof needs low ground.
+- Less than 1% of the ground is ever cut off on foot ✓.
+
+### What is not there yet
+
+- **The great valley.** The widest one that fits in 128 m is about 60 m across. A river, fields and a church need ground that does not repeat, which is the next hard piece.
+- **Trees, fields and a church.** For now: grass, terraces, water and houses.
+- **True hill shapes.** Real height maps are fine enough for this, and open ones exist. That would make the ground the true ground.
