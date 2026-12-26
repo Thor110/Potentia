@@ -89,6 +89,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 76. [Hills and valleys](#76-hills-and-valleys)
 77. [The longest line](#77-the-longest-line)
 78. [The library of worlds](#78-the-library-of-worlds)
+79. [People in the worlds](#79-people-in-the-worlds)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3340,7 +3341,7 @@ The page has a list of kinds, and each is a file of its own. Some that would be 
 
 **Same Earth, same years, same light. Only a decision is different.** Each world is one answer to "how shall we cover it in fibre?", and everything else follows from that: the shape, then the streets, then how people live in them.
 
-| World | Who decides | Light on one piece of ground | What it does to people *(invented)* |
+| World | Who decides | Light on one piece of ground | What it does to people *(invented: section 79 measures it)* |
 |---|---|---|---|
 | **As it comes** | Nobody | little: it is mostly air | They live in the holes that are left. Nobody knows the way for more than a few streets |
 | **The longest line** | One plan: waste no room | 13.6 hours ✓ | They walk in single file. No square, no corner to meet on, and nobody is ever lost |
@@ -3381,4 +3382,54 @@ somebody changes the box.
 - **Stories that cross:** the same person, in the same place and year, in two worlds. The edge is where they could meet.
 - **Crossing in time:** a world that begins as one thing and is taken over by another.
 - **More worlds:** hung and not stacked; rings of eyes facing the sky; one that only grows where nobody lives; one that grows round trees and leaves them.
-- **People.** The last column of the table is only words so far. Nothing in the walk lives yet.
+- **People.** Done since: section 79.
+
+---
+
+## 79. People in the worlds
+
+*(Edward, 26 December 2026: "People in the worlds", after "Biological decision based because of the architectural decisions.")* There are people in [every world](street.html#library) now, about 180 at a time on each piece of ground.
+
+### The rules, the same in every world
+
+- You know whoever lives within a short walk (40 m, **assumed**).
+- You have children with somebody you know.
+- Children settle near where they were born (within 20 m, **assumed**).
+- You walk to see somebody you know, and home again. If you pass somebody, you stop for a word.
+
+**None of the rules knows which world it is in.** A coat has the colour of the family, and it comes down from one parent or the other by chance. So any difference between the worlds is made by the walls.
+
+### Does the building decide the biology?
+
+**Yes, in one world very clearly.** Sixteen towns were grown in each world, and people were counted between 2600 and 3000.
+
+| World | People you know | Ground a short walk covers, m² | Neighbours of your own family, against chance | How much better your family can be guessed from how far in you live |
+|---|---|---|---|---|
+| As it comes | 23 ✓ | 1,420 ✓ | 1.1 times ✓ | 5 points in 100 ✓ |
+| The longest line | 17 ✓ | **320** ✓ | 1.3 times ✓ | 6 ✓ |
+| **One great coil** | 17 ✓ | 1,130 ✓ | **2.2 times** ✓ | **35** ✓ |
+| Many lines meeting | 24 ✓ | 1,540 ✓ | 1.1 times ✓ | 6 ✓ |
+| Little boxes | 20 ✓ | 1,590 ✓ | 1.1 times ✓ | 6 ✓ |
+
+About 5 points is what you get from guessing in small groups, so it means nothing.
+
+- **In the great coil, how far in you live says who you are.** That line was made up for section 78, and then it happened by itself. Two people a wall apart are a long walk apart, so each stretch of the coil turns into one family.
+- **In the longest line** a short walk gets you almost nowhere: about a quarter of the ground it covers in most of the others.
+- **Wrong guesses in section 78:** in many lines meeting, the borders do not keep people apart. They are the best streets, and the families mix. As it comes is not a place of strangers either. The words on the page have been put right.
+
+It was tried with a short walk of 25 m and of 60 m too. The great coil stayed far ahead in the last column each time (24 and 22 points). The longest line comes level with it on neighbours at 25 m, and drops back to nearly nothing at 60 m.
+
+**What this is not:** it is a small model with a few rules, not a study of people. Real people move away, quarrel, and choose. But the mechanism is a real one: living things that are kept apart by the lie of the land do drift into families, and in the end into kinds.
+
+### Stopping time
+
+People walk at a walking pace while the years go by, so at 4 years a second you see somebody grow up, go grey and vanish in about twenty seconds. **Stop time, and everybody stands still where they are.** Go up to one and it says when they were born, how many people they know and whether they have children. The tablet shows
+them as dots, in the family's colour, wherever you have been.
+
+After 3000 it all comes down, and the people are still there. *(No rule was written for that either.)*
+
+### What is not there yet
+
+- They keep to the ground. Nobody uses the boards and rooms above, and nobody goes indoors.
+- They have no names, no work and no words. **A name would be a good next step,** and then somebody who tells you something.
+- They do not change the building. In the messy world, people ought to be the ones who put up the boxes.

@@ -626,3 +626,9 @@ all of it to Mars.)*
 > Where do we focus the light from? From everywhere via mirrors? From space? Both? Everywhere and anywhere?
 >
 > As for what next, great coil or lines meeting, we should make a library of multiversal interpretations of the architectural choices that automate how to coat the Earth in fibre optic cables. These can all be different versions and versions can cross over in ways etc
+
+### People
+
+> People in the worlds
+
+*(His answer, when asked what the library should get next.)*
