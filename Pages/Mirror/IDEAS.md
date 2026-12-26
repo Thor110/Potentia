@@ -82,6 +82,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 69. [How many ways in and out?](#69-how-many-ways-in-and-out)
 70. [Lining the chamber, and the dark half dome](#70-lining-the-chamber-and-the-dark-half-dome)
 71. [Twenty-six, and the sums](#71-twenty-six-and-the-sums)
+72. [Where the idea divides](#72-where-the-idea-divides)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -2928,3 +2929,61 @@ largest angles between two pipes that are not straight across.
 
 **What has no short sum:** the number of ways the mirror must face. It depends on where each pipe is, so a program has to count it. That is also what lets it
 grow by program: give it any set of directions, and it works out the rest.
+
+---
+
+## 72. Where the idea divides
+
+*(Edward, 26 December 2026, in WORDS.md: "The idea diverges somewhere along the lines here though." On one side a thing made by hand, perhaps with no fibre at all. On the other, tunnels that
+"look both in and out to the universe and capture light in a loop to be observed for as long as it exists".)*
+
+**He is right. The Scope chooses where to look. The Mirror chooses when.**
+
+| | Light Scope / Periplex | The Mirror |
+|---|---|---|
+| What it chooses | a place | a time |
+| The light | crosses once and is seen | goes round and round |
+| Turning parts | the whole point of it | none if possible |
+| Losing 10% at a mirror | fine | the end of it |
+| Power | almost none | it must be boosted, all the time |
+| Made of | hand-cut mirrors and pipes | glass, or empty tunnels |
+| Can be tried | now, on a table | in small pieces only |
+
+### Where exactly it divides
+
+**At the 0.9.** Both use the same sum, 0.9^k: the light left after k mirrors. The Scope has 2 or 3, and never notices. The loop has no end to its k.
+
+| With no boosting, light falls to a tenth after | |
+|---|---|
+| Edward's kind of mirror (90%), 1 m apart | 22 mirrors, 73 billionths of a second ✓ |
+| Mirrors that lose one part in a million, 1 km apart | 2.3 million mirrors, 8 seconds ✓ |
+| The best glass fibre | 67 km, a third of a thousandth of a second ✓ |
+
+**So no loop keeps light for good on its own.** "For as long as it exists" means boosting it, or writing it down and sending it again. Section 56 already has that: everything is
+recorded from the first day. **Better mirrors make the Scope a little nicer, and they are everything to the Mirror.**
+
+### Looking out
+
+This belongs to the long branch, and it needs the loop least. **The sky is already late:** the light of a star left it years ago. The loop adds one thing, which is a second look at
+something that has passed.
+
+Joining many eyes into one is real. In June 2005 the two Keck telescopes in Hawaii were joined through 300 m of fibre each, and worked together on one star (the 'OHANA project). Far-apart eyes give fine
+detail, and wide eyes give brightness. It needs the light lined up far more finely than the Scope ever will.
+
+### Where they meet again
+
+**One pipe of the 26 need not lead to a place. It can lead to a loop.** Then the same dial that chooses *where* has one stop for *a moment ago*. That is the whole of the Mirror, as one stop on
+the Scope's dial. With 200 m of fibre the moment is a millionth of a second ✓, which nobody could notice. With a camera and a screen that waits ten seconds, anybody could.
+
+So neither has to be thrown away, and neither has to wait for the other:
+
+1. **The Scope** is worked on now, by hand, and is worth having even if the Mirror never happens.
+2. **The Mirror** stays as the design, the map and the book.
+3. **The join** is one node with one odd pipe.
+
+**What carries over from the small one to the big one:** the net and its 26 ways, the addresses, the habit of testing before trusting, and people who know how to line up mirrors. **What does
+not:** the mirrors themselves, and anything that turns.
+
+### Keeping them apart
+
+Everything stays in one folder for now. The Scope is sections 57 to 71, the test bench and the chamber page. The rest is the Mirror. If the Scope is ever really built, it should have a page of its own.

@@ -551,3 +551,14 @@ all of it to Mars.)*
 > seen, thus it could be scaled through various forms procedurally and programmatically as we are doing now.
 >
 > thoughts?
+
+### Where the idea divides
+
+> The idea diverges somewhere along the lines here though.
+>
+> From practical short term utility as being discussed now, planned to be manually made without even needing fibre optic cables.
+>
+> To long term scientific analysis, such as the previously planned, near infinitely long series of cables or light tunnels that look both
+> in and out to the universe and capture light in a loop to be observed for as long as it exists.
+>
+> Thoughts?
