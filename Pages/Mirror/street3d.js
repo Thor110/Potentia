@@ -11,21 +11,24 @@ vec3 shade(vec3 c,vec3 w,vec3 n,vec3 here){vec2 l=texture(lit,(here+n*1.3)/size)
  float d=length(w-eye);vec3 far=mix(vec3(.018,.02,.028),sky,clamp(texture(lit,(eye+vec3(0.,.5,0.))/size).r*1.7+step(size.y,eye.y),0.,1.));return mix(far,c,exp(-d*d*.00038));}`;
   const BOXV = `#version 300 es
 in vec3 v,n;in vec3 at,big;in vec4 k;uniform mat4 vp;uniform vec3 off;uniform float year;out vec3 W,M,L;out vec3 G;flat out vec3 K;
-void main(){float g=clamp((year-k.y)/1.2,0.02,1.),f=max(0.,year-k.z);vec3 s=big;vec3 p=v*s;if(k.x>1.5&&k.x<2.5){p=vec3(.5,1.,.5)+(v-vec3(.5,1.,.5))*vec3(g,.14,g);}else if(k.x>3.5)p=v*s;else if(k.x>.5&&k.x<1.5){p=vec3(.5)+(v-.5)*vec3(.72,.86,.72)*g;}else if(k.x>2.5)p=vec3(v.x*s.x,v.y*s.y*g,v.z*s.z);
- L=at+p;L.y-=f*f*6.;W=L+off;M=n;G=v*s;K=vec3(k.x,k.w,f);gl_Position=vp*vec4(W,1.);if(f>3.)gl_Position=vec4(2.,2.,2.,0.);}`;
+void main(){float g=clamp((year-k.y)/1.2,0.02,1.),f=max(0.,year-k.z);vec3 s=big;vec3 p=v*s;if(k.x>1.5&&k.x<2.5){p=vec3(.5,1.,.5)+(v-vec3(.5,1.,.5))*vec3(g,.14,g);}else if(k.x>4.5)p=v*vec3(s.x,s.y*g,s.z)*vec3(1.,max(0.,1.-f/1.5),1.);else if(k.x>3.5)p=v*s;else if(k.x>.5&&k.x<1.5){p=vec3(.5)+(v-.5)*vec3(.72,.86,.72)*g;}else if(k.x>2.5)p=vec3(v.x*s.x,v.y*s.y*g,v.z*s.z);
+ L=at+p;if(k.x<4.5)L.y-=f*f*6.;W=L+off;M=n;G=v*s;K=vec3(k.x,k.w,f);gl_Position=vp*vec4(W,1.);if(f>3.)gl_Position=vec4(2.,2.,2.,0.);}`;
   const BOXF = `#version 300 es
 precision highp float;precision highp int;in vec3 W,M,L,G;flat in vec3 K;out vec4 o;${AIR}
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 uniform highp sampler2D plan;float near(vec3 p){return smoothstep(.4,.75,texture(plan,p.xz/size.xz).r);}
+// The twelve colours fibre is really sold in, in their real order.
+vec3 coat(float i){return i<1.?vec3(.1,.3,.75):i<2.?vec3(.95,.5,.12):i<3.?vec3(.12,.55,.25):i<4.?vec3(.45,.28,.15):i<5.?vec3(.45,.5,.54):i<6.?vec3(.92,.92,.88):i<7.?vec3(.8,.14,.12):i<8.?vec3(.12,.12,.13):i<9.?vec3(.95,.82,.2):i<10.?vec3(.48,.24,.62):i<11.?vec3(.95,.55,.62):vec3(.35,.8,.82);}
 void main(){vec3 n=normalize(M),c;vec2 q=abs(n.y)>.5?G.xz:abs(n.x)>.5?G.zy:G.xy;float t=K.y,glow=0.;vec2 a=max(fwidth(q),vec2(.002));
  if(K.x<.5){c=mix(vec3(.50,.43,.38),vec3(.56,.55,.52),fract(t*7.));c*=.8+.3*fract(t*13.);
   if(abs(n.y)<.5){vec2 r=vec2(1.7,3.),i=floor(q/r),f=fract(q/r);float m=smoothstep(.24,.24+a.x,f.x)*smoothstep(.76,.76-a.x,f.x)*smoothstep(.32,.32+a.y,f.y)*smoothstep(.8,.8-a.y,f.y);vec3 g=vec3(.13,.16,.2);float on=step(.72,h(i+t*50.+floor(year/9.)))*step(year-2026.,520.);c=mix(c,g,m);glow=m*on*.35;c*=.93+.07*step(.08,fract(q.y*3.));}else c*=.7;}
  else if(K.x<1.5){c=mix(vec3(.42,.45,.45),vec3(.33,.39,.36),t);c*=.8+.2*step(.5,fract(q.y*9.));vec2 d=abs(q-vec2(.72,.75));glow=(d.x<.045&&d.y<.045)?1.6:0.;}
  else if(K.x<2.5){c=mix(vec3(.36,.28,.2),vec3(.42,.42,.4),step(.6,t));c*=.75+.25*fract(t*9.);c*=.8+.2*step(.06,fract(q.x*4.));}
+ else if(K.x>4.5){c=coat(floor(t*12.));c=mix(vec3(dot(c,vec3(.33))),c,.55)*.75+.1;if(abs(n.y)<.5){float s=fract(q.y*16.),near=1.-smoothstep(.01,.05,a.y);c*=mix(.8,.45+.55*sqrt(max(0.,1.-pow(2.*s-1.,2.))),near)*(.9+.2*mix(.5,h(vec2(floor(q.y*16.),t*91.)),near));vec2 d=vec2(fract(L.x/2.+L.z/2.)-.5,q.y-.5)*vec2(2.,1.);glow=step(max(abs(d.x),abs(d.y)),.022)*1.3;}else{vec2 s=fract(L.xz*4.);c*=.75+.25*s.x;}}
  else if(K.x>3.5){vec2 f=abs(fract(L.xz/2.)-.5);vec3 pave=vec3(.40,.38,.35)*(.86+.14*step(max(f.x,f.y),.485)),grass=mix(vec3(.27,.36,.17),vec3(.34,.40,.2),h(floor(L.xz*2.)));float age=smoothstep(130.,330.,year-2026.);
   c=t>.5?vec3(.13,.24,.29)+.05*sin(L.x*2.1+sin(L.z*1.3+year)+year):mix(abs(n.y)>.5?mix(grass,vec3(.25,.21,.17),age):vec3(.37,.35,.31)*(.8+.2*step(.12,fract(L.y*3.))),pave,near(L));}
  else{c=mix(vec3(.42,.27,.2),vec3(.25,.36,.38),fract(t*5.));c=mix(c,vec3(.5,.47,.36),step(.75,t));if(abs(n.y)<.5){c*=.82+.18*sin(q.x*24.);vec2 f=fract(q/vec2(1.9,3.));float m=step(.3,f.x)*step(f.x,.68)*step(.4,f.y)*step(f.y,.72);float on=step(.35,h(floor(q/vec2(1.9,3.))+t*31.));c=mix(c,vec3(.1),m);glow=m*on*.75;}}
- if(K.x>.5&&K.z>0.)glow=0.;vec3 r=shade(c,W,n,L);r+=glow*(K.x>.5&&K.x<1.5?vec3(.3,.9,.5):vec3(1.,.7,.34))*exp(-pow(length(W-eye),2.)*.0003);o=vec4(pow(min(r,1.),vec3(.75)),1.);}`;
+ if(K.x>.5&&K.z>0.)glow=0.;vec3 r=shade(c,W,n,L);r+=glow*(K.x>.5&&K.x<1.5||K.x>4.5?vec3(.3,.9,.5):vec3(1.,.7,.34))*exp(-pow(length(W-eye),2.)*.0003);o=vec4(pow(min(r,1.),vec3(.75)),1.);}`;
   // A line: a flat strip that always faces you, shaded as if it were round.
   const LINEV = `#version 300 es
 in vec2 v;in vec3 a,b;in vec3 k;uniform mat4 vp;uniform vec3 off,eye;uniform float year,ball,wide;out vec3 W,L;out float S;flat out vec3 A;out vec3 U;

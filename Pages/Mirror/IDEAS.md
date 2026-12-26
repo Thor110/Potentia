@@ -87,6 +87,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 74. [The walk, in cable](#74-the-walk-in-cable)
 75. [The Earth in cable, three ways](#75-the-earth-in-cable-three-ways)
 76. [Hills and valleys](#76-hills-and-valleys)
+77. [The longest line](#77-the-longest-line)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3266,3 +3267,64 @@ The map already knows how rough each piece of the Earth is (section 31). A rough
 - **The great valley.** The widest one that fits in 128 m is about 60 m across. A river, fields and a church need ground that does not repeat, which is the next hard piece.
 - **Trees, fields and a church.** For now: grass, terraces, water and houses.
 - **True hill shapes.** Real height maps are fine enough for this, and open ones exist. That would make the ground the true ground.
+
+---
+
+## 77. The longest line
+
+*(Edward, 26 December 2026: "Lets also make a version that is the most efficient, longest cable and series of cables possible. As this ones messy, we can leave it as it is and make many interpretations or variants.")* So the messy one stays, and [the cable walk](street.html) has a second kind of inside: **The longest line.**
+
+### What it is
+
+One line, laid back and forth beside itself into walls 6 m thick and 44 m high, with a gap of 2 m between them. It is laid a layer at a time, so the end of the line comes past, goes away round everything else, and comes back a metre higher. It leaves each piece of ground where it comes into the next.
+**There is one wall and one way through,** and none of it is cut off ✓. From 3000 it is taken back, last laid first. The colours are the twelve that fibre is really sold in, in their real order, one to a layer.
+
+### How long can it be?
+
+This is for ordinary thread, a quarter of a millimetre with its coat on. One cubic metre holds 18,475 km ✓ of it.
+
+| | Light it holds |
+|---|---|
+| Light for one second | 11 m³ ✓ of line |
+| Light for one year | 0.35 km³ ✓ |
+| One piece of ground in the walk, 128 m across | 13.6 hours ✓ |
+| All the land, 3 m deep, the messy way (1 part glass in 20) | 70,600 years ✓ |
+| **All the land, 3 m deep, in walls with gaps** | **960,000 years ✓** |
+| All the land, 3 m deep, solid | 1.28 million years ✓ |
+
+So tidy holds about 14 times ✓ what messy does. A quarter of the room is given up to the gaps, and it needs them: see below.
+
+*(Section 74 says 55,000 years for the messy one, because it gave each round thread a square of room. This table counts the round thread itself.)*
+
+### What really stops it: heat, not room
+
+Light in glass fades, and wants a boost about every 80 km. In a cubic metre of line that is 231 boosts ✓. If each takes one watt (**assumed**):
+
+- All the electricity made in 2024 (30,856 TWh, Ember) would keep **44 years** ✓ of light going.
+- One hundredth of all the sunlight that meets the Earth would keep **21,500 years** ✓. That much extra heat is about what doubling the carbon dioxide in the air does.
+- The solid one, 3 m deep, would want 59% ✓ of all the sunlight. It would cook.
+- One piece of ground in the walk would give off 7,600 watts a square metre ✓, several times full sunshine. **The gaps would be chimneys, and too hot to walk in.** The walk leaves this out.
+
+So the most efficient line is the one that wants the least boosting, not the one that is packed the tightest.
+
+### One line, or many?
+
+**The same light either way, but one line is a bad idea.** Light that went in at the start in 2026 has been going for 974 years by 3000, and it has filled a piece of country only 101 km ✓ across. Past that, the line is dark. For all of the 960,000 years to be lit by 3000 there would have to be
+986 lines ✓, each with its own beginning. And one cut stops a single line dead.
+
+**For the story:** somewhere in there is the place the first light has got to. On one side the wall is lit, on the other it is waiting. It moves on by about 13.6 hours for each piece of ground. Nobody has to put that there: it falls out of the sums.
+
+### How long to make it?
+
+The world was forecast to use 557 million km of fibre in 2024 (a forecast by CRU, reported by the Fiber Broadband Association; CRU later said the market shrank that year, so take it as roughly half a billion). Packed like this, it is 45 minutes ✓ of light, and one piece of ground in the walk is 18 years ✓ of it.
+
+### The long shots
+
+- **Thinner thread** *(likely)*: 0.2 and 0.16 mm are made already. Bare glass, 0.125 mm, would hold four times as much, and would be very easy to break.
+- **Clearer glass** *(likely, slowly)*: ordinary glass has been stuck near 0.14 dB a km for forty years. A hollow thread got to 0.091 in 2025 (Nature Photonics). It wants fewer boosts, but light goes faster in it and the thread is fatter, so it holds less.
+- **Boosts of a hundredth of a watt** *(perhaps one in three)*: the light itself carries far less than that. The heat problem would go down a hundred times, and the 960,000 years would want less than half of one hundredth of the sunlight.
+- **All the rock** *(next to none)*: the Earth's crust is mostly the same stuff as glass. There would be nothing left to stand on.
+
+### More kinds, for later
+
+The page has a list of kinds, and each is a file of its own. Some that would be quite different to walk in: **one great coil,** a round wall that winds to a middle; **a line that never goes straight,** so that you never see more than a few metres; **many lines,** each a different town's, meeting; **hung, not stacked,** with the cooling air underneath.

@@ -598,3 +598,9 @@ all of it to Mars.)*
 > Hills and valleys
 
 *(His answer, when asked what should come next in the cable walk.)*
+
+### The longest line
+
+> Lets also make a version that is the most efficient, longest cable and series of cables possible.
+>
+> As this ones messy, we can leave it as it is and make many interpretations or variants.

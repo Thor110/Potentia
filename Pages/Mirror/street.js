@@ -107,7 +107,7 @@
     for (let s = 0; s < steps; s++) for (const [dx, dz] of [[vx * dt / steps, 0], [0, vz * dt / steps]]) { if (!dx && !dz) continue; if (fits(T, me.x + dx, me.y, me.z + dz, year)) { me.x += dx; me.z += dz; } else { hit = true; const up = Math.floor(me.y + .01) + 1; if (land() && fits(T, me.x, up, me.z, year) && fits(T, me.x + dx, up, me.z + dz, year)) { me.y = up; me.x += dx; me.z += dz; } } }
     const near = [[.5, 0], [-.5, 0], [0, .5], [0, -.5]].some(q => T.solid(me.x + q[0], me.y + .5, me.z + q[1], year) || T.solid(me.x + q[0], me.y + .05, me.z + q[1], year));
     if (climb && (near || hit)) { me.fall = 0; const y = me.y + 2.2 * dt; if (y < H + 1 && fits(T, me.x, y, me.z, year)) me.y = y; }
-    else if (!land() && me.y > 0) { me.fall = Math.min(14, (me.fall || 0) + 9.8 * dt); let left = me.fall * dt; while (left > 0) { const q = Math.min(.2, left); if (fits(T, me.x, me.y - q, me.z, year) && me.y - q >= 0) { me.y -= q; left -= q; } else { me.y = Math.max(0, Math.floor(me.y + .001)); me.fall = 0; break; } } }
+    else if (!land() && me.y > 0) { me.fall = Math.min(14, (me.fall || 0) + 9.8 * dt); let left = me.fall * dt; while (left > 0) { const q = Math.min(.2, left); if (fits(T, me.x, me.y - q, me.z, year) && me.y - q >= 0) { me.y -= q; left -= q; } else { me.y = Math.max(0, Math.floor(me.y + .021)); me.fall = 0; break; } } }
     else { me.fall = 0; const f = Math.round(me.y); if (Math.abs(me.y - f) < .08) me.y = Math.max(0, f); }
     me.x = w(me.x); me.z = w(me.z); return me;
   }
