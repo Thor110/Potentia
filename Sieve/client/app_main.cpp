@@ -25,6 +25,7 @@
 #include "cli/items.hpp"
 #include "cli/gather.hpp"
 #include "speech.hpp"
+#include "ui_style.hpp"
 #include "cli/draft.hpp"
 #include "cli/pack.hpp"
 #include "cli/dictionaries.hpp" // executable_dir, find_data_folder (--metrics-text)
@@ -359,6 +360,8 @@ const char* kUsage =
     "  --widen-weights     a model file's BF16 and F16 weights widened to 32-bit floats as they load (twice the\n"
     "                      memory; the same numbers): [models] widen_weights in the settings (off, on or auto)\n"
     "  --picture-model DIR DRAW uses this picture model's run folder\n"
+    "  --chat-click PLACES the pointer taken to each place in CHAT and clicked there: X,Y in pixels, apart by ;\n"
+    "                      (it stays at the last, so what shows under it is in the picture)\n"
     "  --chat-press KEYS   keys pressed in CHAT after those (e.g. Ctrl+G: the newest card's GO TO IT)\n"
     "  --print-system-prompt  print the system prompt a model given as a file is told here\n"
     "  --chain             show the CHAIN tab (with --take on the AI line); --chain-file PATH opens a\n"
@@ -393,6 +396,8 @@ const char* kUsage =
     "                      off: 0 models, 1 models and panes far off, 2 voxels, 3 panes (this run only)\n"
     "  --detail NAME       medium, or a folder in packs (high) whose models and textures replace those\n"
     "                      of the same name (this run only)\n"
+    "  --ui-style NAME     how windows, boxes and buttons are drawn: classic, or a file in styles (round,\n"
+    "                      cut, terminal, amber) (this run only)\n"
     "  --fps-counter       show the FPS counter\n"
     "  --bench N           before the screenshot, time N frames and print the frame rate (the hallway, or\n"
     "                      with --personal-world your dimension)\n"
@@ -1457,6 +1462,7 @@ int run(const Args& a)
     set_read_aloud(app.read_aloud); // the menus read aloud ([controls] read_aloud; speech.hpp)
     if (a.has("footers")) set_footer_report(true); // (the readout says each footer: footer.hpp)
     if (a.has("read-aloud")) set_read_aloud(true); // for this run only, not saved; scripted pictures print what is said
+    set_voice_choice({app.voice, app.voice_speed, app.voice_pitch});
     set_text_to_voice(app.text_to_voice); // the CHAT tab's replies spoken ([controls] text_to_voice)
     if (a.has("text-to-voice")) set_text_to_voice(true); // for this run only, not saved; scripted pictures print the reply spoken
     // How much of installed memory the setup menu's counts may take at once (COUNTING MEMORY), and
@@ -1475,6 +1481,9 @@ int run(const Args& a)
     set_item_memory_share(app.item_memory_pct);
     // The view distance (Settings > Graphics): the rooms drawn and kept, and those with pictures.
     if (a.has("view-rooms")) app.view_rooms = std::clamp(int(a.get_positive("view-rooms", 7)), 2, 64);
+    if (a.has("objects")) app.object_drawing = int(std::min<uint32_t>(3, a.get_u32("objects", 0)));
+    if (a.has("detail")) app.object_detail = a.get("detail");
+    if (a.has("ui-style")) app.ui_style = a.get("ui-style");
     if (a.has("picture-rooms")) app.picture_rooms = std::clamp(int(a.get_u32("picture-rooms", 1)), 0, 8);
     {
         // The options above are for this run: saving a setting writes each back as the file had it,
@@ -1486,7 +1495,7 @@ int run(const Args& a)
                    draft = a.has(sieve::cli::draft_flag()), widen = a.has("widen-weights"), filter = a.has("filter-memory"),
                    counting = a.has("counting-memory"), merge = a.has("merge-cache"), unit = a.has("unit-time"), item = a.has("item-memory"),
                    rooms = a.has("view-rooms"), pictures = a.has("picture-rooms"), log = a.has("locate-log"),
-                   objects = a.has("objects"), detail = a.has("detail");
+                   objects = a.has("objects"), detail = a.has("detail"), style = a.has("ui-style");
         app.run_only = std::make_shared<const std::function<void(AppSettings&)>>([=](AppSettings& s) {
             auto back = [](bool given, auto& now, const auto& for_run, const auto& on_disk) {
                 if (given && now == for_run) now = on_disk;
@@ -1505,13 +1514,13 @@ int run(const Args& a)
             back(pictures, s.picture_rooms, run.picture_rooms, loaded.picture_rooms);
             back(objects, s.object_drawing, run.object_drawing, loaded.object_drawing);
             back(detail, s.object_detail, run.object_detail, loaded.object_detail);
+            back(style, s.ui_style, run.ui_style, loaded.ui_style);
             back(log, s.locator_log, run.locator_log, loaded.locator_log);
         });
     }
-    if (a.has("objects")) app.object_drawing = int(std::min<uint32_t>(3, a.get_u32("objects", 0)));
-    if (a.has("detail")) app.object_detail = a.get("detail");
     set_view(app.view_rooms, app.picture_rooms);
     set_object_look(app.object_drawing, app.object_detail);
+    set_ui_style(app.ui_style);
     if (metrics)
     {
         // Every line at the settings the options give (the defaults without them), under the
@@ -2182,6 +2191,7 @@ int run(const Args& a)
             const bool portals = app.door_portals || wireframe_off_given(a) || a.has("door-portals");
             hall->set_graphics(glow && !real, real, portals);
             hall->set_model_files(a.get("text-model", app.text_model), a.get("picture-model", app.picture_model));
+            hall->set_known_models(app.known_models);
             hall->set_model_cache(a.has("model-cache") ? int(a.get_u32("model-cache", 64)) : app.model_cache_mb);
             hall->set_angle_decimals(app.angle_decimals);
             hall->set_face_px(a.get_u32("model-tile", 64));
@@ -2325,6 +2335,17 @@ int run(const Args& a)
                 hall->render();
                 std::cout << hall->status() << "\n";
             }
+        if (a.has("chat-click"))
+        {
+            std::istringstream places(a.get("chat-click"));
+            for (std::string p; std::getline(places, p, ';');)
+            {
+                const size_t comma = p.find(',');
+                if (comma == std::string::npos) throw std::invalid_argument("--chat-click: X,Y in pixels, apart by ;");
+                hall->render(); // (what is there to click is what was drawn last)
+                hall->chat_click_at(std::stof(p.substr(0, comma)), std::stof(p.substr(comma + 1)));
+            }
+        }
         // COST's shortest route for the item in hand, searched to --route-places N (L), waited for.
         if (a.has("route-places")) std::cout << "route: " << hall->route_now(int(a.get_positive("route-places", 20))) << "\n";
         // K on the item in hand, waited for, and what Return would apply saved as a settings file.
@@ -2758,6 +2779,16 @@ int run(const Args& a)
         hall->set_controls(app.mouse_sensitivity, app.invert_mouse_y);
         hall->set_graphics(app.edge_glow, app.real_graphics, app.door_portals);
         hall->set_model_files(app.text_model, app.picture_model);
+        hall->set_known_models(app.known_models);
+        // CHAT's + and "..." menus change which models and voice are used: kept as the menus keep them.
+        hall->on_chat_choice([&app, app_path, h = hall.get()] {
+            app.text_model = h->text_model();
+            app.picture_model = h->picture_model();
+            app.known_models = h->known_models();
+            const VoiceChoice v = voice_choice();
+            app.voice = v.name, app.voice_speed = v.speed, app.voice_pitch = v.pitch;
+            app.save(app_path);
+        });
         hall->set_model_cache(app.model_cache_mb);
         hall->set_angle_decimals(app.angle_decimals);
         hall->set_face_px(ha.get_u32("model-tile", 64));

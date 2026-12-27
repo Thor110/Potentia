@@ -22,6 +22,7 @@
 // leading part of the position (docs/IDEAS.md §3.6).
 
 #include "hallway.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <random>
@@ -351,7 +352,7 @@ void Hallway::navigator_event(const SDL_Event& e)
 
 void Hallway::draw_navigator(float W, float H)
 {
-    const SDL_Color ink = menu_ink(theme()), grey{150, 150, 150, 255}, white{255, 255, 255, 255};
+    const SDL_Color ink = ui_ink(theme()), grey = ui_quiet(), white = ui_text();
     SDL_SetRenderDrawColor(r_, 0, 0, 0, 255);
     const SDL_FRect all{0, 0, W, H};
     SDL_RenderFillRect(r_, &all);
@@ -367,9 +368,9 @@ void Hallway::draw_navigator(float W, float H)
             bx -= w;
             nav_random_box_[i] = SDL_FRect{bx, 14, w, 22};
             SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 40);
-            SDL_RenderFillRect(r_, &nav_random_box_[i]);
+            ui_fill(r_, &nav_random_box_[i]);
             SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
-            SDL_RenderRect(r_, &nav_random_box_[i]);
+            ui_frame(r_, &nav_random_box_[i]);
             text(bx + 8, 21, label, 1, ink);
             bx -= 10;
         }
@@ -442,9 +443,9 @@ void Hallway::draw_navigator(float W, float H)
         const std::string shown = nav_angle_ + (nav_angle_focus_ && (SDL_GetTicks() / 500) % 2 ? "_" : "") + "\xc2\xb0";
         nav_angle_box_ = SDL_FRect{bx - 6, ay - 4, std::max(160.0f, text_width(shown, 2) + 12), 26};
         SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, nav_angle_focus_ ? 70 : 25);
-        SDL_RenderFillRect(r_, &nav_angle_box_);
+        ui_fill(r_, &nav_angle_box_);
         SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
-        SDL_RenderRect(r_, &nav_angle_box_);
+        ui_frame(r_, &nav_angle_box_);
         text(bx, ay, shown, 2, nav_angle_focus_ ? white : ink);
         text(nav_angle_box_.x + nav_angle_box_.w + 12, ay + 4, fit(tr(nav_angle_focus_ ? "nav.angle_typing" : "nav.angle_hint"),
                                                                   W - (nav_angle_box_.x + nav_angle_box_.w + 32), 1), 1, grey);

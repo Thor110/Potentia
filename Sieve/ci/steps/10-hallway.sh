@@ -2707,3 +2707,40 @@ test -s compact.png
 test -s mixed.png
 test -s mark.png
 test -s overlay.png
+# CHAT's menus (IDEAS 19.313): the list of every model; one plugged in from its folder, and one refused
+# with the reason; the "..." opened by the pointer; an answer's words changed, kept, and said into a WAV.
+rm -rf cm && mkdir cm
+build/sieve ai --bearing 137 --out cm/m137 > /dev/null
+mkdir cm/other && printf '{"model_type": "qwen2"}' > cm/other/config.json
+CM="$H --no-menu --line ai --walk 0,0 --take --chat --training-dir data/training"
+$CM --talk "/models" --screenshot cm/models.png | tr -d '\r' > cm/models.txt
+q "^pictures, for DRAW: figures-2x32 (2 layers of width 32, 8-bit weights)$" cm/models.txt
+q "^depth from a picture: depth-2x32 " cm/models.txt
+$CM --talk "/plug cm/m137" --screenshot cm/plug.png | tr -d '\r' | q "^plugged in: m137 (llama, 1 layers, "
+$CM --talk "/plug cm/other" --screenshot cm/other.png | tr -d '\r' | q "^other cannot be used: a model of the qwen2 family"
+$CM --chat-press "Ctrl+K" --screenshot cm/list.png > /dev/null
+$CM --talk "/help" --screenshot cm/plain.png > /dev/null
+$CM --talk "/help" --chat-press "Ctrl+." --screenshot cm/dots.png > /dev/null
+if cmp -s cm/plain.png cm/list.png || cmp -s cm/plain.png cm/dots.png; then exit 1; fi
+rm -rf build/chat-kept build/chat-sounds
+$CM --talk "Hello" --chat-press "Ctrl+.,Up,Return" --screenshot cm/keep.png > /dev/null
+test "$(head -1 build/chat-kept/kept.txt)" = "Hello"
+$CM --talk "/help" --chat-press "Ctrl+.,PageUp,Down,Down,Down,Down,Return" --screenshot cm/wav.png > /dev/null
+test -s build/chat-sounds/message-1.wav
+build/sieve models --all cm/m137 cm/other | tr -d '\r' > cm/all.txt
+q "^chat     m137$" cm/all.txt
+q "^         NOT USABLE: a model of the qwen2 family" cm/all.txt
+# UI styles (IDEAS 19.314): each draws the menus differently from classic, and one that is not there is classic.
+$H --main-menu --press "Item:settings,Return" --screenshot cm/classic.png > /dev/null
+$H --main-menu --ui-style nothing --press "Item:settings,Return" --screenshot cm/nothing.png > /dev/null
+cmp cm/classic.png cm/nothing.png
+for s in round cut terminal amber; do
+  $H --main-menu --ui-style $s --press "Item:settings,Return" --screenshot cm/style-$s.png > /dev/null
+  if cmp -s cm/classic.png cm/style-$s.png; then exit 1; fi
+done
+# An option for one run is not saved with a setting changed in it.
+printf '[graphics]\nfps_counter = off\n' > cm/s.ini
+$H --main-menu --settings cm/s.ini --ui-style round --detail high --press "Item:settings,Return,Item:controls,Return,Item:voice_speed,Right" --screenshot cm/speed.png > /dev/null
+q "^voice_speed = 105 " cm/s.ini
+q "^ui_style = classic " cm/s.ini
+q "^detail = medium " cm/s.ini

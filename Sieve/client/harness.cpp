@@ -15,6 +15,7 @@
 #include "sieve/llm.hpp"
 #include "sieve/llm_tokenizer.hpp"
 #include "sieve/paths.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -39,9 +40,9 @@ void txt(SDL_Renderer* r, float x, float y, const std::string& s, SDL_Color c, f
 void frame(SDL_Renderer* r, const SDL_FRect& f, SDL_Color c, Uint8 fill = 235)
 {
     SDL_SetRenderDrawColor(r, 0, 0, 0, fill);
-    SDL_RenderFillRect(r, &f);
+    ui_fill(r, &f);
     SDL_SetRenderDrawColor(r, c.r, c.g, c.b, 255);
-    SDL_RenderRect(r, &f);
+    ui_frame(r, &f);
 }
 
 bool inside(const SDL_FRect& r, float x, float y) { return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h; }
@@ -1335,7 +1336,7 @@ void Harness::draw_cells(const std::vector<uint32_t>& p, const std::string& pale
     }
     SDL_SetRenderDrawColor(r_, kDim.r, kDim.g, kDim.b, 255);
     const SDL_FRect border{x - 1, y - 1, float(w) * cell + 2, float(h) * cell + 2};
-    SDL_RenderRect(r_, &border);
+    ui_frame(r_, &border);
 }
 
 void Harness::render_pictures(float x, float& ry, float colW, float H)

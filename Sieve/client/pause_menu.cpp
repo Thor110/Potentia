@@ -19,6 +19,7 @@
 #include "hallway.hpp"
 #include "speech.hpp"
 #include "pause_rows.hpp"
+#include "ui_style.hpp"
 
 namespace hallway::hall {
 
@@ -154,7 +155,7 @@ void Hallway::pause_event(const SDL_Event& e, bool& quit)
 
 void Hallway::draw_pause(float W, float H)
 {
-    const SDL_Color ink = theme().edge, grey{130, 130, 130, 255}, white{255, 255, 255, 255};
+    const SDL_Color ink = ui_edge(theme()), grey{130, 130, 130, 255}, white = ui_text();
     SDL_SetRenderDrawColor(r_, 0, 0, 0, 200);
     const SDL_FRect all{0, 0, W, H};
     SDL_RenderFillRect(r_, &all);
@@ -166,7 +167,7 @@ void Hallway::draw_pause(float W, float H)
     panel(bx, by, bw, bh, 240);
     SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
     const SDL_FRect border{bx, by, bw, bh};
-    SDL_RenderRect(r_, &border);
+    ui_frame(r_, &border);
     const std::string title = tr("pause.title");
     text(bx + (bw - text_width(title, 3)) / 2, by + 18, title, 3, ink);
     if (pause_confirm_)

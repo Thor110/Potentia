@@ -21,6 +21,7 @@
 #include "cli/train.hpp"
 #include "sieve/sha256.hpp"
 #include "sieve/paths.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <filesystem>
@@ -500,7 +501,7 @@ void Hallway::chain_load(const std::string& path)
 void Hallway::draw_chain(float x, float top, float w, float bottom)
 {
     if (!chain_ready_) chain_defaults();
-    const SDL_Color ink = menu_ink(theme()), white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color ink = ui_ink(theme()), white = ui_text(), grey = ui_quiet();
     float y = top;
     for (const std::string& l : wrap_words(tr("chain.about"), size_t(std::max(8.0f, w / 8))))
     {
@@ -526,13 +527,13 @@ void Hallway::draw_chain(float x, float top, float w, float bottom)
         const bool sel = i > 0 && int(i) - 1 == chain_sel_;
         const SDL_FRect box{nx, ny, nw, node_h};
         SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, sel ? 110 : 40);
-        SDL_RenderFillRect(r_, &box);
+        ui_fill(r_, &box);
         SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
-        SDL_RenderRect(r_, &box);
+        ui_frame(r_, &box);
         if (sel)
         {
             const SDL_FRect inner{nx + 2, ny + 2, nw - 4, node_h - 4};
-            SDL_RenderRect(r_, &inner);
+            ui_frame(r_, &inner);
         }
         text(nx + 12, ny + (node_h - 8) / 2, label, 1, i == 0 ? grey : white);
         nx += nw;

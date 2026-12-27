@@ -57,6 +57,7 @@
 #include "sieve/plugin.hpp"
 #include "sieve/chunks.hpp"
 #include "cli/map.hpp"
+#include "cli/model_catalogue.hpp"
 #include "cli/models.hpp"
 
 #include "sieve/booksieve.hpp"
@@ -2441,7 +2442,7 @@ int cmd_speak(const Args& a)
         for (const std::string& p : voice->phones(text)) std::cout << p << " ";
         std::cout << "\n";
     }
-    const std::vector<int16_t> pcm = voice->speak(text);
+    const std::vector<int16_t> pcm = revoice(voice->speak(text), int(a.get_u32("speed", 100)), int(a.get_u32("pitch", 100)));
     const std::string out = a.get("out", "spoken.wav");
     const std::vector<uint8_t> wav = cli::wav_of(pcm, cli::Voice::kRate);
     std::ofstream f(sieve::from_u8(out), std::ios::binary);
@@ -2452,8 +2453,21 @@ int cmd_speak(const Args& a)
     return 0;
 }
 
-int cmd_models()
+int cmd_models(const Args& a)
 {
+    if (a.has("all")) // every model there is to use, as CHAT's list has them (cli/model_catalogue.hpp)
+    {
+        std::vector<fs::path> known;
+        if (!a.get("all").empty()) known.push_back(from_u8(a.get("all"))); // (the first is read as --all's own)
+        for (const std::string& p : a.positional) known.push_back(from_u8(p));
+        for (const CatalogueModel& m : model_catalogue(known, training_run_dirs()))
+        {
+            std::string kind = kind_name(m.kind);
+            kind.resize(9, ' ');
+            std::cout << kind << m.name << "\n         " << (m.usable() ? m.what : "NOT USABLE: " + m.trouble) << "\n         " << u8(m.path) << "\n";
+        }
+        return 0;
+    }
     const ModelRegistry reg = load_model_registry();
     if (reg.entries.empty())
     {
@@ -4483,7 +4497,7 @@ int main(int argc, char** argv)
         if (a.command == "seeds") return cmd_seeds(a);
         if (a.command == "compress") return cmd_compress(a);
         if (a.command == "version") return cmd_version();
-        if (a.command == "models") return cmd_models();
+        if (a.command == "models") return cmd_models(a);
         if (a.command == "speak") return cmd_speak(a);
         if (a.command == "train") return cmd_train(a);
         if (a.command == "measure") return cmd_measure(a);

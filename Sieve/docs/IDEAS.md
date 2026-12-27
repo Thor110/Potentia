@@ -11070,3 +11070,122 @@ infinite folds"); and "who knows what will happen once AI explore that times inf
   fetches one by itself.
 - **Next:** the same choice for characters and the hallway itself; a pack of someone else's making, tried; the pane
   chosen by how many triangles it saves, not only by its size on the screen.
+
+**19.313 One AI made of many, more runs, and the "..." of every message (Edward, 27 December 2026).** His message, whole
+but for one line about another project:
+
+> I also wonder if eventually when we build more runs into it, we can build a more self sustainable AI made of many sub
+> AIs that co-ordinate their actions to become greater as the sum of their parts.
+>
+> So that the Sieve AI will be more capable, perhaps eventually capable of compiling itself in the far future, to be
+> noted as an idea.
+>
+> I wonder what other runs we could build in? Any suggestions? I was thinking we tried to make one meant for each
+> language using a base reference for every known, spoken language. This would be the/a system for translating all games
+> one day too.
+>
+> Let me know what you think.
+>
+> [...]
+>
+> Those look incredible for a basic model. We can turn Sieve into a multi modal local beast of a harness at some point
+> through these various simple locally accessible runs based off of simple training runs.
+>
+> Maybe we could do a vocal screaming run based off of the class wilhelm scream. As well as music runs across the
+> genres/categories of music, from what we can find that is public domain and accessible.
+>
+> I was thinking we could also add a ... button to each and every message in the Sieve text, both input from user and
+> output from the models that allows you to fine tune and read back messages in the Sieve voices.
+>
+> the ... can also provide access to other things. the main + can provide access to save chat log if it doesnt already,
+> it might.
+>
+> the ... will appear next to each sent message as you hover over it, to be clear, that will have options in it such as
+> play message in sieve voice model, make sure the chosen model can be set and that all models and runs of types are
+> known accessible and then their should be a log or catalogue of models and Sieve should be able to plug in any old
+> model like it sort of can already though I still haven't tried plugging one in yet. We'll make it work.
+>
+> that way we can streamline everything, we should also improve the UI somewhat as it is old and blocky, but I don't want
+> to just make it classic round, maybe we should just make sure it is easily customisable through any means.
+
+*Built in 346.*
+- **The "..."** at the top right of every entry of CHAT while the pointer is over it (Ctrl+. for the newest): Play in
+  Sieve's voice, and Stop; the voice, its speed and its pitch; saved as a WAV; copied; put back in the box; its words
+  changed; kept for training. A card's has its own buttons too.
+- **"Fine tune"** was read two ways, and both are there: the voice (speed, pitch), and the message (its words changed,
+  then kept: `chat-kept/kept.txt` gathers what was said and the answer as it should have been, and `sieve ai-train
+  --record chat-kept --out NAME` makes a run of it). That is 19.310's "trained on relevant input and output data from
+  work along the way", one message at a time and only those chosen.
+- **The +** gives files, plugs in a model folder, lists the models, sets the voice and saves the log (which Ctrl+L and
+  `/log` did already, with nothing on the screen to say so).
+- **The catalogue of models** (Ctrl+K, `/models`, `sieve models --all`): every model folder, run and voice, what each is,
+  or why it cannot be used. A harness's text run can be talked with from there.
+- **Plugging one in, tried with a real one:** a published 135-million-weight chat model of the llama family (269 MB)
+  plugged in from its folder answered "The capital of France is Paris." "Any old model" it is not yet: other families,
+  GGUF files and models in several files are refused, each with its reason.
+
+*Notes: many made one.*
+- **Its parts exist.** CHAIN (`sieve-chain-v1`) passes what one model makes to the next; every run is small, named by its address
+  and gives the same answer on every machine, so what a group of them did can be repeated and checked.
+- **The next piece is a conductor:** one model that reads what is asked and chooses which runs answer, first by plain
+  rules (a picture goes to depth, a melody to the audio line), then by a run trained on which choices were kept. The
+  "Keep it for training" of 346 records exactly that kind of choice.
+- **Greater than the sum** has to be measured, not hoped: the group against its best single member on the same questions,
+  in the ledger (19.23). Several models that make different mistakes and are combined do often beat each one alone; that
+  much is well known. A group of very small models does not become a large one by itself.
+- **Self-sustaining, soonest first:** it lists what it is worst at; it proposes the next run to record; it trains it at
+  night; a judge that never changes says whether it is kept. Every step but the last is ordinary work. The judge must
+  stay outside what is trained, or it learns to please itself.
+- **Compiling itself.** *Practical:* Sieve could carry its own source and a compiler as `.sieve` files and build itself
+  on a machine with nothing else: workable, large, and no AI needed. *Far off:* a model that proposes a change to
+  Sieve's code, builds it, runs the whole test harness and keeps only what passes. The harness, with millions of checks,
+  is the rare thing that makes it thinkable. With a plugged-in coding model, small changes are plausible within years;
+  with runs of Sieve's own size, very unlikely: they are about ten thousand times too small to write code. *The long
+  shot:* the compiler itself learnt as a model: possible in principle, as a compiler is a function like any other, but
+  a compiler must never be wrong and a learnt one sometimes is, so its output would need proving each time.
+
+*Notes: a run for every language.* (19.59 the corpus, 19.300 every language a layer, 19.22 the network.)
+- **The base reference:** the Universal Declaration of Human Rights, the same text in more than 500 languages, so every
+  run learns from the same thing said, and the texts line up article by article. Translated scripture reaches further.
+  Of about 7,000 living languages, roughly half are hardly written: those need speech, not text.
+- **First, workable now:** a small run a language, all of one shape, each trained on its own text. Given any text, the
+  one that finds it least surprising names the language. That is a filter (`language-v1` for each) and a real use.
+- **Translating** needs far more: hundreds of times the weights and millions of paired sentences for a good result. The
+  nearer way to translate a game is a plugged-in model for the first draft, the runs to check that the draft is in the
+  language it should be, and a person who speaks it. Games suit it: short lines, the same words over and over.
+
+*Notes: screams and music.*
+- **The Wilhelm scream:** the whole recording session it came from was put on Freesound in 2023 with a CC0 dedication
+  (the uploader gives it on the University of Southern California's behalf). Who held the rights before is not fully
+  documented, so the page's licence is to be kept with the file. One session is too little to train on alone: a model
+  would only repeat it. Better: that session cut into its takes, with other CC0 screams, or a scream described by a few
+  numbers (its pitch as it goes, its roughness, its length) and a run over those numbers, which a voice then follows.
+- **Music by genre:** `melodies-2x64` is the pattern, one run a genre, as notes and not as recordings. Tunes first
+  published before 1931 are in the public domain in the United States (elsewhere it goes by the author's death), but a
+  recording or a modern arrangement of one has rights of its own. Folk tunes, hymns, ragtime, marches and the classics
+  are well covered; most of what people call genres today is not.
+
+*Notes: more runs worth having,* the cheapest first, each with what it would be for:
+
+| Run | Learns from | For |
+|---|---|---|
+| What is this file? | the kinds Sieve knows, their first bytes | files with no or a wrong ending |
+| Finer pictures | pictures at half size and whole | drawing a small picture larger |
+| Colour | grey pictures and their colours | old pictures, the depth runs' grey |
+| Repair | pictures, melodies, text with holes | what is missing, filled in; damaged files |
+| Handwriting and print | letters drawn in many fonts | reading text out of pictures |
+| Sound effects | CC0 effects as a few numbers each | games: steps, doors, screams |
+| Speech to text | the hour of speech Sieve's voice is cut from, and its words | talking to Sieve |
+| Walks | the animations there are | characters' movement |
+| Textures that tile | the high detail pack's own | detail packs |
+| Next move | recorded games | the games' opponents |
+| Which run? | what was asked and what was kept | the conductor above |
+
+**19.314 UI styles (27 December 2026).** From the same message: "easily customisable through any means". A style is a small
+text file (`data/styles`): the corners (square, cut, round), how large, the frame's thickness, how strongly buttons are
+filled, and the colours of frames, words, notes and grounds. Potentia Settings > Graphics > UI Style, `[graphics]
+ui_style`, or `--ui-style`; the file is read again as it is saved, so it can be edited with Sieve open. Classic is the
+default and draws as Sieve always has. Four come with it: round, cut, terminal, amber.
+
+- **Not yet:** fonts and sizes, where things stand, a style edited inside Sieve (sliders, as 19.305 asks of every value),
+  and styles for the installer, the filter designer and the node graph, which draw their own boxes.

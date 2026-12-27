@@ -786,3 +786,14 @@ test -s cube.png
 test -s crates.png
 test -s map6.png
 if $exe mesh --coords 12 > /dev/null 2>&1; then exit 1; fi
+# The voice faster and higher, each without the other (IDEAS 19.313): half as fast again is two thirds as
+# long, and higher is just as long.
+$exe speak "one two three" --out sp.wav > /dev/null
+$exe speak "one two three" --speed 150 --out sp-fast.wav > /dev/null
+$exe speak "one two three" --pitch 150 --out sp-high.wav > /dev/null
+python3 -c "
+import wave
+n = lambda f: wave.open(f).getnframes()
+assert abs(n('sp-fast.wav') - n('sp.wav') * 2 / 3) < 2 and n('sp-high.wav') == n('sp.wav')
+"
+if cmp -s sp.wav sp-high.wav; then exit 1; fi

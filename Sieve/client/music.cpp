@@ -9,6 +9,7 @@
 // there is. A music channel whose gain has reached nothing waits where it is.
 
 #include "music.hpp"
+#include "ui_style.hpp"
 
 #include "font.hpp"
 #include "strings.hpp"
@@ -501,6 +502,7 @@ void present(SDL_Renderer* r)
         }
         g_player->draw_overlay(r, float(w), float(h), bg, ink);
     }
+    ui_style_poll();
     SDL_RenderPresent(r);
 }
 
@@ -1166,9 +1168,9 @@ void MusicPlayer::draw_overlay(SDL_Renderer* r, float W, float, SDL_Color bg, SD
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
     SDL_SetRenderDrawColor(r, bg.r, bg.g, bg.b, 235);
     const SDL_FRect box{x, y, w, h};
-    SDL_RenderFillRect(r, &box);
+    ui_fill(r, &box);
     SDL_SetRenderDrawColor(r, ink.r, ink.g, ink.b, 255);
-    SDL_RenderRect(r, &box);
+    ui_frame(r, &box);
     draw_text(r, x + 12, y + 8, head, 2, ink);
     draw_text(r, x + 12, y + 30, msg, 1, ink);
 }

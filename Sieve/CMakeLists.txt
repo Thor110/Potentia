@@ -620,7 +620,7 @@ endif()
 target_link_libraries(sieve_lines PUBLIC sieve_locate) # the lines check units against the vault
 # (client/unpack_7z.cpp too: "Optimise Archive Formats" reads a 7z's contents with the installer's
 # own decoder.)
-add_library(sieve_compare STATIC tools/cli/compare.cpp tools/cli/compress.cpp tools/cli/doc_text.cpp tools/cli/pack.cpp tools/cli/png_resave.cpp tools/cli/gif_lzw.cpp tools/cli/flac_wav.cpp tools/cli/voice.cpp tools/cli/lossless_sound.cpp tools/cli/tiff_codec.cpp tools/cli/pcx_rle.cpp tools/cli/train.cpp tools/cli/diffusion_run.cpp tools/cli/depth_run.cpp tools/cli/picture_solid.cpp tools/cli/model_folder.cpp
+add_library(sieve_compare STATIC tools/cli/compare.cpp tools/cli/compress.cpp tools/cli/doc_text.cpp tools/cli/pack.cpp tools/cli/png_resave.cpp tools/cli/gif_lzw.cpp tools/cli/flac_wav.cpp tools/cli/voice.cpp tools/cli/lossless_sound.cpp tools/cli/tiff_codec.cpp tools/cli/pcx_rle.cpp tools/cli/train.cpp tools/cli/diffusion_run.cpp tools/cli/depth_run.cpp tools/cli/picture_solid.cpp tools/cli/model_folder.cpp tools/cli/model_catalogue.cpp
     client/unpack_7z.cpp)
 target_include_directories(sieve_compare PUBLIC tools PRIVATE client)
 target_link_libraries(sieve_compare PUBLIC sieve_core sieve_locate PRIVATE sieve_image_io ${SIEVE_ZLIB} ${SIEVE_LZMA} sieve_lzma sieve_lzma_enc sieve_bzip2 ${SIEVE_ZSTD} sieve_lz4 sieve_brotli ${SIEVE_ARCHIVE} sieve_preflate sieve_brunsli sieve_packmp3 FLAC sieve_lines)
@@ -811,9 +811,11 @@ if(SIEVE_BUILD_CLIENT)
         client/media_player.cpp
         client/chain.cpp
         client/chat.cpp
+        client/chat_menu.cpp
         client/viewer.cpp
         client/mesh.cpp
         client/object_look.cpp
+        client/ui_style.cpp
         client/character_look.cpp
         client/music.cpp
         client/strings.cpp
@@ -859,6 +861,9 @@ if(SIEVE_BUILD_CLIENT)
         COMMAND ${CMAKE_COMMAND} -E copy_directory
                 ${CMAKE_CURRENT_SOURCE_DIR}/data/packs
                 $<TARGET_FILE_DIR:hallway>/packs
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+                ${CMAKE_CURRENT_SOURCE_DIR}/data/styles
+                $<TARGET_FILE_DIR:hallway>/styles
         COMMAND ${CMAKE_COMMAND} -E copy_directory
                 ${CMAKE_CURRENT_SOURCE_DIR}/third_party_licenses
                 $<TARGET_FILE_DIR:hallway>/third_party_licenses)

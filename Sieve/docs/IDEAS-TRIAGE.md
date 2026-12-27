@@ -788,3 +788,12 @@ Kept so they are not measured again. Several were Edward's best questions; the a
 | 19.311 c | Finer depth; photographs; the angles of pictures found | technical | noted only | workable, large | 10 by 10 cells now. |
 | 19.312 a | Objects as voxels or panes; detail packs; textures | technical | built | done | `[graphics] objects` and `detail`, `data/packs/high` (345). |
 | 19.312 b | Packs fetched from inside Sieve | technical | noted only | workable | Now a zip to unpack by hand. |
+| 19.313 a | A "..." on every message of CHAT; the + as a menu; the log saved from it | technical | built | done | 346. |
+| 19.313 b | A catalogue of every model; any model plugged in | technical | built | partly | The llama family only; GGUF, other families and weights in several files refused with the reason (346). |
+| 19.313 c | Many small AIs working as one; a conductor | technical | noted only | workable, large | CHAIN is the first piece. |
+| 19.313 d | Sieve compiling itself | technical | noted only | far off | Carrying its own source and compiler is workable; an AI changing Sieve is not yet. |
+| 19.313 e | A run for every language; games translated | technical | noted only | workable, large | Naming a language is workable now; translating needs far larger models. |
+| 19.313 f | A scream run; a music run a genre | technical | noted only | workable | Mind each recording's and arrangement's own rights. |
+| 19.313 g | Eleven more runs, listed | technical | noted only | workable | The cheapest first. |
+| 19.314 a | UI styles: corners, lines, fills, colours, as text files | technical | built | done | `data/styles`, four of them; classic the default (346). |
+| 19.314 b | Fonts, sizes, layout; a style editor | technical | noted only | workable | |

@@ -33,6 +33,7 @@
 #include "dialogs.hpp"
 #include "keys.hpp"
 #include "personal_world.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <filesystem>
@@ -547,7 +548,7 @@ void Hallway::media_event(const SDL_Event& e, bool& quit)
 
 void Hallway::draw_media_player(float W, float H)
 {
-    const SDL_Color ink = menu_ink(theme()), grey{150, 150, 150, 255}, white{255, 255, 255, 255}, dim{90, 90, 90, 255};
+    const SDL_Color ink = ui_ink(theme()), grey = ui_quiet(), white = ui_text(), dim{90, 90, 90, 255};
     SDL_SetRenderDrawColor(r_, 0, 0, 0, 255);
     const SDL_FRect all{0, 0, W, H};
     SDL_RenderFillRect(r_, &all);
@@ -568,7 +569,7 @@ void Hallway::draw_media_player(float W, float H)
         const bool focused = media_area_ == area;
         SDL_SetRenderDrawColor(r_, focused ? ink.r : dim.r, focused ? ink.g : dim.g, focused ? ink.b : dim.b, 255);
         const SDL_FRect box{x, top, w, bottom - top};
-        SDL_RenderRect(r_, &box);
+        ui_frame(r_, &box);
         text(x + 8, top + 6, title, 1, focused ? ink : grey);
     };
     auto highlight = [&](float x, float y, float w, bool focused) {

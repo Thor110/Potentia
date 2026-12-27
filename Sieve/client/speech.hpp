@@ -4,7 +4,9 @@
 // Off unless Settings, Controls turns it on.
 #pragma once
 
+#include <cstdint>
 #include <string>
+#include <vector>
 
 namespace hallway {
 
@@ -38,6 +40,23 @@ bool text_to_voice();
 void speak_reply(const std::string& text);
 // `text` said now, whatever the settings (CHAT's /say): by Sieve's voice, else Windows'.
 void say_now(const std::string& text);
+// What is being said, cut short; and whether Sieve's voice is saying (or making) something now.
+void stop_saying();
+bool saying();
+// The voice that speaks: one of data/voice by its folder's name (empty: Sieve's own), how fast and how
+// high it speaks, in percent of the voice as it is ([controls] voice, voice_speed, voice_pitch).
+struct VoiceChoice
+{
+    std::string name;
+    int speed = 100, pitch = 100; // 50 to 200
+    bool operator==(const VoiceChoice&) const = default;
+};
+void set_voice_choice(const VoiceChoice& v);
+VoiceChoice voice_choice();
+std::vector<std::string> voice_names(); // the voices there are
+std::string next_voice(const std::string& name, int dir); // the one after (or before) `name`, round again; Sieve's own is empty
+// `text` as the chosen voice says it, a WAV file's bytes. Waits for it to be made. Throws without a voice.
+std::vector<uint8_t> spoken_wav(const std::string& text);
 // The reply spoken last (empty if none): scripted runs print it, as they print what is read aloud.
 std::string last_voiced();
 // Whether Sieve's own voice is here (its files found: data/voice/lj-speech and its clips); Text to

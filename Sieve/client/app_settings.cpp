@@ -207,6 +207,10 @@ AppSettings AppSettings::load(const fs::path& path)
             else if (key == "picture_rooms") read_int(value, 0, 8, s.picture_rooms);
             else if (key == "fps_counter") s.fps_counter = on_off(value, false);
             else if (key == "objects") read_int_in(value, 0, 3, s.object_drawing);
+            else if (key == "ui_style")
+            {
+                if (!value.empty() && value.size() <= 64 && value.find_first_of("/\\:.") == std::string::npos) s.ui_style = value;
+            }
             else if (key == "detail")
             {
                 // (a folder's name and nothing else)
@@ -235,6 +239,12 @@ AppSettings AppSettings::load(const fs::path& path)
             else if (key == "invert_mouse_y") s.invert_mouse_y = on_off(value, false);
             else if (key == "read_aloud") s.read_aloud = on_off(value, false);
             else if (key == "text_to_voice") s.text_to_voice = on_off(value, false);
+            else if (key == "voice")
+            {
+                if (value.size() <= 64 && value.find_first_of("/\\:") == std::string::npos) s.voice = value;
+            }
+            else if (key == "voice_speed") read_int(value, 50, 200, s.voice_speed);
+            else if (key == "voice_pitch") read_int(value, 50, 200, s.voice_pitch);
         }
         else if (section == "character")
         {
@@ -303,6 +313,7 @@ AppSettings AppSettings::load(const fs::path& path)
         {
             if (key == "text_model") s.text_model = value;
             else if (key == "picture_model") s.picture_model = value;
+            else if (key == "known") s.known_models = value;
             else if (key == "widen_weights") s.widen_weights = value == "auto" ? 2 : on_off(value, s.widen_weights == 1) ? 1 : 0;
         }
         else if (section == "locator")
@@ -412,6 +423,7 @@ std::vector<AppSettings::Row> AppSettings::rows() const
         {"graphics", "fps_counter", on_off(fps_counter), "frames per second, top right of the hallway"},
         {"graphics", "objects", std::to_string(object_drawing), "Object Drawing: what the shelves' items and your personal dimension's objects are drawn as with Wireframe off (IDEAS 19.312): 0 models; 1 models, and those small on the screen as flat panes, pictures of the model from the angle nearest yours with a depth at each cell; 2 voxels; 3 panes at any distance"},
         {"graphics", "detail", object_detail, "Detail: medium, the models in the meshes folder; or the name of a folder in packs beside the programs (high is the one Sieve comes with), whose models and textures replace those of the same name, the rest staying medium"},
+        {"graphics", "ui_style", ui_style, "UI Style: how windows, boxes and buttons are drawn (IDEAS 19.314): classic, or the name of a file in styles beside the programs, without its .ini (round, cut, terminal and amber come with Sieve; any text editor makes another)"},
         {"graphics", "axis_colours", axis_colours, "the colours of the axes x, y and z wherever they are drawn (the rings round what you hold in your personal dimension, IDEAS 19.221): three #RRGGBB apart by commas; red, green and blue (" + std::string(kAxisColoursDefault) + ") by default"},
         {"world", "model_cache_mb", std::to_string(model_cache_mb), "the display cache: memory for the pictures on items, 8 MB up"},
         {"world", "angle_decimals", std::to_string(angle_decimals), "decimal places on the compass's degree readout, 0 to " + std::to_string(kMaxAngleDecimals)},
@@ -424,8 +436,12 @@ std::vector<AppSettings::Row> AppSettings::rows() const
         {"controls", "invert_mouse_y", on_off(invert_mouse_y), "on: moving the mouse up looks down"},
         {"controls", "read_aloud", on_off(read_aloud), "on: the item chosen in a menu is read aloud, in Sieve's own voice (or Windows' own without it)"},
         {"controls", "text_to_voice", on_off(text_to_voice), "on: the AI's replies in the CHAT tab are spoken aloud, in Sieve's own voice (or Windows' own without it)"},
-        {"models", "text_model", text_model, "a model folder CHAT talks with; empty: the model in hand"},
+        {"controls", "voice", voice, "the voice that speaks: a folder of voice beside the programs, by its name; empty: Sieve's own (lj-speech)"},
+        {"controls", "voice_speed", std::to_string(voice_speed), "how fast the voice speaks, percent of its own speed, 50 to 200"},
+        {"controls", "voice_pitch", std::to_string(voice_pitch), "how high the voice speaks, percent of its own pitch, 50 to 200"},
+        {"models", "text_model", text_model, "a model folder, or a trained text run's, CHAT talks with; empty: the model in hand"},
         {"models", "picture_model", picture_model, "a picture model's run folder DRAW uses; empty: the first trained one"},
+        {"models", "known", known_models, "the models plugged in with CHAT's + menu, wherever they are: paths apart by |"},
         {"models", "widen_weights", widen_weights == 2 ? "auto" : on_off(widen_weights == 1), "on: a model file's BF16 and F16 weights widened as they load (twice the memory); off: as stored; auto: widened where the widened model fits in ITEM MEMORY's share of installed memory; the same numbers either way"},
         {"locator", "search_seconds", seconds_text(locator_search), "the File Locator's search for shorter addresses: seconds, 0 for no limit"},
         {"locator", "search_for", locator_search_run ? "run" : "file", "file: those seconds for each file; run: for the whole run, shared among its files"},

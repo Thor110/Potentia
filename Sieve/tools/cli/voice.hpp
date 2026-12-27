@@ -41,6 +41,9 @@ public:
     // it is not found.
     static std::optional<std::pair<std::filesystem::path, std::filesystem::path>> where(const std::filesystem::path& given = {});
 
+    // Every voice there is, by its folder's name: data/voice/NAME (or voice/NAME beside the program).
+    static std::vector<std::pair<std::string, std::filesystem::path>> all();
+
     static constexpr uint32_t kRate = 22050; // samples a second (16-bit, one channel)
 
     // `text` (UTF-8) said: its samples.
@@ -57,6 +60,12 @@ private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };
+
+// Speech said faster or slower, and higher or lower, each in percent of the voice as it is (50 to 200;
+// 100 and 100 give the samples back unchanged). The pitch is changed by reading the samples faster or
+// slower, and the length then set by laying 30 ms pieces over each other half a piece at a time, each
+// moved up to 10 ms to where it fits what is there best (WSOLA), so the pitch stays as it was made.
+std::vector<int16_t> revoice(const std::vector<int16_t>& samples, int speed, int pitch);
 
 // A WAV file of 16-bit samples, one channel, at `rate`.
 std::vector<uint8_t> wav_of(const std::vector<int16_t>& samples, uint32_t rate);

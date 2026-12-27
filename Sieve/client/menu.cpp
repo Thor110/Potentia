@@ -35,6 +35,7 @@
 #include "cli/plugins.hpp"
 #include "cli/models.hpp"
 #include "cli/diffusion_run.hpp"
+#include "cli/model_catalogue.hpp"
 #include "cli/model_folder.hpp"
 #include "cli/train.hpp"
 #include "cli/compare.hpp"
@@ -62,6 +63,7 @@
 #include "sieve/raid.hpp"
 #include "sieve/character_voxels.hpp"
 #include "sieve/character_edit.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <fstream>
@@ -1010,15 +1012,15 @@ std::vector<std::pair<int, std::string>> Menu::details_lines()
 
 void Menu::render_details(float W, float H)
 {
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255}, red{255, 90, 90, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet(), red{255, 90, 90, 255};
     const Theme& th = theme_of(details_);
     box_ = {600, 70, W - 614, H - 124};
     SDL_SetRenderDrawColor(r_, 0, 0, 0, 250);
-    SDL_RenderFillRect(r_, &box_);
+    ui_fill(r_, &box_);
     SDL_SetRenderDrawColor(r_, 255, 255, 255, 255);
-    SDL_RenderRect(r_, &box_);
+    ui_frame(r_, &box_);
     const SDL_FRect inner{box_.x + 2, box_.y + 2, box_.w - 4, box_.h - 4};
-    SDL_RenderRect(r_, &inner);
+    ui_frame(r_, &inner);
     const float x = box_.x + 14;
     const size_t cols = size_t(std::max(20.0f, (box_.w - 28) / 8));
     // (an explanation wrapped at the box's width, on spaces)
@@ -1224,7 +1226,7 @@ std::string Menu::text_model_value() const
     if (!app_) return "-";
     if (app_->text_model.empty()) return trk("setup.ai_text_model.hand");
     const std::filesystem::path d = path_utf8(app_->text_model);
-    return trf(sieve::cli::is_model_folder(d) ? "setup.ai_text_model.value" : "setup.ai_model.bad", {utf8_path(d.filename())});
+    return trf(sieve::cli::is_model_folder(d) || sieve::cli::is_text_run(d) ? "setup.ai_text_model.value" : "setup.ai_model.bad", {utf8_path(d.filename())});
 }
 
 std::string Menu::picture_model_value() const
@@ -2174,7 +2176,7 @@ Menu::Result Menu::run()
 float Menu::draw_budget(float x, float y)
 {
     const Budget b = machine_budget();
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255}, red{255, 80, 80, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet(), red{255, 80, 80, 255};
     double cache = 0, slowest = 0;
     for (int i = 0; i < kLines; ++i)
     {
@@ -2207,7 +2209,7 @@ float Menu::draw_budget(float x, float y)
         const float bx = x + 280, bw = 150, bh = 8;
         SDL_SetRenderDrawColor(r_, 90, 90, 90, 255);
         const SDL_FRect frame{bx, y, bw, bh};
-        SDL_RenderRect(r_, &frame);
+        ui_frame(r_, &frame);
         const float fill = known ? float(std::min(1.0, bar.used / bar.have)) : 0.0f;
         const SDL_Color c = over ? red : white;
         SDL_SetRenderDrawColor(r_, c.r, c.g, c.b, 255);
@@ -2665,7 +2667,7 @@ void Menu::cat_key(const SDL_Event& e)
 void Menu::render_catalogue(float x, float top, float bottom, float width)
 {
     cat_init();
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255}, warm{230, 200, 120, 255}, blue{140, 180, 240, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet(), warm{230, 200, 120, 255}, blue{140, 180, 240, 255};
     const sieve::FormatEntry* at = nullptr;
     for (const auto& e : cat_)
         if (e.id == cat_at_) at = &e;
@@ -2702,14 +2704,14 @@ void Menu::render_catalogue(float x, float top, float bottom, float width)
         const float w = text_width(label, 1) + 8;
         const SDL_FRect door{dx - w / 2, dy - 7, w, 14};
         SDL_SetRenderDrawColor(r_, 0, 0, 0, 255);
-        SDL_RenderFillRect(r_, &door);
+        ui_fill(r_, &door);
         SDL_SetRenderDrawColor(r_, c.r, c.g, c.b, 255);
-        SDL_RenderRect(r_, &door);
+        ui_frame(r_, &door);
         if (i == cat_door_)
         {
             const SDL_FRect ring{door.x - 2, door.y - 2, door.w + 4, door.h + 4};
             SDL_SetRenderDrawColor(r_, 255, 255, 255, 255);
-            SDL_RenderRect(r_, &ring);
+            ui_frame(r_, &ring);
         }
         text(r_, door.x + 4, door.y + 3, label, 1, i == cat_door_ ? white : c);
     }
@@ -2793,7 +2795,7 @@ void Menu::speak_key(const SDL_Event& e)
 void Menu::render_speaks(float x, float top, float bottom)
 {
     cat_init();
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255}, warm{230, 200, 120, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet(), warm{230, 200, 120, 255};
     const size_t cols = size_t((kSideW - 28) / 8);
     float y = top + 40;
     const auto rows = speak_rows();
@@ -3188,7 +3190,7 @@ std::string Menu::edit_line() const
 
 void Menu::render_creator(float W, float H)
 {
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255}, warm{230, 200, 120, 255}, red{255, 90, 90, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet(), warm{230, 200, 120, 255}, red{255, 90, 90, 255};
     text(r_, 20, 16, tr("creator.title"), 3, white);
     text(r_, 20, 48, tr("creator.subtitle"), 1, grey);
     // The left column: the character's rows, then its actions; the right: the character, large.
@@ -3266,7 +3268,7 @@ void Menu::open_viewer(const std::string& id)
 // systems' trees, not a page of the setup menu.
 void Menu::render_viewer(float W, float H)
 {
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet();
     text(r_, 20, 16, tr("viewer.title"), 3, white);
     text(r_, 20, 48, tr("viewer.subtitle"), 1, grey);
     // As wide as the window allows but no wider than reads well; the ring's middle the window's.
@@ -3352,7 +3354,7 @@ void Menu::yours_key(const SDL_Event& e)
 
 void Menu::render_yours(float x, float top, float bottom)
 {
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet();
     float y = top + 40;
     text(r_, x + 14, y, trf("side.yours.count", {std::to_string(yours_.characters.size()), utf8_path(character_store_dir(app_path_))}), 1, grey);
     y += 14;
@@ -3609,7 +3611,7 @@ void Menu::render()
     }
     else SDL_SetRenderLogicalPresentation(r_, 0, 0, SDL_LOGICAL_PRESENTATION_DISABLED);
     const float W = float(w), H = float(h);
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet();
     SDL_SetRenderDrawColor(r_, 0, 0, 0, 255);
     SDL_RenderClear(r_);
     SDL_SetRenderDrawBlendMode(r_, SDL_BLENDMODE_BLEND);
@@ -3984,11 +3986,11 @@ void Menu::render()
         const float len = is_listed(i) ? span : std::isfinite(z.bits) ? std::clamp(float(z.bits / scale_bits) * span, min_bar, span) : span;
         const SDL_FRect bar{x + 8, top, 40, len};
         SDL_SetRenderDrawColor(r_, body.r, body.g, body.b, 255);
-        SDL_RenderFillRect(r_, &bar);
+        ui_fill(r_, &bar);
         SDL_SetRenderDrawColor(r_, frame.r, frame.g, frame.b, 255);
-        SDL_RenderRect(r_, &bar);
+        ui_frame(r_, &bar);
         const SDL_FRect inner{x + 9, top + 1, 38, len - 2};
-        SDL_RenderRect(r_, &inner);
+        ui_frame(r_, &inner);
         // The break, drawn after what survives (below) so the filled bar never covers it.
         const auto draw_break = [&] {
             // A listed line (the fractal dimension): its bar broken whatever its length, as AI's is, the
@@ -4072,7 +4074,7 @@ void Menu::render()
 // (sieve-character-v1, a seed unfolding a tree of spheres) is the next step, and its page says so.
 void Menu::render_side(float W, float H)
 {
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet();
     side_.draw_tab(r_, W - kPanelTabW + 2, 80, tr("side.tab"));
     if (side_.shown <= 0) return;
     const float x = W - side_.shown * kSideW, top = 70, bottom = H - 70;
@@ -4128,7 +4130,7 @@ void Menu::render_side(float W, float H)
 // from `top`, `width` wide; returns where the drawing may start.
 float Menu::render_char_rows(float x, float top, float width)
 {
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet();
     // What came of a share sent with Ctrl+S (Settings > Infinite RAID), said once it is known.
     if (auto n = raid_service::take_share_note()) char_note_ = *n;
     // A file chosen in a dialog since the last frame: saved or opened now.
@@ -6150,14 +6152,14 @@ void Menu::alpha_key(const SDL_Event& e)
 
 void Menu::render_alphabets(float W, float H)
 {
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet();
     box_ = {600, 70, W - 614, H - 124};
     SDL_SetRenderDrawColor(r_, 0, 0, 0, 250);
-    SDL_RenderFillRect(r_, &box_);
+    ui_fill(r_, &box_);
     SDL_SetRenderDrawColor(r_, 255, 255, 255, 255);
-    SDL_RenderRect(r_, &box_);
+    ui_frame(r_, &box_);
     const SDL_FRect inner{box_.x + 2, box_.y + 2, box_.w - 4, box_.h - 4};
-    SDL_RenderRect(r_, &inner);
+    ui_frame(r_, &inner);
     const float x = box_.x + 14;
     const size_t cols = size_t((box_.w - 60) / 8);
     text(r_, x, box_.y + 10, tr("alphabets.title"), 2, theme_of(Media::Pages).edge);
@@ -6241,16 +6243,16 @@ void Menu::render_alphabets(float W, float H)
 
 void Menu::render_overlay(float W, float H)
 {
-    const SDL_Color white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color white = ui_text(), grey = ui_quiet();
     const Theme& th = theme_of(overlay_);
     const SDL_Color title_ink = menu_ink(th);
     box_ = {600, 70, W - 614, H - 124};
     SDL_SetRenderDrawColor(r_, 0, 0, 0, 250);
-    SDL_RenderFillRect(r_, &box_);
+    ui_fill(r_, &box_);
     SDL_SetRenderDrawColor(r_, 255, 255, 255, 255);
-    SDL_RenderRect(r_, &box_);
+    ui_frame(r_, &box_);
     const SDL_FRect inner{box_.x + 2, box_.y + 2, box_.w - 4, box_.h - 4};
-    SDL_RenderRect(r_, &inner);
+    ui_frame(r_, &inner);
     const float x = box_.x + 14;
     const size_t cols = size_t((box_.w - 60) / 8);
     const std::string title = trf("filters.title", {tr(th.key)});

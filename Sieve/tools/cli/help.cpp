@@ -1016,7 +1016,7 @@ const std::vector<Page>& pages()
           {"sieve solid --show mug.obj --png round.png --sheet 8", "it from eight sides"}}},
 
         {"speak", "Say a text in Sieve's own voice, into a WAV file.",
-         "sieve speak TEXT... [--out FILE.wav] [--voice FOLDER] [--phones]",
+         "sieve speak TEXT... [--out FILE.wav] [--voice FOLDER] [--speed PERCENT] [--pitch PERCENT] [--phones]",
          "Sieve's own voice (IDEAS 19.135): speech joined from small sounds (diphones, from the middle of\n"
          "one speech sound to the middle of the next) cut from an hour of one reader's recordings, LJ\n"
          "Speech (public domain; data/anchors/public-domain/voice/lj-speech). The words are read into\n"
@@ -1027,6 +1027,8 @@ const std::vector<Page>& pages()
          {{"--out FILE.wav", "Where the speech goes (spoken.wav): 22,050 samples a second, 16-bit, one channel."},
           {"--voice FOLDER", "The voice's folder (data/voice/lj-speech, here, above, or beside the program), holding\n"
                              "alignment.tsv and cmudict.dict; its clips beside it, or in the anchors."},
+          {"--speed PERCENT, --pitch PERCENT", "How fast and how high it speaks, of the voice as it is (100; 50 to 200), each\n"
+                                                "without changing the other."},
           {"--phones", "Print the speech sounds the text is read as (SIL: a pause)."}},
          {{"sieve speak Hello, and welcome to the gallery.", "say it, into spoken.wav"}}},
 
@@ -1063,12 +1065,14 @@ const std::vector<Page>& pages()
           {"sieve sift --dict my-dictionary", "use it once registered"}}},
 
         {"models", "List the registered models used for guided (entropy-ordered) addresses.",
-         "sieve models",
+         "sieve models [--all [FOLDER...]]",
          "Models are listed in data/models/models.tsv (the build copies the folder next to the\n"
          "executable), pinned by SHA-256 like dictionaries: every guided address depends on every\n"
          "count in the model, so a changed file is refused. One model per alphabet is the default;\n"
          "text commands use it unless given --model ID, --model FILE.model or --model none.",
-         {},
+         {{"--all [FOLDER...]", "Every other model there is to use instead: the folders given and those in chat-models beside\n"
+                                "Sieve (models to talk with), the training harness's runs and the voices, each with what it\n"
+                                "is or why it cannot be used. CHAT's list (Ctrl+K) is the same one."}},
          {{"sieve models", "list models, check their files and hashes"},
           {"sieve warp --length 32 --model none \"hello\"", "skip the model (raw addresses only)"}}},
 

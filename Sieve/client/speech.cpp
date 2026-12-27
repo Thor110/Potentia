@@ -5,7 +5,10 @@
 #include "cli/voice.hpp"
 
 #include <SDL3/SDL.h>
+#include <algorithm>
+#include <filesystem>
 #include <memory>
+#include <stdexcept>
 #include <vector>
 
 #include <atomic>
@@ -36,6 +39,7 @@ std::string g_voiced;                // (under g_mx)
 std::atomic<bool> g_started{false}; // (the voice made, so turning off may cut it short)
 std::mutex g_mx;
 std::string g_last;
+VoiceChoice g_choice;                // (under g_mx)
 
 #ifdef _WIN32
 // One thread of its own speaks, with COM started on it, so the menus' thread is never kept waiting
@@ -144,7 +148,11 @@ struct SieveVoice
     std::condition_variable cv;
     std::string next;
     bool pending = false, quit = false;
+    uint64_t asked = 0;             // counts what was asked for (and each stop): only the newest is played
+    std::atomic<bool> making{false};
+    std::mutex voice_mx;            // the voice below, which the thread and spoken_wav share
     std::unique_ptr<sieve::cli::Voice> voice;
+    std::string loaded;             // the voice's name
     bool tried = false;
     std::thread worker;
 
@@ -163,36 +171,64 @@ struct SieveVoice
             std::lock_guard<std::mutex> lock(mx);
             next = text;
             pending = true;
+            ++asked;
+            making = true;
             if (!worker.joinable()) worker = std::thread([this] { run(); });
         }
         cv.notify_one();
+    }
+    void stop()
+    {
+        std::lock_guard<std::mutex> lock(mx);
+        ++asked;
+        pending = false;
+        making = false;
+        hush();
+    }
+    // `text` as the voice chosen says it; empty without one.
+    std::vector<int16_t> make(const std::string& text)
+    {
+        const VoiceChoice choice = voice_choice();
+        std::lock_guard<std::mutex> lock(voice_mx);
+        if (!tried || loaded != choice.name)
+        {
+            tried = true;
+            loaded = choice.name;
+            voice.reset();
+            try
+            {
+                std::filesystem::path folder;
+                for (const auto& [name, path] : sieve::cli::Voice::all())
+                    if (name == choice.name) folder = path;
+                voice = sieve::cli::Voice::find(folder); // (a name no longer there: Sieve's own)
+            }
+            catch (const std::exception& e)
+            {
+                SDL_Log("Text to Voice: %s", e.what());
+            }
+        }
+        if (!voice) return {};
+        return sieve::cli::revoice(voice->speak(text), choice.speed, choice.pitch);
     }
     void run()
     {
         for (;;)
         {
             std::string text;
+            uint64_t mine = 0;
             {
                 std::unique_lock<std::mutex> lock(mx);
                 cv.wait(lock, [this] { return pending || quit; });
                 if (quit) return;
                 text = std::move(next);
                 pending = false;
+                mine = asked;
             }
-            if (!tried)
-            {
-                tried = true;
-                try
-                {
-                    voice = sieve::cli::Voice::find();
-                }
-                catch (const std::exception& e)
-                {
-                    SDL_Log("Text to Voice: %s", e.what());
-                }
-            }
-            if (!voice) continue;
-            play(voice->speak(text));
+            const std::vector<int16_t> pcm = make(text);
+            std::lock_guard<std::mutex> lock(mx);
+            if (mine != asked) continue; // (stopped, or something newer asked for, while it was made)
+            if (!pcm.empty()) play(pcm);
+            making = false;
         }
     }
 };
@@ -364,6 +400,60 @@ void say_now(const std::string& words)
 #ifdef _WIN32
     if (voice().ok) voice().say(text);
 #endif
+}
+
+void stop_saying()
+{
+    if (sieve_voice_available()) sieve_voice().stop();
+#ifdef _WIN32
+    else if (g_started) voice().say(" ");
+#endif
+}
+
+bool saying()
+{
+    if (!sieve_voice_available()) return false;
+    if (sieve_voice().making) return true;
+    std::lock_guard<std::mutex> lock(g_stream_mx);
+    return g_voice_stream && SDL_GetAudioStreamQueued(g_voice_stream) > 0;
+}
+
+void set_voice_choice(const VoiceChoice& v)
+{
+    std::lock_guard<std::mutex> lock(g_mx);
+    g_choice = v;
+    g_choice.speed = std::clamp(v.speed, 50, 200), g_choice.pitch = std::clamp(v.pitch, 50, 200);
+}
+
+VoiceChoice voice_choice()
+{
+    std::lock_guard<std::mutex> lock(g_mx);
+    return g_choice;
+}
+
+std::vector<std::string> voice_names()
+{
+    std::vector<std::string> out;
+    for (const auto& [name, path] : sieve::cli::Voice::all()) out.push_back(name);
+    return out;
+}
+
+std::string next_voice(const std::string& name, int dir)
+{
+    // (Sieve's own, lj-speech, is kept as an empty name, so a settings file written before voices could be chosen means it.)
+    std::vector<std::string> all = voice_names();
+    std::erase(all, "lj-speech");
+    all.insert(all.begin(), std::string());
+    const auto at = std::find(all.begin(), all.end(), name);
+    const int n = int(all.size());
+    return at == all.end() ? std::string() : all[size_t((int(at - all.begin()) + n + dir) % n)];
+}
+
+std::vector<uint8_t> spoken_wav(const std::string& text)
+{
+    const std::vector<int16_t> pcm = sieve_voice().make(sayable(text));
+    if (pcm.empty()) throw std::runtime_error(tr("chat.voice.none"));
+    return sieve::cli::wav_of(pcm, sieve::cli::Voice::kRate);
 }
 
 std::string last_voiced()

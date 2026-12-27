@@ -53,6 +53,7 @@
 #include "cli/tailor.hpp"
 #include "cli/weigh.hpp"
 #include "cli/diffusion_run.hpp"
+#include "cli/model_catalogue.hpp"
 #include "cli/model_folder.hpp"
 
 #include "sieve/audio.hpp"
@@ -725,6 +726,15 @@ public:
     // model's folder CHAT talks with, and a picture model's run folder DRAW uses. Empty: the model
     // in hand, and the first trained picture model.
     void set_model_files(const std::string& text_model, const std::string& picture_model);
+    // The models plugged in with CHAT's + menu, wherever they are (paths apart by |); and what is
+    // called when CHAT changes which models or voice are used, so that the settings are kept.
+    void set_known_models(const std::string& paths) { known_models_ = paths; }
+    const std::string& known_models() const { return known_models_; }
+    const std::string& text_model() const { return text_model_path_; }
+    const std::string& picture_model() const { return picture_model_path_; }
+    void on_chat_choice(std::function<void()> keep) { chat_choice_ = std::move(keep); }
+    void chat_click_at(float x, float y);           // for scripts: the pointer at (x, y) in CHAT, clicked
+    void chat_folder_chosen(const std::string& path); // the folder dialog's (any thread)
     // A picture, as the chat window's Go to it gives it: an image line of this size and palette.
     struct PictureToGo
     {
@@ -1776,7 +1786,45 @@ private:
         int place_line = -1;
         BigUint place_index;
         bool from_docs = false; // a /docs answer's text as a file: not given to the model
+        bool corrected = false; // You, It: its words were changed since, from its "..." menu
     };
+    // ---- the menus of CHAT (chat_menu.cpp, IDEAS 19.313): the "..." of each entry, the +'s, and the
+    // list of every model there is
+    struct ChatMenuRow
+    {
+        std::string id, label, value; // a row with a value is changed by Left and Right (or a click at either end)
+    };
+    struct ChatMenu
+    {
+        std::optional<size_t> entry; // the entry it is of; none: the +'s
+        int row = 0;
+    };
+    std::vector<ChatMenuRow> chat_menu_rows() const;
+    void chat_menu_open(std::optional<size_t> entry);
+    void chat_menu_do(const std::string& id, int dir); // dir: 0 Enter or a click, -1 Left, 1 Right
+    bool chat_menu_event(const SDL_Event& e, const SDL_FPoint& at); // true: it took the event
+    void draw_chat_menu(float x, float top, float w, float bottom);
+    std::string chat_words(const ChatEntry& e) const;  // an entry as it is said aloud or copied
+    void chat_keep(size_t entry);                      // kept for training, in chat-kept
+    void chat_list_open();
+    void chat_list_use(size_t row);
+    void draw_chat_list(float x, float top, float w, float bottom);
+    void chat_plug_in(const std::string& path); // a model from anywhere: looked at, loaded, remembered, talked to
+    // A note at the foot of the conversation; `told`: a command's answer, in the conversation's text too.
+    void chat_note(const std::string& text, bool told = false);
+    static std::vector<std::filesystem::path> paths_of(const std::string& known); // paths apart by |
+    SDL_FPoint chat_pointer() const;
+    std::optional<ChatMenu> chat_menu_;
+    bool chat_list_ = false;
+    int chat_list_row_ = 0;
+    std::vector<sieve::cli::CatalogueModel> chat_models_all_; // the list's rows, after the model in hand
+    std::vector<std::pair<SDL_FRect, size_t>> chat_menu_rects_, chat_list_rects_, chat_entry_rects_, chat_dots_;
+    SDL_FRect chat_plus_{};
+    std::optional<SDL_FPoint> chat_point_; // for scripts: where the pointer is taken to be
+    std::optional<size_t> chat_fixing_;    // the entry whose words the box holds, to be changed
+    std::string known_models_, chat_text_was_;
+    std::optional<std::string> chat_plug_;  // the folder dialog's choice (under chat_mx_)
+    std::function<void()> chat_choice_;
     enum class ChatAct { Go, Item, Save, Play, Full };
     void close_chat();
     void chat_event(const SDL_Event& e);

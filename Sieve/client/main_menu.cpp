@@ -25,6 +25,7 @@
 #include "sieve/paths.hpp"
 #include "sieve/text.hpp"
 #include "strings.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -36,7 +37,7 @@ namespace {
 
 constexpr int kMinW = 1000, kMinH = 640; // smaller windows draw the menu scaled down
 constexpr int kListRows = 10;            // drop-down entries shown at once
-const SDL_Color kWhite{255, 255, 255, 255}, kGrey{150, 150, 150, 255}, kDim{90, 90, 90, 255}, kAccent{0, 255, 255, 255},
+const SDL_Color kDim{90, 90, 90, 255},
                 kRed{255, 70, 70, 255};
 
 // A value cut to fit `px` at double size (8 px a character, twice), "..." where it was cut.
@@ -109,7 +110,7 @@ std::vector<MainMenu::Item> MainMenu::items() const
                 {Kind::Action, "raid"}, {Kind::Action, "game_systems"}, {Kind::Toggle, "online"}, {Kind::Action, "back"}};
     case Screen::Graphics:
         return {{Kind::Choice, "resolution"}, {Kind::Toggle, "fullscreen"}, {Kind::Toggle, "vsync"}, {Kind::Toggle, "edge_glow"}, {Kind::Toggle, "wireframe"}, {Kind::Toggle, "door_portals"}, {Kind::Number, "graphics_memory"}, {Kind::Toggle, "fps_counter"},
-                {Kind::Number, "view_rooms"}, {Kind::Number, "picture_rooms"}, {Kind::Number, "object_detail"}, {Kind::Number, "object_drawing"}, {Kind::Number, "axis_colours"},
+                {Kind::Number, "view_rooms"}, {Kind::Number, "picture_rooms"}, {Kind::Number, "object_detail"}, {Kind::Number, "object_drawing"}, {Kind::Number, "ui_style"}, {Kind::Number, "axis_colours"},
                 {Kind::Number, "character_drawing"}, {Kind::Action, "character_voxels"}, {Kind::Action, "back"}};
     // How big a voxel is and whether the voxels' faces are joined (IDEAS 19.216, 19.215), for the voxels
     // and pixels of Character Drawing; then the skin's blend and detail (IDEAS 19.225), its grid the
@@ -119,7 +120,7 @@ std::vector<MainMenu::Item> MainMenu::items() const
         return {{Kind::Number, "voxel_size"}, {Kind::Number, "voxel_base_mm"}, {Kind::Number, "voxel_across"}, {Kind::Toggle, "voxel_joined"},
                 {Kind::Number, "skin_blend"}, {Kind::Number, "skin_detail"}, {Kind::Toggle, "skin_limbs"},
                 {Kind::Number, "skin_smoothing"}, {Kind::Number, "skin_subdivision"}, {Kind::Action, "back"}};
-    case Screen::Controls: return {{Kind::Number, "mouse_sensitivity"}, {Kind::Toggle, "invert_mouse_y"}, {Kind::Toggle, "read_aloud"}, {Kind::Toggle, "text_to_voice"}, {Kind::Action, "keys"}, {Kind::Action, "back"}};
+    case Screen::Controls: return {{Kind::Number, "mouse_sensitivity"}, {Kind::Toggle, "invert_mouse_y"}, {Kind::Toggle, "read_aloud"}, {Kind::Toggle, "text_to_voice"}, {Kind::Number, "voice"}, {Kind::Number, "voice_speed"}, {Kind::Number, "voice_pitch"}, {Kind::Action, "keys"}, {Kind::Action, "back"}};
     // Every key of every system that has moved onto the registry (keys.hpp), by section: Enter, then the
     // key wanted; Backspace puts back the default.
     case Screen::Keys:
@@ -192,6 +193,10 @@ std::string MainMenu::value_of(const Item& it) const
     if (it.id == "personal_shaper_strength") return trf("value.personal_shaper_strength", {std::to_string(s_.personal_shaper_strength)});
     if (it.id == "object_drawing") return tr("value.object_drawing." + std::to_string(s_.object_drawing));
     if (it.id == "object_detail") return s_.object_detail;
+    if (it.id == "ui_style") return s_.ui_style == "classic" ? tr("value.ui_style.classic") : ui_style().title;
+    if (it.id == "voice") return s_.voice.empty() ? tr("value.voice.own") : s_.voice;
+    if (it.id == "voice_speed") return std::to_string(s_.voice_speed) + "%";
+    if (it.id == "voice_pitch") return std::to_string(s_.voice_pitch) + "%";
     if (it.id == "axis_colours")
     {
         // A preset by its name; colours written into the settings file by hand as they are.
@@ -607,6 +612,20 @@ void MainMenu::change(int dir)
             const int n = int(all.size()), i = at == all.end() ? 0 : (int(at - all.begin()) + n + dir) % n;
             s_.object_detail = all[size_t(i)];
         }
+        else if (it.id == "ui_style")
+        {
+            const std::vector<std::string> all = ui_styles();
+            const auto at = std::find(all.begin(), all.end(), s_.ui_style);
+            const int n = int(all.size()), i = at == all.end() ? 0 : (int(at - all.begin()) + n + dir) % n;
+            s_.ui_style = all[size_t(i)];
+            set_ui_style(s_.ui_style); // (seen at once, on this very screen)
+        }
+        else if (it.id == "voice" || it.id == "voice_speed" || it.id == "voice_pitch")
+        {
+            if (it.id == "voice") s_.voice = next_voice(s_.voice, dir);
+            else (it.id == "voice_speed" ? s_.voice_speed : s_.voice_pitch) = std::clamp((it.id == "voice_speed" ? s_.voice_speed : s_.voice_pitch) + 5 * dir, 50, 200);
+            set_voice_choice({s_.voice, s_.voice_speed, s_.voice_pitch});
+        }
         else if (it.id == "axis_colours")
         {
             // The presets in turn (from colours of one's own, Right goes to the first, Left to the last).
@@ -869,7 +888,7 @@ void MainMenu::render()
     const std::string& title = tr("main.title");
     float ts = 3;
     while (ts > 1 && text_width(title, ts) > W - 40) ts -= 0.5f;
-    draw_centred(r_, cx, 50, title, ts, kWhite);
+    draw_centred(r_, cx, 50, title, ts, ui_text());
     // The subtitle names every line, so on a narrow window it takes two lines, broken at the space
     // nearest its middle (there is room for two above the rule below).
     {
@@ -878,11 +897,11 @@ void MainMenu::render()
         const size_t mid = sub.size() / 2, before = sub.rfind(' ', mid), after = sub.find(' ', mid);
         const size_t cut = before == std::string::npos ? after : after == std::string::npos ? before
                                                                  : (mid - before <= after - mid ? before : after);
-        if (text_width(sub, 1) <= W - 40 || cut == std::string::npos) draw_centred(r_, cx, sy, sub, 1, kGrey);
+        if (text_width(sub, 1) <= W - 40 || cut == std::string::npos) draw_centred(r_, cx, sy, sub, 1, ui_quiet());
         else
         {
-            draw_centred(r_, cx, sy - 4, sub.substr(0, cut), 1, kGrey);
-            draw_centred(r_, cx, sy + 8, sub.substr(cut + 1), 1, kGrey);
+            draw_centred(r_, cx, sy - 4, sub.substr(0, cut), 1, ui_quiet());
+            draw_centred(r_, cx, sy + 8, sub.substr(cut + 1), 1, ui_quiet());
         }
     }
     // A thin rule under the title in the colours of the lines, as the corridor runs: binary at
@@ -945,13 +964,14 @@ void MainMenu::render()
     const float bottom = H - 50 - footer_extra({{footer, kDim}}, W - 40, 12);
     // Rows drawn closer where the screen would otherwise run into the key list at the foot (Settings >
     // Graphics since its Character Drawing row, IDEAS 19.214, at 720 rows high), never closer than 28
-    // pixels. Only the screens named here: the others keep their spacing, so their pictures are as they
-    // were, until one of them grows too. The main menu is one: in a small window (1024x600) its last
-    // rows, Potentia Settings among them, would otherwise run under the footer and off the window.
+    // pixels (Graphics 26, since its UI Style row, IDEAS 19.314). Only the screens named here: the
+    // others keep their spacing, so their pictures are as they were, until one of them grows too. The
+    // main menu is one: in a small window (1024x600) its last rows, Potentia Settings among them,
+    // would otherwise run under the footer and off the window.
     const bool fit_rows = screen_ == Screen::Graphics || screen_ == Screen::Main;
     if (fit_rows && block > bottom - top && !its.empty())
     {
-        const float less = std::min(rowh - 28.0f, (block - (bottom - top)) / float(its.size()));
+        const float less = std::min(rowh - (screen_ == Screen::Graphics ? 26.0f : 28.0f), (block - (bottom - top)) / float(its.size()));
         rowh -= less;
         block -= less * float(its.size());
     }
@@ -961,12 +981,12 @@ void MainMenu::render()
     float y = std::max(top, top + (bottom - top - block) / 2);
     if (heading)
     {
-        draw_centred(r_, cx, y, tr(heading), 2, kAccent);
+        draw_centred(r_, cx, y, tr(heading), 2, ui_ink(SDL_Color{0, 255, 255, 255}));
         y += 40;
     }
     for (const std::string& l : intro_lines)
     {
-        draw_centred(r_, cx, y, l, 1, kGrey);
+        draw_centred(r_, cx, y, l, 1, ui_quiet());
         y += 16;
     }
     if (!intro_lines.empty()) y += 12;
@@ -991,40 +1011,40 @@ void MainMenu::render()
         {
             const bool on = it.id == "raid_share" ? s_.raid_share : s_.raid_serve;
             SDL_SetRenderDrawColor(r_, 200, 30, 30, on ? 90 : 30);
-            SDL_RenderFillRect(r_, &r);
+            ui_fill(r_, &r);
             SDL_SetRenderDrawColor(r_, 230, 50, 50, 255);
-            SDL_RenderRect(r_, &r);
+            ui_frame(r_, &r);
             const SDL_FRect r2{r.x - 2, r.y - 2, r.w + 4, r.h + 4};
-            SDL_RenderRect(r_, &r2);
+            ui_frame(r_, &r2);
         }
         if (sel)
         {
             SDL_SetRenderDrawColor(r_, 255, 255, 255, 36);
-            SDL_RenderFillRect(r_, &r);
+            ui_fill(r_, &r);
             SDL_SetRenderDrawColor(r_, 255, 255, 255, 160);
-            SDL_RenderRect(r_, &r);
+            ui_frame(r_, &r);
         }
         const std::string label = it.kind == Kind::Replay ? sieve::u8(replays_[size_t(std::stoul(it.id.substr(7)))].filename())
                                   : it.id.rfind("favrow:", 0) == 0 ? favourite_rows_[size_t(std::stoul(it.id.substr(7)))].title.substr(0, 40)
                                   : it.id.rfind("keyrow:", 0) == 0 ? key_row_label(size_t(std::stoul(it.id.substr(7))))
                                                                     : tr("item." + it.id);
         const float scale = screen_ == Screen::Main ? 3.0f : compact ? 1.0f : 2.0f;
-        if (!pairs || it.kind == Kind::Action) draw_centred(r_, cx, yy + (screen_ == Screen::Main ? -2 : 2), label, scale, sel ? kWhite : kGrey);
+        if (!pairs || it.kind == Kind::Action) draw_centred(r_, cx, yy + (screen_ == Screen::Main ? -2 : 2), label, scale, sel ? ui_text() : ui_quiet());
         else if (compact)
         {
-            draw_text(r_, r.x + 12, yy + 1, label, 1, sel ? kWhite : kGrey);
+            draw_text(r_, r.x + 12, yy + 1, label, 1, sel ? ui_text() : ui_quiet());
             const std::string v = value_of(it);
-            draw_text(r_, r.x + r.w - 12 - text_width(v, 1), yy + 1, v, 1, sel ? kAccent : kGrey);
+            draw_text(r_, r.x + r.w - 12 - text_width(v, 1), yy + 1, v, 1, sel ? ui_ink(SDL_Color{0, 255, 255, 255}) : ui_quiet());
         }
         else
         {
-            draw_text(r_, r.x + 20, yy + 2, label, 2, sel ? kWhite : kGrey);
+            draw_text(r_, r.x + 20, yy + 2, label, 2, sel ? ui_text() : ui_quiet());
             std::string v = value_of(it);
             if (it.kind == Kind::Choice) v += "  v";
             if (it.kind == Kind::Number) v = "< " + v + " >";
             // A program that is not there is said in red, as every warning that stops something is.
             const bool missing = it.kind == Kind::Program && ffmpeg_version_.empty();
-            draw_text(r_, r.x + r.w - 20 - text_width(fit_value(v, r.w / 2), 2), yy + 2, fit_value(v, r.w / 2), 2, missing || red ? kRed : sel ? kAccent : kGrey);
+            draw_text(r_, r.x + r.w - 20 - text_width(fit_value(v, r.w / 2), 2), yy + 2, fit_value(v, r.w / 2), 2, missing || red ? kRed : sel ? ui_ink(SDL_Color{0, 255, 255, 255}) : ui_quiet());
             if (it.id == list_) list_anchor = r;
         }
         item_y = yy + rowh;
@@ -1039,7 +1059,7 @@ void MainMenu::render()
         float hy = item_y + 16;
         // (the RAID's opt-ins' help in red: what ticking them does, before it is done)
         const bool red_help = its[size_t(row_)].id == "raid_share" || its[size_t(row_)].id == "raid_serve";
-        for (const auto& line : split_lines(help)) { draw_centred(r_, cx, hy, line, 1, red_help ? kRed : kGrey); hy += 14; }
+        for (const auto& line : split_lines(help)) { draw_centred(r_, cx, hy, line, 1, red_help ? kRed : ui_quiet()); hy += 14; }
         // Settings > Controls > Keys: every key given to two actions read on the same screen, in red, by
         // their names (two of them, then how many more).
         if (screen_ == Screen::Keys)
@@ -1070,7 +1090,7 @@ void MainMenu::render()
         if (screen_ == Screen::Raid && !raid_note_.empty())
         {
             hy += 6;
-            draw_centred(r_, cx, hy, raid_note_, 1, kWhite);
+            draw_centred(r_, cx, hy, raid_note_, 1, ui_text());
             hy += 14;
         }
         // The ffmpeg row: which one is used, or where none was found (in red).
@@ -1088,7 +1108,7 @@ void MainMenu::render()
                     cut = sp == std::string::npos || sp == 0 ? cut - 1 : sp;
                 }
                 if (cut == 0) cut = rest.size();
-                draw_centred(r_, cx, hy, rest.substr(0, cut), 1, ffmpeg_version_.empty() ? kRed : kWhite);
+                draw_centred(r_, cx, hy, rest.substr(0, cut), 1, ffmpeg_version_.empty() ? kRed : ui_text());
                 hy += 14;
                 rest = cut < rest.size() ? rest.substr(cut + (rest[cut] == ' ' ? 1 : 0)) : std::string();
             }
@@ -1101,18 +1121,18 @@ void MainMenu::render()
     if (screen_ == Screen::Controls)
     {
         float ky = item_y + 16;
-        draw_centred(r_, cx, ky, tr("controls.keys.title"), 2, kAccent);
+        draw_centred(r_, cx, ky, tr("controls.keys.title"), 2, ui_ink(SDL_Color{0, 255, 255, 255}));
         ky += 28;
         const float kx = cx - boxw / 2 + 20;
         for (const auto& line : split_lines(trk("controls.keys")))
         {
             if (ky > H - 60) break;
             const size_t bar = line.find('|');
-            if (bar == std::string::npos) draw_text(r_, kx, ky, line, 1, kGrey);
+            if (bar == std::string::npos) draw_text(r_, kx, ky, line, 1, ui_quiet());
             else
             {
-                draw_text(r_, kx, ky, line.substr(0, bar), 1, kWhite);
-                draw_text(r_, kx + 200, ky, line.substr(bar + 1), 1, kGrey);
+                draw_text(r_, kx, ky, line.substr(0, bar), 1, ui_text());
+                draw_text(r_, kx + 200, ky, line.substr(bar + 1), 1, ui_quiet());
             }
             ky += 14;
         }
@@ -1132,9 +1152,9 @@ void MainMenu::render()
         if (ly + lh * float(shown) + 8 > H) ly = std::max(4.0f, list_anchor.y - lh * float(shown) - 10);
         list_box_ = {lx, ly, lw, lh * float(shown) + 8};
         SDL_SetRenderDrawColor(r_, 10, 10, 10, 250);
-        SDL_RenderFillRect(r_, &list_box_);
+        ui_fill(r_, &list_box_);
         SDL_SetRenderDrawColor(r_, 255, 255, 255, 255);
-        SDL_RenderRect(r_, &list_box_);
+        ui_frame(r_, &list_box_);
         for (int k = 0; k < shown; ++k)
         {
             const int i = list_top_ + k;
@@ -1146,10 +1166,10 @@ void MainMenu::render()
                 SDL_SetRenderDrawColor(r_, 255, 255, 255, 50);
                 SDL_RenderFillRect(r_, &r);
             }
-            draw_text(r_, r.x + 10, r.y + 4, labels[size_t(i)], 2, i == list_row_ ? kWhite : kGrey);
+            draw_text(r_, r.x + 10, r.y + 4, labels[size_t(i)], 2, i == list_row_ ? ui_text() : ui_quiet());
         }
-        if (list_top_ > 0) draw_text(r_, lx + lw - 20, ly + 6, "^", 2, kGrey);
-        if (list_top_ + shown < int(labels.size())) draw_text(r_, lx + lw - 20, ly + lh * float(shown) - 14, "v", 2, kGrey);
+        if (list_top_ > 0) draw_text(r_, lx + lw - 20, ly + 6, "^", 2, ui_quiet());
+        if (list_top_ + shown < int(labels.size())) draw_text(r_, lx + lw - 20, ly + lh * float(shown) - 14, "v", 2, ui_quiet());
     }
 }
 

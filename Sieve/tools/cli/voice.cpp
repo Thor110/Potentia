@@ -304,10 +304,32 @@ std::optional<std::pair<fs::path, fs::path>> Voice::where(const fs::path& given)
     {
         if (!fs::exists(f / "alignment.tsv", ec) || !fs::exists(f / "cmudict.dict", ec)) continue;
         // Its clips beside it, or in the anchors (the repository's own layout).
-        for (const fs::path& c : {f / "clips", f.parent_path().parent_path() / "anchors" / "public-domain" / "voice" / "lj-speech" / "clips"})
+        for (const fs::path& c : {f / "clips", f.parent_path().parent_path() / "anchors" / "public-domain" / "voice" / f.filename() / "clips"})
             if (fs::exists(c, ec)) return std::make_pair(f, c);
     }
     return std::nullopt;
+}
+
+std::vector<std::pair<std::string, fs::path>> Voice::all()
+{
+    std::vector<std::pair<std::string, fs::path>> out;
+    std::vector<fs::path> starts = {fs::current_path()};
+    if (const fs::path exe = install_dir(); !exe.empty()) starts.push_back(exe);
+    std::error_code ec;
+    for (fs::path s : starts)
+        for (int up = 0; up < 6 && !s.empty(); ++up, s = s.parent_path())
+        {
+            for (const fs::path& d : {s / "data" / "voice", s / "voice"})
+                for (fs::directory_iterator it(d, ec), end; !ec && it != end; it.increment(ec))
+                {
+                    const std::string name = u8(it->path().filename());
+                    const bool have = std::any_of(out.begin(), out.end(), [&](const auto& v) { return v.first == name; });
+                    if (!have && where(it->path())) out.push_back({name, it->path()});
+                }
+            if (s == s.parent_path()) break;
+        }
+    std::sort(out.begin(), out.end());
+    return out;
 }
 
 std::unique_ptr<Voice> Voice::find(const fs::path& given)
@@ -534,6 +556,65 @@ std::vector<int16_t> Voice::speak(const std::string& text) const
     }
     std::vector<int16_t> pcm(out.size());
     for (size_t i = 0; i < out.size(); ++i) pcm[i] = int16_t(std::clamp(std::lround(out[i]), -32768L, 32767L));
+    return pcm;
+}
+
+std::vector<int16_t> revoice(const std::vector<int16_t>& samples, int speed, int pitch)
+{
+    speed = std::clamp(speed, 50, 200), pitch = std::clamp(pitch, 50, 200);
+    if ((speed == 100 && pitch == 100) || samples.size() < 2) return samples;
+    // Higher or lower: read at pitch/100 samples a sample, between two samples in proportion.
+    std::vector<float> in(samples.size() * 100 / size_t(pitch));
+    for (size_t i = 0; i < in.size(); ++i)
+    {
+        const size_t at = i * size_t(pitch), k = std::min(at / 100, samples.size() - 1), n = std::min(k + 1, samples.size() - 1);
+        const float f = float(at % 100) / 100;
+        in[i] = float(samples[k]) * (1 - f) + float(samples[n]) * f;
+    }
+    const size_t length = samples.size() * 100 / size_t(speed);
+    constexpr size_t kPiece = 662, kHop = kPiece / 2; // 30 ms and half of it
+    constexpr int kSeek = 220;                         // 10 ms
+    std::vector<float> out(length + kPiece, 0.0f);
+    std::vector<int16_t> pcm(length);
+    if (in.size() <= kPiece + size_t(kSeek) || length <= kPiece) // (too short to lay pieces over: read at the length asked)
+    {
+        for (size_t i = 0; i < length; ++i) pcm[i] = int16_t(in.empty() ? 0.0f : in[std::min(in.size() - 1, i * in.size() / length)]);
+        return pcm;
+    }
+    size_t last = 0; // where the piece before was read from
+    for (size_t to = 0; to < length; to += kHop)
+    {
+        size_t from = std::min(size_t(double(to) * double(in.size()) / double(length)), in.size() - kPiece);
+        if (to)
+        {
+            // What would have followed the piece before, and the place near `from` most like it.
+            const size_t follows = std::min(last + kHop, in.size() - kPiece);
+            float best = -1e30f;
+            size_t at = from;
+            for (int d = -kSeek; d <= kSeek; d += 4)
+            {
+                const int64_t c = int64_t(from) + d;
+                if (c < 0 || size_t(c) + kPiece > in.size()) continue;
+                float dot = 0, own = 1;
+                for (size_t k = 0; k < kHop; k += 2)
+                {
+                    dot += in[size_t(c) + k] * in[follows + k];
+                    own += in[size_t(c) + k] * in[size_t(c) + k];
+                }
+                const float like = dot / std::sqrt(own);
+                if (like > best) best = like, at = size_t(c);
+            }
+            from = at;
+        }
+        for (size_t k = 0; k < kPiece && to + k < out.size(); ++k)
+        {
+            // (the pieces' weights add up to one everywhere but the first half piece, which stands alone)
+            const float w = k < kHop ? (to ? float(k) / float(kHop) : 1.0f) : 1.0f - float(k - kHop) / float(kHop);
+            out[to + k] += in[from + k] * w;
+        }
+        last = from;
+    }
+    for (size_t i = 0; i < length; ++i) pcm[i] = int16_t(std::clamp(out[i], -32768.0f, 32767.0f));
     return pcm;
 }
 

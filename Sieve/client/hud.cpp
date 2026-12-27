@@ -5,6 +5,7 @@
 #include "hallway.hpp"
 #include "gpu_memory.hpp"
 #include "keys.hpp"
+#include "ui_style.hpp"
 
 #include <string>
 
@@ -63,7 +64,7 @@ void Hallway::draw_compass(float W, float H)
         const int line = k == 0 || k == kRings - 1 ? kBinaryLine : k - 1;
         const float rad = r_out - float(k) * step;
         const bool here = line == li_ && (line != kBinaryLine || k == 0);
-        const SDL_Color c = ring_ink(theme_of(line), th.bg);
+        const SDL_Color c = ring_ink(theme_of(line), ui_ground(th));
         SDL_SetRenderDrawColor(r_, c.r, c.g, c.b, here ? 255 : 190);
         const int segs = std::max(32, int(rad * 1.4f));
         for (int j = 0; j < segs; ++j)
@@ -83,7 +84,7 @@ void Hallway::draw_compass(float W, float H)
         const SDL_FRect dot{cx + rad * std::sin(a) - 2, cy - rad * std::cos(a) - 2, 5, 5};
         SDL_RenderFillRect(r_, &dot);
     }
-    const SDL_Color ink = th.edge;
+    const SDL_Color ink = ui_edge(th);
     // Zero at the top, where every loop starts and finishes.
     SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
     SDL_RenderLine(r_, cx, cy - r_out - 2, cx, cy - r_out - 11);
@@ -110,11 +111,11 @@ void Hallway::draw_compass(float W, float H)
 void Hallway::panel(float x, float y, float w, float h, Uint8 alpha)
 {
     const Theme& th = theme();
-    SDL_SetRenderDrawColor(r_, th.bg.r, th.bg.g, th.bg.b, alpha);
+    SDL_SetRenderDrawColor(r_, ui_ground(th).r, ui_ground(th).g, ui_ground(th).b, alpha);
     const SDL_FRect box{x, y, w, h};
-    SDL_RenderFillRect(r_, &box);
-    SDL_SetRenderDrawColor(r_, th.edge.r, th.edge.g, th.edge.b, 255);
-    SDL_RenderRect(r_, &box);
+    ui_fill(r_, &box);
+    SDL_SetRenderDrawColor(r_, ui_edge(th).r, ui_edge(th).g, ui_edge(th).b, 255);
+    ui_frame(r_, &box);
 }
 
 void Hallway::draw_pixels(const Space::Digits& unit, float x, float y, float size, int frame)
@@ -171,9 +172,9 @@ void Hallway::draw_pixels(const Space::Digits& unit, const ImageFormat& f, float
         }
     }
     const Theme& th = theme();
-    SDL_SetRenderDrawColor(r_, th.edge.r, th.edge.g, th.edge.b, 255);
+    SDL_SetRenderDrawColor(r_, ui_edge(th).r, ui_edge(th).g, ui_edge(th).b, 255);
     const SDL_FRect border{x - 1, y - 1, f.width * cell + 2, f.height * cell + 2};
-    SDL_RenderRect(r_, &border);
+    ui_frame(r_, &border);
 }
 
 // A file, as a line of text: how long it is and its first bytes in hex. A hex dump rather than
@@ -252,7 +253,7 @@ static bool is_blank_title(const std::string& t)
 
 float Hallway::draw_null_title(float x, float y, float scale)
 {
-    const SDL_Color white{255, 255, 255, 255}, red{255, 70, 70, 255};
+    const SDL_Color white = ui_text(), red{255, 70, 70, 255};
     const std::string words = tr("title.null");
     // On a dark plate of its own, so the red and the white read on every line's colour (the books
     // line is grey and the models line olive, where neither would on its own).
@@ -271,7 +272,7 @@ float Hallway::draw_null_title(float x, float y, float scale)
 void Hallway::draw_hud(int w, int h)
 {
     const Theme& th = theme();
-    const SDL_Color ink = th.edge;
+    const SDL_Color ink = ui_edge(th);
     const float W = float(w), H = float(h);
 
     // FPS counter: the average over the last half second, and its slowest frame.
@@ -495,11 +496,11 @@ float Hallway::draw_mesh(const std::vector<ModelSpace::Vertex>& verts, const std
         const auto a3 = project(verts[f.a]), b3 = project(verts[f.b]), c3 = project(verts[f.c]);
         // Nearer faces a little brighter, so the shape has depth without a light.
         const float t = std::clamp(0.35f + depth * 0.5f, 0.12f, 0.85f);
-        const SDL_FColor fc{th.edge.r / 255.0f * t, th.edge.g / 255.0f * t, th.edge.b / 255.0f * t, 0.55f};
+        const SDL_FColor fc{ui_edge(th).r / 255.0f * t, ui_edge(th).g / 255.0f * t, ui_edge(th).b / 255.0f * t, 0.55f};
         fill.clear();
         for (const auto& v3 : {a3, b3, c3}) fill.push_back({{v3[0], v3[1]}, fc, {0, 0}});
         SDL_RenderGeometry(r_, nullptr, fill.data(), 3, nullptr, 0);
-        SDL_SetRenderDrawColor(r_, th.edge.r, th.edge.g, th.edge.b, 200);
+        SDL_SetRenderDrawColor(r_, ui_edge(th).r, ui_edge(th).g, ui_edge(th).b, 200);
         SDL_RenderLine(r_, a3[0], a3[1], b3[0], b3[1]);
         SDL_RenderLine(r_, b3[0], b3[1], c3[0], c3[1]);
         SDL_RenderLine(r_, c3[0], c3[1], a3[0], a3[1]);
@@ -511,8 +512,8 @@ float Hallway::draw_mesh(const std::vector<ModelSpace::Vertex>& verts, const std
     uint32_t shown = 0;
     for (const std::string& l : split_lines(obj))
     {
-        if (ty > bottom - 14) { text(tx, ty, "...", 1, th.edge); break; }
-        text(tx, ty, fit(l, float(cols) * 8, 1), 1, ++shown <= vertex_lines ? th.edge : mix(th.edge, th.bg, 0.35f));
+        if (ty > bottom - 14) { text(tx, ty, "...", 1, ui_edge(th)); break; }
+        text(tx, ty, fit(l, float(cols) * 8, 1), 1, ++shown <= vertex_lines ? ui_edge(th) : mix(ui_edge(th), ui_ground(th), 0.35f));
         ty += 11;
     }
     return std::max(y + box, ty) + 6;
@@ -535,7 +536,7 @@ const std::string& Hallway::ai_said(const Book& b) const
 // says something to it: Hallway::talk), the last lines that fit.
 float Hallway::draw_listed(const Book& bk, float x, float y, float pw, float bottom)
 {
-    const SDL_Color ink = theme().edge, dim = mix(theme().edge, theme().bg, 0.45f);
+    const SDL_Color ink = ui_edge(theme()), dim = mix(ui_edge(theme()), ui_ground(theme()), 0.45f);
     const ListedShelf& sh = listed_shelf();
     const sieve::BigUint& i = *bk.listed;
     text(x + 14, y, sh.summary(i), 1, dim);
@@ -579,7 +580,7 @@ float Hallway::draw_listed(const Book& bk, float x, float y, float pw, float bot
 
 float Hallway::draw_ai(const Book& bk, float x, float y, float pw, float bottom)
 {
-    const SDL_Color ink = theme().edge, dim = mix(theme().edge, theme().bg, 0.45f);
+    const SDL_Color ink = ui_edge(theme()), dim = mix(ui_edge(theme()), ui_ground(theme()), 0.45f);
     const AiShape& sh = ai_space_->shape();
     text(x + 14, y, trf(sh.layers == 1 ? "ai.summary.one" : "ai.summary", {std::to_string(sh.layers), std::to_string(sh.width), std::to_string(sh.heads),
                                                                          std::to_string(ai_space_->weights()), std::to_string(sh.bits)}), 1, dim);
@@ -658,7 +659,7 @@ void Hallway::draw_in_hand(float W, float H)
 {
     hand_tab_rects_.clear(); // drawn again below, where the page has tabs
     const Theme& th = theme();
-    const SDL_Color ink = th.edge;
+    const SDL_Color ink = ui_edge(th);
     const Book& bk = *in_hand_;
     const Space::Digits& u = bk.unit;
     // A titled item's cover and title take room above the thing itself: the page grows by as
@@ -739,7 +740,7 @@ void Hallway::draw_in_hand(float W, float H)
     else if (bk.parts) cy = draw_book(*bk.parts, x, cy, pw, y + ph - 110);
     else if (bk.is_file)
     {
-        text(x + 14, cy, trf("hand.binary.kind", {file_type(bk.head, bk.file_size)}), 2, theme().edge);
+        text(x + 14, cy, trf("hand.binary.kind", {file_type(bk.head, bk.file_size)}), 2, ui_edge(theme()));
         cy = draw_file(file_of(bk), x, cy + 24, pw, y + ph - 110);
     }
     else switch (line().kind)
@@ -820,7 +821,7 @@ void Hallway::draw_in_hand(float W, float H)
 // its keys; a row whose language has none is left out.
 void Hallway::draw_help(const Book& bk, float x, float cy, float pw, float bottom)
 {
-    const SDL_Color ink = theme().edge;
+    const SDL_Color ink = ui_edge(theme());
     std::vector<const char*> rows = {"hand.help.put", "hand.help.tabs", "hand.help.viewer", "hand.help.save", on_binary() ? "hand.help.jump.binary" : "hand.help.jump"};
     rows.push_back("hand.help.cipher");
     if (!bk.ai) rows.push_back("hand.help.tailor");
@@ -858,7 +859,7 @@ void Hallway::draw_help(const Book& bk, float x, float cy, float pw, float botto
 void Hallway::draw_cost(const Book& bk, float x, float cy, float pw, float bottom)
 {
     const Theme& th = theme();
-    const SDL_Color ink = th.edge, dim = mix(th.edge, th.bg, 0.45f);
+    const SDL_Color ink = ui_edge(th), dim = mix(ui_edge(th), ui_ground(th), 0.45f);
     const BigUint listed_n = on_listed() ? listed_shelf().size() : BigUint();
     const BigUint& n = on_listed()        ? listed_n
                        : on_books()       ? books_->size()
@@ -1029,8 +1030,8 @@ void Hallway::draw_cost(const Book& bk, float x, float cy, float pw, float botto
 // Returns the y below it.
 float Hallway::draw_balance(double best, double file_bits, const std::string& by, float x, float cy, float pw)
 {
-    const SDL_Color ink = theme().edge, dim = mix(theme().edge, theme().bg, 0.45f);
-    const SDL_Color red{255, 80, 80, 255}, green{80, 200, 120, 255}, white{255, 255, 255, 255};
+    const SDL_Color ink = ui_edge(theme()), dim = mix(ui_edge(theme()), ui_ground(theme()), 0.45f);
+    const SDL_Color red{255, 80, 80, 255}, green{80, 200, 120, 255}, white = ui_text();
     if (file_bits <= 0)
     {
         text(x + 14, cy, tr("cost.balance.no_file"), 1, dim);
@@ -1049,9 +1050,9 @@ float Hallway::draw_balance(double best, double file_bits, const std::string& by
         const SDL_FRect bar{cx - w, cy, 2 * w, h};
         const SDL_Color c = change > 0 ? red : green;
         SDL_SetRenderDrawColor(r_, c.r, c.g, c.b, 255);
-        SDL_RenderFillRect(r_, &bar);
+        ui_fill(r_, &bar);
         SDL_SetRenderDrawColor(r_, white.r, white.g, white.b, 255);
-        SDL_RenderRect(r_, &bar);
+        ui_frame(r_, &bar);
     }
     SDL_SetRenderDrawColor(r_, white.r, white.g, white.b, 255);
     SDL_RenderLine(r_, cx, cy - 3, cx, cy + h + 3); // the centre: all there is at neutral
@@ -1063,7 +1064,7 @@ float Hallway::draw_balance(double best, double file_bits, const std::string& by
 // A book open in hand: the cover beside the title, then the current page. Returns the height used.
 float Hallway::draw_book(const BookSpace::Parts& p, float x, float cy, float pw, float bottom)
 {
-    const SDL_Color ink = theme().edge;
+    const SDL_Color ink = ui_edge(theme());
     const float cover = 170;
     draw_pixels(p.cover, unit_line(LineKind::Image).image, x + 14, cy, cover, 0);
     const float tx = x + 14 + cover + 20;
@@ -1108,7 +1109,7 @@ float Hallway::draw_book(const BookSpace::Parts& p, float x, float cy, float pw,
 // the height used.
 float Hallway::draw_file(const BinarySpace::Bytes& f, float x, float cy, float pw, float bottom)
 {
-    const SDL_Color ink = theme().edge;
+    const SDL_Color ink = ui_edge(theme());
     text(x + 14, cy, trf("hand.binary.bytes", {std::to_string(f.size())}), 2, ink);
     cy += 24;
     if (f.empty())

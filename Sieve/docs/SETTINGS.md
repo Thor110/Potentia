@@ -24,6 +24,7 @@ file for the run they are given in. An empty default is written empty.
 | `fps_counter` | `off` | frames per second, top right of the hallway |
 | `objects` | `0` | Object Drawing: what the shelves' items and your personal dimension's objects are drawn as with Wireframe off (IDEAS 19.312): 0 models; 1 models, and those small on the screen as flat panes, pictures of the model from the angle nearest yours with a depth at each cell; 2 voxels; 3 panes at any distance |
 | `detail` | `medium` | Detail: medium, the models in the meshes folder; or the name of a folder in packs beside the programs (high is the one Sieve comes with), whose models and textures replace those of the same name, the rest staying medium |
+| `ui_style` | `classic` | UI Style: how windows, boxes and buttons are drawn (IDEAS 19.314): classic, or the name of a file in styles beside the programs, without its .ini (round, cut, terminal and amber come with Sieve; any text editor makes another) |
 | `axis_colours` | `#FF4040,#40D040,#4080FF` | the colours of the axes x, y and z wherever they are drawn (the rings round what you hold in your personal dimension, IDEAS 19.221): three #RRGGBB apart by commas; red, green and blue (#FF4040,#40D040,#4080FF) by default |
 
 ## [world]
@@ -46,13 +47,17 @@ file for the run they are given in. An empty default is written empty.
 | `invert_mouse_y` | `off` | on: moving the mouse up looks down |
 | `read_aloud` | `off` | on: the item chosen in a menu is read aloud, in Sieve's own voice (or Windows' own without it) |
 | `text_to_voice` | `off` | on: the AI's replies in the CHAT tab are spoken aloud, in Sieve's own voice (or Windows' own without it) |
+| `voice` | (empty) | the voice that speaks: a folder of voice beside the programs, by its name; empty: Sieve's own (lj-speech) |
+| `voice_speed` | `100` | how fast the voice speaks, percent of its own speed, 50 to 200 |
+| `voice_pitch` | `100` | how high the voice speaks, percent of its own pitch, 50 to 200 |
 
 ## [models]
 
 | Setting | Default | What it is |
 | :--- | :--- | :--- |
-| `text_model` | (empty) | a model folder CHAT talks with; empty: the model in hand |
+| `text_model` | (empty) | a model folder, or a trained text run's, CHAT talks with; empty: the model in hand |
 | `picture_model` | (empty) | a picture model's run folder DRAW uses; empty: the first trained one |
+| `known` | (empty) | the models plugged in with CHAT's + menu, wherever they are: paths apart by \| |
 | `widen_weights` | `off` | on: a model file's BF16 and F16 weights widened as they load (twice the memory); off: as stored; auto: widened where the widened model fits in ITEM MEMORY's share of installed memory; the same numbers either way |
 
 ## [locator]

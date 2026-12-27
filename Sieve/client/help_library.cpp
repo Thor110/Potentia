@@ -13,6 +13,7 @@
 #include "sieve/text.hpp"
 #include "sieve/paths.hpp"
 #include "sieve/utf8.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -550,9 +551,9 @@ void HelpLibrary::render()
             const SDL_FRect box{bx, 64, text_width(label, 1) + 20, 20};
             const bool lit = int(tab_) == t;
             SDL_SetRenderDrawColor(r_, kAccent.r, kAccent.g, kAccent.b, lit ? 90 : 0);
-            if (lit) SDL_RenderFillRect(r_, &box);
+            if (lit) ui_fill(r_, &box);
             SDL_SetRenderDrawColor(r_, kAccent.r, kAccent.g, kAccent.b, 255);
-            SDL_RenderRect(r_, &box);
+            ui_frame(r_, &box);
             txt(r_, box.x + 10, box.y + 6, label, lit ? kWhite : kGrey);
             tab_boxes_.emplace_back(box, t);
             bx += box.w + 6;
@@ -574,7 +575,7 @@ void HelpLibrary::render()
         const SDL_FRect frame{kMargin - 4, kTop - 6, kListW, bottom - kTop + 6};
         const SDL_Color c = on_page_ ? kDim : kAccent;
         SDL_SetRenderDrawColor(r_, c.r, c.g, c.b, 255);
-        SDL_RenderRect(r_, &frame);
+        ui_frame(r_, &frame);
     }
     const size_t fit = size_t(std::max(1.0f, (bottom - y) / kLine));
     if (row_ >= 0 && size_t(row_) < list_top_) list_top_ = size_t(row_);
@@ -605,7 +606,7 @@ void HelpLibrary::render()
         const SDL_FRect frame{px - 8, kTop - 6, pw + 8, bottom - kTop + 6};
         const SDL_Color c = on_page_ ? kAccent : kDim;
         SDL_SetRenderDrawColor(r_, c.r, c.g, c.b, 255);
-        SDL_RenderRect(r_, &frame);
+        ui_frame(r_, &frame);
     }
     link_boxes_.clear();
     if (page_ >= 0)
@@ -633,7 +634,7 @@ void HelpLibrary::render()
                 SDL_SetRenderDrawColor(r_, kLinkColour.r, kLinkColour.g, kLinkColour.b, 255);
                 SDL_RenderLine(r_, lx, ly + 10, lx + lw, ly + 10);
                 const SDL_FRect box{lx - 2, ly - 3, lw + 4, kLine};
-                if (k.number == link_ && on_page_) SDL_RenderRect(r_, &box);
+                if (k.number == link_ && on_page_) ui_frame(r_, &box);
                 link_boxes_.emplace_back(box, k.number);
             }
             ly += kLine;

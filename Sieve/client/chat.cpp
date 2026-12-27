@@ -38,6 +38,7 @@
 #include "sieve/audio.hpp"
 #include "sieve/sha256.hpp"
 #include "sieve/paths.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -176,6 +177,8 @@ void Hallway::talk_ready()
     chat_.clear();
     chat_clear_thumbs();
     chat_scroll_ = 0;
+    chat_menu_.reset();
+    chat_fixing_.reset();
     talk_hex_ = in_hand_->hex;
 }
 
@@ -313,7 +316,7 @@ bool Hallway::load_file_model()
     if (file_model_) return true;
     try
     {
-        busy(tr("chat.loading"), [&] { file_model_ = cli::load_model_folder(from_u8(text_model_path_)); });
+        busy(tr("chat.loading"), [&] { file_model_ = cli::load_chat_model(from_u8(text_model_path_)); });
         return true;
     }
     catch (const std::exception& ex)
@@ -384,6 +387,13 @@ std::optional<std::string> Hallway::file_reply(const std::string& message, const
         chat_.push_back(entry_of<ChatEntry>(ChatEntry::Kind::Note, tr("talk.full")));
     }
     return reply;
+}
+
+void Hallway::chat_note(const std::string& text, bool told)
+{
+    chat_.push_back(entry_of<ChatEntry>(ChatEntry::Kind::Note, text));
+    if (told) talk_ += text + "\n"; // (the seeds of what comes next are the conversation's text: a menu's note leaves them)
+    chat_scroll_ = 0;
 }
 
 size_t Hallway::give_file_model(const std::string& what, const std::string& text)
@@ -552,6 +562,9 @@ void Hallway::chat_find_models()
 void Hallway::close_chat()
 {
     if (!chat_open_) return;
+    chat_menu_.reset();
+    chat_list_ = false;
+    chat_fixing_.reset();
     chat_open_ = false;
     if (in_hand_) hand_tab_ = 0; // back to ITEM, where C goes round the tabs again
     SDL_StopTextInput(window_);
@@ -567,6 +580,18 @@ void Hallway::chat_pick_model(int dir)
 
 void Hallway::chat_send()
 {
+    if (chat_fixing_) // the words of an entry, changed: they stand in its place
+    {
+        if (*chat_fixing_ < chat_.size() && chat_[*chat_fixing_].text != chat_text_)
+        {
+            chat_[*chat_fixing_].text = chat_text_;
+            chat_[*chat_fixing_].corrected = true;
+        }
+        chat_fixing_.reset();
+        chat_text_ = std::move(chat_text_was_);
+        chat_text_was_.clear();
+        return;
+    }
     if (chat_editing_)
     {
         chat_apply_context();
@@ -1127,6 +1152,23 @@ void Hallway::chat_command(const std::string& line)
         chain_run(input);
         return;
     }
+    if (verb == "models") // every model there is to use, as the + menu's list shows them
+    {
+        std::string all;
+        for (const cli::CatalogueModel& m : cli::model_catalogue(paths_of(known_models_), cli::training_run_dirs()))
+            all += (all.empty() ? "" : "\n") + trf(m.usable() ? "chat.models.line" : "chat.models.line.no",
+                                                   {tr(std::string("chat.models.kind.") + cli::kind_name(m.kind)), m.name, m.usable() ? m.what : m.trouble});
+        chat_note(all.empty() ? tr("chat.models.none") : all, true);
+        return;
+    }
+    if (verb == "plug") // a model folder from anywhere, plugged in
+    {
+        std::string path = line.substr(std::min(line.size(), line.find("plug") + 4));
+        path.erase(0, std::min(path.size(), path.find_first_not_of(' ')));
+        if (path.empty()) chat_note(tr("chat.plug.what"));
+        else chat_plug_in(path);
+        return;
+    }
     if (verb == "context") // what the model is given, shown (Ctrl+E edits it)
     {
         const std::string c = context_text();
@@ -1384,6 +1426,15 @@ void Hallway::go_to_picture(const std::vector<uint32_t>& cells)
 
 void Hallway::chat_event(const SDL_Event& e)
 {
+    // In the renderer's coordinates, as everything here was drawn (the window's may differ: a scaled
+    // display, or a window of another size than what is drawn).
+    SDL_FPoint at{};
+    if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button == SDL_BUTTON_LEFT)
+    {
+        at = {e.button.x, e.button.y};
+        if (!chat_point_) SDL_RenderCoordinatesFromWindow(r_, e.button.x, e.button.y, &at.x, &at.y);
+    }
+    if (chat_menu_event(e, at)) return;
     if (e.type == SDL_EVENT_TEXT_INPUT)
     {
         chat_text_ += e.text.text;
@@ -1398,10 +1449,6 @@ void Hallway::chat_event(const SDL_Event& e)
     if (click_hand_tab(e)) return;
     if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button == SDL_BUTTON_LEFT)
     {
-        // In the renderer's coordinates, as the buttons were drawn (the window's may differ: a
-        // scaled display, or a window of another size than what is drawn).
-        SDL_FPoint at{e.button.x, e.button.y};
-        SDL_RenderCoordinatesFromWindow(r_, e.button.x, e.button.y, &at.x, &at.y);
         for (const auto& [r, what] : chat_buttons_)
             if (SDL_PointInRectFloat(&at, &r))
             {
@@ -1411,7 +1458,7 @@ void Hallway::chat_event(const SDL_Event& e)
         for (const auto& [r, which] : chat_bar_)
             if (SDL_PointInRectFloat(&at, &r))
             {
-                if (which == 0) open_file_dialog(chat_files_chosen, this, window_, nullptr, 0, nullptr, true, false, this);
+                if (which == 0) chat_menu_open(std::nullopt);
                 else if (which == 1) chat_draw();
                 else if (which == 2) chat_send();
                 else chat_pick_model(1);
@@ -1424,7 +1471,13 @@ void Hallway::chat_event(const SDL_Event& e)
     switch (e.key.key)
     {
     case SDLK_ESCAPE:
-        if (chat_editing_) chat_edit_context(); // out of editing first, the context as it was
+        if (chat_fixing_) // the entry left as it was
+        {
+            chat_fixing_.reset();
+            chat_text_ = std::move(chat_text_was_);
+            chat_text_was_.clear();
+        }
+        else if (chat_editing_) chat_edit_context(); // out of editing first, the context as it was
         else close_chat();
         break;
     case SDLK_BACKSPACE:
@@ -1457,6 +1510,9 @@ void Hallway::chat_event(const SDL_Event& e)
         else if (e.key.key == SDLK_O) open_file_dialog(chat_files_chosen, this, window_, nullptr, 0, nullptr, true, false, this);
         else if (e.key.key == SDLK_D) chat_draw();
         else if (e.key.key == SDLK_L) chat_save_log("");
+        else if (e.key.key == SDLK_K) chat_list_open();
+        else if (e.key.key == SDLK_PERIOD && !chat_.empty()) chat_menu_open(chat_.size() - 1);
+        else if (e.key.key == SDLK_EQUALS || e.key.key == SDLK_PLUS) chat_menu_open(std::nullopt);
         else if (e.key.key == SDLK_E) chat_edit_context();
         else if (e.key.key == SDLK_C) SDL_SetClipboardText(chat_text_.c_str()); // the box, to edit elsewhere and paste back
         else if (e.key.key == SDLK_P) chat_pick_model(shift ? -1 : 1);
@@ -1482,7 +1538,7 @@ void Hallway::chat_event(const SDL_Event& e)
 float Hallway::chat_entry(size_t i, float x, float y, float w, bool draw)
 {
     const ChatEntry& e = chat_[i];
-    const SDL_Color ink = menu_ink(theme()), white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color ink = ui_ink(theme()), white = ui_text(), grey = ui_quiet();
     const size_t big_cols = size_t(std::max(8.0f, w / (8 * kBig))), small_cols = size_t(std::max(8.0f, (w - 2 * kPad) / (8 * kSmall)));
     using K = ChatEntry::Kind;
     if (e.kind == K::You || e.kind == K::It || e.kind == K::Note)
@@ -1491,7 +1547,8 @@ float Hallway::chat_entry(size_t i, float x, float y, float w, bool draw)
         if (e.kind != K::Note)
         {
             if (draw)
-                text(x, y, e.kind == K::You ? tr("chat.you") : e.model.empty() ? tr("chat.it") : trf("chat.it.file", {e.model}), kSmall,
+                text(x, y, (e.kind == K::You ? tr("chat.you") : e.model.empty() ? tr("chat.it") : trf("chat.it.file", {e.model})) +
+                               (e.corrected ? "  " + tr("chat.corrected") : std::string()), kSmall,
                      e.kind == K::You ? grey : ink);
             h += kSmallLine;
         }
@@ -1576,7 +1633,7 @@ float Hallway::chat_entry(size_t i, float x, float y, float w, bool draw)
     if (!draw) return h + kPad;
     SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
     const SDL_FRect frame{x, y, w, h};
-    SDL_RenderRect(r_, &frame);
+    ui_frame(r_, &frame);
     float ty = y + kPad;
     const float tx = x + kPad + (pic_w > 0 ? pic_w + kPad : 0);
     if (e.kind == K::Picture && e.melody())
@@ -1585,9 +1642,9 @@ float Hallway::chat_entry(size_t i, float x, float y, float w, bool draw)
         const sieve::NoteSet set = sieve::note_set_of(e.symbols);
         const SDL_FRect box{x + kPad, y + kPad, pic_w, pic_h};
         SDL_SetRenderDrawColor(r_, 0, 0, 0, 255);
-        SDL_RenderFillRect(r_, &box);
+        ui_fill(r_, &box);
         SDL_SetRenderDrawColor(r_, grey.r, grey.g, grey.b, 255);
-        SDL_RenderRect(r_, &box);
+        ui_frame(r_, &box);
         const uint32_t per = std::max<uint32_t>(1, uint32_t(e.cells.size()) / std::max<uint32_t>(1, set.voices));
         for (uint32_t v = 0; v < set.voices; ++v)
         {
@@ -1632,7 +1689,7 @@ float Hallway::chat_entry(size_t i, float x, float y, float w, bool draw)
         if (tex) SDL_RenderTexture(r_, tex, nullptr, &at);
         SDL_SetRenderDrawColor(r_, grey.r, grey.g, grey.b, 255);
         const SDL_FRect border{at.x - 1, at.y - 1, at.w + 2, at.h + 2};
-        SDL_RenderRect(r_, &border);
+        ui_frame(r_, &border);
     }
     for (const Line& l : lines)
     {
@@ -1646,9 +1703,9 @@ float Hallway::chat_entry(size_t i, float x, float y, float w, bool draw)
         const float bw = text_width(label, kSmall) + 16;
         const SDL_FRect b{bx, by, bw, kButtonH};
         SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 60);
-        SDL_RenderFillRect(r_, &b);
+        ui_fill(r_, &b);
         SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
-        SDL_RenderRect(r_, &b);
+        ui_frame(r_, &b);
         text(bx + 8, by + 7, label, kSmall, white);
         chat_buttons_.push_back({b, {i, act}});
         bx += bw + 8;
@@ -1673,15 +1730,20 @@ void Hallway::chat_poll()
     }
     // What the dialogs chose, here on the main thread: files to attach, and where to save a card.
     std::vector<std::string> pending;
-    std::optional<std::string> save_to;
+    std::optional<std::string> save_to, plug;
     std::optional<size_t> saving;
     {
         std::lock_guard<std::mutex> lock(chat_mx_);
         pending.swap(chat_pending_);
         save_to.swap(chat_save_to_);
+        plug.swap(chat_plug_);
         saving = chat_saving_;
     }
     for (const std::string& p : pending) chat_attach(p);
+    if (plug) chat_plug_in(*plug);
+    // (a new conversation, for a new model in hand, has none of the old one's entries)
+    if (chat_menu_ && chat_menu_->entry && *chat_menu_->entry >= chat_.size()) chat_menu_.reset();
+    if (chat_fixing_ && *chat_fixing_ >= chat_.size()) chat_fixing_.reset();
     if (save_to && saving && *saving < chat_.size())
     {
         const ChatEntry& e = chat_[*saving];
@@ -1717,10 +1779,13 @@ void Hallway::chat_poll()
 
 void Hallway::draw_chat(float x, float top, float w, float bottom)
 {
-    const SDL_Color ink = menu_ink(theme()), white{255, 255, 255, 255}, grey{150, 150, 150, 255};
+    const SDL_Color ink = ui_ink(theme()), white = ui_text(), grey = ui_quiet();
     const float px = x, pw = w;
     chat_buttons_.clear();
     chat_bar_.clear();
+    chat_entry_rects_.clear();
+    chat_dots_.clear();
+    const SDL_FPoint at = chat_pointer();
 
     // At the top: the model in hand, and the picture model chosen.
     const AiShape& sh = ai_space_->shape();
@@ -1741,7 +1806,7 @@ void Hallway::draw_chat(float x, float top, float w, float bottom)
 
     // The box to type in, its lines wrapped, the last few shown; the buttons round it.
     // (the keys through the one footer, footer.hpp: broken only between keys, the box above them)
-    const std::string keys = tr(chat_editing_ ? "chat.keys.context" : "chat.keys");
+    const std::string keys = tr(chat_fixing_ ? "chat.keys.fix" : chat_editing_ ? "chat.keys.context" : "chat.keys");
     const size_t key_rows = footer_rows({{keys, grey}}, w, kSmall).size();
     const float button = 36, keys_y = bottom - 8 - kSmallLine * float(key_rows);
     const size_t cols = size_t(std::max(8.0f, (w - 2 * button - 160) / (8 * kBig)));
@@ -1759,12 +1824,13 @@ void Hallway::draw_chat(float x, float top, float w, float bottom)
     auto bar_button = [&](float bx, float bw, const std::string& label, int which) {
         const SDL_FRect b{bx, row_y, bw, button};
         SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 60);
-        SDL_RenderFillRect(r_, &b);
+        ui_fill(r_, &b);
         SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
-        SDL_RenderRect(r_, &b);
+        ui_frame(r_, &b);
         if (!label.empty()) text(bx + (bw - text_width(label, 1)) / 2, row_y + (button - 8) / 2, label, 1, white);
         chat_bar_.push_back({b, which});
     };
+    chat_plus_ = {x, row_y, button, button};
     // The +: two bars drawn to the pixel, so it sits exactly in the middle of its square.
     bar_button(x, button, std::string(), 0);
     {
@@ -1780,7 +1846,7 @@ void Hallway::draw_chat(float x, float top, float w, float bottom)
     const float tx = x + button + 8, tw = w - button - 8 - send_w - draw_w - 16;
     SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
     const SDL_FRect box{tx, box_y, tw, box_h};
-    SDL_RenderRect(r_, &box);
+    ui_frame(r_, &box);
     const float text_y = box_y + (box_h - lines_h) / 2 + (kBigLine - 8 * kBig) / 2;
     for (size_t k = 0; k < typed.size(); ++k) text(tx + 8, text_y + kBigLine * float(k), typed[k], kBig, white);
     draw_footer(r_, "chat", x, bottom - 8 - kSmallLine, w, keys, grey, kSmallLine, FooterAlign::Left, kSmall);
@@ -1801,6 +1867,25 @@ void Hallway::draw_chat(float x, float top, float w, float bottom)
         if (y > area_bottom) continue;
         if (y + hs[i] < area_top) break;
         chat_entry(i, x, y, w, true);
+        // Its "...", at its top right, while the pointer is over it or its menu is open.
+        const SDL_FRect all{x, y, w, hs[i]};
+        chat_entry_rects_.push_back({all, i});
+        const bool over = !chat_menu_ && !chat_list_ && at.y >= area_top && at.y < area_bottom && SDL_PointInRectFloat(&at, &all);
+        if (!over && !(chat_menu_ && chat_menu_->entry == i)) continue;
+        const bool card = chat_[i].kind == ChatEntry::Kind::File || chat_[i].kind == ChatEntry::Kind::Picture || chat_[i].kind == ChatEntry::Kind::Place;
+        const SDL_FRect dots{x + w - 34 - (card ? 6 : 0), std::max(area_top, y + (card ? 6 : 0)), 34, card ? 18 : kSmallLine};
+        const SDL_Color ground = ui_ground(theme());
+        SDL_SetRenderDrawColor(r_, ground.r / 3, ground.g / 3, ground.b / 3, 255);
+        ui_fill(r_, &dots);
+        SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
+        ui_frame(r_, &dots);
+        SDL_SetRenderDrawColor(r_, white.r, white.g, white.b, 255);
+        for (int k = 0; k < 3; ++k)
+        {
+            const SDL_FRect dot{dots.x + 8 + 8 * float(k), dots.y + std::round((dots.h - 3) / 2), 3, 3};
+            SDL_RenderFillRect(r_, &dot);
+        }
+        chat_dots_.push_back({dots, i});
     }
     SDL_SetRenderClipRect(r_, nullptr);
     // Buttons scrolled out of the conversation are not there to press.
@@ -1808,6 +1893,8 @@ void Hallway::draw_chat(float x, float top, float w, float bottom)
     // Where there is more than shows, a word at that edge.
     if (chat_scroll_ > 0) text(x + w - text_width(tr("chat.more"), 1), area_bottom - 12, tr("chat.more"), 1, ink);
     if (total - chat_scroll_ > area_bottom - area_top) text(x + w - text_width(tr("chat.more.above"), 1), area_top - 14, tr("chat.more.above"), 1, ink);
+    if (chat_list_) draw_chat_list(x, area_top, w, area_bottom);
+    if (chat_menu_) draw_chat_menu(x, top, w, bottom);
 }
 
 } // namespace hallway::hall

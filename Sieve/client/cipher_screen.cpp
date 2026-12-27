@@ -14,6 +14,7 @@
 #include "sieve/cipher.hpp"
 #include "sieve/hex.hpp"
 #include "sieve/paths.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <filesystem>
@@ -528,7 +529,7 @@ void CipherScreen::render()
             button_rects_[size_t(b)] = r;
             const SDL_Color c = on[b] ? kAccent : kDim;
             SDL_SetRenderDrawColor(r_, c.r, c.g, c.b, 255);
-            SDL_RenderRect(r_, &r);
+            ui_frame(r_, &r);
             txt(r_, r.x + 10, r.y + 6, label, on[b] ? kWhite : kDim);
             bx += r.w + 8;
         }

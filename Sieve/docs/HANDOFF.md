@@ -4990,3 +4990,12 @@ pixels but for the doorways' moving noise, on six lines in both drawings and in 
 wireframe. The harness's list has three depth runs before `figures-2x32` now, so CI step 10 goes down three rows.
 A trap met: `turned()` in `personal_world.cpp` takes a model's axes onto the world's as a mirror, so a face must be
 wound the other way there. Not done: J from a picture to its solid in the hallway; Windows was not built here.
+
+**Delivery 031-346** (27 December 2026, the same session): IDEAS 19.313 and 19.314. `client/chat_menu.cpp` (the "..." of each
+entry of CHAT, the +'s menu, the list of models), `tools/cli/model_catalogue.*` (every model there is, shared by CHAT and
+`sieve models --all`; `load_chat_model` also takes a harness's text run), `revoice` and `Voice::all` in
+`tools/cli/voice.*`, the voice chosen in `client/speech.*`, `client/ui_style.*` and `data/styles`. The menus' boxes are drawn
+through `ui_fill` and `ui_frame`, and their colours come from `ui_ink`, `ui_edge`, `ui_ground`, `ui_text` and `ui_quiet`: a
+new window should use them. Fixed from 345: `--objects` and `--detail`, for one run only, could be saved to the settings
+file. A trap met: two copies of a chat model at once on a few cores are many times slower than one after the other. No
+format, address or trained model changed. Windows was not built here.

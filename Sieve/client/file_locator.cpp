@@ -22,6 +22,7 @@
 #include "sieve/rope_wave.hpp"
 #include "sieve/stop.hpp"
 #include "sieve/paths.hpp"
+#include "ui_style.hpp"
 
 #include <atomic>
 #include <chrono>
@@ -1643,7 +1644,7 @@ void FileLocator::draw(float W, float H)
         }
         else if (inst && inst->first == 3 && !program_src_.empty()) ask_folder(true, inst->second, u8(from_u8(program_src_).stem()));
     }
-    const SDL_Color ink = host_.ink ? host_.ink() : SDL_Color{0, 255, 255, 255}, grey{150, 150, 150, 255}, white{255, 255, 255, 255}, red{255, 80, 80, 255};
+    const SDL_Color ink = host_.ink ? host_.ink() : SDL_Color{0, 255, 255, 255}, grey = ui_quiet(), white = ui_text(), red{255, 80, 80, 255};
     SDL_SetRenderDrawColor(r_, 0, 0, 0, 255);
     const SDL_FRect all{0, 0, W, H};
     SDL_RenderFillRect(r_, &all);
@@ -1685,9 +1686,9 @@ void FileLocator::draw(float W, float H)
         const SDL_FRect r{bx, at_y, w, 30};
         const bool hot = mouse_x_ >= r.x && mouse_x_ < r.x + r.w && mouse_y_ >= r.y && mouse_y_ < r.y + r.h;
         SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, hot && enabled ? 60 : 20);
-        SDL_RenderFillRect(r_, &r);
+        ui_fill(r_, &r);
         SDL_SetRenderDrawColor(r_, enabled ? ink.r : 90, enabled ? ink.g : 90, enabled ? ink.b : 90, 255);
-        SDL_RenderRect(r_, &r);
+        ui_frame(r_, &r);
         draw_text(r_, r.x + 12, r.y + 7, label, 2, enabled ? white : grey);
         if (enabled) buttons_.emplace_back(r, id);
         // Read aloud: the button just pressed, as it now stands, or the one the mouse comes onto.
@@ -2063,9 +2064,9 @@ void FileLocator::draw_folder_prompt(float W, float H, SDL_Color ink, SDL_Color 
     const float w = std::min(W - 40, 760.0f), keys_up = footer_extra({{tr("loc.offer.keys"), grey}}, w - 32, 12), h = 132 + keys_up, x = (W - w) / 2, y = (H - h) / 2;
     const SDL_FRect box{x, y, w, h};
     SDL_SetRenderDrawColor(r_, 0, 0, 0, 255);
-    SDL_RenderFillRect(r_, &box);
+    ui_fill(r_, &box);
     SDL_SetRenderDrawColor(r_, ink.r, ink.g, ink.b, 255);
-    SDL_RenderRect(r_, &box);
+    ui_frame(r_, &box);
     draw_text(r_, x + 16, y + 14, fit_text(tr("loc.offer.title"), w - 32, 1.5f), 1.5f, ink);
     draw_text(r_, x + 16, y + 46, fit_text(a.text + "_", w - 32, 2), 2, SDL_Color{255, 255, 255, 255});
     if (!a.problem.empty()) draw_text(r_, x + 16, y + 80, fit_text(a.problem, w - 32, 1), 1, SDL_Color{255, 80, 80, 255});
@@ -2238,7 +2239,7 @@ void FileLocator::draw_graph(float x, float y, float w, float h, SDL_Color ink, 
     for (int q = 1; q < 4; ++q) SDL_RenderLine(r_, x, y + h * float(q) / 4, x + w, y + h * float(q) / 4);
     SDL_SetRenderDrawColor(r_, grey.r, grey.g, grey.b, 255);
     const SDL_FRect frame{x - 1, y - 1, w + 2, h + 2};
-    SDL_RenderRect(r_, &frame);
+    ui_frame(r_, &frame);
     const SDL_FRect at{x, y, w, h};
     SDL_RenderTexture(r_, graph_, nullptr, &at);
     // Its words outside it, so that nothing covers a line: what it shows above, and under it the

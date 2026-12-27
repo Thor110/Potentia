@@ -16,6 +16,7 @@
 #include "sieve/corridor.hpp" // bearing_of, unit_at_bearing, shortest_path
 #include "sieve/sha256.hpp"
 #include "sieve/paths.hpp"
+#include "ui_style.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -165,9 +166,9 @@ void circle(SDL_Renderer* r, float cx, float cy, float rad, SDL_Color c)
 void box(SDL_Renderer* r, const SDL_FRect& b, SDL_Color fill, SDL_Color line)
 {
     SDL_SetRenderDrawColor(r, fill.r, fill.g, fill.b, fill.a);
-    SDL_RenderFillRect(r, &b);
+    ui_fill(r, &b);
     SDL_SetRenderDrawColor(r, line.r, line.g, line.b, line.a);
-    SDL_RenderRect(r, &b);
+    ui_frame(r, &b);
 }
 
 } // namespace
@@ -1558,7 +1559,7 @@ void ManualNav::render()
         const SDL_FPoint p = at_of(m);
         SDL_SetRenderDrawColor(r_, kAccent.r, kAccent.g, kAccent.b, 255);
         const SDL_FRect b{p.x - 6, p.y - 6, 12, 12};
-        SDL_RenderRect(r_, &b);
+        ui_frame(r_, &b);
     }
     {
         // (under the circle, from its left edge to the window's: on two lines where it needs them)
