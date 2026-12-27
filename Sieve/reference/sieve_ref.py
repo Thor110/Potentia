@@ -20,6 +20,7 @@ bit for bit; the conformance vectors in tests/vectors_v1.tsv are generated here.
     python3 sieve_ref.py picture-vectors > ../tests/vectors_picture_v1.tsv
     python3 sieve_ref.py figure-vectors  > ../tests/vectors_figure_v1.tsv
     python3 sieve_ref.py diffusion-vectors > ../tests/vectors_diffusion_v1.tsv
+    python3 sieve_ref.py depth-vectors  > ../tests/vectors_depth_v1.tsv
     python3 sieve_ref.py utf8-vectors   > ../tests/vectors_utf8_v1.tsv
     python3 sieve_ref.py manifest ../tests/manifest_fixture [--addresses DIR] [--with-addresses | --with-contents]   # sieve-manifest-v1/v2/v3
     python3 sieve_ref.py map ../tests/manifest_fixture                # sieve-map-v1
@@ -395,6 +396,8 @@ def palette_colours(pid):
         return EGA16
     if pid == "rgb332":
         return [(LEVELS3[i >> 5], LEVELS3[(i >> 2) & 7], LEVELS2[i & 3]) for i in range(256)]
+    if pid == "grey16":
+        return [(17 * i, 17 * i, 17 * i) for i in range(16)]
     raise ValueError(pid)
 
 
@@ -2029,7 +2032,7 @@ def cmd_compact_vectors(_args):
 #    content id (sieve-book-id-v1).
 BOOK_FIELDS = {"text": ["alphabet", "length", "canon"], "image": ["width", "height", "palette"],
                "video": ["width", "height", "frames", "palette"], "audio": ["length"]}
-PALETTE_SIZES = {"mono": 2, "ega16": 16, "rgb332": 256, "rgb24": 1 << 24}
+PALETTE_SIZES = {"mono": 2, "ega16": 16, "rgb332": 256, "rgb24": 1 << 24, "grey16": 16}
 
 
 def book_read(text, model_dir="../data/models"):
@@ -4861,6 +4864,121 @@ def df_replay(run):
         s_, c_ = df_step(tr, S, B, pictures, g, batch)
         score += s_
         count += c_
+        if k % every == 0 or k == steps:
+            out.append("checkpoint %d %d %d %s" % (k, score, count, hashlib.sha256(bytes(tr.digits)).hexdigest()))
+            score = count = 0
+    out.append("final %0*x" % (sp.width_hex, sp.index(tr.digits, "positional")))
+    return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- depth-v1
+# A picture's depth on training-v3's arithmetic (SPECIFICATIONS 12.0u): the byte B, then the
+# picture's cells, attending everywhere; each cell scored on its depth, 0 to 15.
+
+def dp_step(tr, B, pairs, g, batch):
+    grads = [0] * tr.sp.W
+    score = count = 0
+    for _ in range(batch):
+        pic, dep = pairs[g.next() % len(pairs)]
+        s, c = tr.example([B] + list(pic), [None] + list(dep), False, grads)
+        score += s
+        count += c
+    tr.update(grads)
+    return score, count
+
+
+def dp_depth(tr, B, pic):
+    logits = []
+    tr.example([B] + list(pic), [None] * (len(pic) + 1), False, None, logits)
+    return [min(range(16), key=lambda d: (-z[d], d)) for z in logits[1:]]
+
+
+def dp_relief(W, H, dep):
+    """The relief's .obj, from exact fractions."""
+    def six(q):
+        n = (abs(q) * 10 ** 6 + Fraction(1, 2)) // 1
+        return ("-" if q < 0 and n else "+") + "%d.%06d" % divmod(n, 10 ** 6)
+    side = max(W, H)
+    points, out = {}, ["# Sieve depth-v1: the side facing the picture"]
+    for i, d in enumerate(dep):
+        if d:
+            y, x = divmod(i, W)
+            points[x, y] = len(points) + 1
+            out.append("v %s %s %s" % (six(Fraction(2 * x + 1 - W, side)), six(Fraction(H - 1 - 2 * y, side)), six(Fraction(2 * d - 16, 15))))
+    for y in range(H - 1):
+        for x in range(W - 1):
+            a, b, c, d = (points.get(p) for p in ((x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)))
+            for tri in (((a, c, b), (b, c, d)) if b and c else ((a, c, d), (a, d, b))):
+                if all(tri):
+                    out.append("f %d %d %d" % tri)
+    return "\n".join(out) + "\n"
+
+
+DP_CASES = (  # shape, width, height, colours, batch, steps, learning rate, momentum, loss scale bits, start seed
+    ((1, 8, 2, 3), 3, 3, 2, 2, 3, "0.01", "0.9", 0, 5),
+    ((2, 8, 2, 4), 4, 2, 16, 3, 2, "0.005", "0.5", 4, 9),
+)
+
+
+def cmd_depth_vectors(_args):
+    print("# depth-v1 (core/include/sieve/depth.hpp) on training-v3: shape, picture width, height, colours, batch, learning")
+    print("# rate, momentum, loss scale bits, start seed; then each step's score (Q16 sum), predictions and the SHA-256 of the")
+    print("# digits (a byte each); then a picture, the depth read from it, and the SHA-256 of a relief (of the picture's own")
+    print("# cells mod 16 as a depth). The start: digits from splitmix64 (the start seed), each mod 2^bits; the four pairs from")
+    print("# splitmix64 seeded 1, each picture's cells mod colours then its depth's mod 16; training draws from splitmix64")
+    print("# seeded 3; the picture asked about from splitmix64 seeded 11. fit: a 7 x 5 picture (RGBA bytes from splitmix64")
+    print("# seeded 21, mod 256) fitted to 3 x 4 of grey16, by canon-image-v1 and -v2.")
+    for shape, W, H, B, batch, steps, eta, mu, shift, seed in DP_CASES:
+        sp = AiSpaceRef(*shape)
+        g0 = SplitMixRef(seed)
+        tr = TrainerRef(sp, [g0.next() % (1 << shape[3]) for _ in range(sp.W)], eta, mu, shift, True)
+        gp = SplitMixRef(1)
+        pairs = []
+        for _ in range(4):
+            pic = [gp.next() % B for _ in range(W * H)]
+            pairs.append((pic, [gp.next() % 16 for _ in range(W * H)]))
+        head = "\t".join(["L%d/H%d/A%d/B%d" % shape] + [str(v) for v in (W, H, B, batch, eta, mu, shift, seed)])
+        g = SplitMixRef(3)
+        for k in range(steps):
+            sc, c = dp_step(tr, B, pairs, g, batch)
+            print("step\t%s\t%d\t%d\t%d\t%s" % (head, k + 1, sc, c, hashlib.sha256(bytes(tr.digits)).hexdigest()))
+        gn = SplitMixRef(11)
+        pic = [gn.next() % B for _ in range(W * H)]
+        print("depth\t%s\t%s\t%s\t%s" % (head, ",".join(map(str, pic)), ",".join(map(str, dp_depth(tr, B, pic))),
+                                         hashlib.sha256(dp_relief(W, H, pic).encode()).hexdigest()))
+    g = SplitMixRef(21)
+    rgba = [g.next() % 256 for _ in range(7 * 5 * 4)]
+    for version in (1, 2):
+        print("fit\t%d\t%s" % (version, ",".join(map(str, canon_image(7, 5, rgba, "grey16", 3, 4, version)))))
+
+
+def dp_replay(run):
+    """A depth run trained again (sieve depth): its result.txt, from depth.ini and pairs.txt."""
+    ini = {}
+    for line in open(os.path.join(run, "depth.ini"), encoding="utf-8").read().splitlines():
+        if line.strip() and not line.startswith((";", "#")):
+            k, v = line.split("=", 1)
+            ini[k.strip()] = v.strip()
+    text = open(os.path.join(run, "pairs.txt"), "rb").read().replace(b"\r", b"")
+    assert hashlib.sha256(text).hexdigest() == ini["pairs_sha256"], "pairs.txt is not the recipe's"
+    assert ini["version"] == "3"
+    pairs = [tuple([int(c, 36) for c in u] for u in line.split(" ")) for line in text.decode("ascii").split("\n") if line]
+    B = len(palette_colours(ini["palette"]))
+    W, H = (int(x) for x in ini["picture"].split("x"))
+    assert all(len(u) == W * H for p in pairs for u in p)
+    shape = tuple(int(ini[k]) for k in ("layers", "width", "heads", "bits"))
+    sp = AiSpaceRef(*shape)
+    g0 = SplitMixRef(int(ini["start_seed"]))
+    tr = TrainerRef(sp, [g0.next() % (1 << shape[3]) for _ in range(sp.W)], ini["learning_rate"], ini["momentum"],
+                    int(ini["loss_scale_bits"]), True)
+    steps, batch, every = int(ini["steps"]), int(ini["batch"]), int(ini["checkpoint_every"])
+    g = SplitMixRef(int(ini["seed"]))
+    out = ["sieve-depth-result-v1", "version depth-v1 training-v3", "steps %d" % steps,
+           "checkpoint 0 0 0 " + hashlib.sha256(bytes(tr.digits)).hexdigest()]
+    score = count = 0
+    for k in range(1, steps + 1):
+        s, c = dp_step(tr, B, pairs, g, batch)
+        score, count = score + s, count + c
         if k % every == 0 or k == steps:
             out.append("checkpoint %d %d %d %s" % (k, score, count, hashlib.sha256(bytes(tr.digits)).hexdigest()))
             score = count = 0
@@ -11778,6 +11896,9 @@ def main():
     sub.add_parser("picture-vectors")
     sub.add_parser("figure-vectors")
     sub.add_parser("diffusion-vectors")
+    sub.add_parser("depth-vectors")
+    s = sub.add_parser("depth-replay")
+    s.add_argument("--run", required=True)
     s = sub.add_parser("diffuse-replay")
     s.add_argument("--run", required=True)
     sub.add_parser("utf8-vectors")
@@ -11933,6 +12054,10 @@ def main():
         cmd_figure_vectors(args)
     elif args.cmd == "diffusion-vectors":
         cmd_diffusion_vectors(args)
+    elif args.cmd == "depth-vectors":
+        cmd_depth_vectors(args)
+    elif args.cmd == "depth-replay":
+        sys.stdout.write(dp_replay(args.run))
     elif args.cmd == "diffuse-replay":
         sys.stdout.write(df_replay(args.run))
     elif args.cmd == "utf8-vectors":

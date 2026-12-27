@@ -61,6 +61,8 @@ python -m sieve_ref picture-vectors | diff - ../tests/vectors_picture_v1.tsv
 python -m sieve_ref figure-vectors | diff - ../tests/vectors_figure_v1.tsv
 # diffusion-v1: training steps that attend everywhere, scored on every clean cell, and a picture made.
 python -m sieve_ref diffusion-vectors | diff - ../tests/vectors_diffusion_v1.tsv
+# depth-v1: training steps on pairs of a picture and its depth, a depth read, its relief, and grey16's fitting.
+python -m sieve_ref depth-vectors | diff - ../tests/vectors_depth_v1.tsv
 python -m sieve_ref utf8-vectors | diff - ../tests/vectors_utf8_v1.tsv
 # The generated text plugins are what tools/build_text_plugins.py makes from the pinned lists.
 python ../tools/build_text_plugins.py --check

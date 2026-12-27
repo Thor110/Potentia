@@ -131,7 +131,7 @@ int unit_at(int li) { return li >= 0 && li < kLines && kDimensions[li].unit ? in
 const std::vector<std::string> kModes = {"positional", "scrambled", "guided"};
 const std::vector<std::string> kAlphabets = {"lower27", "babel29", "ascii95"};
 const std::vector<std::string> kCanons = {"v2", "v1"};
-const std::vector<std::string> kPalettes = {"mono", "ega16", "rgb332", "rgb24"};
+const std::vector<std::string> kPalettes = {"mono", "ega16", "rgb332", "rgb24", "grey16"};
 // The audio line's note set, from the settings (a notes2 set the settings cannot make falls back
 // to notes104, and the row says so).
 sieve::NoteSet note_set_of_settings(const Settings& s)
@@ -538,7 +538,7 @@ constexpr SetupKey kSetupKeys[] = {
     {"model", "pages: the guided ordering's model, default or none"},
     {"image-width", "image: pixels across"},
     {"image-height", "image: pixels down"},
-    {"image-palette", "image: the palette, mono, ega16, rgb332 or rgb24"},
+    {"image-palette", "image: the palette, mono, ega16, rgb332, rgb24 or grey16"},
     {"image-fit", "image: how a picture from a file is fitted, levels (canon-image-v2) or average (v1)"},
     {"note-set", "audio: the set, notes104, notes2, notes3 or pcm"},
     {"notes", "audio: notes a unit (each voice's, on notes2 and notes3)"},
@@ -561,7 +561,7 @@ constexpr SetupKey kSetupKeys[] = {
     {"video-width", "video: pixels across"},
     {"video-height", "video: pixels down"},
     {"video-frames", "video: frames a unit"},
-    {"video-palette", "video: the palette, mono, ega16, rgb332 or rgb24"},
+    {"video-palette", "video: the palette, mono, ega16, rgb332, rgb24 or grey16"},
     {"video-fit", "video: how a video from a file is fitted, levels or average"},
     {"video-fps", "video: frames a second, for a video saved as GIF, MP4 or WebM"},
     {"book-pages", "books: pages after the cover and the title page"},

@@ -50,7 +50,7 @@ const Option kLineOptions = {
     "       --model ID|PATH|none  (guided ordering; default: the alphabet's default model)\n"
     "       --min-length M (L): pages of every length from M to L, the shorter first (guided:\n"
     "       the lengths in turn, each in its own guided order)\n"
-    "image  --width W (10)  --height H (10)  --palette mono|ega16|rgb332|rgb24 (mono)\n"
+    "image  --width W (10)  --height H (10)  --palette mono|ega16|rgb332|rgb24|grey16 (mono)\n"
     "       --fit levels|average (levels): how a picture from a file is fitted (see help lines)\n"
     "audio  --length N note events (16)  --note-set notes104|notes2|notes3|pcm (notes104)\n"
     "       notes2: --low C3  --high C6  --durations seEqQhHw  --voices 1..4; --length is per voice\n"
@@ -935,6 +935,42 @@ const std::vector<Page>& pages()
           {"sieve diffuse figs", "train it again and check"},
           {"sieve diffuse --make figs --count 5 --show-levels", "and make pictures with it"}}},
 
+        {"depth", "Train a model that gives a picture's depth, check a run again, score it, or read a picture's depth and relief.",
+         "sieve depth --record FOLDER --pairs FILE [--width W] [--height H] [--palette mono|ega16|grey16]\n"
+         "  [--ai-layers L] [--ai-width H] [--ai-heads A] [--ai-bits B] [--steps N] [--batch N]\n"
+         "  [--learning-rate X] [--momentum X] [--loss-scale-bits K] [--seed S] [--start-seed S] [--checkpoint-every N] [--threads N] [--quiet]\n"
+         "  sieve depth RUN [--threads N] [--quiet]\n"
+         "  sieve depth --judge RUN --pairs FILE\n"
+         "  sieve depth --make RUN --file PICTURE | --picture ADDR [--out FILE.png [--scale N]] [--obj FILE.obj]",
+         "depth-v1 (IDEAS 19.310): a model of the AI line that reads a picture of the image line and says how\n"
+         "near each of its cells is. A depth is itself a picture, in the 16 greys of grey16: 0 nothing, 1\n"
+         "farthest, 15 nearest. It is read in one pass, with no noise and no seed, so it is a function of the\n"
+         "model's address and the picture's. It trains in training-v3's integer arithmetic, so a run trained\n"
+         "again gives its result.txt byte for byte on any machine. A run is a folder: depth.ini (the recipe),\n"
+         "pairs.txt (a line each: the picture's cells, a space, the depth's) and result.txt. The shipped run,\n"
+         "depth-2x32, learnt simple solids lit from the upper left on black: it is a first test, and knows\n"
+         "nothing of photographs. tools/build_depth_pairs.py makes its pairs, and others.",
+         {{"--record FOLDER", "A new run: write its recipe and pairs, and train it. A folder that holds a run is refused."},
+          {"--pairs FILE", "The pairs to train on, or with --judge to be scored on: each cell a digit (0-9, a-z)."},
+          {"--width W, --height H, --palette ID", "The pictures' shape (10, 10) and palette (grey16)."},
+          {"--ai-layers L, --ai-width H, --ai-heads A, --ai-bits B", "The model's shape (2, 32, 2, 8)."},
+          {"--steps N, --batch N", "Steps (15000), and pairs a step (8)."},
+          {"--learning-rate X, --momentum X, --loss-scale-bits K", "How it learns (0.00005, 0.9, 4)."},
+          {"--seed S, --start-seed S", "Training's draws (1), and the starting weights' (7)."},
+          {"--checkpoint-every N", "Steps between the checkpoints result.txt lists (a tenth of the steps)."},
+          {"--judge RUN", "Score the run's model on pairs (leaving out any whose picture it was trained on), beside\n"
+                          "guesses that need no model: the depth of the most alike training picture, each cell's\n"
+                          "own colour alone, and one depth everywhere."},
+          {"--make RUN", "Read one picture's depth with the run's model."},
+          {"--file PICTURE, --picture ADDR", "The picture: a file (fitted as the image line fits one), or its positional address."},
+          {"--out FILE.png, --scale N", "Save the depth as a PNG, N pixels a cell (16)."},
+          {"--obj FILE.obj", "Save the depth as a mesh: the side facing the picture alone."},
+          {"--threads N", "Threads (all the processor's); the result does not change."},
+          {"--quiet", "Only what is asked, not every checkpoint."}},
+         {{"sieve depth --make training/depth-2x32 --file ball.png --obj ball.obj", "a picture's depth, and its relief to open in any 3D program"},
+          {"sieve depth training/depth-2x32", "train the shipped model again and check"},
+          {"sieve depth --record mine --pairs pairs.txt", "train one of your own"}}},
+
         {"speak", "Say a text in Sieve's own voice, into a WAV file.",
          "sieve speak TEXT... [--out FILE.wav] [--voice FOLDER] [--phones]",
          "Sieve's own voice (IDEAS 19.135): speech joined from small sounds (diphones, from the middle of\n"
@@ -1703,6 +1739,7 @@ const std::vector<Page>& pages()
          "                     ega16   the 16-colour EGA palette\n"
          "                     rgb332  256 colours\n"
          "                     rgb24   every 24-bit colour\n"
+         "                     grey16  16 greys, black to white\n"
          "  Input: --file PATH (PNG, JPEG, BMP, GIF, TGA). Stretched to WxH; transparency\n"
          "  becomes black.\n"
          "  --fit levels       canon-image-v2 (default): after averaging, the picture's own range of\n"
@@ -1790,7 +1827,7 @@ void print_usage()
         {"Guided text: dictionaries and models", {"dicts", "models", "train", "measure", "alphabets"}},
         {"Files: places, installers, maps and the web", {"locate", "install", "map", "vault", "site", "web-host"}},
         {"Books", {"bind", "unbind"}},
-        {"Other lines", {"mesh", "import", "dimensions", "fractal", "catalogue", "raid", "world", "ai", "ai-train", "diffuse"}},
+        {"Other lines", {"mesh", "import", "dimensions", "fractal", "catalogue", "raid", "world", "ai", "ai-train", "diffuse", "depth"}},
         {"Tools", {"rope", "alike", "mix", "tensors", "chat", "cipher", "seeds", "compress", "speak", "version"}},
     };
     std::vector<std::string> shown;

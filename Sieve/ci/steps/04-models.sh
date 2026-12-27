@@ -464,6 +464,28 @@ python tools/build_character_pictures.py | cmp - data/training/type-2x32/picture
 printf '[image]\nmode = compact\nfilters = figure-v1, row-runs-v1\n[image.figure-v1]\nconnect = four\n[image.row-runs-v1]\nchanges = 2\n' > figures.ini
 $exe diffuse --record figs-again --filters figures.ini --ai-layers 2 --ai-width 32 --steps 1 --quiet
 cmp figs-again/pictures.txt data/training/figures-2x32/pictures.txt
+# depth-v1 (sieve depth): a small run on pairs of a picture and its depth, trained, checked again by the
+# tool, and by the oracle to the same result.txt; a run is never written over; and it is judged.
+python tools/build_depth_pairs.py depth-pairs.txt --count 12 --seed 5
+$exe depth --record depth-run --pairs depth-pairs.txt --ai-layers 1 --ai-width 8 --ai-bits 3 --steps 3 --checkpoint-every 2 --batch 2 --learning-rate 0.01 --quiet
+$exe depth depth-run --quiet | tr -d '\r' | q "^reproduced exactly"
+python -m reference.sieve_ref depth-replay --run depth-run | tr -d '\r' | cmp - depth-run/result.txt
+if $exe depth --record depth-run --pairs depth-pairs.txt --steps 1 --quiet > depth-again.txt 2>&1; then exit 1; fi
+q "already holds a run" depth-again.txt
+$exe depth --judge depth-run --pairs depth-pairs.txt | tr -d '\r' | q "^judged 0 pairs .*, and left out 12 whose picture it was trained on:"
+python tools/build_depth_pairs.py depth-asked.txt --count 12 --seed 6 --kinds kept-back
+$exe depth --judge depth-run --pairs depth-asked.txt | tr -d '\r' | q "^judged 12 pairs"
+# The shipped depth model (data/training/depth-2x32, IDEAS 19.310): its pairs written again byte for
+# byte, and a ball's depth, by address and from the ball's PNG alike, with its relief. (Training it
+# again takes minutes: run it by hand.)
+python tools/build_depth_pairs.py - | cmp - data/training/depth-2x32/pairs.txt
+ball=0000000000000cdc900000efedb8000cffedc9500deeedb9500cdddca84009bcba8640008998640000045440000000000000
+$exe depth --make data/training/depth-2x32 --picture $ball --obj depth-ball.obj | tr -d '\r' > depth-ball.txt
+q "^depth    0000000000000abba00000bcddcb000acdeddca00bddeeedb00bddeeedb00acdeedca000bcddcb00000abba0000000000000 " depth-ball.txt
+q "^v " depth-ball.obj
+q "^f " depth-ball.obj
+$exe read --line image --palette grey16 --mode positional $ball --scale 8 --out depth-ball.png > /dev/null 2>&1
+$exe depth --make data/training/depth-2x32 --file depth-ball.png | tr -d '\r' | cmp - <(grep -v '^wrote' depth-ball.txt)
 # The AI line's filters (SPECIFICATIONS §12.0f): weight-rows-v1 counts and ranks; the model the
 # shipped run trains passes it, and so does its canonical form (canonical-model-v1), which the
 # oracle works out the same and which says what the model says.

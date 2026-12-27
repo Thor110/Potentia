@@ -61,6 +61,7 @@ CHECKS = [
     (["train-vectors", "--corpus", "../tests/training_corpus.txt", "--v2"], "vectors_training_v2.tsv"),
     (["train-vectors", "--corpus", "../tests/training_corpus.txt", "--v3"], "vectors_training_v3.tsv"),
     (["diffusion-vectors"], "vectors_diffusion_v1.tsv"),
+    (["depth-vectors"], "vectors_depth_v1.tsv"),
 ]
 
 

@@ -10983,3 +10983,34 @@ collaborator, human or AI, in conversation. Beside it: colours as every player's
 ahead; time control for a server's host ("the nature of the message would just fill in to its own state space and
 infinite folds"); and "who knows what will happen once AI explore that times infinite". (WoWEngine PLAN I47-I49.)
 
+**19.310 Pictures to 3D, trained beside the others (Edward, 27 December 2026).** His words:
+
+> I wonder if we could build a base image to 3D model AI in Sieve, to go alongside the others, so that it could all
+> be simultaneously trained on relevant input and output data from work along the way.
+>
+> I want to try and make it so that Sieve can do anything and everything in its own way.
+>
+> If we could get the world using it for images alone it would be awesome, I think the bandwidth reduction would be
+> worthwhile.
+
+*Notes.*
+- **Built, stage 1: a picture's depth** (27 December 2026; Edward: "Build picture to depth"), as `depth-v1` and
+  `sieve depth` (SPECIFICATIONS §12.0u). Depth first, because its answer lines up with the picture cell by cell; a
+  depth is itself a picture of the image line, in the new palette `grey16`; and it saves as an `.obj`, the side
+  facing the picture. The shipped run, `data/training/depth-2x32`, has 40,960 weights and learnt seven kinds of
+  simple solid (`tools/build_depth_pairs.py`). Measured (`results/picture-depth-2026-12-27.md`): 1.15 steps of 15
+  out on kinds it never saw, against 1.38 from each cell's brightness alone.
+- **Next, smallest first:**
+  1. the light from any side, and backgrounds that are not black, before anything like a photograph;
+  2. the harness listing depth runs beside the others, and J from a picture to its depth;
+  3. a picture to a mesh of the models line: 8 points and 12 faces are 60 numbers, so with a 10 by 10 picture 161 of
+     the 512 positions. Harder: it must also guess the back, and `canonical-mesh-v1` is what gives each mesh one
+     right answer;
+  4. several views of one thing at once.
+- **Trained together, from work along the way.** A run's `pairs.txt` is already such a record: an input and its
+  output, a line each, in an order that is kept. Any tool that makes one thing from another could write one (a mesh
+  drawn, a picture fitted, a melody made from notation), only where the person asks for it, since the pairs hold their
+  files. Small models for each pair first; then one model across the lines (§19.37), which the byte that stands
+  first here leaves room for: it says what is asked for.
+- **Pictures on the web.** A JPEG comes 15 to 22% smaller with nothing lost (§19.88). What keeps the world from using
+  it is that Sieve must be installed: the decoder as WebAssembly (§19.92) is the step that matters most.

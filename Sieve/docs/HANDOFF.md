@@ -4973,3 +4973,9 @@ VOICES candidates.
 operations, the asset round-trip test still missing); IDEAS 19.307.
 
 **Round 342**: IDEAS 19.308 (the British Isles as one health bar; matches of many sides; presets on a slider).
+
+**Delivery 029-343** (27 December 2026, a Potentia session at Edward's asking: "Build picture to depth"): `depth-v1`
+(IDEAS 19.310, SPECIFICATIONS §12.0u): `core/*/depth.*`, `tools/cli/depth.cpp` (`sieve depth`), the pairs'
+`tools/build_depth_pairs.py`, the run `data/training/depth-2x32`, the oracle's `depth-vectors` and `depth-replay`, CI
+in steps 04 and 11; and a fifth palette, `grey16`, last in the menus' cycle. Nothing that was there gives different
+bytes or addresses. Not done: the harness and the hallway do not know depth runs; next steps are in IDEAS 19.310.

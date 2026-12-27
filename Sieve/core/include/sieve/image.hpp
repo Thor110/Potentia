@@ -69,6 +69,7 @@ private:
 //   ega16   the 16-colour EGA/CGA palette
 //   rgb332  256 colours: 3 bits red, 3 bits green, 2 bits blue
 //   rgb24   16,777,216 colours: every 24-bit RGB colour (no quantisation loss)
+//   grey16  16 greys, black to white (each 17 lighter than the last); a depth is a picture in these (depth.hpp)
 const Palette& palette_by_id(std::string_view id); // throws std::invalid_argument
 std::vector<std::string> palette_ids();
 

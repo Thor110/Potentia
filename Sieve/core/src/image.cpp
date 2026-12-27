@@ -38,6 +38,11 @@ const std::vector<Palette>& registry()
                  {0xFF, 0x55, 0x55}, {0xFF, 0x55, 0xFF}, {0xFF, 0xFF, 0x55}, {0xFF, 0xFF, 0xFF}}),
         Palette("rgb332", "256 colours: 3 bits red, 3 bits green, 2 bits blue", Palette::Kind::Rgb332),
         Palette("rgb24", "every 24-bit colour (16,777,216)", Palette::Kind::Rgb24),
+        Palette("grey16", "16 greys, black to white", [] {
+            std::vector<Rgb> g;
+            for (uint32_t i = 0; i < 16; ++i) g.push_back({uint8_t(17 * i), uint8_t(17 * i), uint8_t(17 * i)});
+            return g;
+        }()),
     };
     return palettes;
 }
@@ -96,7 +101,7 @@ const Palette& palette_by_id(std::string_view id)
 {
     for (const auto& p : registry())
         if (p.id() == id) return p;
-    throw std::invalid_argument("unknown palette '" + std::string(id) + "' (mono|ega16|rgb332|rgb24)");
+    throw std::invalid_argument("unknown palette '" + std::string(id) + "' (mono|ega16|rgb332|rgb24|grey16)");
 }
 
 std::vector<std::string> palette_ids()

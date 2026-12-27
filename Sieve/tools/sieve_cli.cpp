@@ -84,6 +84,7 @@
 #include "sieve/bookspace.hpp"
 #include "sieve/cipher.hpp"
 #include "sieve/diffusion.hpp"
+#include "sieve/depth.hpp"
 #include "sieve/digit_histogram.hpp"
 #include "sieve/notes3.hpp"
 #include "sieve/rope_wave.hpp"
@@ -1027,7 +1028,7 @@ int cmd_version()
               << "  records                 " << kBookFormat2 << " (books), " << kMapVersion2 << " (maps, read)\n"
               << "  vault                   " << vault::kVersion << ", " << vault::kDecoders << ", " << cdc::kVersion << ", " << vault::kChunkMatch << ", "
               << vault::kPdqMatch << "\n"
-              << "  training                " << training::kTrainingVersion2 << " (ai-train), " << diffusion::kDiffusionVersion << " (diffuse), " << cipher::kCipherVersion << " (cipher)\n";
+              << "  training                " << training::kTrainingVersion2 << " (ai-train), " << diffusion::kDiffusionVersion << " (diffuse), " << depth::kDepthVersion << " (depth), " << cipher::kCipherVersion << " (cipher)\n";
     try
     {
         const ModelRegistry mr = load_model_registry();
@@ -4313,7 +4314,7 @@ int cmd_alike(const Args& a)
 
 bool is_command(const std::string& name)
 {
-    return name == "info" || name == "warp" || name == "read" || name == "browse" || name == "sift" || name == "sieve" || name == "dicts" || name == "alphabets" || name == "mesh" || name == "import" || name == "dimensions" || name == "raid" || name == "fractal" || name == "catalogue" || name == "world" || name == "tensors" || name == "rope" || name == "alike" || name == "mix" || name == "chat" || name == "ai" || name == "ai-train" || name == "diffuse" || name == "cipher" || name == "seeds" || name == "compress" ||
+    return name == "info" || name == "warp" || name == "read" || name == "browse" || name == "sift" || name == "sieve" || name == "dicts" || name == "alphabets" || name == "mesh" || name == "import" || name == "dimensions" || name == "raid" || name == "fractal" || name == "catalogue" || name == "world" || name == "tensors" || name == "rope" || name == "alike" || name == "mix" || name == "chat" || name == "ai" || name == "ai-train" || name == "diffuse" || name == "depth" || name == "cipher" || name == "seeds" || name == "compress" ||
            name == "version" || name == "models" || name == "train" || name == "measure" ||
            name == "filters" || name == "check" || name == "tailor" || name == "window" || name == "bind" || name == "unbind" || name == "site" || name == "speak";
 }
@@ -4475,6 +4476,7 @@ int main(int argc, char** argv)
         if (a.command == "ai") return cmd_ai(a);
         if (a.command == "ai-train") return cmd_ai_train(a);
         if (a.command == "diffuse") return cmd_diffuse(a);
+        if (a.command == "depth") return cmd_depth(a);
         if (a.command == "cipher") return cmd_cipher(a);
         if (a.command == "seeds") return cmd_seeds(a);
         if (a.command == "compress") return cmd_compress(a);

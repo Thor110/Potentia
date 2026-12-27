@@ -1,0 +1,16 @@
+# depth-v1 (core/include/sieve/depth.hpp) on training-v3: shape, picture width, height, colours, batch, learning
+# rate, momentum, loss scale bits, start seed; then each step's score (Q16 sum), predictions and the SHA-256 of the
+# digits (a byte each); then a picture, the depth read from it, and the SHA-256 of a relief (of the picture's own
+# cells mod 16 as a depth). The start: digits from splitmix64 (the start seed), each mod 2^bits; the four pairs from
+# splitmix64 seeded 1, each picture's cells mod colours then its depth's mod 16; training draws from splitmix64
+# seeded 3; the picture asked about from splitmix64 seeded 11. fit: a 7 x 5 picture (RGBA bytes from splitmix64
+# seeded 21, mod 256) fitted to 3 x 4 of grey16, by canon-image-v1 and -v2.
+step	L1/H8/A2/B3	3	3	2	2	0.01	0.9	0	5	1	14096	18	a1c343db61eab27f36bfa604a63af702ae0157cb81d8f256ff05434d293c3626
+step	L1/H8/A2/B3	3	3	2	2	0.01	0.9	0	5	2	8401	18	0a17a3e91eb9bf782c807c14b515948cff1a576aa5fcd1d49e4310d3f076345a
+step	L1/H8/A2/B3	3	3	2	2	0.01	0.9	0	5	3	8646	18	79741057329056154ed2419076dfeef862477e4263f6d58f094f814d1582de84
+depth	L1/H8/A2/B3	3	3	2	2	0.01	0.9	0	5	1,1,1,0,0,0,0,0,0	10,10,10,10,10,10,10,10,10	f3858436d77f6215fda5cb4f7307c81be2aa6959c6e2a20892e75697c201f99a
+step	L2/H8/A2/B4	4	2	16	3	0.005	0.5	4	9	1	4935	24	390d6d0f5164572fc7034464f616e62cdaf0dd8f006c90aa0dd37bcd85637182
+step	L2/H8/A2/B4	4	2	16	3	0.005	0.5	4	9	2	1771	24	52058069e62ea5a9620ddfc4a277a19c8c655c6bc009bf8f6fb27f4314c57fe3
+depth	L2/H8/A2/B4	4	2	16	3	0.005	0.5	4	9	13,1,13,0,4,14,4,10	11,6,11,11,11,12,4,11	33c10ade41d9d8bff95a3321ff849494bfbce5ae273f660274bcfc67cf3091dc
+fit	1	7,3,2,3,4,4,3,4,4,3,4,3
+fit	2	11,4,1,2,6,5,2,6,6,2,5,4

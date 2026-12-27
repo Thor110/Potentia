@@ -76,6 +76,7 @@ add_library(sieve_core STATIC
     core/src/stop.cpp
     core/src/training.cpp
     core/src/diffusion.cpp
+    core/src/depth.cpp
     core/src/filters/models.cpp
     core/src/filters/pattern.cpp
     core/src/written.cpp
@@ -636,6 +637,7 @@ add_executable(sieve
     tools/cli/ai.cpp
     tools/cli/train_cmd.cpp
     tools/cli/diffuse.cpp
+    tools/cli/depth.cpp
     tools/cli/cipher_cmd.cpp
     tools/cli/seeds.cpp
     tools/cli/site.cpp

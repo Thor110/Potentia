@@ -27,7 +27,7 @@ HELPERS = {"cmd_check_binary": "check", "cmd_check_book": "check", "cmd_filters_
            "cmd_filters_books": "filters", "cmd_filters_plugin": "filters", "cmd_filters_models": "filters",
            "cmd_filters_ai": "filters", "cmd_filters_fractals": "filters"}
 # Files whose options belong to one command's page.
-FILES = {"diffuse.cpp": "diffuse", "ai.cpp": ("ai", "filters"),  # filters --line ai is in ai.cpp
+FILES = {"diffuse.cpp": "diffuse", "depth.cpp": "depth", "ai.cpp": ("ai", "filters"),  # filters --line ai is in ai.cpp
          "train_cmd.cpp": "ai-train", "rope.cpp": ("rope", "mix"),  # sieve mix is in rope.cpp
          "tensors.cpp": "tensors", "cipher_cmd.cpp": "cipher", "chat.cpp": "chat", "site.cpp": "site",
          "compress.cpp": "compress", "seeds.cpp": "seeds"}

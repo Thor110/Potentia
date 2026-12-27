@@ -48,6 +48,7 @@
 #include "sieve/mix.hpp"
 #include "sieve/training.hpp"
 #include "sieve/diffusion.hpp"
+#include "sieve/depth.hpp"
 #include "sieve/llm_tokenizer.hpp"
 #include "sieve/unicode_classes.hpp"
 #include "sieve/written.hpp"
@@ -6658,6 +6659,93 @@ void test_sound_vectors(const std::string& dir)
         CHECK(silence->counts_as_on(line, &ten) == "automaton");
         CHECK(silence->counts_as_on(line, &bad).empty()); // a malformed setting: as without one
     }
+}
+
+// depth-v1 against the oracle's vectors (tests/vectors_depth_v1.tsv): training steps on pairs, a
+// depth read, a relief, and grey16's fitting.
+void test_depth_vectors(const std::string& dir)
+{
+    int n = 0;
+    std::string cur;
+    std::unique_ptr<AiSpace> space;
+    std::unique_ptr<training::Trainer> trainer;
+    std::unique_ptr<diffusion::SplitMix> draws;
+    std::vector<depth::Pair> pairs;
+    depth::Setup setup;
+    uint32_t batch = 0;
+    for (const auto& f : read_rows(dir + "vectors_depth_v1.tsv"))
+    {
+        if (f[0] == "fit" && f.size() == 3)
+        {
+            diffusion::SplitMix g(21);
+            RgbaImage img;
+            img.width = 7, img.height = 5;
+            for (int i = 0; i < 7 * 5 * 4; ++i) img.rgba.push_back(uint8_t(g.next() % 256));
+            ImageFormat fmt;
+            fmt.width = 3, fmt.height = 4, fmt.palette = &palette_by_id("grey16");
+            fmt.fit = f[1] == "1" ? ImageFormat::Fit::Average : ImageFormat::Fit::Levels;
+            CHECK(canonicalise_frame(img, fmt) == split_u32(f[2]));
+            ++n;
+            continue;
+        }
+        if (!((f[0] == "step" && f.size() == 14) || (f[0] == "depth" && f.size() == 13))) continue;
+        std::string key;
+        for (size_t i = 1; i <= 9; ++i) key += f[i] + "|";
+        if (key != cur)
+        {
+            cur = key;
+            training::Recipe recipe;
+            recipe.version = 3;
+            AiShape& shape = recipe.shape;
+            CHECK(std::sscanf(f[1].c_str(), "L%u/H%u/A%u/B%u", &shape.layers, &shape.width, &shape.heads, &shape.bits) == 4);
+            space = std::make_unique<AiSpace>(shape, "sieve");
+            setup.width = uint32_t(std::stoul(f[2])), setup.height = uint32_t(std::stoul(f[3])), setup.colours = uint32_t(std::stoul(f[4]));
+            batch = uint32_t(std::stoul(f[5]));
+            recipe.learning_rate = f[6], recipe.momentum = f[7], recipe.loss_scale_bits = uint32_t(std::stoul(f[8]));
+            diffusion::SplitMix start_draws(std::stoull(f[9]));
+            AiSpace::Digits start(space->weights());
+            for (auto& d : start) d = uint8_t(start_draws.next() % (uint64_t(1) << shape.bits));
+            trainer = std::make_unique<training::Trainer>(*space, start, recipe, 2);
+            diffusion::SplitMix g(1);
+            pairs.assign(4, {});
+            for (auto& p : pairs)
+            {
+                for (uint32_t i = 0; i < setup.cells(); ++i) p.picture.push_back(uint32_t(g.next() % setup.colours));
+                for (uint32_t i = 0; i < setup.cells(); ++i) p.depth.push_back(uint32_t(g.next() % 16));
+            }
+            draws = std::make_unique<diffusion::SplitMix>(3);
+        }
+        bool ok;
+        if (f[0] == "step")
+        {
+            const training::Score sc = depth::step(*trainer, setup, pairs, *draws, batch);
+            const std::string d(trainer->digits().begin(), trainer->digits().end());
+            ok = std::to_string(sc.prob_sum) == f[11] && std::to_string(sc.predictions) == f[12] && Sha256::hex(Sha256::hash(d)) == f[13];
+        }
+        else
+        {
+            const std::vector<uint32_t> pic = split_u32(f[10]);
+            ok = depth::depth_of(*space, trainer->digits(), setup, pic) == split_u32(f[11]) &&
+                 Sha256::hex(Sha256::hash(depth::relief_obj(setup, pic))) == f[12];
+        }
+        CHECK(ok);
+        if (!ok) std::cerr << "  depth vector mismatch: " << f[0] << " " << f[1] << " " << (f[0] == "step" ? f[10] : "") << "\n";
+        ++n;
+    }
+    std::cout << "depth vectors checked: " << n << "\n";
+    CHECK(n == 9);
+    // What does not fit is refused: too many cells, too many colours, a cell beyond its palette.
+    auto refused = [](auto&& go) {
+        try { go(); } catch (const std::invalid_argument&) { return true; }
+        return false;
+    };
+    CHECK(refused([] { depth::Setup{32, 16, 16}.check(); }));
+    CHECK(!refused([] { depth::Setup{73, 7, 255}.check(); })); // 511 cells: the most
+    CHECK(refused([] { depth::Setup{2, 2, 256}.check(); }));
+    std::vector<uint8_t> in;
+    std::vector<int16_t> to;
+    CHECK(refused([&] { depth::make_example({2, 1, 2}, std::vector<uint32_t>{0, 2}, {}, in, to); }));
+    CHECK(refused([&] { depth::make_example({2, 1, 2}, std::vector<uint32_t>{0, 1}, std::vector<uint32_t>{0, 16}, in, to); }));
 }
 
 // diffusion-v1 against the oracle's vectors (tests/vectors_diffusion_v1.tsv): training steps on
@@ -13369,6 +13457,7 @@ void run_all(int argc, char** argv)
         RUN(test_ai_run_filters(dir));
         RUN(test_training(dir));
         RUN(test_diffusion_vectors(dir));
+        RUN(test_depth_vectors(dir));
         PART("text-sound");
         RUN(test_titled_vectors(dir + "vectors_titled_v1.tsv"));
         RUN(test_binary_vectors(dir + "vectors_binary_v1.tsv"));

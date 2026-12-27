@@ -172,7 +172,7 @@ file for the run they are given in. An empty default is written empty.
 | `model` | `default` | pages: the guided ordering's model, default or none |
 | `image_width` | `10` | image: pixels across |
 | `image_height` | `10` | image: pixels down |
-| `image_palette` | `mono` | image: the palette, mono, ega16, rgb332 or rgb24 |
+| `image_palette` | `mono` | image: the palette, mono, ega16, rgb332, rgb24 or grey16 |
 | `image_fit` | `levels` | image: how a picture from a file is fitted, levels (canon-image-v2) or average (v1) |
 | `note_set` | `notes104` | audio: the set, notes104, notes2, notes3 or pcm |
 | `notes` | `16` | audio: notes a unit (each voice's, on notes2 and notes3) |
@@ -195,7 +195,7 @@ file for the run they are given in. An empty default is written empty.
 | `video_width` | `5` | video: pixels across |
 | `video_height` | `5` | video: pixels down |
 | `video_frames` | `8` | video: frames a unit |
-| `video_palette` | `mono` | video: the palette, mono, ega16, rgb332 or rgb24 |
+| `video_palette` | `mono` | video: the palette, mono, ega16, rgb332, rgb24 or grey16 |
 | `video_fit` | `levels` | video: how a video from a file is fitted, levels or average |
 | `video_fps` | `8` | video: frames a second, for a video saved as GIF, MP4 or WebM |
 | `book_pages` | `4` | books: pages after the cover and the title page |

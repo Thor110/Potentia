@@ -779,3 +779,7 @@ Kept so they are not measured again. Several were Edward's best questions; the a
 | 19.157 d | Everyone's interpretation as one rigid structure | both | noted only | workable, large | Personal dimensions are many views of one lattice; agreement between them, counted as records, marks its load-bearing paths. |
 | 19.158 | Every interpretation folded into one web | metaphorical | noted only | metaphor only | An explanation of Sieve: agreements kept as records, side by side; with the caution that guiding choice can narrow it, met by choosing filters, naming rankings, and the whole line always walkable. |
 | 19.159 | Importers for models, skeletons and animation, each with its roof | technical | partly built | workable, large | .obj built: into a sphere under the held roof (8 vertices, 12 faces), kept counts said. glTF, skeletons and animation to come. |
+| 19.310 a | Picture to 3D: a picture's depth | technical | built | done | `depth-v1`, `sieve depth`, the palette `grey16` and the run `depth-2x32` (27 December 2026). Simple solids on black; no photographs yet. |
+| 19.310 b | Picture to a mesh of the models line; several views | technical | noted only | workable, large | 161 of 512 positions; must guess the back. |
+| 19.310 c | Every line's model trained on pairs from the work along the way | technical | noted only | workable, large | `pairs.txt` is the record's shape; opt in, since pairs hold a person's files. |
+| 19.310 d | The world using Sieve for pictures | both | noted only | workable, large | Waits on the WebAssembly decoder (19.92). |
