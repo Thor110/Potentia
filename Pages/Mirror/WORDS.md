@@ -658,3 +658,9 @@ all of it to Mars.)*
 > yeah sure, like ambient sound? and people building the world
 
 *(His answer, when asked whether the place should have a sound next, or the people should build the messy world themselves. Both.)*
+
+### Every option a toggle
+
+> add that world, all options will become toggles to make more worlds through combinations of settings
+
+*(27 December 2026, when asked whether the world without the courtesy should be one to walk in.)*

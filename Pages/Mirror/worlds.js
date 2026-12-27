@@ -54,14 +54,15 @@
   }
 
   // Two worlds on one piece of ground. A wandering edge runs between them, and along it nobody builds, though a cable may hang over it.
-  function cross(one, two) {
+  // `salt` gives another edge, and `share` is how much of the ground the second one gets, so that more than two can share it (mix.js).
+  function cross(one, two, salt = 23, share = .5) {
     return (seed = 0, rules = {}) => {
-      const A = one(seed, rules), B = two(seed, rules), rnd = random(seed + 23), waves = [[1, 0, 1], [0, 1, 1], [1, 1, .6], [2, -1, .4], [1, 2, .3]].map(([a, b, h]) => [a, b, h * (.4 + .6 * rnd()), rnd() * 2 * Math.PI]), f = new Float32Array(N * N), side = new Int8Array(N * N);
-      for (let i = 0; i < N * N; i++) f[i] = waves.reduce((s, [a, b, h, p]) => s + h * Math.sin(2 * Math.PI * (a * (i % N) + b * (i / N | 0)) / N + p), 0); const half = [...f].sort((a, b) => a - b)[N * N / 2]; for (let i = 0; i < N * N; i++) side[i] = f[i] > half ? 1 : -1;
+      const A = one(seed, rules), B = two(seed, rules), rnd = random(seed + salt), waves = [[1, 0, 1], [0, 1, 1], [1, 1, .6], [2, -1, .4], [1, 2, .3]].map(([a, b, h]) => [a, b, h * (.4 + .6 * rnd()), rnd() * 2 * Math.PI]), f = new Float32Array(N * N), side = new Int8Array(N * N);
+      for (let i = 0; i < N * N; i++) f[i] = waves.reduce((s, [a, b, h, p]) => s + h * Math.sin(2 * Math.PI * (a * (i % N) + b * (i / N | 0)) / N + p), 0); const half = [...f].sort((a, b) => a - b)[Math.floor(N * N * share)]; for (let i = 0; i < N * N; i++) side[i] = f[i] > half ? 1 : -1;
       const edge = side.slice(); for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) for (let k = -1; k < 2; k++) for (let j = -1; j < 2; j++) if (side[w(x + j) + N * w(z + k)] !== side[x + N * z]) edge[x + N * z] = 0;
       const in1 = (s, x, z) => edge[w(Math.floor(x)) + N * w(Math.floor(z))] === s, all = (s, p) => { for (let k = 0; k < p.c; k++) for (let i = 0; i < p.a; i++) if (!in1(s, p.x + i, p.z + k)) return false; return true; }, parts = A.parts.filter(p => p.kind === 4 || all(1, p)).concat(B.parts.filter(p => p.kind !== 4 && all(-1, p))), lines = [], lamps = [];
       for (const [T, s] of [[A, 1], [B, -1]]) { lamps.push(...T.lamps.filter(l => in1(s, l.x, l.z))); const kept = new Set(T.cables.filter(c => { const p = c.points, q = p[p.length - 1]; return side[w(Math.floor(p[0][0])) + N * w(Math.floor(p[0][2]))] === s && side[w(Math.floor(q[0])) + N * w(Math.floor(q[2]))] === s; }).flatMap(c => c.points)); for (const l of T.lines) if (T.cables.length ? kept.has(l.a) : in1(s, l.a[0], l.a[2]) && in1(s, l.b[0], l.b[2])) lines.push(l); }
-      const pick = (x, z) => side[w(Math.floor(x)) + N * w(Math.floor(z))] > 0 ? A : B, tidy = T => T.tidy ? T.tidy() : !!T.path; const o = finish(A, parts, lines, lamps, { built: (x, z) => pick(x, z).built(x, z), tidy: (x, z) => tidy(pick(x, z)), side: (x, z) => side[w(Math.floor(x)) + N * w(Math.floor(z))] }); return o;
+      const pick = (x, z) => side[w(Math.floor(x)) + N * w(Math.floor(z))] > 0 ? A : B, tidy = (T, x, z) => T.tidy ? T.tidy(x, z) : !!T.path; const o = finish(A, parts, lines, lamps, { built: (x, z) => pick(x, z).built(x, z), tidy: (x, z) => tidy(pick(x, z), x, z), side: (x, z) => { const s = side[w(Math.floor(x)) + N * w(Math.floor(z))]; return s > 0 && A.side ? A.side(x, z) : s < 0 && A.side ? -salt : s; } }); return o;
     };
   }
   // Daylight: down the gaps where the world is tidy, and through the holes where it is not.
@@ -76,5 +77,5 @@
   };
   // A world, or two crossed: "spiral" or "spiral+mess".
   const made = {}, find = name => { const [a, b] = String(name).split("+"); if (!WORLDS[a]) return null; if (!b || !WORLDS[b] || a === b) return { key: a, ...WORLDS[a] }; const key = a + "+" + b, A = WORLDS[a], B = WORLDS[b]; return made[key] = made[key] || { key, name: A.name + ", crossed with " + B.name.toLowerCase(), grow: cross(A.grow, B.grow), light, who: A.who + " " + B.who, say: "Two worlds on one piece of ground, with an open edge between them.", life: A.life + " Over the edge: " + B.life[0].toLowerCase() + B.life.slice(1) }; };
-  root.WORLDS = { finish, all: WORLDS, find, cross, spiral, meet, boxes }; if (typeof module !== "undefined") module.exports = root.WORLDS;
+  root.WORLDS = { finish, light, all: WORLDS, find, cross, spiral, meet, boxes }; if (typeof module !== "undefined") module.exports = root.WORLDS;
 })(typeof window !== "undefined" ? window : globalThis);

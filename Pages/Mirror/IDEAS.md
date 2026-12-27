@@ -94,6 +94,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 81. [The narrator](#81-the-narrator)
 82. [What the place sounds like](#82-what-the-place-sounds-like)
 83. [The world the people build](#83-the-world-the-people-build)
+84. [Every world is a set of switches](#84-every-world-is-a-set-of-switches)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3353,7 +3354,7 @@ The page has a list of kinds, and each is a file of its own. Some that would be 
 | **Many lines meeting** | Every town for itself | 7.6 hours ✓ in one test, different in each place | The streets are the borders. You live inside your own colour, and trade in between |
 | **Little boxes** | Everybody, about one box | 7.3 hours ✓ in one test | Everybody looks after one box. Things get moved, so the way home changes |
 
-**Any two can cross over.** A wandering edge runs through the ground with one world on each side. Along the edge nobody builds, so it is always a street. That made 15 insides, and with the three ways to get there 45 worlds, each different in every place on Earth. *(With the world the people build, section 83, it is 21 and 63 ✓.)* All fifteen can be walked, and hardly any
+**Any two can cross over.** A wandering edge runs through the ground with one world on each side. Along the edge nobody builds, so it is always a street. That made 15 insides, and with the three ways to get there 45 worlds, each different in every place on Earth. *(With the world the people build, section 83, it was 21 and 63 ✓. Since section 84 every decision is a switch, and there are far more.)* All fifteen can be walked, and hardly any
 ground is ever cut off ✓ (less than half of 1%). "Any world, anywhere" picks for you.
 
 A new world is one new rule in `worlds.js`. It can then cross with all the others without anything more being written.
@@ -3525,7 +3526,7 @@ From one walk:
 reader's recordings (LJ Speech, public domain) and joined again into any sentence. **The narrator can now speak with Sieve's voice,** in the page itself. With it nothing is sent anywhere, and it sounds the same on every computer.
 
 - **It is the same voice, not one like it.** [voice.js](voice.js) follows Sieve's `voice.cpp` step for step. Given the whole hour, it gave the same samples as Sieve for all 60 of Sieve's test sentences ✓.
-- **It carries only what it needs.** The hour is 91 MB of clips. The narrator's sentences are known, so [make-voice.mjs](make-voice.mjs) listens to many walks and keeps the pieces that were used: 11.2 minutes, 10 MB ✓. It is fetched only when somebody goes in.
+- **It carries only what it needs.** The hour is 91 MB of clips. The narrator's sentences are known, so [make-voice.mjs](make-voice.mjs) listens to many walks and keeps the pieces that were used: 12.1 minutes, 10.8 MB ✓. It is fetched only when somebody goes in.
 - **Names are read as they are spelt,** since no dictionary has them. Years are said as years.
 - **A little echo** is put round it, as if it were said in the place.
 - **It can be muted** (Edward: "it can be optional too with a mute button"), with the button beside Out, or the M key. The words stay. Muted before going in, the sound is not even fetched.
@@ -3635,4 +3636,55 @@ The same world, the same people, everything else the same, and that one rule tak
 
 **Assumed:** five times in a life, seven years apart, from 20; winding within 14 m of the door; eight metres of roof at a time.
 
-**Later:** the one without the courtesy, as a world to walk in. People who take down what somebody else built. Somebody who builds a thing for everybody. And your own walking counting: the ways you use staying open too.
+**Later:** the one without the courtesy, as a world to walk in *(done: section 84)*. People who take down what somebody else built. Somebody who builds a thing for everybody. And your own walking counting: the ways you use staying open too.
+
+## 84. Every world is a set of switches
+
+*(Edward, 27 December 2026: "add that world, all options will become toggles to make more worlds through combinations of settings".)* Both are in [the library](street.html#library). **Without the courtesy** is the seventh world with a name. And a name is now only a setting: under the names is every decision, as a switch ([mix.js](mix.js)).
+
+| On the ground, as many as you like | What the people do | The place |
+|---|---|---|
+| As it comes | Run a line to a friend | It never comes down |
+| The longest line | Wind cable by their door | It comes twice as fast |
+| One great coil | Roof over their way | Nothing over 12 m |
+| Many lines meeting | Keep off a walked way | No lamps |
+| Little boxes | | Flat ground |
+| Nothing planned | | |
+
+**That is 30,210 worlds, and with the three ways for the cable to get there, 90,630** ✓. Each is different in every place on Earth. Settings that would change nothing are not counted.
+
+- **People can now build in any world,** and not only on empty ground. What was planned goes ahead as if they were not there. They build round it, and on it.
+- **Up to six kinds of ground can share one town,** with an open edge between them.
+- **Every world has a link of its own,** which is just its switches. `coil~lwk.sh` is the longest line, where people run lines, wind cable and keep off the ways, and it comes twice as fast and stays for ever.
+- **Nothing old was changed.** All 36 worlds and crossings of the first six still open from their links, exactly as they were, down to the light ✓.
+- **"What does it do to people?"** counts it for the town you have chosen: how many others each person knows, how far they get, whose door was built on, and who lost the way to a friend. For most of these worlds nobody has ever looked.
+- **"Any world, anywhere"** throws all the switches.
+- **The narrator only says what is true there.** In a world that stays, they do not tell you it comes down. Where nothing was ever laid, they say so.
+
+### Which switch shuts people in?
+
+With switches you can ask. Eight towns each, over the last 400 years before 3000. The last two columns are everybody since it began, in each town:
+
+| | People each knows | Short walk covers | Doors built on | Ways to a friend lost |
+|---|---|---|---|---|
+| Nothing is ever laid | 21 | 1,703 m² | 0 | 0 |
+| They only run lines and put up roofs | 21 | 1,703 m² | 0 | 0 |
+| **They only wind cable by their own door** | **4.8** | **25 m²** | 104 | 189 |
+| The same, and keep off the walked ways | 32 | 634 m² | 0 | 0 |
+| All three, and nothing over 12 m | 4.8 | 25 m² | 98 | 180 |
+| As it comes, and people build with no courtesy | 8 | 48 m² | 85 | 168 |
+| As it comes, and people build with it | 31 | 549 m² | 13 | 17 |
+| The longest line, nobody builds | 17 | 319 m² | 44 | 17 |
+| The longest line, and people build with no courtesy | **1.6** | **15 m²** | 105 | 87 |
+| The longest line, and people build with it | 12.6 | 108 m² | 44 | 18 |
+
+All ✓.
+
+- **It is the winding, and nothing else.** Lines and roofs hang above head height, so they take nothing from anybody. What shuts people in is each one wanting the cable near their own door.
+- **A limit on height does not help at all.** The harm is done at ground level.
+- **The courtesy works wherever people build,** but it only binds the people. A plan does not know who is walking where: along the longest line 44 doors go either way.
+- **The loneliest world so far** is the most efficient plan with careless people in it. Each knows one or two others.
+
+*(Invented people with a few invented rules, as before.)*
+
+**Later:** strengths instead of on and off: how high, how fast, how careful. A courtesy that only some people keep, to see how many it takes. Plans that keep off a walked way too. A list of the best worlds anybody has found, by their links.
