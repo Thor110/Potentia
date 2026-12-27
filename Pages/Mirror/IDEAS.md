@@ -90,6 +90,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 77. [The longest line](#77-the-longest-line)
 78. [The library of worlds](#78-the-library-of-worlds)
 79. [People in the worlds](#79-people-in-the-worlds)
+80. [Names and stories](#80-names-and-stories)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3431,5 +3432,58 @@ After 3000 it all comes down, and the people are still there. *(No rule was writ
 ### What is not there yet
 
 - They keep to the ground. Nobody uses the boards and rooms above, and nobody goes indoors.
-- They have no names, no work and no words. **A name would be a good next step,** and then somebody who tells you something.
+- They have no names, no work and no words. (Names and words: done since, section 80.)
 - They do not change the building. In the messy world, people ought to be the ones who put up the boxes.
+
+---
+
+## 80. Names and stories
+
+*(Edward, 27 December 2026: "Names and stories", and before that: "not supposed to be forced and is just supposed to be found amongst the grown space".)* Stand close to somebody in [the walk](street.html) while time is going, and they talk.
+
+### Nobody wrote the stories
+
+Each one begins as **something that really happened in that town**, worked out from the walls and the people:
+
+- something was built on somebody's front door
+- something was built between two friends, and the way round was suddenly long, or shut
+- somebody lived nearest when the first of it came, or when the first piece fell
+- somebody was the last to wear a colour
+- somebody had a great many children, or lived a very long time
+
+Then it is told, by parents to children and between friends. Everybody keeps six. **Each telling has a 3 in 10 chance of changing something** (**assumed**): the name, the number, the year. An old one sometimes grows a tail: "They say Lethan is still in there." Nobody tells you a thing before it has happened.
+
+One that came out of a test: somebody who died at 94 in 2049 was, by 2400, somebody who "lived to be 164", and then "They say nobody ever told them it was time to go."
+
+### The walls know
+
+What you are told goes on the tablet, with a numbered place on the plan. **Go to that place in that year, and you find out what really happened.** The tablet then keeps the two side by side: what they say, and what the walls say. This is the mission viewer of section 74, but nobody set the missions: they come from whoever you happened to stand beside.
+
+It is also what the Mirror is for. People forget and improve. The light does not.
+
+### What the walls do to the stories
+
+Sixteen towns in each world, between 2600 and 3000:
+
+| World | Told just as it happened | Friends who tell the same story, against chance |
+|---|---|---|
+| As it comes | 6% ✓ | 1.2 times ✓ |
+| The longest line | 5% ✓ | 1.3 times ✓ |
+| **One great coil** | 5% ✓ | **1.8 times** ✓ |
+| Many lines meeting | 5.5% ✓ | 1.2 times ✓ |
+| Little boxes | 6% ✓ | 1.2 times ✓ |
+
+- **Only about one story in twenty is still right,** in every world. A story has been told 25 to 30 times by then. This depends on the 3 in 10, which is a guess.
+- **In the great coil each stretch has its own stories,** as it has its own family. The same walls did both.
+- All 806 things that happened in the towns that were checked were true ✓: the door was open before that year and built on after, the way round really was that long, the last one really was the last.
+
+### Names
+
+Children are called after a grandparent, or after somebody their parents know. One time in four, one sound in it changes (**assumed**). So names wear down and spread out like the stories do, and you can meet two people called the same because of the same grandmother. The first names of all are made of plain sounds, and are nobody's.
+
+### What is not there yet
+
+- **A voice.** The words are only written. The narrator of the walk is still missing, and this may be who the narrator is: somebody who has been told all of it.
+- **They cannot be asked anything.** They say what they know, and go quiet.
+- **Stories do not change what people do.** They could: nobody would live beside the door that took somebody.
+- **Crossing worlds:** the same event could be told on both sides of the edge, each in its own way.

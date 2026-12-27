@@ -632,3 +632,11 @@ all of it to Mars.)*
 > People in the worlds
 
 *(His answer, when asked what the library should get next.)*
+
+## 27 December 2026
+
+### Names and stories
+
+> Names and stories
+
+*(His answer, when asked what should come next for the people in the worlds.)*

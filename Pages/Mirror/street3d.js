@@ -39,14 +39,14 @@ void main(){float r=sqrt(max(0.,1.-S*S));if(ball>.5){vec3 n=normalize(W);float d
  vec3 c=mix(vec3(.05),vec3(.17,.13,.1),fract(A.y*911.))*(.6+.6*r);o=vec4(pow(min(shade(c,W,vec3(0.,.3,0.),L),1.),vec3(.75)),A.x);}`;
   // Somebody: a few boxes that swing as they walk.
   const FOLKV = `#version 300 es
-in vec3 v,n;in float part;in vec3 at;in vec4 way;in vec3 who;uniform mat4 vp;uniform vec3 off;out vec3 W,M,L;out float P;flat out vec3 Q;
-void main(){vec3 p=v,m=n;float s=sin(way.z)*way.w*.62;if(part>.5&&part<4.5){float y=part<2.5?.82:1.38,a=(part<1.5||part>3.5?s:-s)*(part<2.5?1.:.8),c=cos(a),d=sin(a);p.y-=y;p=vec3(p.x,p.y*c-p.z*d,p.y*d+p.z*c);p.y+=y;m=vec3(m.x,m.y*c-m.z*d,m.y*d+m.z*c);}
+in vec3 v,n;in float part;in vec3 at;in vec4 way;in vec3 who;uniform mat4 vp;uniform vec3 off;out vec3 W,M,L,V;out float P;flat out vec3 Q;
+void main(){vec3 p=v,m=n;V=v;float s=sin(way.z)*way.w*.62;if(part>.5&&part<4.5){float y=part<2.5?.82:1.38,a=(part<1.5||part>3.5?s:-s)*(part<2.5?1.:.8),c=cos(a),d=sin(a);p.y-=y;p=vec3(p.x,p.y*c-p.z*d,p.y*d+p.z*c);p.y+=y;m=vec3(m.x,m.y*c-m.z*d,m.y*d+m.z*c);}
  float old=smoothstep(66.,80.,who.y);if(part<.5||part>2.5)p.z+=old*.22*max(0.,p.y-.8);if(who.y<14.&&part>4.5)p=vec3(0.,1.42,0.)+(p-vec3(0.,1.42,0.))*(1.35-.35*who.y/14.);
  p*=way.y;float c=cos(way.x),d=sin(way.x);p=vec3(p.x*c+p.z*d,p.y,-p.x*d+p.z*c);m=vec3(m.x*c+m.z*d,m.y,-m.x*d+m.z*c);L=at+p;W=L+off;M=m;P=part;Q=who;gl_Position=vp*vec4(W,1.);}`;
   const FOLKF = `#version 300 es
-precision highp float;in vec3 W,M,L;in float P;flat in vec3 Q;out vec4 o;${AIR}
+precision highp float;in vec3 W,M,L,V;in float P;flat in vec3 Q;out vec4 o;${AIR}
 void main(){vec3 coat=clamp(abs(fract(Q.x+vec3(0.,.667,.333))*6.-3.)-1.,0.,1.);coat=mix(vec3(.5),coat,.62)*.8;vec3 skin=mix(vec3(.30,.19,.13),vec3(.80,.62,.50),Q.z),hair=mix(mix(vec3(.07,.05,.04),vec3(.36,.24,.13),fract(Q.z*7.)),vec3(.72),smoothstep(45.,72.,Q.y));
- vec3 c=P>5.5?hair:P>4.5?skin:P>.5&&P<2.5?vec3(.17,.17,.2):coat;o=vec4(pow(min(shade(c,W,normalize(M),L)+c*.035,1.),vec3(.75)),1.);}`;
+ vec3 c=P>5.5?hair:P>4.5?skin:P>.5&&P<2.5?vec3(.17,.17,.2):coat;if(P>4.5&&P<5.5&&V.z>.105){if(length(vec2(abs(V.x)-.045,V.y-1.545))<.011)c=vec3(.04);if(abs(V.x)<.032&&abs(V.y-1.485)<.005)c*=.55;}if(P<.5&&V.z>.115&&abs(V.x)<.006)c*=.6;o=vec4(pow(min(shade(c,W,normalize(M),L)+c*.035,1.),vec3(.75)),1.);}`;
   const EARTHV = `#version 300 es
 in vec3 v;in float g;uniform mat4 vp;out vec3 N;out float G;void main(){N=v;G=g;gl_Position=vp*vec4(v,1.);}`;
   const EARTHF = `#version 300 es
