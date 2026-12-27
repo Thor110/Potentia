@@ -11,7 +11,7 @@
     const born = new Float32Array(N * N * H).fill(NEVER), gone = new Float32Array(born.length).fill(NEVER); for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) for (let y = 0, h = G.land(x, z); y < h; y++) born[x + N * (z + N * y)] = 0;
     parts.sort(by); lines.sort(by); lamps.sort(by); for (const p of parts) if (p.kind !== 4) for (let y = p.y; y < Math.min(H, p.y + p.b); y++) for (let k = 0; k < p.c; k++) for (let i = 0; i < p.a; i++) { const j = w(p.x + i) + N * (w(p.z + k) + N * y); if (p.year < born[j]) { born[j] = p.year; gone[j] = p.gone; } }
     const solid = (x, y, z, year) => { if (y < 0) return true; if (y >= H) return false; const i = w(Math.floor(x)) + N * (w(Math.floor(z)) + N * Math.floor(y)); return born[i] <= year && gone[i] > year; };
-    const room = year => { let v = 0; for (const p of parts) if (p.kind === 5 && p.year <= year && p.gone > year) v += p.a * p.b * p.c; return v; };
+    const room = year => { let v = 0; for (const p of parts) if ((p.kind === 5 || p.kind === 6) && p.year <= year && p.gone > year) v += p.a * p.b * p.c; return v; };
     return { seed: G.seed, parts, lines, lamps, cables: [], boxes: [], born, gone, solid, room, land: G.land, wet: G.wet, built: () => false, tidy: () => true, tell: year => { const v = room(year), h = K.seconds(v) / 3600; return v ? `The loops on this ground hold ${h.toFixed(h < 10 ? 1 : 0)} hours of light, with ${(v * K.thread / K.HOP / 1e6).toFixed(1)} million boosts on the way.` : "Nothing is laid here in this year."; }, ...more };
   }
   // Turns a plan into blocks. `key(x, z)` says which piece a square belongs to, or -1 for open ground; squares of one piece are joined into as few blocks as will do.
@@ -76,5 +76,5 @@
   };
   // A world, or two crossed: "spiral" or "spiral+mess".
   const made = {}, find = name => { const [a, b] = String(name).split("+"); if (!WORLDS[a]) return null; if (!b || !WORLDS[b] || a === b) return { key: a, ...WORLDS[a] }; const key = a + "+" + b, A = WORLDS[a], B = WORLDS[b]; return made[key] = made[key] || { key, name: A.name + ", crossed with " + B.name.toLowerCase(), grow: cross(A.grow, B.grow), light, who: A.who + " " + B.who, say: "Two worlds on one piece of ground, with an open edge between them.", life: A.life + " Over the edge: " + B.life[0].toLowerCase() + B.life.slice(1) }; };
-  root.WORLDS = { all: WORLDS, find, cross, spiral, meet, boxes }; if (typeof module !== "undefined") module.exports = root.WORLDS;
+  root.WORLDS = { finish, all: WORLDS, find, cross, spiral, meet, boxes }; if (typeof module !== "undefined") module.exports = root.WORLDS;
 })(typeof window !== "undefined" ? window : globalThis);

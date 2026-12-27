@@ -92,6 +92,8 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 79. [People in the worlds](#79-people-in-the-worlds)
 80. [Names and stories](#80-names-and-stories)
 81. [The narrator](#81-the-narrator)
+82. [What the place sounds like](#82-what-the-place-sounds-like)
+83. [The world the people build](#83-the-world-the-people-build)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3351,7 +3353,7 @@ The page has a list of kinds, and each is a file of its own. Some that would be 
 | **Many lines meeting** | Every town for itself | 7.6 hours ✓ in one test, different in each place | The streets are the borders. You live inside your own colour, and trade in between |
 | **Little boxes** | Everybody, about one box | 7.3 hours ✓ in one test | Everybody looks after one box. Things get moved, so the way home changes |
 
-**Any two can cross over.** A wandering edge runs through the ground with one world on each side. Along the edge nobody builds, so it is always a street. That makes 15 insides ✓, and with the three ways to get there 45 worlds ✓, each different in every place on Earth. All fifteen can be walked, and hardly any
+**Any two can cross over.** A wandering edge runs through the ground with one world on each side. Along the edge nobody builds, so it is always a street. That made 15 insides, and with the three ways to get there 45 worlds, each different in every place on Earth. *(With the world the people build, section 83, it is 21 and 63 ✓.)* All fifteen can be walked, and hardly any
 ground is ever cut off ✓ (less than half of 1%). "Any world, anywhere" picks for you.
 
 A new world is one new rule in `worlds.js`. It can then cross with all the others without anything more being written.
@@ -3523,7 +3525,7 @@ From one walk:
 reader's recordings (LJ Speech, public domain) and joined again into any sentence. **The narrator can now speak with Sieve's voice,** in the page itself. With it nothing is sent anywhere, and it sounds the same on every computer.
 
 - **It is the same voice, not one like it.** [voice.js](voice.js) follows Sieve's `voice.cpp` step for step. Given the whole hour, it gave the same samples as Sieve for all 60 of Sieve's test sentences ✓.
-- **It carries only what it needs.** The hour is 91 MB of clips. The narrator's sentences are known, so [make-voice.mjs](make-voice.mjs) listens to many walks and keeps the pieces that were used: 10.5 minutes, 9.3 MB ✓. It is fetched only when somebody goes in.
+- **It carries only what it needs.** The hour is 91 MB of clips. The narrator's sentences are known, so [make-voice.mjs](make-voice.mjs) listens to many walks and keeps the pieces that were used: 11.2 minutes, 10 MB ✓. It is fetched only when somebody goes in.
 - **Names are read as they are spelt,** since no dictionary has them. Years are said as years.
 - **A little echo** is put round it, as if it were said in the place.
 - **It can be muted** (Edward: "it can be optional too with a mute button"), with the button beside Out, or the M key. The words stay. Muted before going in, the sound is not even fetched.
@@ -3547,6 +3549,90 @@ On the day of choosing, the best takes scored 13.5%. Packing them small changes 
 
 ### What is not there yet
 
-- **Sound.** Footsteps, the hum of the boosters, wind in the gaps. A daunting place is mostly sound, and this has none.
+- **Sound.** Done: section 82.
 - **More to say.** About forty things so far. A long walk will use them up, and then it is quiet.
 - **The rest of the Earth.** The narrator knows one town. Go in somewhere else and it is somebody else, who has never heard of the first.
+
+## 82. What the place sounds like
+
+*(Edward, 27 December 2026: "yeah sure, like ambient sound?")* The walk is not silent any more. **None of it is a recording, and nothing is played to set a mood.** [sound.js](sound.js) measures the place where you are standing, four times a second, and makes the sound from that: how much sky there is, how far the walls are, what they are made
+of, how high you are, and what is under your feet.
+
+| You hear | When |
+|---|---|
+| **Wind** | Where there is sky, and more of it the higher you climb. It dies as the place closes over |
+| **A note in a gap** | Between walls less than 7 m apart, with wind to blow. The note is the one that width would really give: half a wave across the gap |
+| **The hum** | As strong as the share of what is round you that is cable. In the old open streets there is none |
+| **Birds** | Only where there is sky, and nothing much built yet. One year you notice there are none |
+| **Drips** | Only under a roof, where it is dark |
+| **Feet** | Yours, by how far you have really walked, on stone, on boards or in water. Other people's too, on the side they are on |
+| **People talking** | The tune of talk, with no words in it, from anybody near who is really talking |
+| **A thud** | Something near you has just been put down, or come down, in that year. The sound takes its proper time to reach you |
+| **Echo** | The more shut in you are, the more of it |
+
+**Stop time and it all stops,** except your own feet and a trace of the hum. It is the quietest thing in the walk.
+
+It goes down while the narrator is speaking. The sound of the place can be turned off by itself, on the page or on the tablet, the narrator can be set to "only the words", and Mute (or M) stops everything. The computer remembers all three.
+
+**Checked:** there is sound where there should be, none when it is off, muted or stopped in an open field, and it never goes over full loudness in the tests ✓. **Not checked:** whether it is any good. No person has listened to it yet, so how loud each thing is, one against another, is a guess.
+
+**Later:** rain on the roofs. The people's own words, spoken, each at their own pitch. The sound of a street travelling along it, and not only from where things are.
+
+## 83. The world the people build
+
+*(Edward, 27 December 2026: "and people building the world".)* Until now the worlds grew, and people had to live in what was left. **In this one nothing grows by itself.** It is a sixth world in [the library](street.html#library), beside the others. The messy one is untouched.
+
+It begins with the same old streets and one box. After that, every piece is put there by somebody ([hands.js](hands.js)). Five times in a life, from the age of 20, a person who has the cable does what they want for themselves:
+
+- **They run a line to whoever they walk to see.** That is also how the cable spreads: from a parent, from somebody you know, or along a line somebody ran to you.
+- **They wind their share of it as near to their own front door, and as low, as it will go.** The wall has the colour of their family.
+- **They roof over the way they walk.**
+
+And there is one courtesy. **Nobody builds on a way that somebody still walks.**
+
+People and town grow together, a generation at a time. The town decides who can reach whom, that decides who is friends and who has children, and they decide the town.
+
+### What came out
+
+Nobody asked for any of this. Sixteen towns, 2600 to 3000:
+
+| | The messy world | What the people build |
+|---|---|---|
+| People each person knows | 23 | **28** ✓, the most of any world |
+| Ground within a short walk | 1,420 m² | **600 m²** ✓ |
+| Neighbours of your own family, against chance | 1.1 times | 1.2 times ✓ |
+| Front doors built over in a thousand years, each town | 25 ✓ | **0** ✓ |
+| Ways to a friend cut, or made three times as long | 21 ✓ | **0** ✓ |
+| Light on one piece of ground | little | 2.5 hours ✓ in one test |
+
+- **They have less than half the ground, and know more people.** The streets that are left are the ones between friends, so they are full of people.
+- **The noughts in the table are the courtesy at work.** It is a rule, so they are not a surprise. What it is worth is the surprise, below.
+- **Forgotten places.** When the last person who walked a way has gone, somebody may build across it. By 2990 every town has dozens of small courts and corners that nobody can get to ✓. Section 73 wanted sealed places. Nobody puts them there. They are where people stopped going.
+- **Nobody living is ever shut in one** in the sixteen towns ✓. You can be. If it happens the walk says so, and the tablet can take you to the nearest person.
+- **In 3 of the 16 the town had come nearly to pieces by 2990** ✓: a fifth to a half of the open ground was cut off from the biggest piece.
+
+### One courtesy
+
+The same world, the same people, everything else the same, and that one rule taken away:
+
+| | With it | Without it |
+|---|---|---|
+| People each person knows | 28 | **5** ✓ |
+| Ground within a short walk | 600 m² | **28 m²** ✓ |
+| Friends who tell the same story, against chance *(lines left out)* | 1.2 times | 5.9 times ✓ |
+| Stories told just as it happened *(lines left out)* | 6.5% | 1.4% ✓ |
+
+**Nobody means any harm in the second one.** Each only wants the cable near their own door, as before. In a few lifetimes everybody is in a cell with four others, telling stories nobody else has heard. The whole town was standing on not building across somebody's path.
+
+*(These are invented people with a few invented rules, so it shows what those rules do, and proves nothing about real ones.)*
+
+### In the walk
+
+- **Stop time and look at a wall, and it says who made it:** "Fele, 19 years old, wound this here in 2294, as near to their own front door as it would go." It is true of every wall, board and line end in that world, apart from the old streets.
+- **There is a new kind of story,** about who put a line across to whom. People get the length wrong, and after long enough they say the one who ran it is still at one end.
+- **The narrator** has things to say that are only for this world.
+- Stories here look truer than elsewhere, 26% told just as it happened against 6% ✓. That is only because lines are run all the time, so there is always fresh news. With lines left out it is 6.5%, like anywhere else ✓.
+
+**Assumed:** five times in a life, seven years apart, from 20; winding within 14 m of the door; eight metres of roof at a time.
+
+**Later:** the one without the courtesy, as a world to walk in. People who take down what somebody else built. Somebody who builds a thing for everybody. And your own walking counting: the ways you use staying open too.

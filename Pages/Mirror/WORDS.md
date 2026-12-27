@@ -652,3 +652,9 @@ all of it to Mars.)*
 > it can be optional too with a mute button
 
 > browser default and a setting to choose between browser and sieve
+
+### The sound of the place, and people building the world
+
+> yeah sure, like ambient sound? and people building the world
+
+*(His answer, when asked whether the place should have a sound next, or the people should build the messy world themselves. Both.)*

@@ -17,8 +17,9 @@
   }
   const nearest = (ok, i) => { if (ok[i]) return i; const x = i % N, z = i / N | 0; for (let r = 1; r < N / 2; r++) for (let k = -r; k <= r; k++) for (let j = -r; j <= r; j++) { if (Math.max(Math.abs(j), Math.abs(k)) !== r) continue; const q = w(x + j) + N * w(z + k); if (ok[q]) return q; } return -1; };
 
+  // In a world its people build (hands.js), they and the town grew together, and are already there. Otherwise `then` is nobody.
   function grow(T, seed = 0, rules = {}) {
-    const R = { ...RULES, ...rules }, rnd = random(seed ^ 0x2545f491), g = heights(T), go = walker(g), all = [], steps = []; let ok = open(T, R.from), last = [];
+    if (T.folk && !rules.then) return T.folk; const R = { ...RULES, ...rules }, rnd = random(seed ^ 0x2545f491), g = heights(T), go = walker(g), all = [], steps = []; let ok = open(T, R.from), last = [];
     const spaced = (taken, i) => { const x = i % N, z = i / N | 0; for (let k = 1 - R.apart; k < R.apart; k++) for (let j = 1 - R.apart; j < R.apart; j++) if (taken.has(w(x + j) + N * w(z + k))) return false; return true; };
     const person = (year, home, family, mum, dad) => { const p = { id: all.length, born: year + rnd() * R.step, home, family, mum, dad, goal: home, far: 0, knows: 0, tall: .92 + .16 * rnd(), pace: .9 + .5 * rnd(), look: rnd() }; p.died = p.born + 50 + 45 * rnd(); all.push(p); return p; };
     for (let year = R.from; year < R.to; year += R.step) {
@@ -30,7 +31,7 @@
       }
       // Who knows whom, and who each of them walks to see.
       for (const p of next) { const f = go(ok, p.home, R.walk); p.known = next.filter(q => q !== p && f.has(q.home)).map(q => q.id); p.knows = p.known.length; p.reach = f.n; if (p.known.length) { const q = all[p.known[Math.floor(rnd() * p.known.length)]]; p.goal = q.home; p.far = f.far[q.home]; p.sees = q.id; } }
-      if (next.length) last = next; steps.push({ year, people: next });
+      if (next.length) last = next; steps.push({ year, people: next }); if (R.then) R.then(year, next, all, go, ok);
     }
     const kids = new Map(); for (const p of all) for (const q of [p.mum, p.dad]) if (q >= 0) { if (!kids.has(q)) kids.set(q, []); kids.get(q).push(p.born); }
     all.sort((a, b) => a.born - b.born); return { seed, all, steps, rules: R, heights: g, kids };
