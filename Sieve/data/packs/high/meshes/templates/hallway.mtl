@@ -1,0 +1,18 @@
+newmtl floor
+Kd 0.5 0.5 0.5
+map_Kd floor.png
+newmtl ceiling
+Kd 0.5 0.5 0.5
+map_Kd ceiling.png
+newmtl brass
+Kd 0.72 0.56 0.28
+newmtl lamp
+Kd 1.0 0.96 0.86
+newmtl wall
+Kd 0.5 0.5 0.5
+map_Kd wall.png
+newmtl door
+Kd 0 0 0
+newmtl walnut
+Kd 0.5 0.5 0.5
+map_Kd walnut.png

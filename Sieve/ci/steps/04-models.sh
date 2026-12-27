@@ -486,6 +486,26 @@ q "^v " depth-ball.obj
 q "^f " depth-ball.obj
 $exe read --line image --palette grey16 --mode positional $ball --scale 8 --out depth-ball.png > /dev/null 2>&1
 $exe depth --make data/training/depth-2x32 --file depth-ball.png | tr -d '\r' | cmp - <(grep -v '^wrote' depth-ball.txt)
+# views-v1 (IDEAS 19.311, SPECIFICATIONS 12.0v): the runs a picture's near and far sides come from, their
+# pairs drawn again byte for byte (trained again by hand: 20 minutes each); a model photographed from
+# round it and made again from its pictures, closed, and as cubes; a solid and a scene from one picture;
+# and a thing from noise. A picture with nothing to cut out is refused.
+python tools/build_depth_pairs.py - --count 8000 --seed 11 --light any | cmp - data/training/depth-cut-2x32/pairs.txt
+python tools/build_depth_pairs.py - --count 8000 --seed 11 --light any --side back | cmp - data/training/depth-back-2x32/pairs.txt
+cut -d' ' -f1 data/training/depth-2x32/pairs.txt | cmp - data/training/solids-2x32/pictures.txt
+rm -rf solid-shots pack-was
+$exe solid --shots data/meshes/book-ai.obj --out solid-shots --side 48 | tr -d '\r' | q "^wrote 24 views of 8 triangles to solid-shots$"
+$exe solid --views solid-shots --out solid-again.obj --grid 32 | tr -d '\r' | q "^wrote solid-again.obj: .* triangles, closed$"
+$exe solid --views solid-shots --outlines --blocks --out solid-cubes.obj --grid 16 | tr -d '\r' | q "triangles, cubes, their faces joined$"
+$exe solid --show data/meshes/book-ai.obj --turn 2 --png solid-shown.png --side 96 | tr -d '\r' | q "^wrote solid-shown.png$"
+$exe solid --picture solid-shown.png --out solid-one.obj --front data/training/depth-cut-2x32 --back data/training/depth-back-2x32 | tr -d '\r' | q "^wrote solid-one.obj: .* triangles, closed$"
+$exe solid --picture solid-shown.png --scene --out solid-scene.obj --front data/training/depth-cut-2x32 --back data/training/depth-back-2x32 | tr -d '\r' | q "triangles, with its floor and its wall$"
+$exe solid --dream 1 --painter data/training/solids-2x32 --out solid-dream.obj --front data/training/depth-cut-2x32 --back data/training/depth-back-2x32 | tr -d '\r' | q "^wrote solid-dream.obj: "
+$exe read --line image --palette grey16 --mode positional $(printf '7%.0s' $(seq 100)) --out solid-blank.png > /dev/null 2>&1
+if $exe solid --picture solid-blank.png --out solid-no.obj --front data/training/depth-cut-2x32 --back data/training/depth-back-2x32 > solid-no.txt 2>&1; then exit 1; fi
+q "cannot be told from what is behind it" solid-no.txt
+# The high detail pack comes out of its numbers again, byte for byte.
+cp -r data/packs/high pack-was && python tools/build_high_pack.py > /dev/null && diff -r pack-was data/packs/high
 # The AI line's filters (SPECIFICATIONS §12.0f): weight-rows-v1 counts and ranks; the model the
 # shipped run trains passes it, and so does its canonical form (canonical-model-v1), which the
 # oracle works out the same and which says what the model says.

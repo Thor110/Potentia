@@ -8,7 +8,7 @@
 // the run they are given in. save() writes the file in this order:
 //
 //   [graphics]   resolution, fullscreen, vsync, edge_glow, wireframe, door_portals,
-//                graphics_memory_gb, view_rooms, picture_rooms, fps_counter, axis_colours
+//                graphics_memory_gb, view_rooms, picture_rooms, objects, detail, fps_counter, axis_colours
 //   [world]      model_cache_mb, angle_decimals, filter_memory_mb, counting_memory_pct,
 //                merge_cache_pct, unit_time_ms, item_memory_pct
 //   [controls]   mouse_sensitivity, invert_mouse_y, read_aloud, text_to_voice
@@ -116,6 +116,11 @@ struct AppSettings
     // either side of yours whose items have pictures of their own (the rest borrow yours), 0..8.
     int view_rooms = 7;
     int picture_rooms = 1;
+    // How things are drawn with Wireframe off (object_look.hpp, IDEAS 19.312): the shelves' items and your
+    // dimension's objects as 0 models, 1 models with flat panes far off, 2 voxels, 3 panes; and the detail,
+    // "medium" (the meshes folder) or a pack's folder in packs/.
+    int object_drawing = 0;
+    std::string object_detail = "medium";
     // The two below describe the generated world rather than how it is drawn, so they are set in
     // the setup menu, not in Graphics. They are kept here, in [world], so that they are saved.
     int model_cache_mb = 64;     // the display cache: memory for the pictures on items, 8 MB up

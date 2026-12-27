@@ -4979,3 +4979,14 @@ operations, the asset round-trip test still missing); IDEAS 19.307.
 `tools/build_depth_pairs.py`, the run `data/training/depth-2x32`, the oracle's `depth-vectors` and `depth-replay`, CI
 in steps 04 and 11; and a fifth palette, `grey16`, last in the menus' cycle. Nothing that was there gives different
 bytes or addresses. Not done: the harness and the hallway do not know depth runs; next steps are in IDEAS 19.310.
+
+**Delivery 030-345** (27 December 2026, the session of 344; Edward had committed 029-343 as 344, so this is 345):
+IDEAS 19.311 and 19.312. `core/*/views.*` (`views-v1`, SPECIFICATIONS §12.0v; the oracle's `views-vectors`),
+`core/*/depth_pairs.*` (the pairs' drawing in C++, equal to `tools/build_depth_pairs.py`), `tools/cli/solid.cpp` and
+`picture_solid.*` (`sieve solid`), `tools/cli/depth_run.*` (depth runs, shared by the command line and the harness),
+`client/object_look.*` (panes and voxels of any model), textures in `client/mesh.*`, `data/packs/high` and its
+`tools/build_high_pack.py`, and three runs in `data/training`. The defaults (medium, models) draw as 344 did: the same
+pixels but for the doorways' moving noise, on six lines in both drawings and in your dimension by day, by night and in
+wireframe. The harness's list has three depth runs before `figures-2x32` now, so CI step 10 goes down three rows.
+A trap met: `turned()` in `personal_world.cpp` takes a model's axes onto the world's as a mirror, so a face must be
+wound the other way there. Not done: J from a picture to its solid in the hallway; Windows was not built here.

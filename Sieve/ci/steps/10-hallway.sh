@@ -812,7 +812,7 @@ $H --menu --press "Item:ai" --screenshot menu-ai.png | q "saved menu-ai.png"
 # The AI Training Harness (main menu): the run shipped with Sieve, trained again, comes out the
 # same; a run recorded there from a folder, its second file moved first and read in order, is
 # trained and its result written; and GO TO IT stands on the AI line with the model in hand.
-$H --harness --training-dir data/training --script "Return" --screenshot harness.png | tr -d '\r' | q "^harness: REPRODUCED EXACTLY"
+$H --harness --training-dir data/training --script "Down,Down,Down,Return" --screenshot harness.png | tr -d '\r' | q "^harness: REPRODUCED EXACTLY"
 mkdir -p hruns corp
 cp tests/training_corpus.txt corp/a.txt
 head -c 150 tests/training_corpus.txt | tr 'a-z' 'b-za' > corp/b.txt
@@ -842,10 +842,23 @@ $H --harness --training-dir hruns --script "g" --screenshot harness-go.png | tr 
 printf '[ai]\nmode = compact\nfilters = weight-rows-v1\n' > ai-rows.ini
 printf '[ai]\nmode = hide\nfilters = canonical-model-v1\n' > ai-canon.ini
 $H --no-menu --line ai --filters ai-rows.ini --walk "0,0" --screenshot ai-compact.png | tr -d '\r' | sed -n 1p | q "^AI line, positional, filters: 1 compact"
-$H --harness --training-dir data/training --filters ai-canon.ini --script "g" --screenshot harness-go-canon.png | tr -d '\r' | q "as its class's canonical form"
+$H --harness --training-dir data/training --filters ai-canon.ini --script "Down,Down,Down,g" --screenshot harness-go-canon.png | tr -d '\r' | q "as its class's canonical form"
 # A new melody model (6 November 2026): M opens its settings, of the audio line as the setup menu
 # has it.
 $H --harness --training-dir hruns --script "M" --screenshot harness-mel.png | tr -d '\r' | q "^status: set the melody model"
+# A new depth model (IDEAS 19.312): Z opens its settings; a small one (width 8 and as few steps and
+# pictures as there can be) is recorded, trained, and comes out the same again.
+mkdir -p hruns-depth
+$H --harness --training-dir hruns-depth --script "Z" --screenshot harness-depth.png | tr -d '\r' | q "^status: set the depth model"
+$H --harness --training-dir hruns-depth --script "Z,Left,Down,Left,Left,Left,Left,Left,Left,Down,Down,Down,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Down,Down,Down,Down,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Shift+Left,Down,Right,Down,Down,Right,Return" --screenshot harness-depth2.png | tr -d '\r' | q "^harness: TRAINED"
+q "^steps = 100" hruns-depth/depth-far/depth.ini
+$exe depth hruns-depth/depth-far --quiet | tr -d '\r' | q "^reproduced exactly"
+$H --harness --training-dir hruns-depth --script "Return" --screenshot harness-depth3.png | tr -d '\r' | q "^harness: REPRODUCED EXACTLY"
+# How things are drawn (IDEAS 19.312): models, panes far off, voxels, panes; medium and high detail.
+for o in 0 1 2 3; do
+    $H --no-menu --line books --walk "0,0" --wireframe off --detail high --objects $o --screenshot objects-$o.png | q "saved objects-$o.png"
+done
+if cmp -s objects-0.png objects-2.png || cmp -s objects-0.png objects-3.png; then exit 1; fi
 $H --menu --line ai --filters ai-rows.ini --settle 200 --press "F" --screenshot menu-ai-filters.png | q "saved menu-ai-filters.png"
 $H --menu --line ai --press "F,Down,Left" --settle 100 --screenshot menu-ai-judge-only.png | q "saved menu-ai-judge-only.png"
 printf '[ai]\nmode = compact\nfilters = near-model-v1\n' > ai-near.ini

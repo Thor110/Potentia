@@ -9,6 +9,13 @@ the unit ball the solid sits in. Whole numbers only, drawn from splitmix64, so a
 same file on every machine.
 
   python tools/build_depth_pairs.py FILE [--count 4000] [--seed 1] [--kinds shown|kept-back|all]
+      [--light fixed|any] [--ground black|any] [--side front|back]
+
+--light any lights each solid from a side of its own, in front, and gives it a darkest and a lightest
+shade of its own; --ground any stands it before a plain shade, a run of shades, a wall and a floor, or
+speckle; --side back gives the depth of its far side, as seen through it from the front (the same
+picture, the same scale), which with the near side closes the solid (IDEAS 19.311). Without them the
+file is what it always was. The same seed gives the same pictures for either side.
 
 `shown` (the default) are the kinds the shipped model is trained on; `kept-back` are kinds it is
 never shown, to judge it on.
@@ -122,14 +129,15 @@ def times(m, v):
 
 
 def hit(part, x, y):
-    """The nearest point of a turned part over (x, y): its z (floor, in 1/ONE) and its normal, or None."""
+    """The nearest point of a turned part over (x, y): its z (floor, in 1/ONE) and its normal, then the
+    farthest point's z; or None."""
     if part[0] == "ball":
         _, cx, cy, cz, r = part
         h = r * r - (x - cx) ** 2 - (y - cy) ** 2
         if h < 0:
             return None
         z = cz + isqrt(h)
-        return z, (x - cx, y - cy, z - cz)
+        return z, (x - cx, y - cy, z - cz), cz - isqrt(h)
     front = back = normal = None    # fractions (num, den > 0)
     for nx, ny, nz, d in part:
         e = d - nx * x - ny * y
@@ -143,10 +151,22 @@ def hit(part, x, y):
             back = (-e, -nz)
     if front[0] * back[1] < back[0] * front[1]:
         return None
-    return front[0] // front[1], normal
+    return front[0] // front[1], normal, back[0] // back[1]
 
 
-def draw(g, kinds):
+def ground(g):
+    """What stands behind: a shade for each cell."""
+    kind, a, b, at = g.next() % 4, g.between(0, 15), g.between(0, 15), g.between(4, 8)
+    if kind == 0:                  # one shade
+        return [a] * (SIDE * SIDE)
+    if kind == 1:                  # from one to another, down
+        return [(a * (SIDE - 1 - r) + b * r) // (SIDE - 1) for r in range(SIDE) for _ in range(SIDE)]
+    if kind == 2:                  # a wall and a floor
+        return [a if r < at else b for r in range(SIDE) for _ in range(SIDE)]
+    return [min(15, a + g.next() % 3) for _ in range(SIDE * SIDE)]   # speckle
+
+
+def draw(g, kinds, any_light=False, any_ground=False, far=False):
     parts = kinds[g.next() % len(kinds)](g)
     s, m = turn(g)
     turned = []
@@ -155,20 +175,28 @@ def draw(g, kinds):
             turned.append(("ball", *(c // s for c in times(m, p[1:4])), p[4]))
         else:
             turned.append([(*times(m, q[:3]), q[3] * s) for q in p])
+    light, low, high = LIGHT, 4, 15
+    if any_light:
+        light = (g.between(-3, 3), g.between(-3, 3), g.between(1, 3))
+        low, high = g.between(1, 5), g.between(9, 15)
+    behind = ground(g) if any_ground else [0] * (SIDE * SIDE)
     picture, depth = [], []
     for row in range(SIDE):
         for col in range(SIDE):
             x, y = (2 * col + 1 - SIDE) * ONE // SIDE, (SIDE - 2 * row - 1) * ONE // SIDE
             hits = [h for h in (hit(p, x, y) for p in turned) if h]
             if not hits:
-                picture.append(0)
+                picture.append(behind[row * SIDE + col])
                 depth.append(0)
                 continue
-            z, n = max(hits, key=lambda h: h[0])
-            lit = max(0, sum(a * b for a, b in zip(n, LIGHT)))
-            # lit / (|n| |LIGHT|), the angle's cosine, over 0 .. 11 (nearest).
-            nn = sum(c * c for c in n) * sum(c * c for c in LIGHT)
-            picture.append(4 + min(11, (isqrt(4 * 121 * lit * lit // nn) + 1) // 2) if nn else 4)
+            z, n, _ = max(hits, key=lambda h: h[0])
+            if far:
+                z = min(h[2] for h in hits)
+            lit = max(0, sum(a * b for a, b in zip(n, light)))
+            # lit / (|n| |light|), the angle's cosine, over 0 .. high - low (nearest).
+            nn = sum(c * c for c in n) * sum(c * c for c in light)
+            up = high - low
+            picture.append(low + min(up, (isqrt(4 * up * up * lit * lit // nn) + 1) // 2) if nn else low)
             depth.append(1 + max(0, min(14, (z + ONE) * 15 // (2 * ONE))))
     return picture, depth
 
@@ -179,13 +207,16 @@ def main():
     ap.add_argument("--count", type=int, default=4000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--kinds", choices=("shown", "kept-back", "all"), default="shown")
+    ap.add_argument("--light", choices=("fixed", "any"), default="fixed")
+    ap.add_argument("--ground", choices=("black", "any"), default="black")
+    ap.add_argument("--side", choices=("front", "back"), default="front")
     a = ap.parse_args()
     kinds = {"shown": SHOWN, "kept-back": KEPT_BACK, "all": SHOWN + KEPT_BACK}[a.kinds]
     g = SplitMix(a.seed)
     digits = "0123456789abcdef"
     lines = []
     while len(lines) < a.count:
-        p, d = draw(g, kinds)
+        p, d = draw(g, kinds, a.light == "any", a.ground == "any", a.side == "back")
         lines.append("".join(digits[c] for c in p) + " " + "".join(digits[c] for c in d))
     data = ("\n".join(lines) + "\n").encode("ascii")
     if a.file == "-":

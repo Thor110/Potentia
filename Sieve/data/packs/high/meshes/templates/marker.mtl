@@ -1,0 +1,4 @@
+newmtl marker_light
+Kd 0.92 0.92 0.9
+newmtl marker_dark
+Kd 0.05 0.05 0.05

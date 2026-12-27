@@ -1,0 +1,16 @@
+# views-v1 (core/include/sieve/views.hpp). The model: 12 points, each co-ordinate splitmix64's (seeded 5) next mod
+# 24001, less 12000; then 10 faces, three corners (each next mod 12) and a colour (next mod 2^24). A list's hash is
+# the SHA-256 of its numbers in decimal, a comma between. capture: turn, rise, side; its depth, colours and faces.
+# rebuild: grid, rounds of smoothing; the .obj (naming m.mtl, noted `v`) from six captures of side 24, at (0 0), (6 0),
+# (12 0), (18 0), (3 2), (0 6), the last but one's depth unknown wherever it holds something. solid: width, height, side,
+# mask (0 or 1); then two depths (splitmix64 seeded 9: a cell in the middle of the picture next mod 15 + 1, the others'
+# next mod 16) as near and far sides, rounded off: both depths; the light found in the near one (turn, rise, ambient,
+# strength); it lit from (3 2 72 184) instead; and the .obj at grid 16, one round of smoothing.
+capture	0	0	24	ae8063e7d32fce8e4389d733963d0b2b9cfd367554915f18740dd291a6d48605	b1454ec28883e902094eef74826da770b4de18d6d25ddc4015e7f7498c9305c6	db0b192498b1cd4582b9ef7ae9c1612e8e5093568bf0f3ab821787de05e6abc7
+capture	7	3	31	e4fa3eff5e04b93ffe3c2830b6e5639f625bf159d5ee0791f0a61937927b037b	ef2ea28d2632461fcb9ba787ea8774f110fc75f5c2ade1e32b66abe2c9158b80	57140ae83a14ea48d55697611425b2f898b43b0af20fb64403e8e5e13bc49e1f
+capture	23	-6	16	ca322dca248f296fb5a4b93a71dfb2f7a109fdeea53ab1d3df0aad7c22d34bea	6a044e9dafeaa59180d8577c02f95c3f0e33fa176df29c0c7bddb862be37105d	6ecb458c1a30643365ee1cff7d6ba55bac8b2087edb6d116a3b3c46a482adc0b
+capture	12	-1	24	cbe5909e836232259ca5f4a2d9fdf015a8d1e087dbe6fd2fcf1a8a7125e48891	f0100e0784fe0e479f34be44508afd38a5b45da3fcd2245af075e6abf6cc47cc	ef9bf3de87ca3791871ec90b020059d174f4f7439a623af2ccebce4234e68bab
+rebuild	8	0	12e6b323b083f9f07e5a1e76565b61fdadacd447ce643b9208d8a7d8b2bd9456
+rebuild	15	2	f9e74e8e95bc4ea63069d3e5f2f46dd6ea617242ecb7700d636061610224021f
+solid	5	5	20	0	14f74857179b1fcd75a3eb86237e2792eaa11f7a34e6fda7dca29dfebca679d9	195ee399adec99bcd04c95c57d72d87168c4952d97825c602db6a0916313a691	1 -2 227 29	b1346d0e0363126cc6068d0b33bd34b51f6e634f87deda5fe5921f22c2391d71	890ab9c1324c0abd5d26fef77b6b53cb60016b4d3b6060bef7ddcc2864678e1f
+solid	6	4	24	1	d108d4a399d8bdb5141b84734dd4b71540e91d73405f32fee564b17e80047d13	2325801a87a861b95afa736ffd4a8bb14d08e46358dc163b7f6a8472c8a1ef25	0 3 219 37	36586ddefe042d39b067973bdf2030a027fd5a2b0453d8ba7b1f82b7e0f82eac	26a77c5c95b32317e212f5aa7be585b1e9b554f74fb96e12ed318389fa03eeda

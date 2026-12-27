@@ -206,6 +206,12 @@ AppSettings AppSettings::load(const fs::path& path)
             else if (key == "view_rooms") read_int(value, 2, 64, s.view_rooms);
             else if (key == "picture_rooms") read_int(value, 0, 8, s.picture_rooms);
             else if (key == "fps_counter") s.fps_counter = on_off(value, false);
+            else if (key == "objects") read_int_in(value, 0, 3, s.object_drawing);
+            else if (key == "detail")
+            {
+                // (a folder's name and nothing else)
+                if (!value.empty() && value.size() <= 64 && value.find_first_of("/\\:.") == std::string::npos) s.object_detail = value;
+            }
             else if (key == "axis_colours")
             {
                 uint32_t c[3];
@@ -404,6 +410,8 @@ std::vector<AppSettings::Row> AppSettings::rows() const
         {"graphics", "view_rooms", std::to_string(view_rooms), "View Distance: rooms drawn and kept either side of yours, 2 to 64"},
         {"graphics", "picture_rooms", std::to_string(picture_rooms), "Picture Distance: rooms either side of yours with item pictures of their own, 0 to 8"},
         {"graphics", "fps_counter", on_off(fps_counter), "frames per second, top right of the hallway"},
+        {"graphics", "objects", std::to_string(object_drawing), "Object Drawing: what the shelves' items and your personal dimension's objects are drawn as with Wireframe off (IDEAS 19.312): 0 models; 1 models, and those small on the screen as flat panes, pictures of the model from the angle nearest yours with a depth at each cell; 2 voxels; 3 panes at any distance"},
+        {"graphics", "detail", object_detail, "Detail: medium, the models in the meshes folder; or the name of a folder in packs beside the programs (high is the one Sieve comes with), whose models and textures replace those of the same name, the rest staying medium"},
         {"graphics", "axis_colours", axis_colours, "the colours of the axes x, y and z wherever they are drawn (the rings round what you hold in your personal dimension, IDEAS 19.221): three #RRGGBB apart by commas; red, green and blue (" + std::string(kAxisColoursDefault) + ") by default"},
         {"world", "model_cache_mb", std::to_string(model_cache_mb), "the display cache: memory for the pictures on items, 8 MB up"},
         {"world", "angle_decimals", std::to_string(angle_decimals), "decimal places on the compass's degree readout, 0 to " + std::to_string(kMaxAngleDecimals)},

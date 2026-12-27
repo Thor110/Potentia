@@ -63,6 +63,18 @@
 
 namespace hallway {
 
+struct Texture;
+// A face as it is drawn in your dimension: its corners in the world, wound outward, its colour, and its
+// texture if it has one.
+struct ShownFace
+{
+    std::array<std::array<float, 3>, 3> w;
+    SDL_FColor kd;
+    const Texture* texture;
+    float uv[3][2];
+    float texels;
+};
+
 class PersonalWorld
 {
 public:
@@ -285,6 +297,10 @@ private:
         mutable float ext_turns[3] = {NAN, NAN, NAN}, ext[3] = {0, 0, 0};
         mutable float face_at[6] = {NAN, NAN, NAN, NAN, NAN, NAN};
         mutable std::vector<std::pair<std::array<std::array<float, 3>, 3>, SDL_FColor>> faces;
+        // (and the faces it is drawn with where those are not its own: a pack's, or voxels; shown_faces)
+        mutable std::vector<ShownFace> shown;
+        mutable const Mesh* shown_of = nullptr;
+        mutable float shown_at[6] = {NAN, NAN, NAN, NAN, NAN, NAN};
     };
     std::vector<Placed> placed_;
     std::vector<std::string> kept_lines_; // a v2 file's lines this build does not know, written back unchanged
@@ -392,6 +408,12 @@ private:
     // The mesh any kind is drawn from: a shelf item's, a favourite's line's, your own model's; null for
     // none (a character, a model not in the store).
     const Mesh* mesh_of(const std::string& kind) const;
+    // What it is drawn as (IDEAS 19.312): that mesh, or the detail pack's of the same name (its shape for
+    // physics and aiming stays mesh_of's). Null as mesh_of.
+    const Mesh* drawn_mesh(const std::string& kind) const;
+    const std::vector<ShownFace>& shown_faces(const Placed& p, const Mesh& m) const;
+    mutable std::map<std::string, std::shared_ptr<const Mesh>> pack_meshes_;
+    mutable uint32_t pack_version_ = 0;
     // The import key's file dialog: it answers on a thread of its own, so the file chosen waits here
     // until run() takes it; the mouse is given back to the dialog while it is open.
     DialogOwner dialog_owner_{this};

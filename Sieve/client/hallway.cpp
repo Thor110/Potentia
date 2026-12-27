@@ -2529,8 +2529,10 @@ const char* Hallway::media_name(Media m) { return kDimensions[line_of(m)].id; }
 const Hallway::Models& Hallway::models()
 {
     Models& m = models_[li_];
+    if (m.detail != object_detail_version()) m = Models{}; // (another detail chosen since)
     if (!m.loaded)
     {
+        m.detail = object_detail_version();
         const std::string medium = kDimensions[li_].id; // <model>-<id>.obj, else the template
         m.hallway = load_model("hallway", medium);
         m.bookshelf = load_model("bookshelf", medium);
@@ -2592,7 +2594,10 @@ void Hallway::draw_models(const Models& md, const bool* visible, int back, int a
             if (!on_binary() || bs == 1) models_batch_.add(*md.bookshelf, {{0, 0, z0}, 1.0f, 1.0f, true});
         }
         if (!md.book) continue;
-        const Mesh& book_mesh = near ? *md.book : *md.book_far;
+        // As voxels or panes, if Object Drawing says so (IDEAS 19.312): the shelves' items alone, the
+        // corridor and its cases being what you stand inside.
+        const int as = object_drawing();
+        const Mesh& book_mesh = as == kObjectVoxels ? blocks_of(*md.book) : near ? *md.book : *md.book_far;
         const uint32_t books = books_in_tile(t);
         for (uint32_t k = 0; k < books; ++k)
         {
@@ -2615,7 +2620,11 @@ void Hallway::draw_models(const Models& md, const bool* visible, int back, int a
             // pictures and books take their slot's own height, where records and tapes do not
             // -- a record is one size whatever else changes (world.hpp: media_sizes_vary).
             const float tall = varied ? book_height(b.row, b.col, true) / (kUniformBookHeight * shelf_scale()) : 1.0f;
-            models_batch_.add(book_mesh, {{sx * kCaseFront, y0, zc}, shelf_scale(), tall, right, *dim});
+            const Placement at{{sx * kCaseFront, y0, zc}, shelf_scale(), tall, right, *dim};
+            const float away = cam_.to_camera(at.offset).z;
+            if (as == kObjectPanes || (as == kObjectPanesFar && pane_far(panes_of(*md.book).radius() * at.scale, away, cam_.focal())))
+                if (models_batch_.add_as_pane(*md.book, at)) continue;
+            models_batch_.add(book_mesh, at);
         }
     }
     // Your characters, in the same image (their spheres and bones depth-tested against everything here).

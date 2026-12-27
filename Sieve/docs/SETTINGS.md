@@ -22,6 +22,8 @@ file for the run they are given in. An empty default is written empty.
 | `view_rooms` | `7` | View Distance: rooms drawn and kept either side of yours, 2 to 64 |
 | `picture_rooms` | `1` | Picture Distance: rooms either side of yours with item pictures of their own, 0 to 8 |
 | `fps_counter` | `off` | frames per second, top right of the hallway |
+| `objects` | `0` | Object Drawing: what the shelves' items and your personal dimension's objects are drawn as with Wireframe off (IDEAS 19.312): 0 models; 1 models, and those small on the screen as flat panes, pictures of the model from the angle nearest yours with a depth at each cell; 2 voxels; 3 panes at any distance |
+| `detail` | `medium` | Detail: medium, the models in the meshes folder; or the name of a folder in packs beside the programs (high is the one Sieve comes with), whose models and textures replace those of the same name, the rest staying medium |
 | `axis_colours` | `#FF4040,#40D040,#4080FF` | the colours of the axes x, y and z wherever they are drawn (the rings round what you hold in your personal dimension, IDEAS 19.221): three #RRGGBB apart by commas; red, green and blue (#FF4040,#40D040,#4080FF) by default |
 
 ## [world]

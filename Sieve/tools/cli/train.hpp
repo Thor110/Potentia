@@ -122,6 +122,7 @@ int cmd_ai_train(const Args& a);
 // sieve diffuse: train, check and use a diffusion-v1 model of pictures (tools/cli/diffuse.cpp).
 int cmd_diffuse(const Args& a);
 int cmd_depth(const Args& a); // sieve depth (depth.cpp)
+int cmd_solid(const Args& a); // sieve solid (solid.cpp)
 // sieve cipher: the Encryption Engine's ciphers (cipher-v1; tools/cli/cipher_cmd.cpp).
 int cmd_cipher(const Args& a);
 // sieve seeds: what seeds on the binary line would buy, measured on files (list O, O8).

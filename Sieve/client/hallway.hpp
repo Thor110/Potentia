@@ -336,6 +336,7 @@ public:
     struct Models
     {
         bool loaded = false;
+        uint32_t detail = 0; // object_detail_version() when loaded
         std::shared_ptr<const Mesh> hallway, bookshelf, book, marker;
         // Books more than a tile away: just their spines and tops (the rest cannot be seen there).
         std::shared_ptr<const Mesh> book_far;

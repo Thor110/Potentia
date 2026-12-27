@@ -971,6 +971,50 @@ const std::vector<Page>& pages()
           {"sieve depth training/depth-2x32", "train the shipped model again and check"},
           {"sieve depth --record mine --pairs pairs.txt", "train one of your own"}}},
 
+        {"solid", "Make a 3D model from one picture, or from pictures taken round a thing; photograph a model; draw one.",
+         "sieve solid --picture PICTURE --out FILE.obj [--scene] [--blocks] [--grid N] [--smooth N] [--side N]\n"
+         "  [--front RUN] [--back RUN] [--square-edges] [--keep-light] [--relight TURN,RISE --png FILE.png [--scale N]]\n"
+         "sieve solid --dream K --out FILE.obj [--painter RUN] [the same options]\n"
+         "sieve solid --shots MODEL --out FOLDER [--turns N] [--rises R,R,...] [--side N]\n"
+         "sieve solid --views FOLDER --out FILE.obj [--outlines] [--blocks] [--grid N] [--smooth N] [--side N]\n"
+         "sieve solid --show MODEL --png FILE.png [--turn T] [--rise R] [--sheet N] [--side N] [--scale N]",
+         "views-v1 (IDEAS 19.311): pictures with a depth at each cell to a closed 3D model, and back, in whole\n"
+         "numbers, so the same on every machine. From one picture, two depth models (sieve depth) say how near\n"
+         "its near side is and where its far side would be: the far side is a guess. The thing is cut from a\n"
+         "plain background by colour, or by a clear one; the picture's light is found and taken off. From\n"
+         "pictures all round a thing, at angles you give, nothing is guessed: each says where the thing is not.\n"
+         "Angles are in steps of 15 degrees: a turn of 0 to 23 (6 is a quarter round, to its right side), a rise\n"
+         "of -6 (straight below) to 6 (straight above). The .obj has its .mtl of colours beside it, and can be\n"
+         "brought into your personal dimension.",
+         {{"--picture PICTURE", "One picture of one thing, before a plain background or with a clear one."},
+          {"--dream K", "The K-th picture a diffusion run makes from noise instead (sieve diffuse), so a thing from nothing."},
+          {"--painter RUN", "The diffusion run --dream uses (solids-2x32)."},
+          {"--scene", "The whole picture: the thing at its place on a floor, a wall behind, painted with what the\n"
+                      "picture shows there (what the thing hid is filled in from either side)."},
+          {"--front RUN, --back RUN", "The near side's and far side's depth runs: a folder, or a name in the training folder\n"
+                                      "(depth-cut-2x32, depth-back-2x32)."},
+          {"--square-edges", "Leave its edges as thick as the models give: better for a box. Else its two sides meet\n"
+                             "at the outline as a round thing's do."},
+          {"--keep-light", "Leave the picture's own light on it."},
+          {"--relight TURN,RISE", "With --png: also the picture as if lit from there."},
+          {"--shots MODEL", "An .obj or glTF model photographed from round it, into a folder with its views.ini."},
+          {"--turns N, --rises R,R,...", "How many ways round (8), at which heights (-2,0,2)."},
+          {"--views FOLDER", "A model from the pictures its views.ini lists: `view = TURN RISE PICTURE [DEPTH]` a line. A\n"
+                             "DEPTH is a grey picture, brighter nearer, black nothing; without one only the outline counts."},
+          {"--outlines", "With --views: use the outlines alone, whatever depths there are."},
+          {"--blocks", "Made of cubes, their faces joined as the characters' voxels are."},
+          {"--grid N", "The model's cells along each side: 4 to 128 (64)."},
+          {"--smooth N", "Rounds of smoothing: 0 to 20 (2 from one picture, 1 from views)."},
+          {"--side N", "The pictures' cells a side: up to 256 (96; 128 with --show)."},
+          {"--show MODEL, --turn T, --rise R", "A picture of a model from an angle (0, 1)."},
+          {"--sheet N", "With --show: N pictures in a row, all the way round."},
+          {"--png FILE.png, --scale N, --out FILE", "Where to write, and how many pixels a cell of a picture is."}},
+         {{"sieve solid --picture mug.jpg --out mug.obj", "a closed model of the mug, its far side guessed"},
+          {"sieve solid --picture mug.jpg --scene --out desk.obj", "the mug, the desk and the wall"},
+          {"sieve solid --shots mug.obj --out mug-views", "24 pictures and depths of a model"},
+          {"sieve solid --views mug-views --out again.obj", "the model again, from the pictures"},
+          {"sieve solid --show mug.obj --png round.png --sheet 8", "it from eight sides"}}},
+
         {"speak", "Say a text in Sieve's own voice, into a WAV file.",
          "sieve speak TEXT... [--out FILE.wav] [--voice FOLDER] [--phones]",
          "Sieve's own voice (IDEAS 19.135): speech joined from small sounds (diphones, from the middle of\n"
@@ -1827,7 +1871,7 @@ void print_usage()
         {"Guided text: dictionaries and models", {"dicts", "models", "train", "measure", "alphabets"}},
         {"Files: places, installers, maps and the web", {"locate", "install", "map", "vault", "site", "web-host"}},
         {"Books", {"bind", "unbind"}},
-        {"Other lines", {"mesh", "import", "dimensions", "fractal", "catalogue", "raid", "world", "ai", "ai-train", "diffuse", "depth"}},
+        {"Other lines", {"mesh", "import", "dimensions", "fractal", "catalogue", "raid", "world", "ai", "ai-train", "diffuse", "depth", "solid"}},
         {"Tools", {"rope", "alike", "mix", "tensors", "chat", "cipher", "seeds", "compress", "speak", "version"}},
     };
     std::vector<std::string> shown;

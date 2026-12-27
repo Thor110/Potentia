@@ -389,6 +389,10 @@ const char* kUsage =
     "  --items-per-wall N  units on one tile of the corridor (a power of two, 2 to 4096; 128 unless\n"
     "                      given; changes no address,\n"
     "                      only the tile and slot that name a unit's place in the corridor)\n"
+    "  --objects N         what the shelves' items and your dimension's objects are drawn as with Wireframe\n"
+    "                      off: 0 models, 1 models and panes far off, 2 voxels, 3 panes (this run only)\n"
+    "  --detail NAME       medium, or a folder in packs (high) whose models and textures replace those\n"
+    "                      of the same name (this run only)\n"
     "  --fps-counter       show the FPS counter\n"
     "  --bench N           before the screenshot, time N frames and print the frame rate (the hallway, or\n"
     "                      with --personal-world your dimension)\n"
@@ -1481,7 +1485,8 @@ int run(const Args& a)
         const bool every = a.has("search-every-wave"), optimise = a.has("optimise-search") || every, decoding = a.has("prioritise-decoding") || a.has("priority"),
                    draft = a.has(sieve::cli::draft_flag()), widen = a.has("widen-weights"), filter = a.has("filter-memory"),
                    counting = a.has("counting-memory"), merge = a.has("merge-cache"), unit = a.has("unit-time"), item = a.has("item-memory"),
-                   rooms = a.has("view-rooms"), pictures = a.has("picture-rooms"), log = a.has("locate-log");
+                   rooms = a.has("view-rooms"), pictures = a.has("picture-rooms"), log = a.has("locate-log"),
+                   objects = a.has("objects"), detail = a.has("detail");
         app.run_only = std::make_shared<const std::function<void(AppSettings&)>>([=](AppSettings& s) {
             auto back = [](bool given, auto& now, const auto& for_run, const auto& on_disk) {
                 if (given && now == for_run) now = on_disk;
@@ -1498,10 +1503,15 @@ int run(const Args& a)
             back(item, s.item_memory_pct, run.item_memory_pct, loaded.item_memory_pct);
             back(rooms, s.view_rooms, run.view_rooms, loaded.view_rooms);
             back(pictures, s.picture_rooms, run.picture_rooms, loaded.picture_rooms);
+            back(objects, s.object_drawing, run.object_drawing, loaded.object_drawing);
+            back(detail, s.object_detail, run.object_detail, loaded.object_detail);
             back(log, s.locator_log, run.locator_log, loaded.locator_log);
         });
     }
+    if (a.has("objects")) app.object_drawing = int(std::min<uint32_t>(3, a.get_u32("objects", 0)));
+    if (a.has("detail")) app.object_detail = a.get("detail");
     set_view(app.view_rooms, app.picture_rooms);
+    set_object_look(app.object_drawing, app.object_detail);
     if (metrics)
     {
         // Every line at the settings the options give (the defaults without them), under the
@@ -2471,6 +2481,7 @@ int run(const Args& a)
             if (app.personal_open_in_place && !lent) lent = lend_viewer(window, renderer, a, settings, filters, app, app_path.parent_path());
             world.set_in_place(app.personal_open_in_place ? lent.get() : nullptr);
             world.set_wireframe(!app.real_graphics);
+            set_object_look(app.object_drawing, app.object_detail);
             world.set_character_drawing(app.character_drawing);
             world.set_voxels(voxel_choice_of(app));
             world.set_features(app.personal_map, app.personal_compass);
@@ -2717,6 +2728,7 @@ int run(const Args& a)
         // built again when it next opens, counts with it too).
         sieve::set_filter_memory(double(app.filter_memory_mb) * 1024 * 1024);
         sieve::set_unit_time_ms(app.unit_time_ms); // (and the time budget, as set)
+        set_object_look(app.object_drawing, app.object_detail);
         set_view(app.view_rooms, app.picture_rooms); // (and the view distance, as Settings > Graphics has it)
         auto building = std::async(std::launch::async, [&] {
             sieve::cli::timings::Scope timed("hallway.build");
@@ -3128,6 +3140,7 @@ int run(const Args& a)
             hall->set_voxels(voxel_choice_of(app));
             // (and the view distance and graphics memory, as Settings > Graphics now has them)
             set_view(app.view_rooms, app.picture_rooms);
+            set_object_look(app.object_drawing, app.object_detail);
             hall->set_graphics_memory(app.graphics_memory_gb);
             hall->settings_changed();
             SDL_SetWindowRelativeMouseMode(window, false);

@@ -158,6 +158,10 @@ const Preset kPresets[] = {{"harness.preset.tiny", 1, 16, 2}, {"harness.preset.s
 // A new picture model's settings: layers, width, heads, bits, levels, steps, pictures a step,
 // learning rate, loss scale, training pictures.
 constexpr int kPictureRows = 10;
+// A new depth model's: layers, width, heads, bits, steps, pairs a step, learning rate, loss scale,
+// training pairs, light, ground, side.
+constexpr int kDepthRows = 12;
+constexpr uint32_t kDepthsRead = 5; // the pictures a trained depth model shows it reading
 constexpr int kPicturesMade = 6; // the pictures a trained picture model shows, each from its own noise
 
 } // namespace
@@ -176,6 +180,7 @@ Harness::~Harness()
     cancel_ = true;
     if (job_.valid()) job_.wait();
     if (djob_.valid()) djob_.wait();
+    if (zjob_.valid()) zjob_.wait();
 }
 
 void Harness::say(std::string text, bool bad)
@@ -193,6 +198,7 @@ void Harness::scan()
         const fs::path p = e.path();
         if (e.is_directory() && fs::exists(p / "training.ini")) entries_.push_back({p, u8(p.filename()), true});
         else if (e.is_directory() && sieve::cli::is_diffusion_run(p)) entries_.push_back({p, u8(p.filename()), true, true});
+        else if (e.is_directory() && sieve::cli::is_depth_run(p)) entries_.push_back({p, u8(p.filename()), true, false, true});
         else if (e.is_regular_file() && p.extension() == ".sieve") entries_.push_back({p, u8(p.filename()), false});
     }
     // (in natural order: the numbers in names as numbers, so run2 comes before run10)
@@ -201,9 +207,12 @@ void Harness::scan()
 
 void Harness::select(int row)
 {
-    // The runs, then three rows: record a new (text) run, a new picture model, a new melody model.
-    row_ = std::clamp(row, 0, int(entries_.size()) + 2);
+    // The runs, then four rows: record a new (text) run, a new picture model, a new melody model, a new depth model.
+    row_ = std::clamp(row, 0, int(entries_.size()) + 3);
     run_.reset();
+    zrun_.reset();
+    zoutcome_.reset();
+    zread_.clear();
     drun_.reset();
     doutcome_.reset();
     made_.clear();
@@ -214,6 +223,21 @@ void Harness::select(int row)
     curve_.clear();
     step_ = steps_ = 0;
     if (row_ >= int(entries_.size())) return;
+    if (entries_[size_t(row_)].depth)
+    {
+        try
+        {
+            zrun_ = sieve::cli::load_depth_run(entries_[size_t(row_)].path);
+            steps_ = zrun_->recipe.steps;
+            saved_step_.reset();
+            if (zrun_->result) read_depths(sieve::cli::load_depth_model(zrun_->path).digits);
+        }
+        catch (const std::exception& e)
+        {
+            load_error_ = e.what();
+        }
+        return;
+    }
     if (entries_[size_t(row_)].pictures)
     {
         try
@@ -258,6 +282,10 @@ std::vector<std::pair<Harness::Action, bool>> Harness::buttons() const
         return {{Action::MoveUp, cur_row_ > 0}, {Action::MoveDown, cur_row_ + 1 < int(curriculum_->size())}, {Action::Reading, true},
                 {Action::Start, true}, {Action::Cancel, true}};
     if (pic_recipe_) return {{Action::Start, pic_stack_ != nullptr}, {Action::Cancel, true}};
+    if (z_recipe_) return {{Action::Start, true}, {Action::Cancel, true}};
+    if (zrun_)
+        return {{Action::Train, !busy}, {Action::GoTo, !busy && (zoutcome_ || zrun_->result)}, {Action::Record, !busy},
+                {Action::RecordDepth, !busy}};
     if (drun_)
         return {{Action::Train, !busy}, {Action::GoTo, !busy && (doutcome_ || drun_->result)}, {Action::Record, !busy},
                 {Action::RecordPictures, !busy}};
@@ -278,10 +306,12 @@ void Harness::act(Action a)
     switch (a)
     {
     case Action::Train:
-        if (drun_) start_picture_training();
+        if (zrun_) start_depth_training();
+        else if (drun_) start_picture_training();
         else start_training();
         break;
     case Action::RecordPictures: open_pictures(); break;
+    case Action::RecordDepth: open_depth(); break;
     case Action::StartOver:
     {
         // (a run's saved training is thrown away: asked twice, the second press confirming)
@@ -322,9 +352,32 @@ void Harness::act(Action a)
     case Action::Cancel:
         curriculum_.reset();
         pic_recipe_.reset();
+        z_recipe_.reset();
         break;
     case Action::Start:
     {
+        if (z_recipe_)
+        {
+            // The new depth model: its pairs drawn, recorded, and trained.
+            const std::string base = z_plan_.far_side ? "depth-far" : "depth-near";
+            std::string name = base;
+            for (int n = 2; fs::exists(dir_ / from_u8(name)); ++n) name = base + "-" + std::to_string(n);
+            try
+            {
+                sieve::cli::record_depth_run(dir_ / from_u8(name), *z_recipe_, sieve::cli::pairs_text(sieve::depth::draw_pairs(z_plan_)));
+                z_recipe_.reset();
+                scan();
+                for (size_t i = 0; i < entries_.size(); ++i)
+                    if (entries_[i].name == name) select(int(i));
+                say(trf("harness.recorded", {name}));
+                start_depth_training();
+            }
+            catch (const std::exception& ex)
+            {
+                say(trf("harness.failed", {ex.what()}), true);
+            }
+            break;
+        }
         if (pic_recipe_)
         {
             // The new picture model: its pictures drawn from the stack, recorded, and trained.
@@ -376,6 +429,15 @@ void Harness::act(Action a)
         // or one that does not parse; said on the status line, not left to end the program.)
         try
         {
+            if (zrun_)
+            {
+                // So is a depth model.
+                go_digits = zoutcome_ ? zoutcome_->digits : sieve::cli::load_depth_model(zrun_->path).digits;
+                go_shape = zrun_->recipe.train.shape;
+                result_ = Result::GoTo;
+                done_ = true;
+                break;
+            }
             if (drun_)
             {
                 // A picture model is a model of the AI line too, of its own shape.
@@ -509,6 +571,7 @@ void Harness::poll()
     if (trial_ && measured_for_ == trial_for_) trial_.reset();
     if (curriculum_) start_trial();
     poll_pictures();
+    poll_depth();
     if (!job_.valid() || job_.wait_for(std::chrono::seconds(0)) != std::future_status::ready) return;
     took_ = std::chrono::duration<double>(std::chrono::steady_clock::now() - started_).count();
     try
@@ -584,6 +647,7 @@ void Harness::settle()
     {
         if (job_.valid()) job_.wait();
         if (djob_.valid()) djob_.wait();
+        if (zjob_.valid()) zjob_.wait();
         while (trial_)
         {
             poll();
@@ -657,7 +721,13 @@ void Harness::handle(const SDL_Event& event)
                 return;
             }
         for (const auto& [rect, i] : set_rects_)
-            if (inside(rect, e.button.x, e.button.y) && pic_recipe_)
+            if (inside(rect, e.button.x, e.button.y) && z_recipe_)
+            {
+                if (z_row_ == i) change_depth_setting(i, e.button.x > rect.x + rect.w / 2 ? 1 : -1, false);
+                z_row_ = i;
+                return;
+            }
+            else if (inside(rect, e.button.x, e.button.y) && pic_recipe_)
             {
                 if (pic_row_ == i) change_picture_setting(i, e.button.x > rect.x + rect.w / 2 ? 1 : -1, false);
                 pic_row_ = i;
@@ -677,6 +747,7 @@ void Harness::handle(const SDL_Event& event)
                 if (i == int(entries_.size())) act(Action::Record);
                 else if (i == int(entries_.size()) + 1) act(Action::RecordPictures);
                 else if (i == int(entries_.size()) + 2) open_pictures(true);
+                else if (i == int(entries_.size()) + 3) open_depth();
                 else select(i);
                 return;
             }
@@ -921,6 +992,21 @@ void Harness::key(SDL_Keycode k, SDL_Keymod mod)
         if (k == SDLK_ESCAPE) cancel_ = true;
         return;
     }
+    if (z_recipe_)
+    {
+        switch (k)
+        {
+        case SDLK_ESCAPE: act(Action::Cancel); break;
+        case SDLK_UP: z_row_ = std::max(0, z_row_ - 1); break;
+        case SDLK_DOWN: z_row_ = std::min(kDepthRows - 1, z_row_ + 1); break;
+        case SDLK_LEFT:
+        case SDLK_RIGHT: change_depth_setting(z_row_, k == SDLK_LEFT ? -1 : 1, (mod & SDL_KMOD_SHIFT) != 0); break;
+        case SDLK_RETURN:
+        case SDLK_KP_ENTER: act(Action::Start); break;
+        default: break;
+        }
+        return;
+    }
     if (pic_recipe_)
     {
         const bool shift = (mod & SDL_KMOD_SHIFT) != 0;
@@ -978,12 +1064,14 @@ void Harness::key(SDL_Keycode k, SDL_Keymod mod)
     case SDLK_RETURN:
     case SDLK_KP_ENTER:
         if (row_ == int(entries_.size()) + 2) open_pictures(true);
+        else if (row_ == int(entries_.size()) + 3) act(Action::RecordDepth);
         else act(row_ == int(entries_.size()) ? Action::Record : row_ == int(entries_.size()) + 1 ? Action::RecordPictures : Action::Train);
         break;
     case SDLK_D: act(Action::RecordPictures); break;
     case SDLK_M:
         if (!training()) open_pictures(true);
         break;
+    case SDLK_Z: act(Action::RecordDepth); break;
     case SDLK_G: act(Action::GoTo); break;
     case SDLK_P: act(Action::Pack); break;
     case SDLK_N: act(Action::Record); break;
@@ -1060,11 +1148,10 @@ void Harness::open_pictures(bool melodies)
     say(tr(melodies ? "harness.melodies.status" : "harness.pictures.status"));
 }
 
-void Harness::change_picture_setting(int row, int dir, bool big)
+namespace {
+// A model's shape, a step either way: its layers (row 0), width, heads or bits (3).
+void change_shape(sieve::AiShape& sh, int row, int dir, bool big)
 {
-    if (!pic_recipe_) return;
-    sieve::cli::DiffusionRecipe& r = *pic_recipe_;
-    sieve::AiShape& sh = r.train.shape;
     auto even_heads = [&](uint32_t h) { return h >= 1 && sh.width % h == 0 && (sh.width / h) % 2 == 0; };
     switch (row)
     {
@@ -1086,23 +1173,43 @@ void Harness::change_picture_setting(int row, int dir, bool big)
             }
         break;
     case 3: sh.bits = uint32_t(std::clamp(int(sh.bits) + dir, 1, 8)); break;
+    default: break;
+    }
+}
+// Steps or how many to train on: 500 either way, or doubled and halved.
+uint32_t stepped(uint32_t n, int dir, bool big)
+{
+    // (at most 2^30: doubled from there it would wrap round to a small number)
+    return std::min<uint32_t>(1u << 30, big ? (dir > 0 ? n * 2 : std::max(100u, n / 2)) : uint32_t(std::max(100, int(n) + dir * 500)));
+}
+std::string stepped_rate(const std::string& now, int dir)
+{
+    int i = 0;
+    for (int k = 0; k < int(std::size(kRates)); ++k)
+        if (std::stod(kRates[k]) <= std::stod(now) * (1 + 1e-9)) i = k;
+    return kRates[std::clamp(i + dir, 0, int(std::size(kRates)) - 1)];
+}
+} // namespace
+
+void Harness::change_picture_setting(int row, int dir, bool big)
+{
+    if (!pic_recipe_) return;
+    sieve::cli::DiffusionRecipe& r = *pic_recipe_;
+    switch (row)
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 3: change_shape(r.train.shape, row, dir, big); break;
     case 4: r.setup.levels = uint32_t(std::clamp(int(r.setup.levels) + dir * (big ? 8 : 1), 1, std::max(1, 256 - int(r.setup.colours)))); break; // (at least 1: a palette of 256 or more leaves none)
     case 5:
-        // (at most 2^30: doubled from there it would wrap round to a small number)
-        r.steps = std::min<uint32_t>(1u << 30, big ? (dir > 0 ? r.steps * 2 : std::max(100u, r.steps / 2)) : uint32_t(std::max(100, int(r.steps) + dir * 500)));
+        r.steps = stepped(r.steps, dir, big);
         r.checkpoint_every = std::max<uint32_t>(1, r.steps / 10);
         break;
     case 6: r.batch = uint32_t(std::clamp(int(r.batch) + dir * (big ? 4 : 1), 1, 32)); break;
-    case 7:
-    {
-        int i = 0;
-        for (int k = 0; k < int(std::size(kRates)); ++k)
-            if (std::stod(kRates[k]) <= std::stod(r.train.learning_rate) * (1 + 1e-9)) i = k;
-        r.train.learning_rate = kRates[std::clamp(i + dir, 0, int(std::size(kRates)) - 1)];
-        break;
-    }
+    case 7: r.train.learning_rate = stepped_rate(r.train.learning_rate, dir); break;
     case 8: r.train.loss_scale_bits = uint32_t(std::clamp(int(r.train.loss_scale_bits) + dir, 0, 7)); break;
-    case 9: pic_count_ = std::min<uint32_t>(1u << 30, big ? (dir > 0 ? pic_count_ * 2 : std::max(100u, pic_count_ / 2)) : uint32_t(std::max(100, int(pic_count_) + dir * 500))); break;
+    case 9: pic_count_ = stepped(pic_count_, dir, big); break;
     default: break;
     }
 }
@@ -1213,16 +1320,21 @@ void Harness::make_pictures(const sieve::AiSpace::Digits& digits)
 void Harness::draw_picture(const std::vector<uint32_t>& p, float x, float y, float cell) const
 {
     const sieve::cli::DiffusionRecipe& r = pic_recipe_ ? *pic_recipe_ : drun_->recipe;
-    const sieve::Palette& pal = sieve::palette_by_id(r.palette);
+    draw_cells(p, r.palette, r.setup.width, r.setup.height, x, y, cell);
+}
+
+void Harness::draw_cells(const std::vector<uint32_t>& p, const std::string& palette, uint32_t w, uint32_t h, float x, float y, float cell) const
+{
+    const sieve::Palette& pal = sieve::palette_by_id(palette);
     for (uint32_t i = 0; i < p.size(); ++i)
     {
         const sieve::Rgb c = pal.colour(p[i]);
         SDL_SetRenderDrawColor(r_, c.r, c.g, c.b, 255);
-        const SDL_FRect px{x + float(i % r.setup.width) * cell, y + float(i / r.setup.width) * cell, cell, cell};
+        const SDL_FRect px{x + float(i % w) * cell, y + float(i / w) * cell, cell, cell};
         SDL_RenderFillRect(r_, &px);
     }
     SDL_SetRenderDrawColor(r_, kDim.r, kDim.g, kDim.b, 255);
-    const SDL_FRect border{x - 1, y - 1, float(r.setup.width) * cell + 2, float(r.setup.height) * cell + 2};
+    const SDL_FRect border{x - 1, y - 1, float(w) * cell + 2, float(h) * cell + 2};
     SDL_RenderRect(r_, &border);
 }
 
@@ -1301,6 +1413,36 @@ void Harness::render_pictures(float x, float& ry, float colW, float H)
     line(tr("harness.corpus"), trf(melodies ? "harness.melodies.corpus" : "harness.pictures.corpus", {grouped(drun_->pictures.size())}));
     line(tr("harness.result"), drun_->result ? tr("harness.result.yes") : tr("harness.result.no"), drun_->result ? kWhite : kGrey);
     ry += 10;
+    draw_progress(x, ry, colW, H);
+    if (!made_.empty() && melodies)
+    {
+        // Melodies, as their notation, one a line.
+        txt(r_, x, ry, tr("harness.pictures.makes"), kGrey);
+        ry += 16;
+        const sieve::NoteSet set = sieve::note_set_of(r.symbols);
+        for (const auto& m : made_)
+        {
+            txt(r_, x, ry, sieve::notes_to_notation(set, m).substr(0, size_t(std::max(0.0f, colW / 8))), kWhite);
+            ry += 16;
+        }
+    }
+    else if (!made_.empty())
+    {
+        txt(r_, x, ry, tr("harness.pictures.makes"), kGrey);
+        ry += 16;
+        const float cell = std::clamp(std::floor(std::min(colW / float(kPicturesMade) - 12, 120.0f) / float(r.setup.width)), 1.0f, 12.0f);
+        float px = x;
+        for (const auto& p : made_)
+        {
+            draw_picture(p, px, ry, cell);
+            px += float(r.setup.width) * cell + 12;
+        }
+        ry += float(r.setup.height) * cell + 8;
+    }
+}
+
+void Harness::draw_progress(float x, float& ry, float colW, float H)
+{
     uint64_t step, steps;
     std::vector<float> curve;
     {
@@ -1343,31 +1485,193 @@ void Harness::render_pictures(float x, float& ry, float colW, float H)
         txt(r_, x, ry, verdict_.substr(0, size_t(colW / 8)), verdict_colour_);
         ry += 18;
     }
-    if (!made_.empty() && melodies)
+}
+
+// ---------------------------------------------------------------- depth models (depth-v1)
+
+void Harness::open_depth()
+{
+    // Settings measured to learn (results/scenes-and-panes-2026-12-27.md): the shipped near side's.
+    sieve::cli::DepthRecipe r = sieve::cli::DepthRecipe::usual();
+    r.steps = 30000, r.checkpoint_every = 3000;
+    z_recipe_ = r;
+    z_plan_ = {};
+    z_plan_.count = 8000, z_plan_.any_light = true;
+    z_row_ = 0;
+    say(tr("harness.depth.status"));
+}
+
+void Harness::change_depth_setting(int row, int dir, bool big)
+{
+    if (!z_recipe_) return;
+    sieve::cli::DepthRecipe& r = *z_recipe_;
+    switch (row)
     {
-        // Melodies, as their notation, one a line.
-        txt(r_, x, ry, tr("harness.pictures.makes"), kGrey);
-        ry += 16;
-        const sieve::NoteSet set = sieve::note_set_of(r.symbols);
-        for (const auto& m : made_)
+    case 0:
+    case 1:
+    case 2:
+    case 3: change_shape(r.train.shape, row, dir, big); break;
+    case 4: r.steps = stepped(r.steps, dir, big), r.checkpoint_every = std::max<uint32_t>(1, r.steps / 10); break;
+    case 5: r.batch = uint32_t(std::clamp(int(r.batch) + dir * (big ? 4 : 1), 1, 32)); break;
+    case 6: r.train.learning_rate = stepped_rate(r.train.learning_rate, dir); break;
+    case 7: r.train.loss_scale_bits = uint32_t(std::clamp(int(r.train.loss_scale_bits) + dir, 0, 7)); break;
+    case 8: z_plan_.count = std::min(stepped(z_plan_.count, dir, big), 1000000u); break;
+    case 9: z_plan_.any_light = !z_plan_.any_light; break;
+    case 10: z_plan_.any_ground = !z_plan_.any_ground; break;
+    case 11: z_plan_.far_side = !z_plan_.far_side; break;
+    default: break;
+    }
+}
+
+void Harness::start_depth_training()
+{
+    if (!zrun_ || training()) return;
+    zoutcome_.reset();
+    zread_.clear();
+    verdict_.clear();
+    curve_.clear();
+    step_ = 0;
+    steps_ = zrun_->recipe.steps;
+    cancel_ = false;
+    started_ = std::chrono::steady_clock::now();
+    say(tr("harness.training"));
+    zjob_ = std::async(std::launch::async, [this, run = *zrun_] {
+        double bits = 0;
+        uint64_t cells = 0;
+        return sieve::cli::train_depth_run(run, 0, [&, this](uint64_t k, uint64_t n, const sieve::training::Score& s) {
+            bits += s.bits, cells += s.predictions;
+            std::lock_guard<std::mutex> lock(mu_);
+            step_ = k;
+            steps_ = n;
+            if (k % std::max<uint64_t>(1, n / 200) == 0 || k == n)
+            {
+                if (cells) curve_.push_back(float(bits / double(cells)));
+                bits = 0, cells = 0;
+            }
+        }, &cancel_);
+    });
+}
+
+void Harness::poll_depth()
+{
+    if (!zjob_.valid() || zjob_.wait_for(std::chrono::seconds(0)) != std::future_status::ready) return;
+    took_ = std::chrono::duration<double>(std::chrono::steady_clock::now() - started_).count();
+    try
+    {
+        sieve::cli::DepthOutcome out = zjob_.get();
+        if (out.cancelled)
         {
-            txt(r_, x, ry, sieve::notes_to_notation(set, m).substr(0, size_t(std::max(0.0f, colW / 8))), kWhite);
+            say(trf("harness.depth.stopped", {grouped(out.stopped_at)}));
+            return;
+        }
+        const bool same = sieve::cli::keep_depth_result(*zrun_, out.text);
+        verdict_ = tr(!zrun_->result ? "harness.verdict.written" : same ? "harness.verdict.same" : "harness.pictures.differs");
+        verdict_colour_ = same || !zrun_->result ? kGood : kBad;
+        if (!zrun_->result) zrun_->result = out.text;
+        read_depths(out.digits);
+        char t[32];
+        std::snprintf(t, sizeof t, "%.1f", took_);
+        say(trf("harness.trained", {grouped(zrun_->recipe.steps), t}));
+        zoutcome_ = std::move(out);
+    }
+    catch (const std::exception& ex)
+    {
+        say(trf("harness.failed", {ex.what()}), true);
+    }
+}
+
+void Harness::read_depths(const sieve::AiSpace::Digits& digits)
+{
+    // Pictures of its shape drawn from a seed no shipped run used, and what the model says of each.
+    zread_.clear();
+    const sieve::cli::DepthRecipe& r = zrun_->recipe;
+    if (r.palette != "grey16" || r.setup.width != 10 || r.setup.height != 10) return; // (the drawer's own size)
+    sieve::depth::PairPlan plan;
+    plan.kinds = sieve::depth::PairPlan::Kinds::All, plan.count = kDepthsRead, plan.seed = 345;
+    const sieve::AiSpace space(r.train.shape, "sieve");
+    zread_ = sieve::depth::draw_pairs(plan);
+    for (sieve::depth::Pair& p : zread_) p.depth = sieve::depth::depth_of(space, digits, r.setup, p.picture);
+}
+
+void Harness::render_depth(float x, float& ry, float colW, float H)
+{
+    auto line = [&](const std::string& label, const std::string& value, SDL_Color c = kWhite) {
+        txt(r_, x, ry, label, kGrey);
+        txt(r_, x + 150, ry, value.substr(0, size_t(std::max(0.0f, (colW - 150) / 8))), c);
+        ry += 16;
+    };
+    const sieve::cli::DepthRecipe& r = z_recipe_ ? *z_recipe_ : zrun_->recipe;
+    const sieve::AiShape& s = r.train.shape;
+    const sieve::AiSpace space(s, "sieve");
+    if (z_recipe_)
+    {
+        txt(r_, x, ry, tr("harness.depth.title"), kWhite, 1.5f);
+        ry += 26;
+        line(tr("harness.pictures.of"), trf("harness.depth.of", {std::to_string(r.setup.width), std::to_string(r.setup.height), r.palette}));
+        ry += 6;
+        const std::string values[kDepthRows] = {
+            std::to_string(s.layers),
+            trf("harness.set.width.value", {std::to_string(s.width), std::to_string(s.ffn())}),
+            trf("harness.set.heads.value", {std::to_string(s.heads), std::to_string(s.width / s.heads)}),
+            trf("harness.set.bits.value", {std::to_string(s.bits), std::to_string(1u << s.bits)}),
+            grouped(r.steps),
+            std::to_string(r.batch),
+            r.train.learning_rate,
+            trf("harness.set.scale.value", {std::to_string(r.train.loss_scale_bits), std::to_string(1u << r.train.loss_scale_bits)}),
+            grouped(z_plan_.count),
+            tr(z_plan_.any_light ? "harness.depth.light.any" : "harness.depth.light.fixed"),
+            tr(z_plan_.any_ground ? "harness.depth.ground.any" : "harness.depth.ground.black"),
+            tr(z_plan_.far_side ? "harness.depth.side.far" : "harness.depth.side.near")};
+        static const char* const kLabels[kDepthRows] = {"harness.set.layers", "harness.set.width", "harness.set.heads", "harness.set.bits",
+                                                       "harness.pictures.steps", "harness.pictures.batch", "harness.set.rate", "harness.set.scale",
+                                                       "harness.pictures.count", "harness.depth.light", "harness.depth.ground", "harness.depth.side"};
+        set_rects_.clear();
+        for (int i = 0; i < kDepthRows; ++i)
+        {
+            const SDL_FRect rr{x - 4, ry - 3, colW, 16};
+            const bool on = i == z_row_;
+            if (on)
+            {
+                SDL_SetRenderDrawColor(r_, 48, 0, 80, 255);
+                SDL_RenderFillRect(r_, &rr);
+            }
+            set_rects_.push_back({rr, i});
+            txt(r_, x, ry, tr(kLabels[i]), kGrey);
+            txt(r_, x + 150, ry, values[i], on ? kWhite : kGrey);
+            if (on) txt(r_, x + 136, ry, "<", kAccent), txt(r_, x + 158 + text_width(values[i], 1), ry, ">", kAccent);
             ry += 16;
         }
-    }
-    else if (!made_.empty())
-    {
-        txt(r_, x, ry, tr("harness.pictures.makes"), kGrey);
+        ry += 6;
+        line(tr("harness.est.size"), trf("harness.pictures.size.value", {grouped(space.weights()), grouped(uint64_t(r.steps) * r.batch)}));
+        txt(r_, x, ry, tr("harness.depth.measured"), kDim);
         ry += 16;
-        const float cell = std::clamp(std::floor(std::min(colW / float(kPicturesMade) - 12, 120.0f) / float(r.setup.width)), 1.0f, 12.0f);
-        float px = x;
-        for (const auto& p : made_)
-        {
-            draw_picture(p, px, ry, cell);
-            px += float(r.setup.width) * cell + 12;
-        }
-        ry += float(r.setup.height) * cell + 8;
+        return;
     }
+    txt(r_, x, ry, zrun_->name, kWhite, 1.5f);
+    ry += 28;
+    line(tr("harness.model"), trf(s.layers == 1 ? "harness.shape.one" : "harness.shape",
+                                  {std::to_string(s.layers), std::to_string(s.width), std::to_string(s.heads), std::to_string(s.bits), grouped(space.weights())}));
+    line(tr("harness.pictures.kind"), tr("harness.depth.kind"));
+    line(tr("harness.pictures.of"), trf("harness.pictures.of.run", {std::to_string(r.setup.width), std::to_string(r.setup.height), r.palette}));
+    line(tr("harness.learns"), trf("harness.pictures.recipe", {r.train.learning_rate, std::to_string(r.train.loss_scale_bits), std::to_string(r.batch), grouped(r.steps)}));
+    line(tr("harness.corpus"), trf("harness.depth.corpus", {grouped(zrun_->pairs.size())}));
+    line(tr("harness.result"), zrun_->result ? tr("harness.result.yes") : tr("harness.result.no"), zrun_->result ? kWhite : kGrey);
+    ry += 10;
+    draw_progress(x, ry, colW, H);
+    if (zread_.empty()) return;
+    // Each picture, and under it how near the model says each part is.
+    txt(r_, x, ry, tr("harness.depth.reads"), kGrey);
+    ry += 16;
+    const float w = float(r.setup.width), h = float(r.setup.height);
+    const float cell = std::clamp(std::floor(std::min(colW / float(kDepthsRead) - 12, 100.0f) / w), 1.0f, 10.0f);
+    float px = x;
+    for (const sieve::depth::Pair& p : zread_)
+    {
+        draw_cells(p.picture, r.palette, r.setup.width, r.setup.height, px, ry, cell);
+        draw_cells(p.depth, r.palette, r.setup.width, r.setup.height, px, ry + h * cell + 6, cell);
+        px += w * cell + 12;
+    }
+    ry += 2 * h * cell + 14;
 }
 
 void Harness::render()
@@ -1398,7 +1702,7 @@ void Harness::render()
     float y = top + 28;
     // The runs, then the three new rows (a run, a picture model, a melody model); scrolled so the
     // chosen row is always in the frame however many runs the folder holds.
-    const int rows = int(entries_.size()) + 3;
+    const int rows = int(entries_.size()) + 4;
     const int fits = std::max(1, int((H - top - 60 - 36) / rowH));
     int& first = list_first_;
     first = std::clamp(first, std::max(0, row_ - fits + 1), std::max(0, std::min(row_, rows - fits)));
@@ -1418,7 +1722,7 @@ void Harness::render()
             txt(r_, 20, y, (e.name + (e.folder ? "/" : "")).substr(0, 38), sel ? kWhite : kGrey);
         }
         else
-            txt(r_, 20, y, tr(i == int(entries_.size()) ? "harness.record" : i == int(entries_.size()) + 1 ? "harness.record.pictures" : "harness.record.melodies"),
+            txt(r_, 20, y, tr(i == int(entries_.size()) ? "harness.record" : i == int(entries_.size()) + 1 ? "harness.record.pictures" : i == int(entries_.size()) + 2 ? "harness.record.melodies" : "harness.record.depth"),
                 sel ? kAccent : kGrey);
         y += rowH;
     }
@@ -1443,6 +1747,7 @@ void Harness::render()
         frame(r_, {x, ry - 4, colW, 20}, kAccent);
         txt(r_, x + 6, ry, prompt_ + "_", kWhite);
     }
+    else if (z_recipe_ || (zrun_ && !curriculum_)) render_depth(x, ry, colW, H);
     else if (pic_recipe_ || (drun_ && !curriculum_)) render_pictures(x, ry, colW, H);
     else if (curriculum_)
     {
@@ -1640,7 +1945,7 @@ void Harness::render()
             ry += 18;
         }
     }
-    else txt(r_, x, ry, tr(row_ == int(entries_.size()) + 2 ? "harness.record.melodies.help" : row_ == int(entries_.size()) + 1 ? "harness.record.pictures.help" : "harness.record.help"), kGrey);
+    else txt(r_, x, ry, tr(row_ == int(entries_.size()) + 3 ? "harness.record.depth.help" : row_ == int(entries_.size()) + 2 ? "harness.record.melodies.help" : row_ == int(entries_.size()) + 1 ? "harness.record.pictures.help" : "harness.record.help"), kGrey);
 
     // The buttons, along the bottom of the right side.
     button_rects_.clear();
@@ -1648,7 +1953,7 @@ void Harness::render()
     const float by = H - 88;
     for (const auto& [a, ok] : buttons())
     {
-        const bool has_result = (run_ && run_->result) || (drun_ && drun_->result);
+        const bool has_result = (run_ && run_->result) || (drun_ && drun_->result) || (zrun_ && zrun_->result);
         const char* id = a == Action::Train    ? (saved_step_ ? "harness.button.resume" : has_result ? "harness.button.check" : "harness.button.train")
                          : a == Action::StartOver ? "harness.button.over"
                          : a == Action::GoTo   ? "harness.button.goto"
@@ -1659,6 +1964,7 @@ void Harness::render()
                          : a == Action::Start    ? "harness.button.start"
                          : a == Action::Cancel   ? "harness.button.cancel"
                          : a == Action::RecordPictures ? "harness.button.pictures"
+                         : a == Action::RecordDepth ? "harness.button.depth"
                                                  : "harness.button.record";
         const std::string label = a == Action::Train && saved_step_ ? trf(id, {grouped(*saved_step_)}) : tr(id);
         const float bw = text_width(label, 1) + 20;
@@ -1673,8 +1979,8 @@ void Harness::render()
         // wider than the window (the runs' list of keys is about 150 characters, and the window may be
         // 1,024 pixels): on one line at H - 26, or on two closer together and lower, below the status
         // line at H - 46, which moves up for any line past two.
-        const std::string keys = tr(training() ? (djob_.valid() ? "harness.footer.training.pictures" : "harness.footer.training") : prompting_ ? "harness.footer.prompt"
-                                    : curriculum_ ? "harness.footer.curriculum" : pic_recipe_ ? "harness.footer.pictures" : "harness.footer");
+        const std::string keys = tr(training() ? (djob_.valid() || zjob_.valid() ? "harness.footer.training.pictures" : "harness.footer.training") : prompting_ ? "harness.footer.prompt"
+                                    : curriculum_ ? "harness.footer.curriculum" : pic_recipe_ || z_recipe_ ? "harness.footer.pictures" : "harness.footer");
         const size_t rows = footer_rows({{keys, kGrey}}, W - 32).size();
         txt(r_, 16, H - 46 - 13.0f * float(rows > 2 ? rows - 2 : 0), status_.substr(0, size_t((W - 32) / 8)), status_bad_ ? kBad : kWhite);
         draw_footer(r_, "harness", 16, rows > 1 ? H - 18 : H - 26, W - 32, keys, kGrey, 13);

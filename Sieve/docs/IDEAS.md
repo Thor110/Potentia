@@ -11014,3 +11014,59 @@ infinite folds"); and "who knows what will happen once AI explore that times inf
   first here leaves room for: it says what is asked for.
 - **Pictures on the web.** A JPEG comes 15 to 22% smaller with nothing lost (§19.88). What keeps the world from using
   it is that Sieve must be installed: the decoder as WebAssembly (§19.92) is the step that matters most.
+
+**19.311 Full meshes, scenes, and light (Edward, 27 December 2026).** His words, on update 344:
+
+> that was actually 344 as the previous commit was 343 committed this as 344 so make the next one 345
+>
+> built debug, release, ran make_release and bench_make, repo updated. Plus the benchmark stats.
+>
+> full meshes, stable diffusion from light and background into photogrammetry and light tricks to turn images into
+> fully rendered scenes as well as making objects into those false flat pane 2d projections of 3D renders from enough
+> angles, go all out on some extra trickery to add onto the sieves rendering engine
+>
+> that can also hook up to all the existing voxel / pixel rendering system
+>
+> then we can start to inject some high detail graphics into the system maybe the current detail can be medium and we
+> can add a high detail texture/model pack at some point, just make it in a separate folder and then we can also make
+> it downloadable maybe.
+>
+> should we not create a new run for the model in the training harness?
+
+*Notes.*
+- **Built in 345: closed meshes** (`views-v1`, SPECIFICATIONS §12.0v; `sieve solid`). From pictures all round a thing
+  nothing is guessed: each picture says where the thing is not, and its depth, where there is one, how near it is. From
+  one picture, one depth model says how near its near side is (`depth-cut-2x32`) and another where its far side would
+  be (`depth-back-2x32`). The far side is always a guess.
+- **Light and background.** The thing is cut from its background by colour; the light on it is found from its shape,
+  taken off, and can be put back from anywhere (`--relight`). `--scene` stands it on a floor before a wall, both
+  painted with the picture, what the thing hid filled in from either side.
+- **Diffusion into it.** `--dream K` makes the picture itself from noise (`solids-2x32`, `diffusion-v1`) and then the
+  solid. At this size what it makes are lumps, not things one could name.
+- **The harness** lists, trains, checks and records depth runs (Z: a new one).
+- **What it cannot do** (`results/solids-and-panes-2026-12-27.md`): depth is read at 10 by 10 cells, so one picture
+  gives a rough body; one thing before a plain background; no photograph was measured. A "fully rendered scene" of a
+  room full of things is not this.
+- **Next, smallest first:** J from a picture in the hallway to its solid; a depth model of 16 by 16 cells (257 of the
+  512 positions) or the picture read in overlapping squares, for finer shape; photographs of things with a known
+  shape, to train and judge on; finding the angles of pictures taken by hand, which photogrammetry proper needs and
+  this does not do (the angles are given).
+- **The long shot:** one small model going round a thing, painting each next view from the ones before it, then this
+  rebuilding from them. Likely workable at toy size; at the quality of the large image models it would need thousands
+  of times these weights, so the odds of matching them on one PC are poor, though nothing in the arithmetic forbids it.
+
+**19.312 Object Drawing and detail packs (27 December 2026).** From the same message.
+
+- **Object Drawing** (Potentia Settings > Graphics; `[graphics] objects`): the shelves' items and your dimension's
+  objects as models, voxels, or panes, or as models with panes far off. A pane is a flat picture of a model from the
+  nearest of 24 turns and 13 rises, with a depth at each point; each pixel's line of sight is followed to where it
+  meets that depth, so a pane has parallax, hides and is hidden, and is lit as its model is. It costs the same
+  however many triangles the model has, which is where it wins and where it loses (the results give both).
+- **Detail** (`[graphics] detail`): `medium` is what Sieve has always drawn; any folder of `data/packs` with a
+  `pack.ini` is another. `high` is the first: 43 files, all worked out from numbers by `tools/build_high_pack.py`, its
+  light painted into its textures. Textures (`map_Kd`) are read now, for any model.
+- **Downloadable:** `python tools/build_high_pack.py --zip FILE.zip` makes the pack alone, to unpack beside the
+  programs. It is in the release too, being under 1 MiB; a larger one would be a download only. Nothing in Sieve
+  fetches one by itself.
+- **Next:** the same choice for characters and the hallway itself; a pack of someone else's making, tried; the pane
+  chosen by how many triangles it saves, not only by its size on the screen.

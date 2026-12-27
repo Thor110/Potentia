@@ -1,0 +1,8 @@
+newmtl crate
+Kd 0.5 0.5 0.5
+map_Kd crate.png
+newmtl steel
+Kd 0.55 0.57 0.6
+newmtl oak
+Kd 0.5 0.5 0.5
+map_Kd oak.png

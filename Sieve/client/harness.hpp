@@ -15,7 +15,9 @@
 // worker, so the window stays alive and can stop it.
 #pragma once
 
+#include "cli/depth_run.hpp"
 #include "cli/diffusion_run.hpp"
+#include "sieve/depth_pairs.hpp"
 #include "dialogs.hpp"
 #include "cli/train.hpp"
 #include "sieve/aispace.hpp"
@@ -78,8 +80,9 @@ private:
         std::string name;
         bool folder = false;
         bool pictures = false; // a picture model (diffusion-v1), not a text model
+        bool depth = false;    // a depth model (depth-v1): pictures to how near each part is
     };
-    enum class Action { Train, GoTo, Pack, Record, RecordPictures, MoveUp, MoveDown, Reading, Start, Cancel, StartOver };
+    enum class Action { Train, GoTo, Pack, Record, RecordPictures, RecordDepth, MoveUp, MoveDown, Reading, Start, Cancel, StartOver };
     void say(std::string text, bool bad = false); // the status line
     void open_curriculum(const std::string& folder);
     void change_setting(int row, int dir, bool big); // a new run's setting, a step either way
@@ -93,7 +96,7 @@ private:
     void poll();
     void handle(const SDL_Event& e);
     void key(SDL_Keycode k, SDL_Keymod mod);
-    bool training() const { return job_.valid() || djob_.valid(); }
+    bool training() const { return job_.valid() || djob_.valid() || zjob_.valid(); }
     // Picture models (diffusion-v1): the settings page for a new one, training one, and what it makes.
     void open_pictures(bool melodies = false); // a new picture model, or a melody model (the audio line)
     void change_picture_setting(int row, int dir, bool big);
@@ -102,6 +105,16 @@ private:
     void make_pictures(const sieve::AiSpace::Digits& digits);
     void render_pictures(float x, float& ry, float colW, float H);
     void draw_picture(const std::vector<uint32_t>& p, float x, float y, float cell) const;
+    void draw_cells(const std::vector<uint32_t>& p, const std::string& palette, uint32_t w, uint32_t h, float x, float y, float cell) const;
+    // Depth models (depth-v1, IDEAS 19.312): the same for them. A new one's pairs are drawn as
+    // tools/build_depth_pairs.py draws them (sieve/depth_pairs.hpp).
+    void open_depth();
+    void change_depth_setting(int row, int dir, bool big);
+    void start_depth_training();
+    void poll_depth();
+    void read_depths(const sieve::AiSpace::Digits& digits);
+    void render_depth(float x, float& ry, float colW, float H);
+    void draw_progress(float x, float& ry, float colW, float H); // a training's bar, its line and its curve
     std::vector<std::pair<Action, bool>> buttons() const; // each, and whether it can be pressed now
 
     SDL_Window* window_;
@@ -177,7 +190,16 @@ private:
     uint32_t pic_count_ = 4000;
     std::string pic_stack_id_, pic_stack_note_;
     std::shared_ptr<const sieve::FilterStack> pic_stack_;
-    int pic_row_ = 0;    // Last, so it is the first let go: its dialogs' answers after it has gone are dropped (dialogs.hpp).
+    int pic_row_ = 0;
+
+    std::optional<sieve::cli::DepthRun> zrun_;                // the depth run chosen
+    std::future<sieve::cli::DepthOutcome> zjob_;              // training it
+    std::optional<sieve::cli::DepthOutcome> zoutcome_;
+    std::vector<sieve::depth::Pair> zread_;                   // pictures it was never shown, and what it says of them
+    std::optional<sieve::cli::DepthRecipe> z_recipe_;         // a new one's settings
+    sieve::depth::PairPlan z_plan_;
+    int z_row_ = 0;
+      // Last, so it is the first let go: its dialogs' answers after it has gone are dropped (dialogs.hpp).
     hallway::DialogOwner dialog_owner_{this};
 };
 

@@ -49,6 +49,8 @@
 #include "sieve/training.hpp"
 #include "sieve/diffusion.hpp"
 #include "sieve/depth.hpp"
+#include "sieve/depth_pairs.hpp"
+#include "sieve/views.hpp"
 #include "sieve/llm_tokenizer.hpp"
 #include "sieve/unicode_classes.hpp"
 #include "sieve/written.hpp"
@@ -6659,6 +6661,220 @@ void test_sound_vectors(const std::string& dir)
         CHECK(silence->counts_as_on(line, &ten) == "automaton");
         CHECK(silence->counts_as_on(line, &bad).empty()); // a malformed setting: as without one
     }
+}
+
+// The harness's own pairs are tools/build_depth_pairs.py's: the shipped runs' files, drawn again.
+void test_depth_pairs()
+{
+    struct Ask
+    {
+        const char* run;
+        depth::PairPlan plan;
+    };
+    using Kinds = depth::PairPlan::Kinds;
+    for (const Ask& a : {Ask{"depth-2x32", {Kinds::Shown, 4000, 1, false, false, false}}, Ask{"depth-cut-2x32", {Kinds::Shown, 8000, 11, true, false, false}},
+                         Ask{"depth-back-2x32", {Kinds::Shown, 8000, 11, true, false, true}}})
+    {
+        std::ifstream in(g_data + "training/" + a.run + "/pairs.txt", std::ios::binary);
+        std::string line;
+        const std::vector<depth::Pair> pairs = depth::draw_pairs(a.plan);
+        size_t n = 0, same = 0;
+        while (std::getline(in, line))
+        {
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+            std::string t;
+            if (n < pairs.size())
+            {
+                for (const uint32_t c : pairs[n].picture) t += "0123456789abcdef"[c];
+                t += ' ';
+                for (const uint32_t c : pairs[n].depth) t += "0123456789abcdef"[c];
+            }
+            same += t == line, ++n;
+        }
+        CHECK(n == a.plan.count && same == n);
+    }
+}
+
+// views-v1 on shapes whose answer is known: what is seen of a box, a solid rebuilt from views of it,
+// its surface closed and its volume near the shape's own; the light found; and near and far sides.
+void test_views()
+{
+    using namespace sieve::views;
+    auto box = [](int32_t x, int32_t y, int32_t z) {
+        Solid s;
+        for (int i = 0; i < 8; ++i) s.points.push_back({i & 1 ? x : -x, i & 2 ? y : -y, i & 4 ? z : -z});
+        const uint32_t q[6][4] = {{1, 3, 7, 5}, {0, 4, 6, 2}, {2, 6, 7, 3}, {0, 1, 5, 4}, {4, 5, 7, 6}, {0, 2, 3, 1}};
+        const uint32_t c[6] = {0xF80000, 0x00F800, 0x0000F8, 0xF8F800, 0x00F8F8, 0xF800F8};
+        for (int k = 0; k < 6; ++k) s.faces.push_back({q[k][0], q[k][1], q[k][2], c[k]}), s.faces.push_back({q[k][0], q[k][2], q[k][3], c[k]});
+        return s;
+    };
+    auto volume = [](const Solid& s) { // six times it, in the cube's units
+        double v = 0;
+        for (const Face& f : s.faces)
+        {
+            const Point &a = s.points[f.a], &b = s.points[f.b], &c = s.points[f.c];
+            v += double(a[0]) * (double(b[1]) * c[2] - double(b[2]) * c[1]) - double(a[1]) * (double(b[0]) * c[2] - double(b[2]) * c[0]) + double(a[2]) * (double(b[0]) * c[1] - double(b[1]) * c[0]);
+        }
+        return v;
+    };
+    for (int32_t t = 0; t < 24; ++t)
+        for (int32_t r = -6; r <= 6; ++r)
+        {
+            const Frame f = frame_of({t, r});
+            const std::array<int64_t, 3>* d[3] = {&f.right, &f.up, &f.eye};
+            for (int a = 0; a < 3; ++a)
+                for (int b = 0; b < 3; ++b)
+                {
+                    int64_t dot = 0;
+                    for (size_t k = 0; k < 3; ++k) dot += (*d[a])[k] * (*d[b])[k];
+                    CHECK(std::llabs(dot - (a == b ? int64_t(kOne) * kOne : 0)) < 4 * kOne);
+                }
+        }
+    const Solid b = box(8192, 6144, 4096);
+    CHECK(open_edges(b) == 0 && volume(b) == 6.0 * 8 * 8192 * 6144 * 4096);
+    const View front = capture(b, 32, {0, 0}), right = capture(b, 32, {6, 0}), above = capture(b, 32, {0, 6});
+    CHECK(front.depth[16 * 32 + 16] == 4096 && front.rgb[16 * 32 + 16] == 0x00F8F8);
+    CHECK(right.depth[16 * 32 + 16] == 8192 && right.rgb[16 * 32 + 16] == 0xF80000);
+    CHECK(above.depth[16 * 32 + 16] == 6144 && above.rgb[16 * 32 + 16] == 0x0000F8);
+    CHECK(front.depth[0] == kNone && front.face[0] == 0);
+    CHECK(std::count_if(front.depth.begin(), front.depth.end(), [](int32_t d) { return d != kNone; }) == 16 * 12);
+    std::vector<View> all;
+    for (const Angle a : {Angle{0, 0}, {3, 0}, {6, 0}, {9, 0}, {12, 0}, {15, 0}, {18, 0}, {21, 0}, {0, 6}, {0, -6}}) all.push_back(capture(b, 64, a));
+    for (const uint32_t smooth : {0u, 1u})
+    {
+        const Solid s = rebuild(all, 48, smooth);
+        CHECK(open_edges(s) == 0);
+        CHECK(std::fabs(volume(s) / volume(b) - 1) < 0.08);
+        for (const Face& f : s.faces)
+        {
+            // A face well inside one side of the box has that side's colour.
+            const Point &p = s.points[f.a], &q = s.points[f.b], &r = s.points[f.c];
+            if (std::abs(p[0]) < 6000 && std::abs(q[0]) < 6000 && std::abs(r[0]) < 6000 && std::abs(p[1]) < 4000 && std::abs(q[1]) < 4000 && std::abs(r[1]) < 4000)
+                CHECK(f.rgb == (p[2] > 0 ? 0x00F8F8u : 0xF800F8u));
+        }
+    }
+    const Solid cubes = rebuild_blocks(all, 32);
+    CHECK(std::fabs(volume(cubes) / volume(b) - 1) < 0.08 && cubes.faces.size() < 200);
+    // Outlines alone (no depth) hold it too: the box's own outline from three sides is the box.
+    std::vector<View> outlines = {capture(b, 64, {0, 0}), capture(b, 64, {6, 0}), capture(b, 64, {0, 6})};
+    for (View& v : outlines)
+        for (int32_t& d : v.depth)
+            if (d != kNone) d = kUnknown;
+    CHECK(std::fabs(volume(rebuild(outlines, 48)) / volume(b) - 1) < 0.08);
+    // A picture's near and far depth: a slab from 3 to 12 steps, closed.
+    std::vector<uint32_t> near_side(100, 0), far_side(100, 0);
+    for (int y = 3; y < 7; ++y)
+        for (int x = 2; x < 9; ++x) near_side[size_t(y * 10 + x)] = 12, far_side[size_t(y * 10 + x)] = 3;
+    const std::vector<uint32_t> grey(40 * 40, 0x808080);
+    View n = view_of_depth(near_side, 10, 10, 40, grey), f = view_of_depth(far_side, 10, 10, 40, grey, {}, true);
+    CHECK(n.depth[20 * 40 + 9] != kNone && f.depth[20 * 40 + 9] != kNone && n.depth[20 * 40 + 38] == kNone && f.depth[20 * 40 + 38] == kNone);
+    CHECK(n.depth[20 * 40 + 34] != kNone && f.depth[20 * 40 + 34] == kNone && f.depth[20 * 40 + 5] != kNone);
+    part(n, f);
+    const std::vector<View> two{n, f};
+    const Solid slab = rebuild(two, 40);
+    CHECK(open_edges(slab) == 0);
+    CHECK(std::fabs(volume(slab) / (6.0 * 0.4 * 0.7 * 0.6 * 8 * kOne * double(kOne) * kOne) - 1) < 0.08);
+    // The light: a ball lit from one angle is found lit from there, or a step beside it; put under
+    // another, it is as if it had been lit so.
+    View ball;
+    ball.side = 48;
+    const Frame lamp = frame_of({21, 2}), other = frame_of({3, 1});
+    std::vector<uint32_t> want;
+    for (int64_t y = 0; y < 48; ++y)
+        for (int64_t x = 0; x < 48; ++x)
+        {
+            const int64_t px = (2 * x + 1 - 48) * kOne / 48, py = (47 - 2 * y) * kOne / 48, r = 14000, h = r * r - px * px - py * py;
+            const int64_t pz = h > 0 ? int64_t(std::sqrt(double(h))) : 0;
+            ball.depth.push_back(h > 0 ? int32_t(pz) : kNone);
+            auto lit = [&](const Frame& l) {
+                const int64_t c = std::max<int64_t>(0, (px * l.eye[0] + py * l.eye[1] + pz * l.eye[2]) / r) * 160 / kOne + 60;
+                return h > 0 ? uint32_t(c << 16 | c << 8 | c) : 0u;
+            };
+            ball.rgb.push_back(lit(lamp)), want.push_back(lit(other));
+        }
+    const Light l = find_light(ball);
+    CHECK(std::abs(l.from.turn - 21) <= 1 && std::abs(l.from.rise - 2) <= 1 && l.strength > 100);
+    const std::vector<uint32_t> lit = relight(ball, l, {{3, 1}, l.ambient, l.strength});
+    int64_t off = 0, before = 0, cells = 0;
+    for (size_t i = 0; i < want.size(); ++i)
+        if (ball.depth[i] != kNone) off += std::abs(int64_t(lit[i] & 255) - int64_t(want[i] & 255)), before += std::abs(int64_t(ball.rgb[i] & 255) - int64_t(want[i] & 255)), ++cells;
+    CHECK(off < 12 * cells && off * 4 < before);
+    // What cannot be is refused.
+    CHECK(throws([] { frame_of({24, 0}); }));
+    CHECK(throws([] { rebuild(std::vector<View>{}, 32); }));
+    CHECK(throws([&] { rebuild(all, 4096); }));
+}
+
+// views-v1 against the oracle's vectors (tests/vectors_views_v1.tsv).
+void test_views_vectors(const std::string& dir)
+{
+    using namespace views;
+    auto digest = [](const auto& c) {
+        std::string t;
+        for (const auto v : c) t += (t.empty() ? "" : ",") + std::to_string(int64_t(v));
+        return Sha256::hex_hash(t);
+    };
+    diffusion::SplitMix g(5);
+    Solid m;
+    for (int i = 0; i < 12; ++i)
+    {
+        Point p{};
+        for (int32_t& c : p) c = int32_t(g.next() % 24001) - 12000;
+        m.points.push_back(p);
+    }
+    for (int i = 0; i < 10; ++i)
+    {
+        Face f{};
+        f.a = uint32_t(g.next() % 12), f.b = uint32_t(g.next() % 12), f.c = uint32_t(g.next() % 12), f.rgb = uint32_t(g.next() % (1u << 24));
+        m.faces.push_back(f);
+    }
+    std::vector<View> six;
+    for (const Angle a : {Angle{0, 0}, {6, 0}, {12, 0}, {18, 0}, {3, 2}, {0, 6}}) six.push_back(capture(m, 24, a));
+    for (int32_t& d : six[4].depth)
+        if (d != kNone) d = kUnknown;
+    int n = 0;
+    for (const auto& f : read_rows(dir + "vectors_views_v1.tsv"))
+    {
+        if (f[0] == "capture" && f.size() == 7)
+        {
+            const View v = capture(m, uint32_t(std::stoul(f[3])), {std::stoi(f[1]), std::stoi(f[2])});
+            CHECK(digest(v.depth) == f[4]);
+            CHECK(digest(v.rgb) == f[5]);
+            CHECK(digest(v.face) == f[6]);
+            ++n;
+        }
+        else if (f[0] == "rebuild" && f.size() == 4)
+        {
+            CHECK(Sha256::hex_hash(obj_of(rebuild(six, uint32_t(std::stoul(f[1])), uint32_t(std::stoul(f[2]))), "m.mtl", "v")) == f[3]);
+            ++n;
+        }
+        else if (f[0] == "solid" && f.size() == 10)
+        {
+            const uint32_t w = uint32_t(std::stoul(f[1])), h = uint32_t(std::stoul(f[2])), side = uint32_t(std::stoul(f[3]));
+            diffusion::SplitMix r(9);
+            std::vector<uint32_t> depth[2], rgb;
+            for (auto& d : depth)
+                for (uint32_t i = 0; i < w * h; ++i)
+                    d.push_back(i % w > 0 && i % w < w - 1 && i / w > 0 && i / w < h - 1 ? uint32_t(r.next() % 15) + 1 : uint32_t(r.next() % 16));
+            std::vector<uint8_t> mask;
+            for (uint32_t i = 0; i < side * side; ++i)
+            {
+                rgb.push_back(uint32_t(r.next() % (1u << 24)));
+                const int64_t x = 2 * int64_t(i % side) - side + 1, y = 2 * int64_t(i / side) - side + 1;
+                if (f[4] == "1") mask.push_back(x * x + y * y < int64_t(side) * side * 3 / 4);
+            }
+            std::vector<View> two{view_of_depth(depth[0], w, h, side, rgb, mask), view_of_depth(depth[1], w, h, side, rgb, mask, true)};
+            round_off(two[0], two[1]);
+            CHECK(digest(two[0].depth) == f[5]);
+            CHECK(digest(two[1].depth) == f[6]);
+            const Light l = find_light(two[0]);
+            CHECK(std::to_string(l.from.turn) + " " + std::to_string(l.from.rise) + " " + std::to_string(l.ambient) + " " + std::to_string(l.strength) == f[7]);
+            CHECK(digest(relight(two[0], l, {{3, 2}, 72, 184})) == f[8]);
+            CHECK(Sha256::hex_hash(obj_of(rebuild(two, 16, 1), "m.mtl", "v")) == f[9]);
+            ++n;
+        }
+    }
+    CHECK(n == 8);
 }
 
 // depth-v1 against the oracle's vectors (tests/vectors_depth_v1.tsv): training steps on pairs, a
@@ -13458,6 +13674,9 @@ void run_all(int argc, char** argv)
         RUN(test_training(dir));
         RUN(test_diffusion_vectors(dir));
         RUN(test_depth_vectors(dir));
+        RUN(test_views_vectors(dir));
+        RUN(test_depth_pairs());
+        RUN(test_views());
         PART("text-sound");
         RUN(test_titled_vectors(dir + "vectors_titled_v1.tsv"));
         RUN(test_binary_vectors(dir + "vectors_binary_v1.tsv"));

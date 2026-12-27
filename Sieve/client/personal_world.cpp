@@ -1004,7 +1004,15 @@ void PersonalWorld::render()
             float lift;          // (the grass's lighter crests: its height adds this much light a metre)
             unsigned edges = 7; // the wireframe's: bit k, the edge from point k to the next, is drawn
             bool obj = false;    // an object's face (its winding outward), not the ground's
+            const ShownFace* painted = nullptr; // its texture, if it has one
         };
+        struct PaneAt
+        {
+            const Mesh* mesh;
+            const Placed* p;
+            float dist; // across the ground, as its faces' haze is worked out
+        };
+        std::vector<PaneAt> panes; // the objects drawn as flat panes of themselves (IDEAS 19.312)
         std::vector<World> world;
         const int n = int(2 * kHalf / kCell);
         world.reserve(size_t(n) * size_t(n) * 2 + placed_.size() * 64);
@@ -1058,7 +1066,15 @@ void PersonalWorld::render()
                     chars_seen.push_back(size_t(&p - placed_.data()));
                     continue;
                 }
-                for (const auto& [t, c] : faces_of(p)) world.push_back({t, c, 0, 7, true});
+                const Mesh* own = mesh_of(p.kind);
+                const Mesh* m = wireframe_ ? own : drawn_mesh(p.kind);
+                const int as = wireframe_ ? int(kObjectModels) : object_drawing();
+                if (m && as == kObjectVoxels) m = &blocks_of(*m);
+                if (m && (as == kObjectPanes || (as == kObjectPanesFar && pane_far(panes_of(*m).radius(), d, eye_camera().focal())))) panes.push_back({m, &p, d});
+                else if (m && m != own)
+                    for (const ShownFace& f : shown_faces(p, *m)) world.push_back({f.w, f.texture ? SDL_FColor{1, 1, 1, 1} : f.kd, 0, 7, true, f.texture ? &f : nullptr});
+                else
+                    for (const auto& [t, c] : faces_of(p)) world.push_back({t, c, 0, 7, true});
                 // A favourite's picture on its front, where the hallway put it on its shelf (its line's
                 // face rectangle), a few millimetres proud of the face. (Not in the wireframe.)
                 if (!wireframe_ && p.kind.rfind("fav:", 0) == 0)
@@ -1093,6 +1109,24 @@ void PersonalWorld::render()
             return Pt{x1, dy * cp - z1 * sp, dy * sp + z1 * cp};
         };
         batch_.begin_overlay(eye_cam, int(W_), int(H_));
+        for (const PaneAt& a : panes)
+        {
+            const Placed& p = *a.p;
+            auto axis = [&](float x, float y, float z) {
+                const float q[3] = {x, y, z};
+                const auto r = turned(q, p.yaw, p.pitch, p.roll);
+                return Vec3{r[0], r[1], r[2]};
+            };
+            MeshBatch::Standing s;
+            s.origin = {p.x, p.y, p.z};
+            s.x = axis(1, 0, 0), s.y = axis(0, 1, 0), s.z = axis(0, 0, 1);
+            s.light = {sun[0], sun[1], sun[2]};
+            s.ambient = 0.55f, s.strength = 0.45f * (day_on_ ? sky.day : 1.0f);
+            if (day_on_) s.tint = lit_by({1, 1, 1, 1});
+            s.fog = std::pow(std::clamp(a.dist / 700.0f, 0.0f, 1.0f), 1.5f), s.haze = sky_low;
+            if (!batch_.add_pane(panes_of(*a.mesh), s)) // (the eye in it: its faces)
+                for (const ShownFace& f : shown_faces(p, *a.mesh)) world.push_back({f.w, f.texture ? SDL_FColor{1, 1, 1, 1} : f.kd, 0, 7, true, f.texture ? &f : nullptr});
+        }
         for (const World& w : world)
         {
             const auto& t = w.t;
@@ -1125,6 +1159,15 @@ void PersonalWorld::render()
             {
                 // (filled black in the wireframe, its edges then drawn where nothing nearer covers them)
                 const Vec3 f3[3] = {{t[0][0], t[0][1], t[0][2]}, {t[1][0], t[1][1], t[1][2]}, {t[2][0], t[2][1], t[2][2]}};
+                if (w.painted)
+                {
+                    // (its light and haze apart, so that the texture goes between them)
+                    const float haze = std::pow(std::clamp(dist / 700.0f, 0.0f, 1.0f), 1.5f), lum = std::clamp(shade, 0.0f, 1.0f) * (1 - haze);
+                    const SDL_FColor l = day_on_ ? lit_by({lum, lum, lum, 1}) : SDL_FColor{lum, lum, lum, 1};
+                    const float mul[3] = {l.r, l.g, l.b}, add[3] = {sky_low.r * haze, sky_low.g * haze, sky_low.b * haze};
+                    batch_.add_face_painted(f3, *w.painted->texture, w.painted->uv, w.painted->texels, mul, add);
+                    continue;
+                }
                 batch_.add_face(f3, wireframe_ ? 0xFF000000u : argb_of(c));
                 if (wireframe_)
                     for (int k = 0; k < 3; ++k)
@@ -1585,6 +1628,17 @@ struct ShelfItems
 
 std::filesystem::path shelf_items_file() { return sieve::cli::find_data_folder("objects", "shelf-items.sieve") / "shelf-items.sieve"; }
 
+// The corridor's left-wall case (its front at x = -1.65, along z 0 to 6), moved to stand as every object
+// does: its front at x = 0, facing +X, centred across z.
+std::shared_ptr<const Mesh> cased(const Mesh& m)
+{
+    auto moved = std::make_shared<Mesh>(m);
+    for (MeshTri& t : moved->tris)
+        for (Vec3& v : t.p) v.x += 1.65f, v.z -= 3.0f;
+    fit_bounds(*moved);
+    return moved;
+}
+
 const ShelfItems& shelf_items()
 {
     static const ShelfItems kItems = [] {
@@ -1616,13 +1670,7 @@ const ShelfItems& shelf_items()
             }
             if (m && id == "bookcase")
             {
-                // The corridor's left-wall case (its front at x = -1.65, along z 0 to 6), moved to stand as
-                // every object does: its front at x = 0, facing +X, centred across z.
-                auto moved = std::make_shared<Mesh>(*m);
-                for (MeshTri& t : moved->tris)
-                    for (Vec3& v : t.p) v.x += 1.65f, v.z -= 3.0f;
-                fit_bounds(*moved);
-                m = moved;
+                m = cased(*m);
             }
             if (m) out.mesh[id] = m;
             else out.note += (out.note.empty() ? "" : ", ") + file;
@@ -2040,6 +2088,51 @@ const std::vector<PersonalWorld::Face>& PersonalWorld::faces_of(const Placed& p)
         out.push_back({w, t.kd});
     }
     return out;
+}
+
+const Mesh* PersonalWorld::drawn_mesh(const std::string& kind) const
+{
+    const Mesh* own = mesh_of(kind);
+    if (!own || is_model(kind) || object_detail() == "medium") return own;
+    if (pack_version_ != object_detail_version()) pack_meshes_.clear(), pack_version_ = object_detail_version();
+    const std::string id = mesh_kind(kind);
+    auto it = pack_meshes_.find(id);
+    if (it == pack_meshes_.end())
+    {
+        auto m = load_model(id == "bookcase" ? "bookshelf" : "book", id);
+        if (m && id == "bookcase") m = cased(*m);
+        it = pack_meshes_.emplace(id, std::move(m)).first;
+    }
+    return it->second ? it->second.get() : own;
+}
+
+const std::vector<ShownFace>& PersonalWorld::shown_faces(const Placed& p, const Mesh& m) const
+{
+    const float at[6] = {p.x, p.y, p.z, p.yaw, p.pitch, p.roll};
+    if (std::equal(at, at + 6, p.shown_at) && p.shown_of == &m) return p.shown;
+    std::copy(at, at + 6, p.shown_at);
+    p.shown_of = &m;
+    p.shown.clear();
+    p.shown.reserve(m.tris.size());
+    for (const MeshTri& t : m.tris)
+    {
+        ShownFace f{};
+        f.kd = t.kd, f.texels = t.texels;
+        f.texture = t.texture >= 0 ? m.textures[size_t(t.texture)].get() : nullptr;
+        // (`turned` takes a model's axes onto the world's as a mirror does, so a face wound against its
+        // normal in its own axes is wound outward in the world, as faces_of's are)
+        const bool turn = dot(cross(t.p[1] - t.p[0], t.p[2] - t.p[0]), t.n) > 0;
+        for (size_t k = 0; k < 3; ++k)
+        {
+            const size_t from = turn && k ? 3 - k : k;
+            const float q[3] = {t.p[from].x, t.p[from].y, t.p[from].z};
+            const auto r = turned(q, p.yaw, p.pitch, p.roll);
+            f.w[k] = {p.x + r[0], p.y + r[1], p.z + r[2]};
+            f.uv[k][0] = t.uv[from][0], f.uv[k][1] = t.uv[from][1];
+        }
+        p.shown.push_back(f);
+    }
+    return p.shown;
 }
 
 // Where a favourite's picture goes on it, in the world: on its front (+X), its line's face rectangle

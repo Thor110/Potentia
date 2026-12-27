@@ -109,7 +109,7 @@ std::vector<MainMenu::Item> MainMenu::items() const
                 {Kind::Action, "raid"}, {Kind::Action, "game_systems"}, {Kind::Toggle, "online"}, {Kind::Action, "back"}};
     case Screen::Graphics:
         return {{Kind::Choice, "resolution"}, {Kind::Toggle, "fullscreen"}, {Kind::Toggle, "vsync"}, {Kind::Toggle, "edge_glow"}, {Kind::Toggle, "wireframe"}, {Kind::Toggle, "door_portals"}, {Kind::Number, "graphics_memory"}, {Kind::Toggle, "fps_counter"},
-                {Kind::Number, "view_rooms"}, {Kind::Number, "picture_rooms"}, {Kind::Number, "axis_colours"},
+                {Kind::Number, "view_rooms"}, {Kind::Number, "picture_rooms"}, {Kind::Number, "object_detail"}, {Kind::Number, "object_drawing"}, {Kind::Number, "axis_colours"},
                 {Kind::Number, "character_drawing"}, {Kind::Action, "character_voxels"}, {Kind::Action, "back"}};
     // How big a voxel is and whether the voxels' faces are joined (IDEAS 19.216, 19.215), for the voxels
     // and pixels of Character Drawing; then the skin's blend and detail (IDEAS 19.225), its grid the
@@ -190,6 +190,8 @@ std::string MainMenu::value_of(const Item& it) const
     if (it.id == "personal_wheel_step") return trf("value.personal_wheel_step", {std::to_string(s_.personal_wheel_step)});
     if (it.id == "personal_shaper_radius") return trf("value.personal_shaper_radius", {std::to_string(s_.personal_shaper_radius)});
     if (it.id == "personal_shaper_strength") return trf("value.personal_shaper_strength", {std::to_string(s_.personal_shaper_strength)});
+    if (it.id == "object_drawing") return tr("value.object_drawing." + std::to_string(s_.object_drawing));
+    if (it.id == "object_detail") return s_.object_detail;
     if (it.id == "axis_colours")
     {
         // A preset by its name; colours written into the settings file by hand as they are.
@@ -597,6 +599,14 @@ void MainMenu::change(int dir)
         else if (it.id == "skin_detail") s_.character_skin_detail = std::clamp(s_.character_skin_detail + dir, 0, 3);
         else if (it.id == "skin_smoothing") s_.character_skin_smoothing = std::clamp(s_.character_skin_smoothing + dir, 0, 20);
         else if (it.id == "skin_subdivision") s_.character_skin_subdivision = std::clamp(s_.character_skin_subdivision + dir, 0, 3);
+        else if (it.id == "object_drawing") s_.object_drawing = (s_.object_drawing + kObjectDrawings + dir) % kObjectDrawings;
+        else if (it.id == "object_detail")
+        {
+            const std::vector<std::string> all = object_details();
+            const auto at = std::find(all.begin(), all.end(), s_.object_detail);
+            const int n = int(all.size()), i = at == all.end() ? 0 : (int(at - all.begin()) + n + dir) % n;
+            s_.object_detail = all[size_t(i)];
+        }
         else if (it.id == "axis_colours")
         {
             // The presets in turn (from colours of one's own, Right goes to the first, Left to the last).
@@ -970,7 +980,9 @@ void MainMenu::render()
         const Item& it = its[size_t(i)];
         const bool sel = i == row_;
         const float yy = y + float(i - first) * rowh + (it.id == "back" ? 12 : 0);
-        const SDL_FRect r{cx - boxw / 2, yy - 8, boxw, rowh - 6};
+        // (rows drawn closer together to fit have a box as much shorter, still round their text)
+        const float in = screen_ == Screen::Main || compact ? 0.0f : std::max(0.0f, (36.0f - rowh) * 0.75f);
+        const SDL_FRect r{cx - boxw / 2, yy - 8 + in, boxw, rowh - 6};
         item_rects_.emplace_back(r, i);
         // The RAID's two opt-ins: a red box always (IDEAS 19.150: "strongly labelled and opt in only
         // red warning type data checkboxes"), filled red while on.

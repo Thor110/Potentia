@@ -16,8 +16,12 @@
 #include "gpu_memory.hpp"
 
 #include "cli/dictionaries.hpp"
+#include "cli/image_io.hpp"
+#include "sieve/importers.hpp"
+#include "sieve/paths.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <condition_variable>
 #include <cstdint>
@@ -35,9 +39,15 @@ namespace fs = std::filesystem;
 
 namespace {
 
-std::map<std::string, SDL_FColor> read_mtl(std::istream& in)
+struct Material
 {
-    std::map<std::string, SDL_FColor> out;
+    SDL_FColor kd{0.5f, 0.5f, 0.5f, 1.0f};
+    std::string picture; // map_Kd's file
+};
+
+std::map<std::string, Material> read_mtl(std::istream& in)
+{
+    std::map<std::string, Material> out;
     std::string line, current;
     while (std::getline(in, line))
     {
@@ -49,7 +59,14 @@ std::map<std::string, SDL_FColor> read_mtl(std::istream& in)
         {
             float r = 0.5f, g = 0.5f, b = 0.5f;
             ss >> r >> g >> b;
-            out[current] = {std::clamp(r, 0.0f, 1.0f), std::clamp(g, 0.0f, 1.0f), std::clamp(b, 0.0f, 1.0f), 1.0f};
+            out[current].kd = {std::clamp(r, 0.0f, 1.0f), std::clamp(g, 0.0f, 1.0f), std::clamp(b, 0.0f, 1.0f), 1.0f};
+        }
+        else if (key == "map_Kd" && !current.empty())
+        {
+            std::string name;
+            std::getline(ss >> std::ws, name);
+            while (!name.empty() && (name.back() == '\r' || name.back() == ' ')) name.pop_back();
+            out[current].picture = name;
         }
     }
     return out;
@@ -60,16 +77,73 @@ int resolve(int i, size_t n) { return i > 0 ? i - 1 : int(n) + i; }
 
 } // namespace
 
+Texture::Texture(const sieve::RgbaImage& p)
+{
+    Level l;
+    l.width = std::max(1u, p.width), l.height = std::max(1u, p.height);
+    l.argb.assign(size_t(l.width) * l.height, mean);
+    for (size_t i = 0; i < l.argb.size() && 4 * i + 3 < p.rgba.size(); ++i)
+        l.argb[i] = 0xFF000000u | uint32_t(p.rgba[4 * i]) << 16 | uint32_t(p.rgba[4 * i + 1]) << 8 | p.rgba[4 * i + 2];
+    levels.push_back(std::move(l));
+    while (levels.back().width > 1 || levels.back().height > 1)
+    {
+        const Level& a = levels.back();
+        Level b;
+        b.width = std::max(1u, a.width / 2), b.height = std::max(1u, a.height / 2);
+        for (uint32_t y = 0; y < b.height; ++y)
+            for (uint32_t x = 0; x < b.width; ++x)
+            {
+                uint32_t sum[3] = {2, 2, 2};
+                for (uint32_t k = 0; k < 4; ++k)
+                {
+                    const uint32_t c = a.argb[size_t(std::min(a.height - 1, 2 * y + (k >> 1))) * a.width + std::min(a.width - 1, 2 * x + (k & 1))];
+                    sum[0] += c >> 16 & 255, sum[1] += c >> 8 & 255, sum[2] += c & 255;
+                }
+                b.argb.push_back(0xFF000000u | sum[0] / 4 << 16 | sum[1] / 4 << 8 | sum[2] / 4);
+            }
+        levels.push_back(std::move(b));
+    }
+    mean = levels.back().argb[0];
+}
+
+namespace {
+// `texture_of` gives a material's picture, or null (then its Kd is used).
+std::shared_ptr<const Mesh> read_obj_with(std::istream& in, const std::string& source, const std::function<std::string(const std::string&)>& mtl_text, size_t max_tris,
+                                          const std::function<std::shared_ptr<const Texture>(const std::string&)>& texture_of);
+
+// A texture's picture: a file of its name beside the .mtl, of at most 32 MiB, or in a folder under it.
+constexpr uint64_t kTextureRoof = uint64_t(32) << 20;
+std::shared_ptr<const Texture> read_texture(const fs::path& folder, const std::string& name)
+{
+    std::error_code ec;
+    const fs::path f = folder / sieve::from_u8(name);
+    if (!sieve::import_uri_is_local(name) || !fs::is_regular_file(f, ec) || fs::file_size(f, ec) > kTextureRoof) return nullptr;
+    try
+    {
+        std::ifstream in(f, std::ios::binary);
+        const std::vector<uint8_t> raw((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        return std::make_shared<const Texture>(sieve::cli::decode_image_frames(raw.data(), raw.size(), name, nullptr, true).at(0));
+    }
+    catch (const std::exception&)
+    {
+        return nullptr;
+    }
+}
+} // namespace
+
 std::shared_ptr<const Mesh> load_obj(const fs::path& path)
 {
     std::ifstream in(path);
     if (!in) return nullptr;
-    return read_obj(in, path.string(), [&](const std::string& name) {
-        std::ifstream m(path.parent_path() / fs::path(name));
-        std::stringstream t;
-        t << m.rdbuf();
-        return t.str();
-    });
+    return read_obj_with(
+        in, path.string(),
+        [&](const std::string& name) {
+            std::ifstream m(path.parent_path() / fs::path(name));
+            std::stringstream t;
+            t << m.rdbuf();
+            return t.str();
+        },
+        SIZE_MAX, [&](const std::string& name) { return read_texture(path.parent_path(), name); });
 }
 
 // Reading stops once the mesh has more than `max_tris` triangles, and what was read so far is
@@ -78,10 +152,20 @@ std::shared_ptr<const Mesh> load_obj(const fs::path& path)
 // otherwise make tens of millions of triangles (2 GB) before it was refused (review 5).
 std::shared_ptr<const Mesh> read_obj(std::istream& in, const std::string& source, const std::function<std::string(const std::string&)>& mtl_text, size_t max_tris)
 {
+    return read_obj_with(in, source, mtl_text, max_tris, {});
+}
+
+namespace {
+std::shared_ptr<const Mesh> read_obj_with(std::istream& in, const std::string& source, const std::function<std::string(const std::string&)>& mtl_text, size_t max_tris,
+                                          const std::function<std::shared_ptr<const Texture>(const std::string&)>& texture_of)
+{
     auto mesh = std::make_shared<Mesh>();
     mesh->source = source;
     std::vector<Vec3> v, vn;
-    std::map<std::string, SDL_FColor> materials;
+    std::vector<std::array<float, 2>> vt;
+    std::map<std::string, Material> materials;
+    std::map<std::string, int> textures; // by file name: its place in mesh->textures, -1 where it cannot be read
+    int texture = -1;
     SDL_FColor kd{0.6f, 0.6f, 0.6f, 1.0f};
     std::string line;
     while (std::getline(in, line))
@@ -95,6 +179,12 @@ std::shared_ptr<const Mesh> read_obj(std::istream& in, const std::string& source
             ss >> p.x >> p.y >> p.z;
             v.push_back(p);
         }
+        else if (key == "vt")
+        {
+            std::array<float, 2> c{0, 0};
+            ss >> c[0] >> c[1];
+            vt.push_back(c);
+        }
         else if (key == "vn")
         {
             Vec3 n;
@@ -107,29 +197,41 @@ std::shared_ptr<const Mesh> read_obj(std::istream& in, const std::string& source
             std::getline(ss >> std::ws, name);
             while (!name.empty() && (name.back() == '\r' || name.back() == ' ')) name.pop_back();
             std::istringstream mtl(mtl_text(name));
-            for (auto& [k, c] : read_mtl(mtl)) materials[k] = c;
+            for (auto& [k, m] : read_mtl(mtl)) materials[k] = m;
         }
         else if (key == "usemtl")
         {
             std::string name;
             ss >> name;
             const auto it = materials.find(name);
-            kd = it == materials.end() ? SDL_FColor{0.6f, 0.6f, 0.6f, 1.0f} : it->second;
+            kd = it == materials.end() ? SDL_FColor{0.6f, 0.6f, 0.6f, 1.0f} : it->second.kd;
+            texture = -1;
+            if (it != materials.end() && !it->second.picture.empty() && texture_of)
+            {
+                const auto [at, fresh] = textures.emplace(it->second.picture, -1);
+                if (fresh)
+                    if (auto t = texture_of(it->second.picture)) at->second = int(mesh->textures.size()), mesh->textures.push_back(std::move(t));
+                texture = at->second;
+            }
         }
         else if (key == "f")
         {
-            std::vector<int> pi, ni;
+            std::vector<int> pi, ni, ti;
             std::string tok;
             while (ss >> tok)
             {
                 // v, v/vt, v//vn or v/vt/vn
-                int a = 0, c = 0;
+                int a = 0, c = 0, b = 0;
                 const size_t s1 = tok.find('/');
                 try
                 {
                     a = std::stoi(tok.substr(0, s1));
                     if (s1 != std::string::npos)
-                        if (const size_t s2 = tok.find('/', s1 + 1); s2 != std::string::npos && s2 + 1 < tok.size()) c = std::stoi(tok.substr(s2 + 1));
+                    {
+                        const size_t s2 = tok.find('/', s1 + 1);
+                        if (s2 != std::string::npos && s2 + 1 < tok.size()) c = std::stoi(tok.substr(s2 + 1));
+                        if (texture >= 0 && s1 + 1 < tok.size() && s2 != s1 + 1) b = std::stoi(tok.substr(s1 + 1));
+                    }
                 }
                 catch (...)
                 {
@@ -138,6 +240,7 @@ std::shared_ptr<const Mesh> read_obj(std::istream& in, const std::string& source
                 }
                 pi.push_back(resolve(a, v.size()));
                 ni.push_back(c ? resolve(c, vn.size()) : -1);
+                ti.push_back(b ? resolve(b, vt.size()) : -1);
             }
             bool ok = pi.size() >= 3;
             for (int i : pi) ok = ok && i >= 0 && size_t(i) < v.size();
@@ -155,6 +258,17 @@ std::shared_ptr<const Mesh> read_obj(std::istream& in, const std::string& source
                 if (ni[0] >= 0 && size_t(ni[0]) < vn.size() && dot(n, vn[size_t(ni[0])]) < 0) n = n * -1.0f;
                 t.n = n;
                 t.kd = kd;
+                const int on[3] = {ti[0], ti[k], ti[k + 1]};
+                if (texture >= 0 && std::all_of(on, on + 3, [&](int i) { return i >= 0 && size_t(i) < vt.size(); }))
+                {
+                    t.texture = texture;
+                    for (int i = 0; i < 3; ++i) t.uv[i][0] = vt[size_t(on[i])][0], t.uv[i][1] = vt[size_t(on[i])][1];
+                    // Its pixels over the face, against the face: the root of one area over the other.
+                    const Texture::Level& L = mesh->textures[size_t(texture)]->levels[0];
+                    const float painted = std::fabs((t.uv[1][0] - t.uv[0][0]) * (t.uv[2][1] - t.uv[0][1]) - (t.uv[2][0] - t.uv[0][0]) * (t.uv[1][1] - t.uv[0][1]));
+                    const Vec3 area = cross(t.p[1] - t.p[0], t.p[2] - t.p[0]);
+                    t.texels = std::sqrt(painted * float(L.width) * float(L.height) / std::sqrt(dot(area, area)));
+                }
                 mesh->tris.push_back(t);
                 if (mesh->tris.size() > max_tris) break;
             }
@@ -165,6 +279,7 @@ std::shared_ptr<const Mesh> read_obj(std::istream& in, const std::string& source
     fit_bounds(*mesh);
     return mesh;
 }
+} // namespace
 
 std::shared_ptr<const Mesh> read_obj(std::istream& in, const std::string& source, const std::function<std::string(const std::string&)>& mtl_text)
 {
@@ -222,9 +337,12 @@ FaceRect load_face_rect(const std::string& medium)
 std::shared_ptr<const Mesh> load_model(const std::string& model, const std::string& medium)
 {
     const fs::path folder = mesh_folder();
-    auto m = load_obj(folder / (model + "-" + medium + ".obj"));
-    if (!m) m = load_obj(folder / "templates" / (model + ".obj"));
-    return m;
+    const fs::path pack = object_detail() == "medium" ? fs::path() : sieve::cli::find_data_folder("packs") / sieve::from_u8(object_detail()) / "meshes";
+    for (const fs::path& name : {fs::path(model + "-" + medium + ".obj"), fs::path("templates") / (model + ".obj")})
+        for (const fs::path& from : {pack, folder})
+            if (!from.empty())
+                if (auto m = load_obj(from / name)) return m;
+    return nullptr;
 }
 
 std::shared_ptr<const Mesh> facing_x(const Mesh& mesh)
@@ -374,6 +492,7 @@ void MeshBatch::begin_ortho(float centre_x, float centre_y, float scale, int wid
     tris_.clear();
     edges_.clear();
     balls_.clear();
+    panes_.clear();
 }
 
 Point2 MeshBatch::project(Vec3 c) const
@@ -396,6 +515,7 @@ void MeshBatch::begin(const Camera& cam, SDL_Color background, int width, int he
     ortho_ = false;
     edges_.clear();
     balls_.clear();
+    panes_.clear();
     bg_ = {background.r / 255.0f, background.g / 255.0f, background.b / 255.0f, 1.0f};
     bg_argb_ = argb(background);
     w_ = std::max(1, width);
@@ -403,7 +523,7 @@ void MeshBatch::begin(const Camera& cam, SDL_Color background, int width, int he
     tris_.clear();
 }
 
-void MeshBatch::push(const Vec3* c, uint32_t colour, float bias, const float (*uv)[2], const sieve::RgbaImage* picture, const Vec3* rgb)
+void MeshBatch::push(const Vec3* c, uint32_t colour, float bias, const float (*uv)[2], const sieve::RgbaImage* picture, const Vec3* rgb, const Paint* paint)
 {
     Tri t;
     t.colour = colour;
@@ -427,7 +547,14 @@ void MeshBatch::push(const Vec3* c, uint32_t colour, float bias, const float (*u
     t.A = (d1 * (t.y[2] - t.y[0]) - d2 * (t.y[1] - t.y[0])) / det;
     t.B = (d2 * (t.x[1] - t.x[0]) - d1 * (t.x[2] - t.x[0])) / det;
     t.C = iz[0] - t.A * t.x[0] - t.B * t.y[0];
-    if (picture && uv)
+    if (paint)
+    {
+        uv = paint->uv;
+        t.texture = paint->texture;
+        for (int k = 0; k < 3; ++k) t.mul[k] = paint->mul[k], t.add[k] = paint->add[k];
+        t.foot = paint->texels / (ortho_ ? oscale_ : cam_->focal());
+    }
+    if ((picture || paint) && uv)
     {
         // u/z and v/z are planar on the screen as 1/z is: the same plane fit for each.
         auto plane = [&](float q0, float q1, float q2, float& A, float& B, float& C) {
@@ -462,15 +589,16 @@ void MeshBatch::push(const Vec3* c, uint32_t colour, float bias, const float (*u
 
 // A triangle in camera space, cut at the near plane (one or two triangles, or none: wholly behind
 // the eye, no corner is kept and nothing is pushed). `bias` is pushed with each piece.
-void MeshBatch::clip_push(const Vec3* in, uint32_t colour, float bias, const Vec3* rgb)
+void MeshBatch::clip_push(const Vec3* in, uint32_t colour, float bias, const Vec3* rgb, const Paint* paint)
 {
     const float nz = near_limit();
     if (in[0].z >= nz && in[1].z >= nz && in[2].z >= nz)
     {
-        push(in, colour, bias, nullptr, nullptr, rgb);
+        push(in, colour, bias, nullptr, nullptr, rgb, paint);
         return;
     }
     Vec3 out[4], out_rgb[4];
+    float out_uv[4][2] = {};
     int m = 0;
     for (int i = 0; i < 3; ++i)
     {
@@ -479,12 +607,15 @@ void MeshBatch::clip_push(const Vec3* in, uint32_t colour, float bias, const Vec
         if (p.z >= nz)
         {
             if (rgb) out_rgb[m] = rgb[i];
+            if (paint) out_uv[m][0] = paint->uv[i][0], out_uv[m][1] = paint->uv[i][1];
             out[m++] = p;
         }
         if ((p.z >= nz) != (q.z >= nz))
         {
             const float f = (nz - p.z) / (q.z - p.z);
             if (rgb) out_rgb[m] = rgb[i] + (rgb[j] - rgb[i]) * f;
+            if (paint)
+                for (int k = 0; k < 2; ++k) out_uv[m][k] = paint->uv[i][k] + (paint->uv[j][k] - paint->uv[i][k]) * f;
             out[m++] = p + (q - p) * f;
         }
     }
@@ -492,7 +623,14 @@ void MeshBatch::clip_push(const Vec3* in, uint32_t colour, float bias, const Vec
     {
         const Vec3 tri[3] = {out[0], out[i], out[i + 1]};
         const Vec3 tri_rgb[3] = {out_rgb[0], out_rgb[i], out_rgb[i + 1]};
-        push(tri, colour, bias, nullptr, nullptr, rgb ? tri_rgb : nullptr);
+        Paint cut;
+        if (paint)
+        {
+            cut = *paint;
+            const int at[3] = {0, i, i + 1};
+            for (int k = 0; k < 3; ++k) cut.uv[k][0] = out_uv[at[k]][0], cut.uv[k][1] = out_uv[at[k]][1];
+        }
+        push(tri, colour, bias, nullptr, nullptr, rgb ? tri_rgb : nullptr, paint ? &cut : nullptr);
     }
 }
 
@@ -513,6 +651,14 @@ void MeshBatch::add_face(const Vec3 world[3], uint32_t argb)
 {
     const Vec3 in[3] = {cam_->to_camera(world[0]), cam_->to_camera(world[1]), cam_->to_camera(world[2])};
     add_face_cam(in, argb);
+}
+
+void MeshBatch::add_face_painted(const Vec3 world[3], const Texture& texture, const float uv[3][2], float texels, const float mul[3], const float add[3])
+{
+    const Vec3 in[3] = {cam_->to_camera(world[0]), cam_->to_camera(world[1]), cam_->to_camera(world[2])};
+    Paint p{&texture, {}, {mul[0], mul[1], mul[2]}, {add[0] * 255, add[1] * 255, add[2] * 255}, texels};
+    std::copy(&uv[0][0], &uv[0][0] + 6, &p.uv[0][0]);
+    clip_push(in, texture.mean, 0, nullptr, &p);
 }
 
 void MeshBatch::add_picture(const Vec3 world[4], const sieve::RgbaImage& picture)
@@ -594,7 +740,159 @@ void MeshBatch::add(const Mesh& mesh, const Placement& at)
         auto channel = [&](float k, float bg) { return uint32_t(std::clamp(k * shade * (1 - fog) + bg * fog, 0.0f, 1.0f) * 255.0f + 0.5f); };
         const uint32_t colour = 0xFF000000u | channel(t.kd.r, bg_.r) << 16 | channel(t.kd.g, bg_.g) << 8 | channel(t.kd.b, bg_.b);
         // (add runs only with perspective, where clip_push's near limit is this camera's near_z.)
+        if (t.texture >= 0)
+        {
+            Paint paint{mesh.textures[size_t(t.texture)].get(), {}, {shade * (1 - fog), shade * (1 - fog), shade * (1 - fog)}, {bg_.r * fog * 255, bg_.g * fog * 255, bg_.b * fog * 255}, t.texels / at.scale};
+            std::copy(&t.uv[0][0], &t.uv[0][0] + 6, &paint.uv[0][0]);
+            clip_push(in, colour, at.depth_bias, nullptr, &paint);
+            continue;
+        }
         clip_push(in, colour, at.depth_bias);
+    }
+}
+
+bool MeshBatch::add_as_pane(const Mesh& mesh, const Placement& at)
+{
+    Standing s;
+    const float across = at.mirror_x ? -at.scale : at.scale;
+    s.origin = at.offset;
+    s.x = {across, 0, 0}, s.y = {0, at.scale * at.scale_y, 0}, s.z = {0, 0, at.scale};
+    // Lit and faded as add does, its distance taken once, at its middle.
+    PaneSet& panes = panes_of(mesh);
+    const Vec3 c = panes.middle(), to = cam_->pos - (s.origin + s.x * c.x + s.y * c.y + s.z * c.z);
+    s.light = cam_->forward() * -1.0f;
+    s.fog = std::clamp(std::max((std::sqrt(dot(to, to)) - 10.0f) / 45.0f, at.dim), 0.0f, 1.0f);
+    s.haze = bg_;
+    return add_pane(panes, s);
+}
+
+bool MeshBatch::add_pane(PaneSet& panes, const Standing& at)
+{
+    if (ortho_) return false;
+    const Camera& cam = *cam_;
+    const Vec3 c = panes.middle();
+    const Vec3 centre = at.origin + at.x * c.x + at.y * c.y + at.z * c.z;
+    // The world to the model's own axes: rows of the inverse of (x y z).
+    const float det = dot(at.x, cross(at.y, at.z));
+    if (std::fabs(det) < 1e-20f) return false;
+    const Vec3 ix = cross(at.y, at.z) * (1 / det), iy = cross(at.z, at.x) * (1 / det), iz = cross(at.x, at.y) * (1 / det);
+    auto own = [&](Vec3 w) { return Vec3{dot(ix, w), dot(iy, w), dot(iz, w)}; };
+    const Vec3 eye = own(cam.pos - centre);
+    const float r = panes.radius();
+    if (dot(eye, eye) <= r * r * 1.1f) return false; // (within it: the owner draws the model)
+    const Pane& p = panes.towards(eye);
+    const float reach = std::sqrt(std::max({dot(at.x, at.x), dot(at.y, at.y), dot(at.z, at.z)})) * r;
+    const Vec3 cc = cam.to_camera(centre);
+    if (cc.z + reach < cam.near_z) return true; // (all of it behind the eye: nothing to draw)
+    if (cc.z - reach < cam.near_z) return false;
+    if (p.lo[0] > p.hi[0]) return false; // (nothing seen from there: a model of faces edge-on)
+    // On the screen it is within the corners of the box its pane fills (all in front of the eye, as its
+    // ball is).
+    float sx0 = 1e30f, sx1 = -1e30f, sy0 = 1e30f, sy1 = -1e30f;
+    for (int i = 0; i < 8; ++i)
+    {
+        Vec3 v{};
+        for (const auto& [axis, at_] : {std::pair{&p.right, i & 1 ? p.hi[0] : p.lo[0]}, {&p.up, i & 2 ? p.hi[1] : p.lo[1]}, {&p.eye, i & 4 ? p.hi[2] : p.lo[2]}})
+            v = v + Vec3{(*axis)[0], (*axis)[1], (*axis)[2]} * (at_ * r / 0.97f);
+        const Vec3 at_eye = cam.to_camera(centre + at.x * v.x + at.y * v.y + at.z * v.z);
+        if (at_eye.z < cam.near_z) return false;
+        const Point2 s = cam.project_camera(at_eye);
+        sx0 = std::min(sx0, s.x), sx1 = std::max(sx1, s.x), sy0 = std::min(sy0, s.y), sy1 = std::max(sy1, s.y);
+    }
+    if (sx1 < 0 || sy1 < 0 || sx0 > float(w_) || sy0 > float(h_)) return true;
+    PaneQuad q;
+    q.pane = &p;
+    q.away = cc.z;
+    q.x0 = int(std::floor(std::max(0.0f, sx0))), q.x1 = int(std::min(float(w_ - 1), std::ceil(sx1)));
+    q.y0 = int(std::floor(std::max(0.0f, sy0))), q.y1 = int(std::min(float(h_ - 1), std::ceil(sy1)));
+    if (q.x0 > q.x1 || q.y0 > q.y1) return true;
+    // A pixel's ray in the pane's frame, the pane's square running -1 to 1 (the model's radius 0.97).
+    const float k = 0.97f / r;
+    auto framed = [&](Vec3 v) {
+        auto d = [&](const std::array<float, 3>& a) { return (a[0] * v.x + a[1] * v.y + a[2] * v.z) * k; };
+        return Vec3{d(p.right), d(p.up), d(p.eye)};
+    };
+    // (to_camera's rows give the camera's own axes in the world)
+    const Vec3 zero = cam.to_camera(cam.pos + Vec3{1, 0, 0}), one = cam.to_camera(cam.pos + Vec3{0, 1, 0}), two = cam.to_camera(cam.pos + Vec3{0, 0, 1});
+    const Vec3 right{zero.x, one.x, two.x}, up{zero.y, one.y, two.y}, ahead{zero.z, one.z, two.z};
+    q.from = framed(eye);
+    q.dx = framed(own(right * (1 / cam.focal()))), q.dy = framed(own(up * (-1 / cam.focal())));
+    const Point2 mid = cam.centre();
+    q.d0 = framed(own(ahead)) - q.dx * mid.x - q.dy * mid.y;
+    // A normal goes by the inverse, turned over: n.x * ix + n.y * iy + n.z * iz.
+    q.nx = ix, q.ny = iy, q.nz = iz;
+    q.light = at.light;
+    q.ambient = at.ambient, q.strength = at.strength;
+    const float clear = 1 - at.fog, tint[3] = {at.tint.r, at.tint.g, at.tint.b}, haze[3] = {at.haze.r, at.haze.g, at.haze.b};
+    for (int j = 0; j < 3; ++j) q.tint[j] = tint[j] * clear, q.haze[j] = haze[j] * at.fog * 255;
+    panes_.push_back(q);
+    return true;
+}
+
+// The panes in rows y0 .. y1-1. Each pixel's ray is followed through the box the pane fills from its near
+// side to its far side, a step for every cell it passes over (24 at most), until it is behind the surface the pane holds there; then the
+// crossing is halved down to. That is where the model itself would be met, but for what the pane's own
+// angle did not see, so the depth, and what hides what, is the model's.
+void MeshBatch::raster_panes(int y0, int y1)
+{
+    constexpr int kMostSteps = 24, kHalvings = 5;
+    constexpr float N = float(kPaneSide);
+    for (const PaneQuad& q : panes_)
+    {
+        const PaneCell* cells = q.pane->cells.data();
+        for (int y = std::max(y0, q.y0); y <= std::min(y1 - 1, q.y1); ++y)
+        {
+            uint32_t* cp = pixels_ + size_t(y - oy_) * size_t(pitch_);
+            float* dp = depth_.data() + size_t(y - oy_) * size_t(rw_);
+            for (int x = q.x0; x <= q.x1; ++x)
+            {
+                const Vec3 d = q.dx * (float(x) + 0.5f) + q.dy * (float(y) + 0.5f) + q.d0;
+                if (d.z >= -1e-6f) continue;
+                // Where it is between the box's near and far faces, and within its sides (t: camera depth).
+                const Pane& p = *q.pane;
+                float t0 = (p.hi[2] - q.from.z) / d.z, t1 = (p.lo[2] - q.from.z) / d.z;
+                auto within = [&](float o, float v, float lo, float hi) {
+                    if (std::fabs(v) < 1e-9f)
+                    {
+                        if (o < lo || o > hi) t1 = -1;
+                        return;
+                    }
+                    const float a = (lo - o) / v, b = (hi - o) / v;
+                    t0 = std::max(t0, std::min(a, b)), t1 = std::min(t1, std::max(a, b));
+                };
+                within(q.from.x, d.x, p.lo[0], p.hi[0]), within(q.from.y, d.y, p.lo[1], p.hi[1]);
+                if (t0 >= t1 || t0 <= 0 || 1 / t0 <= dp[x - ox_]) continue; // (missed it, or hidden)
+                auto cell = [&](float t) -> const PaneCell& {
+                    const int u = std::clamp(int((q.from.x + d.x * t + 1) * 0.5f * N), 0, int(kPaneSide) - 1), v = std::clamp(int((1 - q.from.y - d.y * t) * 0.5f * N), 0, int(kPaneSide) - 1);
+                    return cells[size_t(v) * kPaneSide + size_t(u)];
+                };
+                const int steps = std::min(kMostSteps, 1 + int((std::fabs(d.x) + std::fabs(d.y)) * (t1 - t0) * 0.5f * N));
+                const float step = (t1 - t0) / float(steps);
+                float a = t0, b = t0;
+                bool met = false;
+                for (int i = 0; i <= steps && !met; ++i)
+                {
+                    a = b, b = t0 + step * float(i);
+                    met = cell(b).lift >= q.from.z + d.z * b;
+                }
+                if (!met) continue;
+                for (int i = 0; i < kHalvings; ++i)
+                {
+                    const float m = (a + b) * 0.5f;
+                    (cell(m).lift >= q.from.z + d.z * m ? b : a) = m;
+                }
+                const PaneCell& c = cell(b);
+                const float iz = 1 / b;
+                if (iz <= dp[x - ox_]) continue;
+                dp[x - ox_] = iz;
+                const Vec3 n = normalize(q.nx * c.n[0] + q.ny * c.n[1] + q.nz * c.n[2]);
+                const float light = q.ambient + q.strength * std::clamp(dot(n, q.light), 0.0f, 1.0f);
+                uint32_t px = 0xFF000000u;
+                for (int j = 0; j < 3; ++j)
+                    px |= uint32_t(std::clamp(float(c.rgb >> (16 - 8 * j) & 255) * light * q.tint[j] + q.haze[j], 0.0f, 255.0f) + 0.5f) << (16 - 8 * j);
+                cp[x - ox_] = px;
+            }
+        }
     }
 }
 
@@ -655,6 +953,15 @@ void MeshBatch::raster_band(int y0, int y1)
                         const uint8_t* q = img.rgba.data() + (size_t(ty) * img.width + tx) * 4;
                         cp[x - ox] = 0xFF000000u | uint32_t(q[0]) << 16 | uint32_t(q[1]) << 8 | q[2];
                     }
+                    else if (t.texture)
+                    {
+                        const float xc = float(x) + 0.5f;
+                        const uint32_t c = t.texture->at((t.Au * xc + t.Bu * yc + t.Cu) / iz, (t.Av * xc + t.Bv * yc + t.Cv) / iz, ortho_ ? t.foot : t.foot / iz);
+                        uint32_t px = 0xFF000000u;
+                        for (int k = 0; k < 3; ++k)
+                            px |= uint32_t(std::min(255.0f, float(c >> (16 - 8 * k) & 255) * t.mul[k] + t.add[k]) + 0.5f) << (16 - 8 * k);
+                        cp[x - ox] = px;
+                    }
                     else if (t.shaded)
                     {
                         // (each of red, green and blue from its plane, held to 0..255)
@@ -669,6 +976,7 @@ void MeshBatch::raster_band(int y0, int y1)
             }
         }
     }
+    raster_panes(y0, y1);
     raster_balls(y0, y1);
     // The edges, over the faces, each pixel where nothing nearer is (with a little leeway, so a face's
     // own edge shows on it).
@@ -826,12 +1134,15 @@ void MeshBatch::draw(SDL_Renderer* r)
     pixels_ = colour_.data();
     pitch_ = rw_;
     // Bands of rows, one per thread.
+    // (panes nearest first: what they hide is then passed over before its ray is followed)
+    std::sort(panes_.begin(), panes_.end(), [](const PaneQuad& a, const PaneQuad& b) { return a.away < b.away; });
     const unsigned bands = pool_->bands();
     pool_->run_all([&](unsigned b) {
         const int y0 = oy_ + int(int64_t(rh_) * b / bands), y1 = oy_ + int(int64_t(rh_) * (b + 1) / bands);
         if (y1 > y0) raster_band(y0, y1);
     });
     drawn_ = tris_.size();
+    panes_drawn_ = panes_.size();
     pixels_ = nullptr;
     SDL_SetTextureBlendMode(texture_, overlay_ ? SDL_BLENDMODE_BLEND : SDL_BLENDMODE_NONE); // (laid over what is there, or the whole screen)
     if (rw_ == w_ && rh_ == h_)

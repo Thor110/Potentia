@@ -783,3 +783,8 @@ Kept so they are not measured again. Several were Edward's best questions; the a
 | 19.310 b | Picture to a mesh of the models line; several views | technical | noted only | workable, large | 161 of 512 positions; must guess the back. |
 | 19.310 c | Every line's model trained on pairs from the work along the way | technical | noted only | workable, large | `pairs.txt` is the record's shape; opt in, since pairs hold a person's files. |
 | 19.310 d | The world using Sieve for pictures | both | noted only | workable, large | Waits on the WebAssembly decoder (19.92). |
+| 19.311 a | Closed meshes from one picture or many; light found, taken off and changed; a scene | technical | built | done | `views-v1`, `sieve solid`, the runs `depth-cut-2x32`, `depth-back-2x32` and `solids-2x32` (345). One thing, plain background, rough. |
+| 19.311 b | Depth runs in the AI Training Harness | technical | built | done | 345. |
+| 19.311 c | Finer depth; photographs; the angles of pictures found | technical | noted only | workable, large | 10 by 10 cells now. |
+| 19.312 a | Objects as voxels or panes; detail packs; textures | technical | built | done | `[graphics] objects` and `detail`, `data/packs/high` (345). |
+| 19.312 b | Packs fetched from inside Sieve | technical | noted only | workable | Now a zip to unpack by hand. |

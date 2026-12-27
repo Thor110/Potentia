@@ -21,6 +21,7 @@ bit for bit; the conformance vectors in tests/vectors_v1.tsv are generated here.
     python3 sieve_ref.py figure-vectors  > ../tests/vectors_figure_v1.tsv
     python3 sieve_ref.py diffusion-vectors > ../tests/vectors_diffusion_v1.tsv
     python3 sieve_ref.py depth-vectors  > ../tests/vectors_depth_v1.tsv
+    python3 sieve_ref.py views-vectors  > ../tests/vectors_views_v1.tsv
     python3 sieve_ref.py utf8-vectors   > ../tests/vectors_utf8_v1.tsv
     python3 sieve_ref.py manifest ../tests/manifest_fixture [--addresses DIR] [--with-addresses | --with-contents]   # sieve-manifest-v1/v2/v3
     python3 sieve_ref.py map ../tests/manifest_fixture                # sieve-map-v1
@@ -4869,6 +4870,345 @@ def df_replay(run):
             score = count = 0
     out.append("final %0*x" % (sp.width_hex, sp.index(tr.digits, "positional")))
     return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- views-v1
+# A model to pictures with depths and back (SPECIFICATIONS 12.0v), written from the specification: Python's
+# whole numbers, // and >> rounding down as it says they do.
+VW_ONE = 1 << 14
+VW_NONE, VW_UNKNOWN = -(1 << 31), -(1 << 31) + 1
+VW_COS = [16384, 15826, 14189, 11585, 8192, 4240, 0]
+
+
+def vw_cos(k):
+    k %= 24
+    k = min(k, 24 - k)
+    return VW_COS[k] if k <= 6 else -VW_COS[12 - k]
+
+
+def vw_frame(turn, rise):
+    ct, st, cr, sr = vw_cos(turn), vw_cos(turn - 6), vw_cos(rise), vw_cos(rise - 6)
+    return (ct, 0, -st), (-(st * sr >> 14), cr, -(ct * sr >> 14)), (st * cr >> 14, sr, ct * cr >> 14)
+
+
+def vw_dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def vw_capture(points, faces, side, turn, rise):
+    """{turn, rise, side, depth, rgb, face}: at each cell the nearest face over its middle."""
+    right, up, eye = vw_frame(turn, rise)
+    q = [(((vw_dot(right, p) >> 14) + VW_ONE) * side, (VW_ONE - (vw_dot(up, p) >> 14)) * side, vw_dot(eye, p) >> 14) for p in points]
+    depth, rgb, face = [VW_NONE] * side * side, [0] * side * side, [0] * side * side
+    for k, (ia, ib, ic, colour) in enumerate(faces):
+        a, b, c = q[ia], q[ib], q[ic]
+        area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        if area == 0:
+            continue
+        if area < 0:
+            b, c, area = c, b, -area
+        for i in range(side * side):
+            px, py = (2 * (i % side) + 1) * VW_ONE, (2 * (i // side) + 1) * VW_ONE
+            wa = (b[0] - px) * (c[1] - py) - (b[1] - py) * (c[0] - px)
+            wb = (c[0] - px) * (a[1] - py) - (c[1] - py) * (a[0] - px)
+            wc = area - wa - wb
+            if min(wa, wb, wc) < 0:
+                continue
+            d = a[2] + ((b[2] - a[2]) * (wb >> 8) + (c[2] - a[2]) * (wc >> 8)) // max(1, area >> 8)
+            if depth[i] == VW_NONE or d > depth[i]:
+                depth[i], rgb[i], face[i] = d, colour, k + 1
+    return {"turn": turn, "rise": rise, "side": side, "depth": depth, "rgb": rgb, "face": face}
+
+
+def vw_over(v, p):
+    """The view's cell over a point, or None."""
+    s = v["side"]
+    right, up, _ = v["frame"]
+    x, y = ((vw_dot(right, p) >> 14) + VW_ONE) * s // (2 * VW_ONE), (VW_ONE - (vw_dot(up, p) >> 14)) * s // (2 * VW_ONE)
+    return y * s + x if 0 <= x < s and 0 <= y < s else None
+
+
+def vw_middle(grid, i):
+    return (2 * i - 1 - grid) * VW_ONE // grid
+
+
+def vw_field(views, grid, smooth):
+    cell = 2 * VW_ONE // grid
+    reach = 3 * cell
+    inside = range(1, grid + 1)
+    f = collections.defaultdict(lambda: cell)
+    for v in views:
+        v["frame"] = vw_frame(v["turn"], v["rise"])
+        s, d = v["side"], v["depth"]
+        v["about"] = []
+        for i in range(s * s):
+            near = [i] + ([i - 1] if i % s else []) + ([i + 1] if i % s + 1 < s else []) + ([i - s] if i >= s else []) + ([i + s] if i + s < s * s else [])
+            held = [d[k] for k in near if d[k] not in (VW_NONE, VW_UNKNOWN)]
+            v["about"].append((max(held), min(held)) if held else None)
+    for x, y, z in itertools.product(inside, inside, inside):
+        p = (vw_middle(grid, x), vw_middle(grid, y), vw_middle(grid, z))
+        out, says = False, []
+        for v in views:
+            i = vw_over(v, p)
+            d = VW_NONE if i is None else v["depth"][i]
+            if d == VW_NONE:
+                out = True
+            elif d != VW_UNKNOWN:
+                t = vw_dot(v["frame"][2], p) >> 14
+                high, low = v["about"][i]
+                if t - high > reach:
+                    out = True
+                elif abs(t - d) <= reach and high - low <= reach:
+                    says.append(t - d)
+        mean = sum(says) // len(says) if says else -cell
+        f[x, y, z] = max(-cell, min(cell, max(mean, cell) if out else mean))
+    for _ in range(smooth):
+        was = f.copy()
+        for x, y, z in itertools.product(inside, inside, inside):
+            f[x, y, z] = (2 * was[x, y, z] + was[x - 1, y, z] + was[x + 1, y, z] + was[x, y - 1, z] + was[x, y + 1, z] + was[x, y, z - 1] + was[x, y, z + 1]) // 8
+    return f
+
+
+def vw_rebuild(views, grid, smooth):
+    """The surface between the samples below 0 and the rest, closed: points and coloured faces."""
+    f = vw_field(views, grid, smooth)
+    reach = 3 * (2 * VW_ONE // grid)
+    points, at = [], {}
+    for z, y, x in itertools.product(range(grid + 1), repeat=3):
+        crossed = []
+        for a in range(8):
+            for k in range(3):
+                if a >> k & 1:
+                    continue
+                p = [x + (a & 1), y + (a >> 1 & 1), z + (a >> 2)]
+                q = list(p)
+                q[k] += 1
+                fa, fb = f[tuple(p)], f[tuple(q)]
+                if (fa < 0) == (fb < 0):
+                    continue
+                m = [vw_middle(grid, c) for c in p]
+                m[k] += (vw_middle(grid, q[k]) - m[k]) * abs(fa) // (abs(fa) + abs(fb))
+                crossed.append(m)
+        if crossed:
+            at[x, y, z] = len(points)
+            points.append(tuple(sum(c) // len(crossed) for c in zip(*crossed)))
+    faces = []
+
+    def colour(p, n):
+        best, spare = (None, 0xC0C0C0), (None, 0xC0C0C0)
+        for v in views:
+            i = vw_over(v, p)
+            if i is None or v["depth"][i] == VW_NONE:
+                continue
+            eye, d = v["frame"][2], v["depth"][i]
+            facing = vw_dot(eye, n)
+            if spare[0] is None or facing > spare[0]:
+                spare = (facing, v["rgb"][i])
+            off = 0 if d == VW_UNKNOWN else (vw_dot(eye, p) >> 14) - d
+            if abs(off) <= reach and (best[0] is None or facing > best[0]):
+                best = (facing, v["rgb"][i])
+        return (spare if best[0] is None else best)[1]
+
+    def face(a, b, c):
+        A, B, C = points[a], points[b], points[c]
+        u, w = [j - i for i, j in zip(A, B)], [j - i for i, j in zip(A, C)]
+        n = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])
+        faces.append((a, b, c, colour(tuple(sum(i) // 3 for i in zip(A, B, C)), n)))
+
+    for z, y, x in itertools.product(range(1, grid + 1), repeat=3):
+        for k in range(3):
+            for back in (0, 1):
+                p = [x, y, z]
+                if back:
+                    if p[k] != 1:
+                        continue
+                    p[k] = 0
+                q = list(p)
+                q[k] += 1
+                ia, ib = f[tuple(p)] < 0, f[tuple(q)] < 0
+                if ia == ib:
+                    continue
+                c = []
+                for du, dw in ((-1, -1), (0, -1), (0, 0), (-1, 0)):
+                    r = list(p)
+                    r[(k + 1) % 3] += du
+                    r[(k + 2) % 3] += dw
+                    c.append(at[tuple(r)])
+                if not ia:
+                    c[1], c[3] = c[3], c[1]
+                face(c[0], c[1], c[2])
+                face(c[0], c[2], c[3])
+    return points, faces
+
+
+def vw_obj(points, faces, note):
+    def six(n):
+        v = (abs(n) * 2000000 + VW_ONE) // (2 * VW_ONE)
+        return ("-" if n < 0 and v else "") + "%d.%06d" % divmod(v, 1000000)
+
+    def held(c):
+        return sum((b >> 3 << 3 | b >> 5) << k for k in (16, 8, 0) for b in (c >> k & 255,))
+    by = {}
+    for a, b, c, colour in faces:
+        by.setdefault(held(colour), []).append("f %d %d %d\n" % (a + 1, b + 1, c + 1))
+    return ("# Sieve views-v1: %s\nmtllib m.mtl\n" % note + "".join("v %s %s %s\n" % tuple(map(six, p)) for p in points)
+            + "".join("usemtl c%06x\n" % c + "".join(by[c]) for c in sorted(by)))
+
+
+def vw_of_depth(depth, w, h, side, rgb, mask, far):
+    big, unit = max(w, h), 2 * side
+    level = lambda x, y: depth[y * w + x] if 0 <= x < w and 0 <= y < h else 0
+    out = []
+    for i in range(side * side):
+        fx, fy = (2 * (i % side) + 1) * big - (big - w) * side, (2 * (i // side) + 1) * big - (big - h) * side
+        ox, oy = fx // unit, fy // unit
+        if not (mask[i] if mask else level(ox, oy)):
+            out.append(VW_NONE)
+            continue
+        (gx, tx), (gy, ty) = divmod(fx - side, unit), divmod(fy - side, unit)
+        near = [(level(gx + a, gy + b), (tx if a else unit - tx) * (ty if b else unit - ty)) for b in (0, 1) for a in (0, 1)]
+        total, weight = sum(d * t for d, t in near if d), sum(t for d, t in near if d)
+        r = 1
+        while not weight and r <= big:
+            found = [level(x, y) for y in range(oy - r, oy + r + 1) for x in range(ox - r, ox + r + 1)]
+            total, weight, r = sum(found), sum(1 for d in found if d), r + 1
+        out.append((2 * total - weight) * VW_ONE // (15 * weight) - VW_ONE if weight else VW_UNKNOWN)
+    rgb = list(rgb)
+    if far:
+        rows = lambda c: [x for y in range(side) for x in reversed(c[y * side:(y + 1) * side])]
+        out, rgb = [d if d in (VW_NONE, VW_UNKNOWN) else -d for d in rows(out)], rows(rgb)
+    return {"turn": 12 if far else 0, "rise": 0, "side": side, "depth": out, "rgb": rgb}
+
+
+def vw_round_off(front, back):
+    s, a, b = front["side"], front["depth"], back["depth"]
+    held = (VW_NONE, VW_UNKNOWN)
+    apart = 2 * VW_ONE // 15
+    mirror = lambda i: i // s * s + s - 1 - i % s
+    half_way = lambda n: n // 2 if n >= 0 else -(-n // 2)   # towards 0
+    for i in range(s * s):
+        j = mirror(i)
+        if a[i] not in held and b[j] not in held and a[i] + b[j] < apart:
+            mid = half_way(a[i] - b[j])
+            a[i], b[j] = mid + apart // 2, apart // 2 - mid
+    # How far in each cell is, and the widest disc within the outline that holds it.
+    there = [d != VW_NONE for d in a]
+    empty = [(x, y) for y in range(-1, s + 1) for x in range(-1, s + 1) if not (0 <= x < s and 0 <= y < s and there[y * s + x])]
+    d2 = [min((i % s - x) ** 2 + (i // s - y) ** 2 for x, y in empty) if there[i] else 0 for i in range(s * s)]
+    # Discs stand round the cells that none of the eight beside is further in than.
+    beside = lambda k: [y * s + x for y in range(max(0, k // s - 1), min(s, k // s + 2)) for x in range(max(0, k % s - 1), min(s, k % s + 2))]
+    middles = [k for k in range(s * s) if d2[k] > 1 and all(d2[n] <= d2[k] for n in beside(k))]
+    for i in range(s * s):
+        j = mirror(i)
+        if a[i] in held or b[j] in held:
+            continue
+        wide = max([d2[i]] + [d2[k] for k in middles if (i % s - k % s) ** 2 + (i // s - k // s) ** 2 < d2[k]])
+        inner, r = math.isqrt(4096 * d2[i]) - 32, math.isqrt(4096 * wide) - 32
+        half = max(64, math.isqrt(max(0, inner * (2 * r - inner)))) * 2 * VW_ONE // (64 * s)
+        if a[i] + b[j] <= 2 * half:
+            continue
+        mid = half_way(a[i] - b[j])
+        a[i], b[j] = mid + half, half - mid
+
+
+def vw_slope(v, i):
+    s, dep = v["side"], v["depth"]
+    d, x, y = dep[i], i % s, i // s
+    if d in (VW_NONE, VW_UNKNOWN):
+        return None
+
+    def step(p, q):
+        ends, cells = [d, d], 0
+        for k, (u, w) in enumerate((p, q)):
+            if 0 <= u < s and 0 <= w < s:
+                e = dep[w * s + u]
+                if e not in (VW_NONE, VW_UNKNOWN) and abs(e - d) <= VW_ONE // 2:
+                    ends[k], cells = e, cells + 1
+        if not cells:
+            return None
+        n = (ends[1] - ends[0]) * s
+        return n // (2 * cells) if n >= 0 else -(-n // (2 * cells))
+    gx, gy = step((x - 1, y), (x + 1, y)), step((x, y + 1), (x, y - 1))
+    return None if gx is None and gy is None else (-(gx or 0), -(gy or 0), VW_ONE)
+
+
+def vw_shine(n, turn, rise):
+    dot = vw_dot(n, vw_frame(turn, rise)[2])
+    return min(256, (dot >> 6) // max(1, math.isqrt(vw_dot(n, n)))) if dot > 0 else 0
+
+
+def vw_find_light(v):
+    """(turn, rise, ambient, strength)"""
+    seen = []
+    step = max(1, (v["side"] + 63) // 64)
+    for y in range(0, v["side"], step):
+        for x in range(0, v["side"], step):
+            i = y * v["side"] + x
+            n = vw_slope(v, i)
+            if n:
+                c = v["rgb"][i]
+                seen.append((n, (77 * (c >> 16 & 255) + 151 * (c >> 8 & 255) + 28 * (c & 255)) >> 8))
+    n, best, most = len(seen), None, 0
+    if n < 8:
+        return 0, 0, 256, 0
+    sy = sum(b for _, b in seen)
+    for rise in range(-5, 6):
+        for turn in list(range(19, 24)) + list(range(6)):
+            cs = [vw_shine(m, turn, rise) for m, _ in seen]
+            sc, scc, scy = sum(cs), sum(c * c for c in cs), sum(c * b for c, (_, b) in zip(cs, seen))
+            vc, cy = n * scc - sc * sc, n * scy - sc * sy
+            if vc > 0 and cy > 0 and cy // max(1, math.isqrt(vc)) > most:
+                most = cy // max(1, math.isqrt(vc))
+                strength = cy * 256 // vc
+                rest = sy * 256 - strength * sc
+                best = turn, rise, max(8, rest // (n * 256) if rest >= 0 else -(-rest // (n * 256))), strength
+    if not best:
+        return 0, 0, 256, 0
+    ambient = best[2] * 256 // (best[2] + best[3])
+    return best[0], best[1], ambient, 256 - ambient
+
+
+def vw_relight(v, was, now):
+    out = list(v["rgb"])
+    for i, c in enumerate(out):
+        n = vw_slope(v, i)
+        if n:
+            old, new = max(64, was[2] + was[3] * vw_shine(n, was[0], was[1]) // 256), now[2] + now[3] * vw_shine(n, now[0], now[1]) // 256
+            out[i] = sum(min(255, (c >> k & 255) * new // old) << k for k in (16, 8, 0))
+    return out
+
+
+def cmd_views_vectors(_args):
+    print("# views-v1 (core/include/sieve/views.hpp). The model: 12 points, each co-ordinate splitmix64's (seeded 5) next mod")
+    print("# 24001, less 12000; then 10 faces, three corners (each next mod 12) and a colour (next mod 2^24). A list's hash is")
+    print("# the SHA-256 of its numbers in decimal, a comma between. capture: turn, rise, side; its depth, colours and faces.")
+    print("# rebuild: grid, rounds of smoothing; the .obj (naming m.mtl, noted `v`) from six captures of side 24, at (0 0), (6 0),")
+    print("# (12 0), (18 0), (3 2), (0 6), the last but one's depth unknown wherever it holds something. solid: width, height, side,")
+    print("# mask (0 or 1); then two depths (splitmix64 seeded 9: a cell in the middle of the picture next mod 15 + 1, the others'")
+    print("# next mod 16) as near and far sides, rounded off: both depths; the light found in the near one (turn, rise, ambient,")
+    print("# strength); it lit from (3 2 72 184) instead; and the .obj at grid 16, one round of smoothing.")
+    digest = lambda c: hashlib.sha256(",".join(map(str, c)).encode()).hexdigest()
+    g = SplitMixRef(5)
+    points = [tuple(g.next() % 24001 - 12000 for _ in range(3)) for _ in range(12)]
+    faces = [tuple([g.next() % 12, g.next() % 12, g.next() % 12, g.next() % (1 << 24)]) for _ in range(10)]
+    for turn, rise, side in ((0, 0, 24), (7, 3, 31), (23, -6, 16), (12, -1, 24)):
+        v = vw_capture(points, faces, side, turn, rise)
+        print("capture\t%d\t%d\t%d\t%s\t%s\t%s" % (turn, rise, side, digest(v["depth"]), digest(v["rgb"]), digest(v["face"])))
+    views = [vw_capture(points, faces, 24, t, r) for t, r in ((0, 0), (6, 0), (12, 0), (18, 0), (3, 2), (0, 6))]
+    views[4]["depth"] = [d if d == VW_NONE else VW_UNKNOWN for d in views[4]["depth"]]
+    for grid, smooth in ((8, 0), (15, 2)):
+        print("rebuild\t%d\t%d\t%s" % (grid, smooth, hashlib.sha256(vw_obj(*vw_rebuild(views, grid, smooth), "v").encode()).hexdigest()))
+    for w, h, side, masked in ((5, 5, 20, 0), (6, 4, 24, 1)):
+        g = SplitMixRef(9)
+        near, far = ([g.next() % 15 + 1 if 0 < i % w < w - 1 and 0 < i // w < h - 1 else g.next() % 16 for i in range(w * h)] for _ in range(2))
+        rgb = [g.next() % (1 << 24) for _ in range(side * side)]
+        mask = [1 if (2 * (i % side) - side + 1) ** 2 + (2 * (i // side) - side + 1) ** 2 < side * side * 3 // 4 else 0 for i in range(side * side)] if masked else None
+        a = vw_of_depth(near, w, h, side, rgb, mask, False)
+        b = vw_of_depth(far, w, h, side, rgb, mask, True)
+        vw_round_off(a, b)
+        light = vw_find_light(a)
+        print("solid\t%d\t%d\t%d\t%d\t%s\t%s\t%s\t%s\t%s" % (w, h, side, masked, digest(a["depth"]), digest(b["depth"]), " ".join(map(str, light)),
+              digest(vw_relight(a, light, (3, 2, 72, 184))), hashlib.sha256(vw_obj(*vw_rebuild([a, b], 16, 1), "v").encode()).hexdigest()))
 
 
 # ---------------------------------------------------------------- depth-v1
@@ -11897,6 +12237,7 @@ def main():
     sub.add_parser("figure-vectors")
     sub.add_parser("diffusion-vectors")
     sub.add_parser("depth-vectors")
+    sub.add_parser("views-vectors")
     s = sub.add_parser("depth-replay")
     s.add_argument("--run", required=True)
     s = sub.add_parser("diffuse-replay")
@@ -12054,6 +12395,8 @@ def main():
         cmd_figure_vectors(args)
     elif args.cmd == "diffusion-vectors":
         cmd_diffusion_vectors(args)
+    elif args.cmd == "views-vectors":
+        cmd_views_vectors(args)
     elif args.cmd == "depth-vectors":
         cmd_depth_vectors(args)
     elif args.cmd == "depth-replay":
