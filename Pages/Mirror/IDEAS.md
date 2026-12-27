@@ -91,6 +91,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 78. [The library of worlds](#78-the-library-of-worlds)
 79. [People in the worlds](#79-people-in-the-worlds)
 80. [Names and stories](#80-names-and-stories)
+81. [The narrator](#81-the-narrator)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3483,7 +3484,69 @@ Children are called after a grandparent, or after somebody their parents know. O
 
 ### What is not there yet
 
-- **A voice.** The words are only written. The narrator of the walk is still missing, and this may be who the narrator is: somebody who has been told all of it.
+- **A voice.** The narrator speaks since section 81. The people's own words are only written.
 - **They cannot be asked anything.** They say what they know, and go quiet.
 - **Stories do not change what people do.** They could: nobody would live beside the door that took somebody.
 - **Crossing worlds:** the same event could be told on both sides of the edge, each in its own way.
+
+---
+
+## 81. The narrator
+
+*(Edward, 27 December 2026: "The narrator", and the day before: "one of those daunting games where you just walk through a massive planet sized structure while the narrator talks".)* There is a voice in [the walk](street.html) now.
+
+### Who it is
+
+**One of the last people born in the town you are standing in.** Not the same one each time: every town has its own, a real person from section 79, born shortly before 3292. They have been told everything that is still told there, and have some of it wrong. *(Claude's choice, and Edward's to change: section 73 left it open. The one who
+stayed, from the three books, is still free for the book.)*
+
+That one choice does most of the work, and nothing had to be put in its way:
+
+- **They come from the people you meet.** Go up to one of their own and they say so, with how many generations back, and who that person had to live near for the narrator to be born. All of it is looked up in the town, and true.
+- **They learn from you.** If you go to a place and see what really happened, they put it right: "So it was Drahi. I have been saying Drahe all my life." If it is a story that had stopped being told, they thank you for it.
+- **It has an end.** In about 3291 they are born, somewhere near by: "There. That was me, just now." Stay a while and you can find them. When the years run out they have nothing left to tell: "It's yours now. You'll get some of it wrong. Everybody does."
+
+### How they talk
+
+As section 73 asked: they never wait for you, never tell you what to do, and say nothing twice. **Mostly they say nothing.** After a line there are 24 to 50 seconds of quiet, unless something happens that will not keep. If you are talking to somebody, they let you.
+
+**What is written and what is not:** the sentences were written beforehand. What they are about was not: who died beside you and how long you were there for, how thick this wall is and how far round it, how many people share this name, how much daylight gets down here. A few are only the narrator's opinion, and may be wrong.
+From one walk:
+
+> Put your hand on that wall. There's somewhere on the other side of it, 7 metres away. To stand there you would have to walk 199.
+
+> That was Tlither. 73 years. You were there for about 13 seconds of it.
+
+### The voice itself
+
+*(Edward, 27 December 2026: "We can probably use Sieve from the site to do the language, though I think it uses native TTS unless you have Sieve maybe".)* He was right on both counts. The site's Release page speaks with the browser's voice, and Sieve has a voice of its own, made in November: small sounds cut from an hour of one
+reader's recordings (LJ Speech, public domain) and joined again into any sentence. **The narrator now speaks with Sieve's voice,** in the page itself. Nothing is sent anywhere, and it sounds the same on every computer.
+
+- **It is the same voice, not one like it.** [voice.js](voice.js) follows Sieve's `voice.cpp` step for step. Given the whole hour, it gave the same samples as Sieve for all 60 of Sieve's test sentences ✓.
+- **It carries only what it needs.** The hour is 91 MB of clips. The narrator's sentences are known, so [make-voice.mjs](make-voice.mjs) listens to many walks and keeps the pieces that were used: 10.5 minutes, 9.3 MB ✓. It is fetched only when somebody goes in.
+- **Names are read as they are spelt,** since no dictionary has them. Years are said as years.
+- **A little echo** is put round it, as if it were said in the place.
+- **It can be muted** (Edward: "it can be optional too with a mute button"), with the button beside Out, or the M key. The words stay. Muted before going in, the sound is not even fetched.
+- The browser's own voices are still in the list, and "No voice, only the words". If Sieve's cannot be fetched, the browser's is used.
+
+**How clear is it?** Nobody listened to it here: a recogniser did, as in Sieve's own test, and it is not a person.
+
+| | Words it got wrong |
+|---|---|
+| Sieve's 60 test sentences, as Sieve measured them in November | 23.3% |
+| The same 60, measured again here | 23.6% ✓ |
+| The narrator's 95 fixed sentences, made in the ordinary way | 33.9% ✓ |
+| **The same, the best of up to 20 takes, as the page says them** | **21.0%** ✓ |
+| The same two, heard by a larger recogniser that had no part in choosing (before packing) | 27.8% and 19.0% ✓ |
+
+On the day of choosing, the best takes scored 13.5%. Packing them small changes them a little, and some of that was luck, so 21% is the fair figure. A line with a name or a number in it cannot be chosen beforehand and is nearer the ordinary figure, or worse. So the words stay on the screen. Real recordings joined up sound like a person with something wrong with them, which may suit somebody who is not born yet.
+
+**Tried, and no better:** choosing sounds that had the same neighbours when they were recorded, and matching the pitch at each join: 23.1% and 24.6% (24.2% with both), against 23.6%. Differences that small are chance.
+
+**Next for the voice:** the map and the walkable link still use the browser's voice for the chapters, which are fixed words and could be done the same way. The people in the town could have it too, each at their own pitch.
+
+### What is not there yet
+
+- **Sound.** Footsteps, the hum of the boosters, wind in the gaps. A daunting place is mostly sound, and this has none.
+- **More to say.** About forty things so far. A long walk will use them up, and then it is quiet.
+- **The rest of the Earth.** The narrator knows one town. Go in somewhere else and it is somebody else, who has never heard of the first.

@@ -640,3 +640,13 @@ all of it to Mars.)*
 > Names and stories
 
 *(His answer, when asked what should come next for the people in the worlds.)*
+
+### The narrator
+
+> The narrator
+
+*(His answer, when asked what should come next.)*
+
+> We can probably use Sieve from the site to do the language, though I think it uses native TTS unless you have Sieve maybe, I don't recall. But it works on one of the other pages.
+
+> it can be optional too with a mute button
