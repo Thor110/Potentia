@@ -664,3 +664,7 @@ all of it to Mars.)*
 > add that world, all options will become toggles to make more worlds through combinations of settings
 
 *(27 December 2026, when asked whether the world without the courtesy should be one to walk in.)*
+
+> Make sliders
+
+*(The same day, when asked whether the switches should become sliders, to see how many people have to keep the courtesy.)*

@@ -95,6 +95,7 @@ a moment ago. This file keeps the ideas, the design, what is settled and what is
 82. [What the place sounds like](#82-what-the-place-sounds-like)
 83. [The world the people build](#83-the-world-the-people-build)
 84. [Every world is a set of switches](#84-every-world-is-a-set-of-switches)
+85. [Sliders, and the last one in a hundred](#85-sliders-and-the-last-one-in-a-hundred)
 
 > **Main plan (23 December 2026): [the worldwide plan](#16-the-worldwide-plan),** built from
 > [the Mirror Box, on a version of Earth](#12-the-mirror-box-on-a-version-of-earth).
@@ -3526,7 +3527,7 @@ From one walk:
 reader's recordings (LJ Speech, public domain) and joined again into any sentence. **The narrator can now speak with Sieve's voice,** in the page itself. With it nothing is sent anywhere, and it sounds the same on every computer.
 
 - **It is the same voice, not one like it.** [voice.js](voice.js) follows Sieve's `voice.cpp` step for step. Given the whole hour, it gave the same samples as Sieve for all 60 of Sieve's test sentences ✓.
-- **It carries only what it needs.** The hour is 91 MB of clips. The narrator's sentences are known, so [make-voice.mjs](make-voice.mjs) listens to many walks and keeps the pieces that were used: 12.1 minutes, 10.8 MB ✓. It is fetched only when somebody goes in.
+- **It carries only what it needs.** The hour is 91 MB of clips. The narrator's sentences are known, so [make-voice.mjs](make-voice.mjs) listens to many walks and keeps the pieces that were used: 12.3 minutes, 10.9 MB ✓. It is fetched only when somebody goes in.
 - **Names are read as they are spelt,** since no dictionary has them. Years are said as years.
 - **A little echo** is put round it, as if it were said in the place.
 - **It can be muted** (Edward: "it can be optional too with a mute button"), with the button beside Out, or the M key. The words stay. Muted before going in, the sound is not even fetched.
@@ -3651,7 +3652,7 @@ The same world, the same people, everything else the same, and that one rule tak
 | Little boxes | | Flat ground |
 | Nothing planned | | |
 
-**That is 30,210 worlds, and with the three ways for the cable to get there, 90,630** ✓. Each is different in every place on Earth. Settings that would change nothing are not counted.
+**That is 24,162 worlds, and with the three ways for the cable to get there, 72,486** ✓. Each is different in every place on Earth. *(It said 30,210 here at first. That counted "keep off a walked way" where nobody winds any cable, and there it changes nothing. The switches are sliders now: section 85.)*
 
 - **People can now build in any world,** and not only on empty ground. What was planned goes ahead as if they were not there. They build round it, and on it.
 - **Up to six kinds of ground can share one town,** with an open edge between them.
@@ -3687,4 +3688,53 @@ All ✓.
 
 *(Invented people with a few invented rules, as before.)*
 
-**Later:** strengths instead of on and off: how high, how fast, how careful. A courtesy that only some people keep, to see how many it takes. Plans that keep off a walked way too. A list of the best worlds anybody has found, by their links.
+**Later:** strengths instead of on and off, and a courtesy that only some people keep *(both done: section 85)*. Plans that keep off a walked way too. A list of the best worlds anybody has found, by their links.
+
+## 85. Sliders, and the last one in a hundred
+
+*(Edward, 27 December 2026: "Make sliders".)* Every switch from section 84 is now a slider in [the library](street.html#library).
+
+| Slider | From | To |
+|---|---|---|
+| Each kind of ground | none | as much of the town as you give it |
+| Run a line to a friend, wind cable by their door | nobody | everybody |
+| Roof over their way | none | 40 m at a time |
+| **Keep off a walked way** | nobody | everybody, one person in a hundred at a time |
+| Starts to come down | 2400 | never |
+| How fast it comes | half as fast | 3 times |
+| How high it may go | 3 m | any height |
+| Lamps | none | all |
+| Hills | flat | twice as high as they are |
+
+There are about **487,000 million million** ways to set them ✓. Links from when they were switches, and from before that, still open the same worlds ✓. When only some people do a thing, it is the same people each time, and moving the slider up mostly only adds more.
+
+**"Try the whole slider"** grows the town you have chosen again and again, with one slider moved from end to end and all the others left alone, and draws what happens to people. It takes about half a minute.
+
+### How many people have to keep the courtesy?
+
+That was the first thing to ask. The world the people build, sixteen towns at each setting:
+
+| How many keep off a walked way | Others each person knows | Short walk covers | Ways to a friend lost, each town |
+|---|---|---|---|
+| Nobody | 5.1 | 28 m² | 174 |
+| Half | 5.1 | 29 m² | 192 |
+| 80% | 5.3 | 33 m² | 199 |
+| 90% | 7.0 | 51 m² | 205 |
+| 95% | 8.7 | 71 m² | 154 |
+| 98% | 14.8 | 168 m² | 111 |
+| **99%** | **20.5** | 315 m² | 60 |
+| **Everybody** | **28.4** | 601 m² | 0 |
+
+People known ✓.
+
+- **Half of them being careful is worth nothing at all.** Nor is eight in ten.
+- **Nine in ten is hardly better than nobody.** Each person knows 7 others instead of 5.
+- **Nearly all of it is in the last few.** From 95% to everybody, the number more than triples. One person in a hundred who does not look takes more than a quarter of everybody's friends.
+
+**Why it is so steep:** nobody in this world ever takes anything down. One wall across a way stays there until 3000, and there are about a thousand years to put one up. So the careful ones cannot mend what the careless ones do. They can only not add to it. That is a guess at the reason, and can be tested.
+
+It works from the other end too. If nobody keeps the courtesy, how many people have to wind cable to spoil it? **One in ten is enough to halve it:** from 21 others down to 9. At four in ten it is as bad as it gets, about 5.
+
+*(Invented people, a few invented rules, and one kind of town. Real people argue, apologise, and take walls down.)*
+
+**Next, and it follows from this:** let people take a wall down. If a way is cut, how many menders does it take to make up for one who does not look? If the guess above is right, a few menders should do more than a great many careful people.
