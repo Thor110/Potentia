@@ -650,3 +650,5 @@ all of it to Mars.)*
 > We can probably use Sieve from the site to do the language, though I think it uses native TTS unless you have Sieve maybe, I don't recall. But it works on one of the other pages.
 
 > it can be optional too with a mute button
+
+> browser default and a setting to choose between browser and sieve

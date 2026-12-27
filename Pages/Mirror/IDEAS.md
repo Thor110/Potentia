@@ -3520,14 +3520,14 @@ From one walk:
 ### The voice itself
 
 *(Edward, 27 December 2026: "We can probably use Sieve from the site to do the language, though I think it uses native TTS unless you have Sieve maybe".)* He was right on both counts. The site's Release page speaks with the browser's voice, and Sieve has a voice of its own, made in November: small sounds cut from an hour of one
-reader's recordings (LJ Speech, public domain) and joined again into any sentence. **The narrator now speaks with Sieve's voice,** in the page itself. Nothing is sent anywhere, and it sounds the same on every computer.
+reader's recordings (LJ Speech, public domain) and joined again into any sentence. **The narrator can now speak with Sieve's voice,** in the page itself. With it nothing is sent anywhere, and it sounds the same on every computer.
 
 - **It is the same voice, not one like it.** [voice.js](voice.js) follows Sieve's `voice.cpp` step for step. Given the whole hour, it gave the same samples as Sieve for all 60 of Sieve's test sentences ✓.
 - **It carries only what it needs.** The hour is 91 MB of clips. The narrator's sentences are known, so [make-voice.mjs](make-voice.mjs) listens to many walks and keeps the pieces that were used: 10.5 minutes, 9.3 MB ✓. It is fetched only when somebody goes in.
 - **Names are read as they are spelt,** since no dictionary has them. Years are said as years.
 - **A little echo** is put round it, as if it were said in the place.
 - **It can be muted** (Edward: "it can be optional too with a mute button"), with the button beside Out, or the M key. The words stay. Muted before going in, the sound is not even fetched.
-- The browser's own voices are still in the list, and "No voice, only the words". If Sieve's cannot be fetched, the browser's is used.
+- **The browser's voice is the one you get first, and there is a setting for either** (Edward: "browser default and a setting to choose between browser and sieve"), on the page and on the tablet. A browser voice that lives on the computer comes first. If the browser has none, or only ones that send the words away, Sieve's speaks until something is chosen.
 
 **How clear is it?** Nobody listened to it here: a recogniser did, as in Sieve's own test, and it is not a person.
 
